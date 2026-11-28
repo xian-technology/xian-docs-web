@@ -1,8 +1,15 @@
 # Xian Mobile Wallet
 
 `xian-wallet-mobile` is an Expo/React Native self-custody wallet for Android
-and iOS. It signs Ed25519 transactions on-device and uses the Xian TypeScript
-client for node access.
+and iOS. It signs transactions on-device using the authority selected by the
+network and the account. It uses the Xian TypeScript client for node access.
+
+
+On a network with the account registry, the wallet can enroll an existing
+account, replace its active keys, or recover it. Reopen the backup before
+submitting the transition and confirm the committed account record. Keep the
+master backup offline because it controls both spending and recovery.
+[Account security](/concepts/account-security)
 
 ## Install or Build
 

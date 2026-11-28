@@ -3,6 +3,12 @@
 `xian-js` is the TypeScript SDK workspace for browsers, wallets, dapps, and
 Node.js applications.
 
+
+Use `HybridAccountSigner` with the active credential to sign for a registered account.
+The trusted chain policy determines the wire encoding. Retain the exact
+signed transaction for retry and use the CometBFT hash of its submitted bytes
+to look up its receipt. See [account creation and recovery](/concepts/account-security).
+
 ## Packages
 
 | Package | Purpose |

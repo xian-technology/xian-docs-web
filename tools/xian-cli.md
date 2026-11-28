@@ -59,6 +59,20 @@ explicitly requested.
 Use `xian setup node` for an interactive flow. Add `--plan` or `--dry-run` to
 review supported setup and recovery operations before writing files.
 
+### Create a strict local network
+
+For generated local genesis, add `--validator-key-type ml_dsa_65` to
+`xian network create`. Bind each named initial signer with
+`--validator-account NAME=ADDRESS`, supply `--founder-private-key-file`
+separately, and pass `--account-registry PATH`. The registry JSON contains
+two public fields. Set `policy` to `{"version": 2, "transition_chi": 1000}`
+to charge 1,000 chi per transition, or choose another positive cost.
+Populate `records` with the initial active and recovery public descriptors,
+keyed by the 64-hex addresses for funded accounts, the founder, validators
+and reward recipients. Keep private keys and wallet backups outside the
+registry. Verify the generated genesis digest before distributing the manifest.
+[Account security](/concepts/account-security)
+
 ## Query and Submit
 
 ```bash

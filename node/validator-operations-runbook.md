@@ -3,6 +3,13 @@
 Use this runbook on local or explicitly managed private networks. The current
 codebase has no active public testnet or mainnet.
 
+On a network with ML-DSA-65 voting keys, keep the account address, validator
+FilePV key and Comet node key separate. Generate and back up the FilePV
+material once. Preserve the latest validator signing state when changing
+hosts. Running two copies of the same validator key can produce conflicting
+votes. The public binding and possession proof are described under
+[validator registration](/node/validators).
+
 ## Preflight
 
 Record and independently review:

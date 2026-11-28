@@ -5,6 +5,7 @@ not just how to call one contract function at a time.
 
 ## Start With These Mental Models
 
+- [Account Security](/concepts/account-security) for address custody, enrollment and recovery
 - [Transaction Lifecycle](/concepts/transaction-lifecycle) for the path from
   signed payload to finalized block
 - [Consensus & Finality](/concepts/consensus) for the CometBFT boundary and

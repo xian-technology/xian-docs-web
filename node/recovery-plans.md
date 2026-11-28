@@ -78,7 +78,7 @@ uv run xian recovery apply ./recovery-plan.json validator-1 --yes
 
 The recovery plan keeps its own artifact object. Its URI can name a raw
 full-store archive pinned by the plan's independently trusted SHA-256, including
-when the profile has publisher keys configured. A signed version-2 manifest URI
+when the profile has classic publisher keys configured. A signed manifest URI
 uses those configured publisher keys; a plan SHA-256 then adds an archive pin.
 Both paths receive the same full-store verification. `--skip-stop` skips the
 automatic stop command, but does not bypass the stopped-node check.
@@ -128,9 +128,20 @@ private recovery-plan backups as network snapshot artifacts.
 
 ### Publish and Restore a Signed Snapshot
 
-Stop the source node before export. Keep the publisher signing key in an
-owner-only file containing one 32-byte private key as 64 hexadecimal characters,
-and keep that key and both output paths outside the node home:
+Generate an ML-DSA-65 snapshot publisher on an offline machine using the
+node Python environment. The command writes a new owner-only private key and
+prints a `ml-dsa-65:` pin containing the raw public key in lowercase hex.
+
+```bash
+python -m xian.snapshot_attestation /secure/snapshot-publisher.key
+```
+
+Distribute that public pin independently through the network's trusted channel.
+Install it in the network manifest's `snapshot_signing_keys`. A node profile
+can narrow that list. For rotation, distribute the new PQ pin before changing
+the publisher and remove the retired pin once recipients verify the new signer.
+Classical networks can use an owner-only file containing a 32-byte Ed25519 seed
+in hex. Keep the private signing file and both outputs outside the node home.
 
 ```bash
 xian node stop archive-1
@@ -156,12 +167,18 @@ xian node start observer-1
 xian node health observer-1
 ```
 
-The version-2 signed manifest uses `manifest_version: 2` and
-`snapshot_kind: "full_node_store"`. Along with that version and kind, its
-signed fields bind `chain_id`, integer
-`height`, `genesis_sha256`, `app_hash`, `block_hash`, `snapshot_url`,
-`snapshot_sha256`, `snapshot_bytes`, `uncompressed_bytes` and
-`signing_public_key`; `signature` authenticates that canonical payload.
+ML-DSA-65 uses `manifest_version: 3`. Classical Ed25519 publishers use
+version 2. Both authenticate the kind `full_node_store`, `chain_id`, `height`,
+`genesis_sha256`, `app_hash`, `block_hash`, `snapshot_url`, `snapshot_sha256`,
+`snapshot_bytes`, `uncompressed_bytes` and `signing_public_key`. Under PQ
+policy the verifier requires a v3 signature, including when an operator also
+supplies the archive checksum or uses a local `file://` URI. ML-DSA-65
+consensus genesis and local account registry state require that policy. For
+post-genesis registry upgrades, distribute PQ pins to new nodes before
+bootstrap. A publisher signature authenticates the checkpoint's origin and
+contents. Pin the expected archive checksum independently when recovery must
+select a specific checkpoint.
+
 `uncompressed_bytes` counts the complete uncompressed tar stream, including
 headers and padding. Resource limits are checked before publishing restored
 stores. This bootstrap flow requires a complete full-node-store archive.

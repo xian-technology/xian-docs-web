@@ -33,6 +33,51 @@ timeout controls how long a validator waits in that round for the proposal
 block before voting nil. See
 [CometBFT configuration](/node/configuration#rendered-home).
 
+## Validator and peer keys
+
+A network selects a consensus key suite at genesis. On an ML-DSA-65 network,
+validators sign proposals and votes with their dedicated FIPS 204 consensus
+keys. A valid commit carries precommits from strictly more than two thirds of
+the relevant voting power. Safety assumes less than one third Byzantine
+voting power. Progress also depends on timely communication among a quorum.
+A node's staking address and its Comet peer ID have separate jobs.
+
+Stock CometBFT uses Ed25519 and X25519 for peer transport even when consensus
+uses ML-DSA-65. A peer connection alone cannot authenticate a validator
+commit or a bootstrap checkpoint. A peer transport break can isolate a node
+or prevent progress.
+
+### Private validator links
+
+Operators of a fixed validator set can put peer traffic inside a WireGuard
+mesh. Give each pair of peers a distinct, randomly generated 256-bit preshared
+key through an independently authenticated channel. WireGuard mixes this
+secret into the handshake. If Curve25519 fails, an outsider still needs the
+pair's secret to exchange authenticated transport data. A compromised peer
+can withhold traffic, and a compromised host can expose its own pairwise
+secrets. If elliptic-curve key exchange fails, later disclosure of a
+preshared key also puts recorded traffic from that key's lifetime at risk.
+For a fully connected set of `n` nodes, operators maintain
+`n(n−1)/2` secrets across the mesh. [WireGuard protocol](https://www.wireguard.com/protocol/)
+
+In `xian-deploy`, set `xian_private_validator_transport` in the private
+inventory. It identifies an operator-provisioned namespace anchor container,
+its WireGuard interface and its enrolled peers. Each entry binds a WireGuard
+public key to a Comet peer ID and literal overlay IP address. Configure the
+same peers in the node profile. Keep preshared keys in the hosts' WireGuard
+configuration. Keep discovery, public RPC, public P2P, metrics and dashboard
+services off the private validator. An attached node uses the anchor's
+immutable container ID and exposes RPC on loopback inside the namespace.
+
+The operator controls the host, the underlay and the anchor. Deployment and
+restart verify the approved peer set and that peer routes use WireGuard.
+The namespace permits loopback and WireGuard as its active interfaces.
+Linux kernel fallback tunnel devices can remain present only in their
+recognized, down, unaddressed and unrouted form. A regular Docker network
+or a missing pairwise key fails the check. Public full nodes continue to use
+Comet's stock peer handshake. Release and bootstrap trust still require
+independently obtained pins. [Deployment approval](/node/upgrading#independently-approve-a-deployment)
+
 ## Block Time
 
 Contract time comes from the finalized block timestamp. CometBFT uses the
