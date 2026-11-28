@@ -6,7 +6,7 @@ deterministic execution, atomic commit, and optional indexing.
 ```mermaid
 flowchart TD
   Build["Build payload with chain ID, nonce, call, and chi limit"]
-  Sign["Sign with Ed25519"]
+  Sign["Sign with the account’s current authority"]
   Broadcast["Broadcast through CometBFT RPC"]
   Check["CheckTx admission"]
   Mempool["Mempool"]
@@ -29,6 +29,10 @@ The signed payload includes:
 - target contract and exported function
 - keyword arguments
 - submitted chi limit
+
+The account policy determines which signatures authorize the call. Registered
+accounts require Ed25519 and ML-DSA-65 signatures from the active key epoch.
+See [Account security](/concepts/account-security).
 
 The chain ID prevents cross-network replay. The nonce protects each sender
 against replay on the same chain. A transaction can use any nonce greater

@@ -3,6 +3,12 @@
 `xian-py` is the Python SDK for Xian applications, workers, automation, and
 operator scripts. The PyPI package is `xian-tech-py`; imports use `xian_py`.
 
+
+Use `HybridWallet` with the active credential to sign for a registered account.
+The trusted chain policy determines the wire encoding. Retain the exact
+signed transaction for retry and use the CometBFT hash of its submitted bytes
+to look up its receipt. See [account creation and recovery](/concepts/account-security).
+
 ## Install
 
 From the directory containing the [V2 contracting checkout](/getting-started/dev-environment#contract-only-setup), install the Python SDK revision below for the V2 defaults. Its uv configuration resolves runtime-types and accounts from that sibling checkout.

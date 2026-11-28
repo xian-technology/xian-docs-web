@@ -168,6 +168,7 @@ export default defineConfig({
           text: 'Core Concepts',
           items: [
             { text: 'Overview', link: '/concepts/' },
+            { text: 'Account Security', link: '/concepts/account-security' },
             { text: 'Transaction Lifecycle', link: '/concepts/transaction-lifecycle' },
             { text: 'Block Execution', link: '/concepts/block-execution' },
             { text: 'Consensus & Finality', link: '/concepts/consensus' },

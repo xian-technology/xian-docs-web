@@ -33,6 +33,20 @@ timeout controls how long a validator waits in that round for the proposal
 block before voting nil. See
 [CometBFT configuration](/node/configuration#rendered-home).
 
+## Validator and peer keys
+
+A network selects a consensus key suite at genesis. On an ML-DSA-65 network,
+validators sign proposals and votes with their dedicated FIPS 204 consensus
+keys. A valid commit carries precommits from strictly more than two thirds of
+the relevant voting power. Safety assumes less than one third Byzantine
+voting power. Progress also depends on timely communication among a quorum.
+A node's staking address and its Comet peer ID have separate jobs.
+
+Stock CometBFT uses Ed25519 and X25519 for peer transport even when consensus
+uses ML-DSA-65. A peer connection alone cannot authenticate a validator
+commit or a bootstrap checkpoint. A peer transport break can isolate a node
+or prevent progress.
+
 ## Block Time
 
 Contract time comes from the finalized block timestamp. CometBFT uses the

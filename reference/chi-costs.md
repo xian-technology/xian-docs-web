@@ -1,7 +1,7 @@
 # Chi Cost Table
 
 These costs describe the native `xian_vm_v2` runtime with execution revision
-`xvm-execution-15` and gas schedule `xvm-gas-7`. Use readonly simulation
+`xvm-execution-16` and gas schedule `xvm-gas-7`. Use readonly simulation
 against the target node for a complete operation estimate. The V2 gas schedule includes the following arithmetic charges.
 
 ## Accounting
@@ -187,9 +187,10 @@ iteration, storage and transaction work is charged separately.
 | `hashlib.sha256` | 0 | 4 per raw input byte |
 | `hashlib.sha3` | 0 | 6 per raw input byte |
 | `crypto.verify` | 95,000 | 4 per message UTF-8 byte, plus 2 per encoded key/signature byte |
+| `crypto.verify_ml_dsa_65` | 500,000 | 4 per message UTF-8 byte, plus 2 per encoded key/signature byte |
 | `crypto.key_is_valid` | 0 | 0; wrong-length inputs return `False` without a payload copy |
 
-For verification, the total invocation base is therefore 100,000 raw units
+The total invocation base is 100,000 raw units for Ed25519 and 505,000 for ML-DSA-65
 before the byte charge. Hash and crypto work is charged before payload copying,
 hex classification, decoding and verification. Inputs rejected by an immediate
 length check do not incur a proportional charge for work that was never done.
@@ -200,8 +201,8 @@ Text hashing and verification messages are capped at 1 MiB of UTF-8 bytes.
 Explicit hex hashing accepts at most 2 MiB of encoded input (1 MiB decoded).
 `hashlib.sha256` and `hashlib.sha3` accept at most 2 MiB of raw input, then either 1 MiB decoded
 hex or 1 MiB fallback text. Their charge includes raw whitespace and failed hex
-classification. Verification keys and signatures are capped at 64 and 128
-encoded bytes. These admission limits also apply when metering is disabled,
+classification. Ed25519 keys and signatures are capped at 64 and 128 encoded bytes.
+ML-DSA-65 keys and signatures are capped at 3,904 and 6,618 encoded bytes. These admission limits also apply when metering is disabled,
 and the local Python bridges enforce the same limits. They do not impose a
 universal limit on strings created by other operations.
 

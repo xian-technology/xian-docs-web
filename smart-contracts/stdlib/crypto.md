@@ -1,12 +1,13 @@
 # Crypto
 
-The contract runtime exposes a small deterministic `crypto` module focused on
-Ed25519 verification and key-shape validation.
+The contract runtime exposes a small deterministic `crypto` module for signature verification and
+account identifier validation.
 
 ## Available Functions
 
 ```python
 crypto.verify(vk, msg, signature)
+crypto.verify_ml_dsa_65(vk, msg, signature)
 crypto.key_is_valid(key)
 ```
 
@@ -40,6 +41,19 @@ Typical uses include:
 - permit-style approvals
 - signed off-chain authorizations
 - relayed action authorization patterns
+
+## `crypto.verify_ml_dsa_65(...)`
+
+The native VM verifies a pure FIPS 204 ML-DSA-65 signature with an empty
+context. Pass the public key as 3,904 lowercase hex characters, the exact
+UTF-8 message, and the signature as 6,618 lowercase hex characters. Different
+message bytes or a malformed key or signature within the size limits return
+`False`. A message over 1 MiB or an overlong key or signature raises a resource
+limit error. Verification consumes chi before decoding.
+
+This checks possession of the supplied key. The calling contract must bind the
+key, account, network and requested operation to the signed message and enforce
+its own replay policy. An account ID cannot be used as an ML-DSA public key.
 
 ## `crypto.key_is_valid(...)`
 

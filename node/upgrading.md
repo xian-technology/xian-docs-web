@@ -7,9 +7,9 @@ coordination.
 ## Execution Policy
 
 Genesis commits `__execution_policy` with execution revision
-`xvm-execution-15`, gas schedule `xvm-gas-7`, bytecode `xvm-2` and set codec
-`xian-set-1`, plus compiler admission revision `xian-admission-4` and transaction
-admission revision `xian-fastpath-admission-3`. The node requires this exact
+`xvm-execution-16`, gas schedule `xvm-gas-7`, bytecode `xvm-2` and set codec
+`xian-set-1`, plus compiler admission revision `xian-admission-5` and transaction
+admission revision `xian-fastpath-admission-4`. The node requires this exact
 policy in genesis, persisted state and its native runtime. Missing or mismatched policy fails before contract
 bootstrap or state replacement. Contracts and governed state patches cannot
 change this protected record. Every field must match the selected runtime.
@@ -96,6 +96,24 @@ when that does not happen within `xian_upgrade_health_timeout_seconds` (default
 `127.0.0.1:<rpc port>` from the host. Use that flow only when the deployed and
 target versions can participate in the same network during the rollout. It
 does not coordinate a hardfork activation height.
+
+## Independently approve a deployment
+
+For `xian-deploy`, put the accepted pair in the private inventory:
+
+```yaml
+xian_trusted_release:
+  network_manifest_sha256: <sha256 of the exact manifest.json file>
+  node_image: <repository>@sha256:<approved OCI digest>
+```
+
+Record both values through an independently authenticated channel. The manifest
+must pin the genesis file hash and identify the chain. Deploy and snapshot
+restore compare the manifest and the selected node image with these inventory
+values. Restart checks the installed node container as well. Changing a tag,
+replacing a downloaded manifest, or replaying an older approved image with a
+different digest fails the check. Approval depends on how the controller
+obtained those pins and on the integrity of the controller and host.
 
 ## Prepare the Release
 

@@ -4,6 +4,13 @@
 browsers. It stores keys locally and exposes the Xian provider contract to
 dapps.
 
+
+On a network with the account registry, the wallet can enroll an existing
+account, replace its active keys, or recover it. Reopen the backup before
+submitting the transition and confirm the committed account record. Keep the
+master backup offline because it controls both spending and recovery.
+[Account security](/concepts/account-security)
+
 ## Install a Release
 
 1. Download `xian-wallet-extension-X.Y.Z.zip` from the

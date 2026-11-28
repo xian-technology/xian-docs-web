@@ -50,16 +50,18 @@ with that validator are held. Monitor the returned penalty `job_id` through
 `validator_penalties.get_pending_slash_job(job_id)` and reconcile its final
 payment when the job completes. See [Slashing and Evidence](/node/staking#slashing-and-evidence).
 
-The registering account becomes the consensus key. Registration requires
-`ctx.caller == ctx.signer`, so a wrapper contract cannot register on behalf of
-an account. Use the account corresponding to the node's validator key, and keep
-any separate reward key in the registration's `reward_key` field.
+Registration requires `ctx.caller == ctx.signer`. The registering account is
+the 64-character lowercase-hex staking identity. Set `reward_key` separately
+to send rewards to a different address.
 
-Consensus identities must be 32-byte Ed25519 public keys in canonical form:
-exactly 64 lowercase hex characters. Hex-case variants verify with the same key
-but are distinct account strings, so `register()` and genesis `genesis_nodes`
-reject anything else, and the node treats a non-canonical key in state as
-malformed.
+On an Ed25519 network the staking identity is also the consensus public key.
+On an ML-DSA-65 network supply the dedicated public key as 3,904 lowercase hex
+characters and its proof of possession. The key signs the UTF-8 message
+`xian-validator-key-v1\n<chain_id>\n<account>\n<public_key_hex>`, where each
+`\n` is one line feed. The proof uses pure ML-DSA-65 with an empty context.
+Each member's binding is immutable. Use a successor member and the normal
+validator-set transition for a new consensus key. Retain historical
+associations for evidence referring to earlier heights.
 
 Malformed identities are excluded from consensus updates. An empty or entirely
 invalid desired set does not erase the last effective nonempty validator set,

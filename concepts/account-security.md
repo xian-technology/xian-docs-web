@@ -1,0 +1,53 @@
+# Account security
+
+A Xian address is 64 lowercase hexadecimal characters. Contracts can continue
+using this address for balances, allowances and `ctx.signer`. On a network with
+the account registry, a registered address identifies a record containing the
+current active and recovery public keys and a key epoch.
+
+| Network policy | What a holder can do |
+| --- | --- |
+| No registry | Spend using the existing Ed25519 account. |
+| Migration policy (v1) | Enroll an existing address while enrollment is open. Its balance and address carry over. Unenrolled addresses still depend on Ed25519. |
+| Strict policy (v2) | Use an account provisioned at genesis, or create a new address from the initial active and recovery public keys. The chain requires hybrid authorization for outgoing transactions. |
+
+## Create, enroll and recover
+
+Each role has an independent Ed25519 key and ML-DSA-65 key. An ordinary spend
+requires both signatures from the current active role. The signed transcript
+binds the role, public keys, key epoch and canonical transaction, including
+the chain ID, nonce, call arguments and chi limit.
+
+- **Create.** Generate fresh keys for both roles, export the backup, and reopen
+  it to verify that it restores the same address and public record. On a paid
+  chain, fund the derived address so it can pay for its registration. The
+  holder proves possession of both new roles. Receiving a transfer alone
+  does not register a spending key.
+- **Enroll.** On a v1 network, authorize migration with the current Ed25519 key
+  while it is trusted. Supply possession proofs for the new roles. Confirm
+  the committed record before treating the address as protected. Closing
+  enrollment leaves the remaining legacy accounts under Ed25519.
+- **Rotate or recover.** The current active role can rotate to two fresh roles.
+  The current recovery role can replace both roles when the active device is
+  lost. Both incoming roles must prove possession. After commit, transactions
+  signed at the prior epoch fail. Keep the verified replacement backup before
+  discarding any earlier one.
+
+An encrypted master backup can recreate both roles. Store it offline. A spend
+service only needs the active credential. Restore into a wallet for the
+correct chain and compare its record and epoch with a trusted committed state.
+An RPC acknowledgement confirms submission; wait for a successful committed
+receipt and check the resulting record before relying on a transition.
+
+## What the account protects
+
+A registered account rejects a legacy signature even when it uses the right
+address, nonce and call. Contracts that authorize through a separate signer,
+external bridge, or custom proof have their own trust assumptions. Native
+Ed25519-only permits cannot substitute for hybrid spending authority in the
+strict execution profile. BN254 shielded verification is disabled there.
+
+Validator votes use separately provisioned consensus keys. Peer connections,
+RPC credentials and the operator's software distribution channel have their own
+security requirements. See [Consensus and finality](/concepts/consensus) and
+[release approval](/node/upgrading#independently-approve-a-deployment).
