@@ -1,10 +1,10 @@
 # Consensus & Finality
 
-Xian uses unmodified upstream CometBFT **v0.40.0** for Byzantine Fault
-Tolerant consensus. This is the supported source baseline; use the exact source
-commit and archive checksum pinned by the accepted stack release. See
-[Consensus Backend Compatibility](/node/upgrading#consensus-backend-compatibility)
-for build provenance and the upstream tag's displayed-version caveat.
+Xian uses CometBFT **v0.40.0** for Byzantine fault tolerant consensus. The
+current Xian build sets the local ABCI socket client's flush interval to 2 ms.
+This batches traffic between CometBFT and the application. The upstream voting
+rules, block format and peer transport apply. Match the binary to your
+network's release recipe. [Build provenance](/node/upgrading#consensus-backend-compatibility)
 
 ## What CometBFT Does
 
@@ -42,7 +42,7 @@ the relevant voting power. Safety assumes less than one third Byzantine
 voting power. Progress also depends on timely communication among a quorum.
 A node's staking address and its Comet peer ID have separate jobs.
 
-Stock CometBFT uses Ed25519 and X25519 for peer transport even when consensus
+CometBFT uses Ed25519 and X25519 for peer transport even when consensus
 uses ML-DSA-65. A peer connection alone cannot authenticate a validator
 commit or a bootstrap checkpoint. A peer transport break can isolate a node
 or prevent progress.

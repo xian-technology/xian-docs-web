@@ -52,25 +52,28 @@ the protected policy in its application-root commitment.
 
 ## Consensus Backend Compatibility
 
-The supported source baseline is unmodified upstream **CometBFT v0.40.0**
-with its matching Xian application. Use the exact source pinned by the accepted
-stack release. Keep the source archive hash and immutable image digest with
-that release's provenance. Expected CLI and deployment metadata describes the
-intended build; it is not attestation of an arbitrary installed binary.
+The current stack builds upstream **CometBFT v0.40.0** at
+`0880b4d378f347ab16e54ec677ff50d803f37d62` with the Xian ABCI flush patch.
+The patch changes the local socket client's batching interval from 20 ns to
+2 ms. The separate peer-to-peer flush interval and consensus timeouts retain
+their own settings.
 
-The schema-version-1 release manifest records `build.cometbft_version`,
-`cometbft_source_url`, `cometbft_source_commit` and
-`cometbft_source_sha256`. Built images carry the corresponding `version`,
-`source_url`, `source_commit` and `source_sha256` in
-`/usr/local/share/xian/cometbft-provenance.json`, with image labels
-`org.xian.cometbft.version` and `org.xian.cometbft.source.commit`.
-
-The pinned official `v0.40.0` source is commit
-`0880b4d378f347ab16e54ec677ff50d803f37d62`, archive SHA-256
+A schema-version-1 release manifest identifies the upstream input with
+`build.cometbft_version`, `cometbft_source_url`, `cometbft_source_commit`
+and `cometbft_source_sha256`. The upstream archive SHA-256 is
 `c421c1461494d4e1e922a334f1899aab2f638e990a465316ed6e2437a8d71a66`.
-The unmodified binary reports `0.39.0` together with the source commit.
-Record the source release, commit, archive checksum and actual binary version
-separately. A version string alone does not identify or authenticate a build.
+The 2 ms recipe adds `build.cometbft_abci_flush_patch_sha256` with value
+`cd1b4d4fc38d108ad57e557cb9d15a0cdce044c2c2c21324166dee39e2cc8d00`. The historical
+stock recipe omits that field. Keep the recipe and accepted immutable image
+digest together when rebuilding or upgrading a node.
+
+Check `/usr/local/share/xian/cometbft-provenance.json` in the image for the
+source commit, archive checksum and, for this build, `abci_flush_patch_sha256`.
+The corresponding image label is `org.xian.cometbft.abci-flush-patch.sha256`.
+The upstream tag embeds `0.39.0` in the executable. The patched executable
+reports `0.39.0+<source-commit>.xian.<full-patch-digest>`. Use those values to
+check for a build mismatch and verify the image digest against your network's
+independently accepted pin.
 
 The application uses a version-2 `__evidence_policy` growth schedule to track
 evidence retention and security checkpoints.
