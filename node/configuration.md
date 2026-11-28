@@ -186,9 +186,9 @@ regenerate genesis for a running network as an operational update.
 
 ## Bootstrap and Snapshots
 
-The maintained stack uses unmodified upstream CometBFT v0.40.0. Ordinary
-peer-to-peer block sync remains supported: nodes receive historical blocks
-and replay them through the application. Peer-to-peer **application state
+Nodes receive historical blocks through CometBFT v0.40.0 peer-to-peer block
+sync and replay them through the application. The 2 ms ABCI flush interval is
+a property of the stack build. Operators select it through the release recipe. Peer-to-peer **application state
 sync** is disabled: a recent application snapshot alone does not supply the
 historical CometBFT data required to verify evidence from before
 its checkpoint. Managed configs set `[statesync].enable = false`. If you edit
