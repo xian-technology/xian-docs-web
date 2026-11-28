@@ -38,6 +38,27 @@ and the matching account index from the browser or mobile wallet.
 `account watch NAME ADDRESS` adds a public address for balance checks and
 transaction preparation.
 
+### Registered hybrid accounts
+
+With the coordinated Python SDK 0.6 and its hybrid dependencies, create a native
+address offline using `account create-hybrid`. After funding its registration
+fee, relay the signed `registration.json` using `account register FILE --address
+ADDRESS`. Keep the master backup offline. Export the current public record from
+your own verifying node with `account export-authority ADDRESS --out authority.json`.
+Transfer this record independently of the proposal. Refresh it after account or
+policy changes.
+
+Use `approve PROPOSAL --active-backup active.json --authority authority.json
+--out approval.json` to sign a reviewed proposal. The normal `submit` command
+checks the proposal and transaction signatures against the current record.
+On the offline signer, `account change-keys rotate` uses the active credential and
+`account change-keys recover` uses the recovery credential or master. Transfer
+the signed file to your verifying node and use `account submit-transition`.
+After the new record commits, `account restore-active` can reconstruct the active
+backup from the matching master and a freshly exported authority file.
+The standalone SDK 0.5 lock supports classical accounts. The [wallet guide](https://github.com/xian-technology/xian-wallet-cli/blob/main/docs/WALLET.md#hybrid-accounts)
+covers the coordinated candidate installation and recovery files.
+
 The default node RPC is `http://127.0.0.1:26657`. Use the [node CLI](/tools/xian-cli)
 to start a local network. To save a different RPC, obtain the chain ID and
 first-block hash from a trusted source and add a network profile.
