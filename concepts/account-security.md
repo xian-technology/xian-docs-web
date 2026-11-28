@@ -47,6 +47,13 @@ external bridge, or custom proof have their own trust assumptions. Native
 Ed25519-only permits cannot substitute for hybrid spending authority in the
 strict execution profile. BN254 shielded verification is disabled there.
 
+The bridge and Telegram deposit services currently generate classical
+deposit keys. On a strict network they decline to issue those addresses.
+The bridge returns HTTP 503 before allocating a Xian deposit address.
+Before a migration, drain or migrate outstanding service-controlled
+addresses while the old keys can still prove ownership. Assets and custody
+on an external chain also depend on that chain's signing rules.
+
 Validator votes use separately provisioned consensus keys. Peer connections,
 RPC credentials and the operator's software distribution channel have their own
 security requirements. See [Consensus and finality](/concepts/consensus) and
