@@ -55,7 +55,9 @@ key through an independently authenticated channel. WireGuard mixes this
 secret into the handshake. If Curve25519 fails, an outsider still needs the
 pair's secret to exchange authenticated transport data. A compromised peer
 can withhold traffic, and a compromised host can expose its own pairwise
-secrets. For a fully connected set of `n` nodes, operators maintain
+secrets. If elliptic-curve key exchange fails, later disclosure of a
+preshared key also puts recorded traffic from that key's lifetime at risk.
+For a fully connected set of `n` nodes, operators maintain
 `n(n−1)/2` secrets across the mesh. [WireGuard protocol](https://www.wireguard.com/protocol/)
 
 In `xian-deploy`, set `xian_private_validator_transport` in the private
