@@ -40,8 +40,8 @@ transaction preparation.
 
 ### Registered hybrid accounts
 
-With the coordinated Python SDK 0.6 and its hybrid dependencies, create a native
-address offline using `account create-hybrid`. After funding its registration
+Wallet CLI 0.3 includes Ed25519 and ML-DSA-65 signing in its default installation.
+Create a native address offline using `account create-hybrid`. After funding its registration
 fee, relay the signed `registration.json` using `account register FILE --address
 ADDRESS`. Keep the master backup offline. Export the current public record from
 your own verifying node with `account export-authority ADDRESS --out authority.json`.
@@ -56,8 +56,9 @@ On the offline signer, `account change-keys rotate` uses the active credential a
 the signed file to your verifying node and use `account submit-transition`.
 After the new record commits, `account restore-active` can reconstruct the active
 backup from the matching master and a freshly exported authority file.
-The standalone SDK 0.5 lock supports classical accounts. The [wallet guide](https://github.com/xian-technology/xian-wallet-cli/blob/main/docs/WALLET.md#hybrid-accounts)
-covers the coordinated candidate installation and recovery files.
+For the release candidate, run `uv sync --locked` in a standalone wallet checkout,
+then use `uv run --locked xian-wallet`. The wallet guide covers custody and
+recovery files. [Hybrid account workflow](https://github.com/xian-technology/xian-wallet-cli/blob/feat/comet-pq-hardening/docs/WALLET.md#hybrid-accounts)
 
 The default node RPC is `http://127.0.0.1:26657`. Use the [node CLI](/tools/xian-cli)
 to start a local network. To save a different RPC, obtain the chain ID and
