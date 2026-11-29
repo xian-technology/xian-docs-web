@@ -4,7 +4,7 @@ MatRiCT+ payments are an experimental, opt-in feature for isolated networks. Ord
 
 ## Making a payment
 
-The recipient creates a single-use invoice with their private wallet. The payer deposits XIAN into the native pool, then spends two notes using the invoice. A separate public account signs the outer transaction and pays the network fee. For an exact payment the wallet can send both outputs to the recipient so the recipient can immediately spend the pair. A withdrawal sends a disclosed amount to a public Xian address and returns private change.
+The recipient creates a single-use invoice with their private wallet. Before a first deposit, the payer approves an exact public XIAN allowance for `con_native_shielded_pool` and waits for its receipt. The deposit draws from that allowance. A new approval replaces the prior allowance, and approving zero revokes it. The wallet can then spend two private notes using the invoice. A separate public account signs the outer transaction and pays the network fee. For an exact payment the wallet can send both outputs to the recipient so the recipient can immediately spend the pair. A withdrawal sends a disclosed amount to a public Xian address and returns private change.
 
 A deposit publishes its two amounts. A withdrawal publishes its destination and payout. The chain also publishes the fee payer, operation, time, candidate inputs, output commitments and encrypted deliveries. Reusing a fee payer or transacting in a thin pool can link activity. Fifty candidate pairs in a proof do not guarantee fifty plausible people. An invoice or its delivery tag shared with an observer can identify the corresponding receipt.
 
