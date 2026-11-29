@@ -50,7 +50,7 @@ a separate container.
   automatic catch-up from CometBFT RPC, and replay/reindex tooling
 - GraphQL: optional PostGraphile v5 layer over the BDS Postgres database for
   convenience queries only
-- Host-backed storage growth comes from chain data, Xian state, the BDS spool,
+- Host-backed storage growth comes from chain data, Xian state,
   and Postgres volumes rather than mutable growth inside a container image
 
 These are not part of the deterministic execution path. The validator remains

@@ -17,7 +17,7 @@ Observe:
 - how often heights commit in a later consensus round
 - receipt latency and mempool backlog
 - CPU use, resident memory, disk latency, and free space
-- BDS indexed height and spool growth when indexing is enabled
+- BDS indexed height and lag when indexing is enabled
 
 The [localnet harness](/node/localnet-e2e) records integration evidence.
 For deployment sizing, run a sustained workload across the intended validator
@@ -57,7 +57,6 @@ Use the application metrics endpoint for trends.
 | `tx_native_receipt_encoding`, `tx_native_to_python`, `tx_receipt_conversion` | successful receipt encoding and conversion of execution results into node data |
 | `finalize_result_assembly` | staging nonces and assembling ABCI results and events |
 | `finalize_state_root` | application-hash preparation |
-| `finalize_bds_enqueue` | preparing the local indexing handoff |
 
 Some scopes contain other scopes. Compare each stage with the elapsed time
 between commits. If that interval grows while execution stays steady, inspect
@@ -78,9 +77,8 @@ share host resources and some application request paths. Measure node latency
 while these services are busy, not only while they are idle.
 
 For BDS, check whether indexed height keeps up and whether an outage backlog
-drains after the database returns. Leave disk capacity for the spool, database,
-snapshots, and retained CometBFT history. A queue limit is not a total disk-use
-limit. See [Pruning and Retention](/node/pruning).
+drains after the database returns. Allow disk capacity for Postgres, snapshots, and CometBFT blocks and
+execution results across the expected outage window. See [Pruning and Retention](/node/pruning).
 
 ## Contract-Level Improvements
 

@@ -100,8 +100,8 @@ executor. See
 ## Metrics and Health
 
 Xian application metrics and CometBFT metrics are separate endpoints. App
-metrics include runtime timing and, when BDS is enabled, indexer lag, queue,
-pool, spool, and storage posture.
+metrics include runtime timing and, when BDS is enabled, indexed height, lag, database pool use,
+and storage alerts.
 
 Inside the container the node serves application metrics on `0.0.0.0:9108`.
 The profile's `advanced.metrics.host` and `advanced.metrics.port` only choose
@@ -123,18 +123,25 @@ BDS is the optional Postgres-backed history index. Its settings cover:
 
 - database connection and pool limits
 - statement and acquisition timeouts
-- pending queue size
 - contiguous-height catch-up and trusted RPC source
-- local recovery spool and disk warning thresholds
+- periodic height checks and disk warning thresholds
 
 These settings live only in the `[bds]` table of `xian.toml`; the password is
 read from the file named by `[bds] password_file`. See
 [Configuration](/node/configuration).
 
-The pending queue keeps one slot available for the next contiguous block if
-that height is missing. On shutdown, BDS waits up to one second for queued
-and in-flight writes. Blocks left in the local spool are replayed when BDS
-restarts.
+A commit wakes the indexer once for the whole block. BDS reads the local
+committed height, fetches each missing block and its receipts from the
+configured CometBFT RPC, and writes one block at a time. A burst of blocks
+can share one wake-up. The database records the last indexed height, so
+the worker resumes after a restart or database outage. BDS startup and
+database retries run in the background.
+
+`catchup_poll_seconds` controls the periodic height check while idle.
+Setting `catchup_enabled = false` disables that timer. Startup, commit
+notifications, and retries continue to process every missing height.
+Keep CometBFT blocks and ABCI results for the longest expected outage, or
+configure `rpc_url` to use a trusted archive of the same chain.
 
 BDS does not change consensus. Its results can lag finalized state. Use direct
 ABCI state queries for authoritative current values and BDS for history,

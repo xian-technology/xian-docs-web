@@ -117,8 +117,8 @@ including in its `[bds]` table. Top-level Xian settings cover:
 - application metrics and logging
 - readonly simulation limits
 
-The `[bds]` section configures the optional Postgres indexer, pool, catch-up,
-and spool behavior. `[bds] password_file` names the file the node reads the
+The `[bds]` section configures the optional Postgres indexer, pool, RPC source,
+and catch-up interval. `[bds] password_file` names the file the node reads the
 database password from when it connects; by default that is `/run/secrets/xian_bds_password`, the secret that `xian-stack`
 and `xian-deploy` mount from one owner-only file into both the node and
 Postgres (`POSTGRES_PASSWORD_FILE`). Keep passwords out of the DSN. See

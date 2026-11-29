@@ -40,7 +40,7 @@ At minimum, alert on:
 - validator signing and missed-block behavior
 - disk space and retained history
 - application errors and transaction rejection rate
-- BDS indexed height, lag, queue, pool, and spool when enabled
+- BDS indexed height, lag, pool use, and alerts when enabled
 
 An RPC endpoint that answers can still be unhealthy if height or block age is
 stale. Compare against trusted peers.

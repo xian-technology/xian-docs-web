@@ -42,7 +42,7 @@ BDS stores history separately in Postgres. Pruning does not delete indexed
 rows, but it affects recovery:
 
 - a healthy BDS continues indexing and serving its retained database
-- a reset BDS can rebuild only from block history available through its RPC
+- a restarted or reset BDS can catch up only through heights with both blocks and ABCI results available from its RPC
   source
 - missing older blocks require an archival RPC source or imported BDS snapshot
 

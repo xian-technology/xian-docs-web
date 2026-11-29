@@ -21,7 +21,9 @@ requires explicit opt-in and does not publish live RPC.
 
 ## Consistency
 
-BDS persists finalized blocks asynchronously and in contiguous height order.
+After each commit, BDS fetches missing blocks and execution receipts from
+CometBFT RPC in height order. Each block and its indexed rows commit together
+in Postgres. On restart, the last indexed height determines where to resume.
 A transaction may be finalized before its indexed rows are visible.
 
 High-signal `/bds_status` fields include:
@@ -32,8 +34,6 @@ High-signal `/bds_status` fields include:
 | `current_block_height` | node height observed by BDS |
 | `indexed.indexed_height` | highest contiguous indexed height |
 | `height_lag` | difference between node and indexed height |
-| `queue_depth` | finalized blocks waiting to persist |
-| `spool_pending_count` | recovery spool entries waiting to drain |
 | `alerts` | operator warnings and errors |
 
 For read-after-write behavior, wait for the indexed height to reach the
@@ -166,7 +166,7 @@ const events = await client.listEvents("currency", "Transfer", { afterId: 0 });
 Choose a source that retains the missing block range before starting a
 rebuild. Pruned local history cannot reconstruct older indexed rows.
 
-The V2 index uses BDS database schema version 8. The database, recovery spool, snapshot, and RPC source must use the same execution
+The V2 index uses BDS database schema version 8. The database, snapshot, and RPC source must use the same execution
 policy as the node: execution revision `xvm-execution-16`, gas schedule
 `xvm-gas-7`, bytecode `xvm-2`, and set codec `xian-set-1`. BDS records this policy
 in database metadata and checks the RPC source's protected committed
@@ -191,8 +191,7 @@ latest height. `--start-height` and `--end-height` select an explicit range.
 `--reset` deletes the BDS schema and local spool before rebuilding; reserve it
 for a deliberate full rebuild with the required history available.
 
-BDS spool and snapshot format version 2 carry the execution policy. Spool replay and compaction check all pending records
-before enqueueing or deleting files. Snapshot import checks policy, table files,
+BDS snapshot format version 2 carries the execution policy. Snapshot import checks policy, table files,
 row counts, and encoded runtime values before resetting the target schema;
 export refuses incompatible database metadata.
 
@@ -204,13 +203,11 @@ xian-bds-snapshot export --output-path ./xian-bds-snapshot.tar.gz
 
 Use `xian-bds-snapshot import --input-path <archive>` in the prepared maintenance
 runtime to restore it. The import checks the snapshot against the configured
-RPC source. Resume the writer afterward and verify that indexed height advances
-and the spool drains.
+RPC source. Resume the writer afterward and verify that indexed height reaches the committed head.
 
 Runtime values retain their tagged JSON representation in BDS JSONB columns.
 For example, contract sets and frozen sets keep their `__set__` or
-`__frozenset__` envelope with codec `xian-set-1`, including after spool recovery,
-RPC backfill, and snapshot restore. These collection envelopes are not token
+`__frozenset__` envelope with codec `xian-set-1`, including after RPC backfill and snapshot restore. These collection envelopes are not token
 balances and are not converted to SQL numbers. Transaction envelopes retain the
 original transaction JSON separately from decoded runtime results.
 
