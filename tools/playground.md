@@ -77,6 +77,8 @@ not run consensus, real transaction admission, fee settlement or node keepers.
 
 ### Hosting
 
+To build the WebAssembly VM locally, install Rust with the `wasm32-unknown-unknown` target, `wasm-pack`, and Clang with `llvm-ar` for the native payment verifier. On macOS the build detects Homebrew LLVM installed with `brew install llvm`. With the matching `xian-contracting` checkout beside `xian-playground-web`, run `npm run build:wasm` in the playground before building the site.
+
 `npm run build` writes a static site to `out/`. Serve `.wasm` files as
 `application/wasm` (streaming WebAssembly compilation needs it) and cache the
 content-hashed `/_next/static/` assets as immutable. A Content-Security-Policy
