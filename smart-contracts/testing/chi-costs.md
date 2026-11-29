@@ -70,7 +70,7 @@ estimated again and resubmitted.
 - storage reads and writes
 - submitted transaction bytes
 - returned value bytes
-- cross-contract calls and native bridges such as ZK verification
+- cross-contract calls and native bridges such as native payment verification
 
 Failed and out-of-chi executions roll back application writes and events.
 

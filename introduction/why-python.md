@@ -42,7 +42,7 @@ disagree:
 - `now` comes from finalized block time
 - contract `decimal` values use fixed-point arithmetic with 30 fractional places
 - `random` is reproducible from public execution context and is not secret
-- storage, events, imports, cryptography, and ZK verification use explicit
+- storage, events, imports, cryptography, and native payment verification use explicit
   runtime operations
 
 The result is intentionally narrower than Python itself. See

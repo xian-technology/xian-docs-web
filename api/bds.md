@@ -79,12 +79,13 @@ indexed history; reindexing does not add transitions absent from its inputs.
 # Specialized projections
 /dex_candles/<market_id>/interval=5m/limit=100
 /developer_rewards/<recipient_key>
+# Historical wallet feeds only
 /shielded_output_tags/<tag>/limit=50/after_id=<cursor>/kind=sync_hint
 /shielded_wallet_history/<tag>/limit=50/after_note_index=<cursor>/kind=sync_hint
 ```
 
 Use `after_id` for resumable event consumption and `after_note_index` for
-shielded wallet recovery. Offset pagination is intended for browsing.
+historical shielded wallet recovery. Current private XIAN wallets scan the committed native pool ledger. Offset pagination is intended for browsing.
 For `/token_contracts` and `/token_balances`, `total` counts all matching
 entries before pagination, including when the requested page is empty.
 

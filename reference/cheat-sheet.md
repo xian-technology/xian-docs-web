@@ -83,7 +83,7 @@ import currency
 Only deployed contracts are imported explicitly.
 
 Runtime modules such as `hashlib`, `datetime`, `random`, `importlib`,
-`crypto`, `zk`, and `decimal` are available directly in contract scope.
+`crypto`, and `decimal` are available directly in contract scope.
 
 Do not use `from x import y`.
 
@@ -110,20 +110,6 @@ importlib.contract_info("con_token")
 importlib.code_hash("con_token")
 importlib.code_hash("con_token", kind="source")
 ```
-
-ZK verification:
-
-```python
-# public_inputs must be exact 32-byte canonical BN254 field encodings
-zk.is_available()
-zk.has_verifying_key("shielded-deposit-v4")
-zk.verify_groth16("shielded-deposit-v4", proof_hex, public_inputs)
-zk.verify_groth16_bn254(vk_hex, proof_hex, public_inputs)
-```
-
-Prefer the registry-backed `vk_id` path for contract integrations. If a
-contract stores a verifier binding, pin the registry `vk_hash` alongside the
-`vk_id`.
 
 `importlib.enforce_interface(...)`, `importlib.owner_of(...)`, and
 `importlib.contract_info(...)` also accept an imported contract module if you

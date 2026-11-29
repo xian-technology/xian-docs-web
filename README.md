@@ -60,14 +60,13 @@ The site is statically generated; the build output goes to
     walk-through.
   - `concepts/` — ABCI, consensus, chi, deterministic execution, state
     model, time / blocks, transaction lifecycle, block execution, the
-    Xian VM, and the shielded zk stack.
+    Xian VM, and private XIAN payments.
   - `smart-contracts/` — contract authoring guidance.
   - `api/` — REST, GraphQL, websockets, dry-runs.
   - `tools/` — operator and developer tools.
   - `node/` — node operator documentation.
   - `tutorials/` — long-form, end-to-end walk-throughs (token, dice
-    game, multi-contract dapp, streaming payments, shielded commands,
-    shielded privacy token).
+    game, multi-contract dapp, streaming payments).
   - `reference/` — flat reference material.
   - `products/` — optional repo-owned product surfaces.
   - `introduction/` — high-level introductions for first-time readers.

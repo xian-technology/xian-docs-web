@@ -45,7 +45,7 @@ A registered account rejects a legacy signature even when it uses the right
 address, nonce and call. Contracts that authorize through a separate signer,
 external bridge, or custom proof have their own trust assumptions. Native
 Ed25519-only permits cannot substitute for hybrid spending authority in the
-strict execution profile. BN254 shielded verification is disabled there.
+strict execution profile. The current runtime retires BN254 verification. The experimental MatRiCT+ native XIAN pool requires a separate genesis selection.
 
 The bridge and Telegram deposit services currently generate classical
 deposit keys. On a strict network they decline to issue those addresses.

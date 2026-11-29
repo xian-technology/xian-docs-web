@@ -10,10 +10,9 @@ application patterns.
 - [Multi-Contract dApp](/tutorials/multi-contract-dapp)
 - [Streaming Payments](/tutorials/streaming-payments)
 
-## Privacy And ZK Patterns
+## Private payments
 
-- [Building a Shielded Privacy Token](/tutorials/shielded-privacy-token)
-- [Building Shielded Commands](/tutorials/shielded-commands)
+- [Private XIAN payments](/concepts/private-xian)
 
 Use the tutorial pages when you want a concrete pattern. Use the concepts and
 reference sections when you need the underlying rules.

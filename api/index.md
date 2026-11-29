@@ -3,6 +3,10 @@
 Xian exposes several read and interaction surfaces. They are useful for
 different jobs and they are not all equally authoritative.
 
+## Native XIAN private pool queries
+
+Use CometBFT JSON-RPC `abci_query` on a trusted, synchronized validator. `/matrict/status` returns the enabled flag, suite, chain and pool IDs, committed height and app hash, and note and spent-serial counts. `/matrict/notes/start=0/limit=16` returns an append-only slice of public notes and encrypted delivery records. `/matrict/serials/start=0/limit=128` returns spent serials. For a consistent scan, capture the starting counts and stop at those counts. Wallets confirm the pinned chain and pool identity before processing data. A block header authenticates an application hash. These page responses still rely on the trusted RPC. [Private XIAN payments](/concepts/private-xian)
+
 ## Main Surfaces
 
 | Surface | What it is for |
@@ -101,7 +105,7 @@ Keep this split clear:
 
 - use RPC + ABCI query from wallets and SDKs
 - use dashboard APIs for explorer pages and operator dashboards
-- use [BDS indexed queries](/api/bds) or GraphQL for analytics, history-heavy UIs, and shielded wallet
+- use [BDS indexed queries](/api/bds) or GraphQL for analytics, history-heavy UIs, and historical shielded wallet
   recovery feeds
 - use Prometheus metrics for alerting and fleet monitoring
 

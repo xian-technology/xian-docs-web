@@ -24,7 +24,7 @@ TransferEvent = LogEvent("Transfer", {
 ```
 
 Module scope is also where contract imports live. Runtime modules such as
-`hashlib`, `datetime`, `random`, `importlib`, `crypto`, `zk`, and `decimal`
+`hashlib`, `datetime`, `random`, `importlib`, `crypto`, and `decimal`
 are injected automatically and do not need `import` statements:
 
 ```python

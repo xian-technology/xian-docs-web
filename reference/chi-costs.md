@@ -209,28 +209,9 @@ universal limit on strings created by other operations.
 See [Hashlib](/smart-contracts/stdlib/hashlib) and
 [Crypto](/smart-contracts/stdlib/crypto) for input rules and examples.
 
-## ZK Verification
+## Native private payments
 
-| Operation | Raw cost |
-| --- | ---: |
-| raw Groth16 verification base | 750,000 |
-| raw public input | 50,000 each |
-| raw payload byte | 50 each |
-| registry-backed verification base | 500,000 |
-| registry prepared-key setup | 250,000 |
-| registry-backed public input | 50,000 each |
-| registry-backed payload byte | 25 each |
-
-The registry-backed cost is charged on every call, whether or not the node
-has the key prepared or the result cached. `zk.warm_verified_proofs(requests)`
-charges every request as `zk.verify_groth16` charges the same key id, proof
-and inputs (a malformed request pays the base before it is refused).
-
-Shielded protocol helpers also have fixed host-operation costs.
-`zk.shielded_output_payload_hash` and `zk.shielded_output_payload_hashes`
-charge 1 raw per payload byte (each payload of the list). Proofs are
-limited to 4,096 hex characters, raw verifying keys to 8,192 hex characters,
-public inputs to 32, and verifying-key IDs to 128 characters.
+The native pool verifier charges for its work and reading the referenced ledger notes. Wallets simulate the exact signed payload to estimate the transaction charge. [Private XIAN payments](/concepts/private-xian)
 
 ## Optimization
 

@@ -80,7 +80,7 @@ Instead, Xian exposes explicit deterministic runtime operations for:
 - event emission
 - cross-contract calls
 - context reads such as `now` and chain metadata
-- hashing, signature checks, and zk verification bridges
+- hashing, signature checks, and native payment verification
 
 These are part of the Xian runtime contract. They are not arbitrary operating
 system syscalls.

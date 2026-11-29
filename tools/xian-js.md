@@ -104,7 +104,7 @@ Do not put private keys in browser application code. Browser dapps should use
 an injected wallet provider.
 
 `requestTimeoutMs` bounds the full HTTP request, including reading the JSON
-response body, for RPC and shielded-relayer clients. A caller's abort signal
+response body, for RPC clients. A caller's abort signal
 cancels the same operation. The web-kit RPC store also supports session-only
 endpoint selection when persistent storage is not configured.
 
@@ -189,7 +189,7 @@ The client provides:
 - contract and token convenience clients
 - BDS-backed blocks, transactions, events, state history, and DEX candles
 - CometBFT and dashboard WebSocket subscriptions
-- shielded relayer clients
+- experimental native XIAN payment and recovery support
 
 RPC calls work without a WebSocket. Dashboard watchers use the global
 `WebSocket` or the client's `webSocketFactory` option. Unsubscribing also

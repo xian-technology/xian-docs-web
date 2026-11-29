@@ -190,7 +190,7 @@ def bad(value: Decimal):
 Allowed imports are deployed contracts, for example `import currency`.
 
 Runtime-provided modules such as `hashlib`, `datetime`, `random`, `importlib`,
-`crypto`, `zk`, and the `decimal` constructor are injected directly into contract scope and do
+`crypto`, and the `decimal` constructor are injected directly into contract scope and do
 not need `import` statements.
 
 The Python standard library is not generally available to contracts beyond that

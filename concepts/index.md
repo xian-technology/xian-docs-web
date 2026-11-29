@@ -26,10 +26,9 @@ not just how to call one contract function at a time.
 - [Time & Block Policy](/concepts/time-and-blocks) for `now`, idle blocks, and
   block-production policy
 
-## Privacy and ZK Concepts
+## Private payments
 
-- [Shielded & ZK Stack](/concepts/shielded-zk-stack) for the runtime verifier,
-  `zk_registry`, `xian-zk`, shielded-note-token, shielded-commands, and relayer
+- [Private XIAN payments](/concepts/private-xian) covers deposits, spending, recovery, withdrawals and what is visible on-chain.
 
 If you are new to Xian, read this section after the
 [Architecture Overview](/introduction/architecture-overview) and before diving

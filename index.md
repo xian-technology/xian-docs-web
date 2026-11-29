@@ -4,7 +4,7 @@ layout: home
 hero:
   name: Xian
   text: Build With Python. Run Decentralized.
-  tagline: Python-authored smart contracts, a fixed Xian VM runtime, indexed services, and shielded application building blocks.
+  tagline: Python-authored smart contracts, a fixed Xian VM runtime, indexed services, and an experimental native XIAN payment pool.
   actions:
     - theme: brand
       text: Get Started
@@ -26,7 +26,7 @@ features:
     linkText: Write contracts
   - icon: ⚙️
     title: Core Concepts
-    details: Understand transactions, consensus, chi, the ABCI boundary, the Xian VM, and how shielded execution fits into the stack.
+    details: Understand transactions, consensus, chi, the ABCI boundary, the Xian VM, and how the optional native XIAN pool works.
     link: /concepts/
     linkText: Explore concepts
   - icon: 🖥️
@@ -53,8 +53,7 @@ features:
   <p class="section-desc">Build concrete Xian patterns instead of reading isolated API snippets.</p>
   <div class="home-links">
     <a href="/tutorials/creating-a-token">Creating a Fungible Token</a>
-    <a href="/tutorials/shielded-privacy-token">Shielded Privacy Token</a>
-    <a href="/tutorials/shielded-commands">Shielded Commands</a>
+    <a href="/concepts/private-xian">Private XIAN payments</a>
     <a href="/tutorials/dice-game">Building a Dice Game</a>
     <a href="/tutorials/multi-contract-dapp">Multi-Contract dApp</a>
     <a href="/tutorials/streaming-payments">Streaming Payments</a>

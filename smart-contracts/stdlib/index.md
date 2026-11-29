@@ -12,14 +12,11 @@ contract environment.
 - `random`
 - `importlib`
 - `crypto`
-- `zk`
 - `decimal(value)` (numeric constructor)
 
 These are runtime-provided globals. They are not general-purpose Python imports.
 
-The `zk` runtime is verification-only. Proof generation, witness construction,
-Merkle-path derivation, and note scanning stay off-chain in tooling such as
-`xian_zk`.
+The native private payment verifier is reserved for the genesis-bound pool. [Private XIAN payments](/concepts/private-xian)
 
 Use `decimal(value)` for numeric construction. The standalone `sqrt`, `quantize`, `mul_div_floor` and `mul_div_ceil` helpers cover common financial arithmetic. See [Numbers, division and rounding](/smart-contracts/numbers).
 

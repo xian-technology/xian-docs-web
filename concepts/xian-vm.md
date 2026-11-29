@@ -139,7 +139,7 @@ That host boundary includes things such as:
 - event emission
 - contract import and export calls
 - hashing and signature verification bridges
-- `zk.*` verification syscalls
+- native payment verification inside the genesis-bound pool
 
 Those operations are deterministic runtime calls, not arbitrary operating-system
 syscalls.
@@ -166,8 +166,7 @@ The Xian VM gives the platform an explicit machine contract:
 
 The VM-native runtime covers real authored contract behavior,
 including storage flows, decimals, datetime helpers, hashing, Ed25519
-verification, imports, events, and the shielded contract helpers needed by the
-existing shielded stack.
+verification, imports, events, and the verifier restricted to the canonical native XIAN pool.
 
 It is the supported execution path for node deployments.
 

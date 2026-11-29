@@ -85,7 +85,7 @@ or sum to more than one pays no rewards (the fee is burned).
 
 The VM has a fixed compute and host-operation gas schedule. Cross-contract calls
 pay a fixed dispatch cost plus the complete work of the called contract.
-Hashing, signature verification, ZK verification, and other native bridges have
+Hashing, signature verification, native payment verification, and other native bridges have
 explicit costs.
 
 One budget covers the entire execution: the entry function, nested calls, host

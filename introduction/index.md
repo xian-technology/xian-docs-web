@@ -2,8 +2,7 @@
 
 Xian is a Python-authored platform for programmable decentralized systems. It
 combines a deterministic contract language, a node/runtime stack, SDKs,
-operator tooling, optional indexed services, and shielded execution building
-blocks into one ecosystem.
+operator tooling, optional indexed services, and an experimental native XIAN payment pool into one ecosystem.
 
 ::: warning Network status
 The current codebase has no active public testnet or mainnet. Use local or
@@ -24,8 +23,7 @@ With Xian you can build:
 - application-specific networks and validator-operated decentralized services
 - backend services, wallets, agents, and automations that interact with those
   contracts through Python and TypeScript SDKs
-- shielded asset and shielded-command flows built on the runtime `zk` verifier,
-  `zk_registry`, and the `xian-zk` proving toolkit
+- opt-in private payments in native XIAN on isolated experimental networks
 
 ## What Makes Xian Different
 
@@ -57,24 +55,11 @@ Xian ships the surfaces application teams usually need in practice:
 - browser and mobile wallets
 - dashboard REST and WebSocket feeds
 - BDS-backed indexed reads and optional GraphQL
-- a contract hub, playground, MCP server, and proving toolkit
+- a contract hub, playground and MCP server
 
-## Public and Shielded Execution
+## Private XIAN payments
 
-Xian supports both ordinary public contract flows and proof-backed shielded
-flows.
-
-The shielded stack is split on purpose:
-
-- the runtime exposes a narrow native `zk` verifier surface
-- `zk_registry` stores active verifying keys
-- `xian-zk` handles proving, wallet sync, bundle generation, and local prover
-  services off-chain
-- `shielded-note-token`, `shielded-commands`, and adapters implement the
-  on-chain application layer
-
-This lets Xian support privacy-sensitive flows without turning the validator
-runtime into a general-purpose proving environment.
+An experimental native XIAN payment pool can be selected at genesis for a local network. Wallets create proofs and encrypt notes for recipients. Validators verify the payments and account for the funds. See [Private XIAN payments](/concepts/private-xian).
 
 ## Start Here
 
@@ -82,5 +67,4 @@ runtime into a general-purpose proving environment.
   runtime map
 - [Why Python?](/introduction/why-python) for the language and product thesis
 - [Quickstart](/getting-started/) for the smallest setup that matches your goal
-- [Core Concepts](/concepts/) for the runtime model, Xian VM, and shielded/ZK
-  stack
+- [Core Concepts](/concepts/) for the runtime model, Xian VM, and private payment pool

@@ -25,8 +25,7 @@ the network manifest or the generated CometBFT home.
     "dashboard": { "enabled": true, "host": "127.0.0.1", "port": 18080 },
     "monitoring": { "enabled": true },
     "intentkit": { "enabled": false },
-    "dex_automation": { "enabled": false },
-    "shielded_relayer": { "enabled": false }
+    "dex_automation": { "enabled": false }
   }
 }
 ```

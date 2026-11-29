@@ -11,12 +11,11 @@ Xian ships tooling for three distinct jobs:
 | Tool | Main use |
 |------|----------|
 | [xian-cli](/tools/xian-cli) | operator CLI plus JSON-first wallet, query, and transaction automation |
-| [xian-js](/tools/xian-js) | TypeScript client, provider contract, relayer clients, and browser integration |
+| [xian-js](/tools/xian-js) | TypeScript client, provider contract, and browser integration |
 | [xian-wallet-cli](/tools/xian-wallet-cli) | terminal wallet with encrypted accounts, transaction review, and agent signing grants |
 | [xian-wallet-browser](/tools/xian-wallet-browser) | browser wallet extension and injected provider |
 | [xian-wallet-mobile](/tools/xian-wallet-mobile) | mobile wallet application |
-| [xian-py](/tools/xian-py) | Python client, watchers, indexed reads, and relayer clients |
-| [xian-zk](/tools/xian-zk) | proving toolkit, shielded wallet model, bundle generation, local prover service |
+| [xian-py](/tools/xian-py) | Python client, watchers and indexed reads |
 | [xian-intentkit](/tools/xian-intentkit) | agent-facing automation stack for Xian-native workflows |
 | [xian-dex-automation](/tools/xian-dex-automation) | deterministic DEX event automation service for rule-based trades |
 
@@ -73,20 +72,13 @@ Local contract runtime and testing:
 
 Use the V2 source checkout and environment described in [Contract-only setup](/getting-started/dev-environment#contract-only-setup). Run the examples with its `uv run` command.
 
-Shielded proving toolkit:
-
-```bash
-uv add xian-tech-zk
-```
-
 ## How To Choose
 
 - use `xian-tech-contracting` when you are writing or testing contracts
 - use `xian-cli` when you want shell-first automation or operator workflows
 - use `xian-py` or `xian-js` when you are building apps, services, wallets, or
   library-level integrations
-- use `xian-zk` when you are working with shielded-note or shielded-command
-  flows
+- use the wallet and SDK for experimental [private XIAN payments](/concepts/private-xian)
 - use `xian-dex-automation` when a DEX rule should execute predictably without
   an AI model deciding the action
 - use the hub, playground, or MCP server when you want a higher-level developer

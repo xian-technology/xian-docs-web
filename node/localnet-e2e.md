@@ -55,22 +55,13 @@ the four node build repositories by commit. The shared checkout action in
 suite, the contract catalog, DEX and DEX recovery worker.
 To reproduce a hosted run locally, check out those same commits before building.
 
-The Make target uses the frozen `xian-stack` Python lockfile, which includes
-the native ZK binding that generates shielded proofs. A fresh host needs a
-Rust toolchain (1.98 or newer) and C compiler to build the native
-dependencies. To require
-shielded coverage explicitly:
+Core and full suites require the five-validator MatRiCT+ scenario. Build the wallet SDK, runtime and node from the same release inputs. A missing prover or skipped privacy phase leaves qualification incomplete.
 
 ```bash
-make localnet-e2e LOCALNET_E2E_SUITE=full LOCALNET_E2E_REQUIRE_SHIELDED=1
+.venv/bin/python scripts/localnet_matrict.py --output-dir .artifacts/matrict-localnet
 ```
 
-`make release-safety` always enables this requirement: a missing native binding
-fails before network setup, and a skipped shielded phase fails the run.
-Standalone full runs allow missing native ZK support and record the phase
-as skipped. The shielded requirement applies to the full suite.
-Resuming after a required phase also requires its saved successful, non-skipped
-result. An earlier optional skip cannot be promoted into required coverage.
+The standalone runner saves `matrict-receipts.json`. It uses an isolated, explicitly enabled genesis. Ordinary network defaults leave the pool off.
 
 Artifacts are written under:
 
@@ -175,7 +166,7 @@ The layered harness covers:
   and rejection of contract-mediated validator registration
 - governed forward state patches
 - application logging modes
-- shielded-note and relayed proof flows with governed verifier registration
+- native XIAN deposits, private spends, recipient recovery and a public withdrawal
 - same-block ordering: independent writers, one sender's nonce sequence,
   read-after-write, and prefix scans within a block
 - restart/chaos convergence and soak checks
@@ -212,13 +203,7 @@ validator/delegator, implicit burn, foundation, and developer totals against
 the approved ratios. The test-specific split is deliberately different from
 the canonical 70/0/0/30 genesis default.
 
-The `15-zk-feature-toggle` phase switches the chain's `zk` runtime feature with
-governed state patches. It checks that a zk contract deploys and runs while zk
-is on, that zk calls, zk deploys and shielded-token calls fail with ordinary
-charged receipts while it is off (a plain call still succeeds and simulation
-reports the same reason), and that everything works again after a second patch
-turns it back on. Node-4 is stopped through each activation and must catch up
-with identical app hashes and block results.
+The `15-native-xian-matrict` phase checks a funded 50-pair ring. An independent recipient wallet restores its notes, spends again and withdraws. The runner checks receipts, public balance changes including fees, pool backing, and a common committed application hash across all five validators.
 
 ## Recovery and Accounting Checks
 

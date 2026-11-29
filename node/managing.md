@@ -14,8 +14,7 @@ xian node stop validator-1
 ```
 
 Enabled services in the node profile start and stop with the node, including
-the dashboard, monitoring, BDS, IntentKit, DEX automation, and the shielded
-relayer.
+the dashboard, monitoring, BDS, IntentKit, and DEX automation.
 
 `status` combines local artifacts, backend state, image information, and live
 RPC data. `health` is the concise machine-readable readiness view. `endpoints`
@@ -121,9 +120,7 @@ containers to apply changed driver options. Do not delete or truncate files
 inside Docker's log storage directly.
 
 Docker limits are configurable through `XIAN_DOCKER_LOG_MAX_FILE_MB` and
-`XIAN_DOCKER_LOG_MAX_FILES`. The detached DEX worker and shielded relayer have
-separate bounded process-capture logs, exposed by their backend status paths.
-Their limits use `XIAN_SERVICE_LOG_MAX_FILE_MB`, `XIAN_SERVICE_LOG_MAX_TOTAL_MB`
+`XIAN_DOCKER_LOG_MAX_FILES`. The detached DEX worker has bounded process-capture logs available through its backend status path. The limits use `XIAN_SERVICE_LOG_MAX_FILE_MB`, `XIAN_SERVICE_LOG_MAX_TOTAL_MB`
 and `XIAN_SERVICE_LOG_RETENTION_DAYS` with the same 50/250 MiB and seven-day
 defaults. Capture rotates hourly and checks expiry every five minutes, including
 quiet periods. Restart these services to change their capture limits.

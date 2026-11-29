@@ -129,7 +129,6 @@ The synchronous and asynchronous clients and offline `create_tx` use `xian_vm_v2
 | `client.events(...)` | indexed and live event access |
 | `client.state_key(...)` | current-state reads for one storage key |
 | `EventProjector` | resumable application-owned read models |
-| shielded relayer clients | quotes and proof-bound relayer submission |
 
 Low-level methods remain available for state queries, simulation, transaction
 construction, broadcast, receipts, node status, and BDS-backed history.
@@ -197,7 +196,7 @@ source overrides.
 
 - [BDS Indexed Queries](/api/bds)
 - [Estimating Chi](/api/dry-runs)
-- [xian-zk](/tools/xian-zk)
+- [Private XIAN payments](/concepts/private-xian)
 - [Source repository](https://github.com/xian-technology/xian-py)
 
 ## Recovering uncertain submissions

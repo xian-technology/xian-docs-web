@@ -113,7 +113,6 @@ export default defineConfig({
             { text: 'Hashlib', link: '/smart-contracts/stdlib/hashlib' },
             { text: 'Random', link: '/smart-contracts/stdlib/random' },
             { text: 'Datetime', link: '/smart-contracts/stdlib/datetime' },
-            { text: 'ZK', link: '/smart-contracts/stdlib/zk' }
           ]
         },
         {
@@ -175,7 +174,7 @@ export default defineConfig({
             { text: 'Time & Block Policy', link: '/concepts/time-and-blocks' },
             { text: 'The ABCI Layer', link: '/concepts/abci' },
             { text: 'The Xian VM', link: '/concepts/xian-vm' },
-            { text: 'Shielded & ZK Stack', link: '/concepts/shielded-zk-stack' },
+            { text: 'Private XIAN payments', link: '/concepts/private-xian' },
             { text: 'State Model', link: '/concepts/state-model' },
             { text: 'Chi & Metering', link: '/concepts/chi' },
             { text: 'Deterministic Execution', link: '/concepts/deterministic-execution' }
@@ -248,7 +247,6 @@ export default defineConfig({
             { text: 'xian-py', link: '/tools/xian-py' },
             { text: 'xian-intentkit', link: '/tools/xian-intentkit' },
             { text: 'xian-dex-automation', link: '/tools/xian-dex-automation' },
-            { text: 'xian-zk', link: '/tools/xian-zk' },
             { text: 'Contracting Hub', link: '/tools/hub' },
             { text: 'Linter', link: '/tools/linter' },
             { text: 'MCP Server', link: '/tools/mcp-server' }
@@ -272,8 +270,6 @@ export default defineConfig({
           items: [
             { text: 'Overview', link: '/tutorials/' },
             { text: 'Creating a Fungible Token', link: '/tutorials/creating-a-token' },
-            { text: 'Building a Shielded Privacy Token', link: '/tutorials/shielded-privacy-token' },
-            { text: 'Building Shielded Commands', link: '/tutorials/shielded-commands' },
             { text: 'Building a Dice Game', link: '/tutorials/dice-game' },
             { text: 'Multi-Contract dApp', link: '/tutorials/multi-contract-dapp' },
             { text: 'Streaming Payments', link: '/tutorials/streaming-payments' }

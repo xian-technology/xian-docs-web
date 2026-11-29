@@ -58,7 +58,7 @@ and compile that source with the canonical compiler, then store:
 
 Clients cannot choose the executable IR; submitted deployment artifacts are
 rejected. The native VM performs deterministic computation and calls explicit
-host operations for storage, events, imports, cryptography, and ZK
+host operations for storage, events, imports, cryptography, and native payment
 verification.
 
 ## Network Assets and Products
@@ -81,11 +81,9 @@ between sibling repositories for release or network assets.
   helpers.
 - `xian-wallet-browser` and `xian-wallet-mobile` are wallet products built on
   `xian-js`.
-- BDS, GraphQL, the dashboard, the shielded relayer, DEX automation, and
+- BDS, GraphQL, the dashboard, DEX automation, and
   IntentKit are optional services outside consensus.
-- The shielded stack uses the runtime verifier, the on-chain `zk_registry`,
-  shielded contracts in `xian-contracts`, and off-chain proving and wallet
-  tools from the `xian-zk` package inside `xian-contracting`.
+- The optional native XIAN pool uses MatRiCT+ in the wallet and the validator runtime. [Private XIAN payments](/concepts/private-xian)
 
 ## Related Pages
 
