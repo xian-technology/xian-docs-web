@@ -163,7 +163,8 @@ A `completed` submission reports a successful finalized transaction.
 ## Private XIAN
 
 Select your own verifying node on a network that enables the native MatRiCT+
-pool. Build the local `xian-matrict-wallet` executable from the pinned
+pool. Its RPC must enable transaction simulation to prepare a payment. Build
+the local `xian-matrict-wallet` executable from the pinned
 `@xian-tech/client` 0.5.0 source. [Wallet installation instructions](https://github.com/xian-technology/xian-wallet-cli/blob/main/README.md#install)
 
 `shielded create --out private.wallet` creates an encrypted
