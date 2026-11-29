@@ -159,9 +159,33 @@ A `completed` submission reports a successful finalized transaction.
   envelope. WalletConnect requires Node.js 22 or later, `walletconnect setup`,
   and a Reown project ID.
 - Use `x402 quote`, `x402 approve`, and `x402 submit` for exact GET payments.
-- Shielded notes require the optional shielded SDK, a deployed shielded-note
-  contract, BDS history, and the matching registered proving bundle. Install
-  the optional dependency with `uv tool install 'xian-tech-wallet-cli[shielded]'`.
+
+## Private XIAN
+
+Select your own verifying node on a network that enables the native MatRiCT+
+pool. Build the local `xian-matrict-wallet` executable from the pinned
+`@xian-tech/client` 0.5.0 source. [Wallet installation instructions](https://github.com/xian-technology/xian-wallet-cli/blob/main/README.md#install)
+
+`shielded create --out private.wallet` creates an encrypted
+private wallet. `shielded invoice private.wallet --out receive.xmi` issues a
+public one-time invoice. Keep the password, backup and proof generation on the
+owner's machine.
+
+Prepare a public allowance with `shielded allowance --from ACCOUNT --amount
+ATOMS --out allowance.json`. One XIAN equals 100,000,000 atoms. After a
+successful receipt, `shielded prepare deposit private.wallet --from ACCOUNT
+--amount ATOMS --out deposit.json` prepares the deposit. Payments use
+`shielded prepare transfer` with `--to INVOICE_FILE`. Withdrawals use
+`shielded prepare withdraw` with `--to PUBLIC_ACCOUNT`. Approve and submit
+the resulting proposal and confirm its receipt. The public fee payer,
+deposit amount, withdrawal amount and public withdrawal address are observable.
+
+`shielded balance private.wallet` scans finalized notes and spent serials.
+Recover with `shielded restore BACKUP --out recovered.wallet` followed by
+`shielded sync recovered.wallet`. Keep historical note recovery on the
+original chain and contract. The optional `legacy-archive` extra supplies
+`shielded archive import-seed`, `shielded archive sync` and
+`shielded archive export-recovery`.
 
 See the [wallet workflows guide](https://github.com/xian-technology/xian-wallet-cli/blob/main/docs/WALLET.md)
 for command examples and integration requirements.
