@@ -10,7 +10,14 @@ A deposit publishes its two amounts. A withdrawal publishes its destination and 
 
 ## What grows with the pool
 
-Each spend references 100 distinct, previously enrolled notes arranged as 50 possible input pairs. Nodes fetch the actual notes from their committed state. The proof size and number of references stay fixed as the pool grows. A payment record is 97,241 bytes before base64. A withdrawal record is 97,742 bytes. The signed transaction also carries the base64 expansion, the outer fee payer’s signature and transaction fields.
+Each spend references 100 distinct, previously enrolled notes arranged as 50 possible input pairs. Nodes fetch those notes from committed state. A larger pool gives the wallet more pairs to choose from. The payment still carries the same number of references and proof bytes.
+
+| Operation | Binary record | Complete signed transaction on the five-validator testnet |
+| --- | ---: | ---: |
+| Private payment | 97,241 bytes | 133,299 bytes |
+| Withdrawal | 97,742 bytes | 133,972 bytes |
+
+The 131,072-byte account limit applies to the payload that the fee payer signs. The base64 record and transaction fields count toward that limit. The signature is carried in the outer frame. Both operations fit the existing limits. The chain ID and nonce can change the complete size slightly.
 
 Every validator checks the lattice proof, both per-note ML-DSA-65 authorizations and the two unspent serials. The canonical pool enforces unique note keys, accounts for deposits and withdrawals in units of 0.00000001 XIAN, and commits accepted outputs and deliveries. The ledger, spent-serial set, and a full wallet recovery scan grow over time. New spends require at least 100 distinct enrolled notes.
 
