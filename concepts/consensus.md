@@ -1,10 +1,7 @@
 # Consensus & Finality
 
-Xian uses CometBFT **v0.40.0** for Byzantine fault tolerant consensus. The
-current Xian build sets the local ABCI socket client's flush interval to 2 ms.
-This batches traffic between CometBFT and the application. The upstream voting
-rules, block format and peer transport apply. Match the binary to your
-network's release recipe. [Build provenance](/node/upgrading#consensus-backend-compatibility)
+Xian uses CometBFT for Byzantine fault-tolerant consensus. Verify the node's
+binary against your network's [release recipe](/node/upgrading#consensus-backend-compatibility).
 
 ## What CometBFT Does
 

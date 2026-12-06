@@ -24,18 +24,6 @@ for transaction admission and finalized receipts. A missing required
 interface stops startup. Install the matching VM package and restart the
 application if that check fails.
 
-V2 uses bounded integers and exact fixed-point decimals, with source-digit
-literal handling and checked numeric ABI boundaries. Gas schedule 7 charges for
-numeric work and for element work that grows with the size of a value: container
-operations, text and byte scans and comparisons, values crossing a contract
-boundary and whole-hash scans. One element-work unit costs 24 raw chi.
-Dictionaries keep a hash index, so their lookups and updates cost the same at
-any size. One V2 transaction may use at most 1,000,000 chi, and the chain's fee
-policy sets a lower per-transaction cap. See
-[Numbers, division and rounding](/smart-contracts/numbers), the
-[chi cost table](/reference/chi-costs#element-work) and
-[Chain Chi Caps](/concepts/chi#chain-chi-caps).
-
 The VM charges canonical module IR reads before parsing or traversing
 imports, using the transaction's shared budget. The first load of each module
 pays the same charge on cold and warm nodes. Preparation includes dynamic
@@ -54,28 +42,12 @@ the protected policy in its application-root commitment.
 
 ## Consensus Backend Compatibility
 
-The current stack builds upstream **CometBFT v0.40.0** at
-`0880b4d378f347ab16e54ec677ff50d803f37d62` with the Xian ABCI flush patch.
-The patch changes the local socket client's batching interval from 20 ns to
-2 ms. The separate peer-to-peer flush interval and consensus timeouts retain
-their own settings.
+The stack builds stock **CometBFT v0.40.0**. The Stack `release-manifest.json`
+pins the upstream source commit and archive checksum under `build`. Verify both
+against `/usr/local/share/xian/cometbft-provenance.json` in the image.
 
-A schema-version-1 release manifest identifies the upstream input with
-`build.cometbft_version`, `cometbft_source_url`, `cometbft_source_commit`
-and `cometbft_source_sha256`. The upstream archive SHA-256 is
-`c421c1461494d4e1e922a334f1899aab2f638e990a465316ed6e2437a8d71a66`.
-The 2 ms recipe adds `build.cometbft_abci_flush_patch_sha256` with value
-`cd1b4d4fc38d108ad57e557cb9d15a0cdce044c2c2c21324166dee39e2cc8d00`. The historical
-stock recipe omits that field. Keep the recipe and accepted immutable image
-digest together when rebuilding or upgrading a node.
-
-Check `/usr/local/share/xian/cometbft-provenance.json` in the image for the
-source commit, archive checksum and, for this build, `abci_flush_patch_sha256`.
-The corresponding image label is `org.xian.cometbft.abci-flush-patch.sha256`.
-The upstream tag embeds `0.39.0` in the executable. The patched executable
-reports `0.39.0+<source-commit>.xian.<full-patch-digest>`. Use those values to
-check for a build mismatch and verify the image digest against your network's
-independently accepted pin.
+For this build, `cometbft version` reports `0.39.0+<source-commit>`. Match the
+commit to the release manifest and the image digest to your network's approved pin.
 
 The application uses a version-2 `__evidence_policy` growth schedule to track
 evidence retention and security checkpoints.

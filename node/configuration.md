@@ -84,7 +84,7 @@ Xian renders `timeout_propose = "2s"` in `[consensus]`. This sets the
 wait for a proposal block in round zero. The wait grows by
 `timeout_propose_delta` for each later round at the same height. To set the
 proposal wait on a running node, edit `config.toml` and restart CometBFT.
-Stack localnets use the two-second round-zero default. Set
+For Stack localnets, set
 `XIAN_LOCALNET_CONSENSUS_TIMEOUT_PROPOSE` or
 `XIAN_LOCALNET_CONSENSUS_TIMEOUT_PROPOSE_DELTA` when generating a localnet with
 explicit values. The `default` profile adds `500ms` per round, and the
@@ -99,11 +99,9 @@ and timestamp. These are chain state,
 not local profile settings. See
 [Slashing and Evidence](/node/staking#slashing-and-evidence).
 
-Xian uses Ed25519 validator keys and the CometBFT flood mempool. Set
-`type = "flood"` under `[mempool]` in `config.toml`, or omit the type to
-use the default. Keep `recheck = true` so the flood mempool removes pending
-transactions invalidated by a committed nonce, a balance change, or a fee
-policy change.
+Xian uses Ed25519 validator keys. Keep `type = "flood"` and `recheck = true`
+in `[mempool]`. After each commit, rechecking removes pending transactions
+that fail the current nonce, signing-authority, or fee checks.
 
 `xian_vm_v2` is the only supported execution runtime. Execution mode, VM
 bytecode, and gas schedule are not operator-selectable configuration.
@@ -186,9 +184,8 @@ regenerate genesis for a running network as an operational update.
 
 ## Bootstrap and Snapshots
 
-Nodes receive historical blocks through CometBFT v0.40.0 peer-to-peer block
-sync and replay them through the application. The 2 ms ABCI flush interval is
-a property of the stack build. Operators select it through the release recipe. Peer-to-peer **application state
+Nodes receive historical blocks through CometBFT peer-to-peer block
+sync and replay them through the application. Peer-to-peer **application state
 sync** is disabled: a recent application snapshot alone does not supply the
 historical CometBFT data required to verify evidence from before
 its checkpoint. Managed configs set `[statesync].enable = false`. If you edit
