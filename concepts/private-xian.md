@@ -35,6 +35,8 @@ Every validator checks the lattice proof, both per-note ML-DSA-65 authorizations
 
 ## Recovery
 
+Use a unique, password-manager-generated password or a long random passphrase for the private wallet backup. Creating a wallet requires at least 12 characters. Existing backups open with their original password.
+
 Keep an encrypted backup of the private wallet and its recovery information for the original chain and pool. Use a trusted, synchronized node when restoring. The wallet scans committed deliveries with its own keys, decrypts matching ML-KEM-768 envelopes, verifies the recovered coins, and checks which serials were spent. Restored notes can be spent once the wallet has the required input pair. Custody of a public fee-payer account alone does not recover a private wallet.
 
 A balance scan shows committed notes and spends at the reported height. If a submission was interrupted, an outstanding signed transaction can still execute after a restore. Keep the original approval and transaction hash. Check that hash on the trusted validating node and reconcile its outcome before authorizing a replacement.
