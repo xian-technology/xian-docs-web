@@ -67,8 +67,10 @@ per-proposal summary of skipped candidates when a proposal leaves some out.
 
 The native admission cache reuses validation of identical signed transaction
 bytes. Each ABCI process keeps up to 32,768 entries within a 128 MiB accounted
-cache budget. Rechecks validate the current nonce and fee requirements against
-committed state.
+cache budget. CheckTx and rechecks enforce the current signing authority,
+committed nonce, and chi limits. On paid chains, the sender must also be able to
+cover the full fee budget. Transfer amounts are checked during execution. Track
+the committed receipt to see whether a transfer succeeded.
 
 ## Include Optional Services
 
