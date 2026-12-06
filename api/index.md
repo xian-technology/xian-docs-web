@@ -13,7 +13,7 @@ Use CometBFT JSON-RPC `abci_query` on a trusted, synchronized validator. `/matri
 |---------|-----------------|
 | CometBFT RPC | canonical node RPC for blocks, tx broadcast, tx lookup, and ABCI query |
 | ABCI query paths | current contract state, contract metadata, simulation, and optional indexed reads |
-| BDS indexed queries | optional ABCI query paths for indexed blocks, transactions, events, state history, token portfolios, shielded feeds, and patch history |
+| BDS indexed queries | optional ABCI query paths for indexed blocks, transactions, events, state history, token portfolios and patch history |
 | dashboard REST | optional convenience API for explorer and operator UX |
 | dashboard WebSocket | optional real-time subscriptions for dashboards, dapps, and monitors |
 | Xian app metrics | Prometheus metrics for runtime, execution, and BDS health |
@@ -105,8 +105,7 @@ Keep this split clear:
 
 - use RPC + ABCI query from wallets and SDKs
 - use dashboard APIs for explorer pages and operator dashboards
-- use [BDS indexed queries](/api/bds) or GraphQL for analytics, history-heavy UIs, and historical shielded wallet
-  recovery feeds
+- use [BDS indexed queries](/api/bds) or GraphQL for analytics and history-heavy UIs
 - use Prometheus metrics for alerting and fleet monitoring
 
 ## Examples
@@ -122,7 +121,6 @@ GET http://localhost:26657/abci_query?path="/keys/currency.balances/limit=50"
 GET http://localhost:8080/api/status
 GET http://localhost:8080/api/abci_query/contract_info/currency
 GET http://localhost:8080/api/abci_query/blocks/limit=20/offset=0
-GET http://localhost:8080/api/abci_query/shielded_wallet_history/<tag>/limit=50/after_note_index=0
 GET http://localhost:9108/metrics
 GET http://localhost:26660/metrics
 GET http://localhost:5000/graphql

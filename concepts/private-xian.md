@@ -25,6 +25,4 @@ Every validator checks the lattice proof, both per-note ML-DSA-65 authorizations
 
 Keep an encrypted backup of the private wallet and its recovery information for the original chain and pool. Use a trusted, synchronized node when restoring. The wallet scans committed deliveries with its own keys, decrypts matching ML-KEM-768 envelopes, verifies the recovered coins, and checks which serials were spent. Restored notes can be spent once the wallet has the required input pair. Custody of a public fee-payer account alone does not recover a private wallet.
 
-Legacy shielded balances and backups belong to a different protocol. Use their original network and pinned historical recovery tools. They cannot be submitted to this pool or used to claim its backing. See the [historical recovery instructions](https://github.com/xian-technology/xian-contracting/blob/main/docs/HISTORICAL_PRIVATE_NOTES.md).
-
 The protocol specification defines the exact wire encoding and authority checks. The MatRiCT+ paper describes the lattice assumptions and sampling variants. [Xian protocol](https://github.com/xian-technology/xian-contracting/blob/main/packages/xian-matrict/PROTOCOL.md) · [MatRiCT+ paper](https://eprint.iacr.org/2021/545)

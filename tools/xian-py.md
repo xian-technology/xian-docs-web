@@ -136,7 +136,7 @@ construction, broadcast, receipts, node status, and BDS-backed history.
 ## Indexed Reads and Events
 
 BDS-backed methods cover blocks, transactions, events, state history, token
-portfolios, DEX candles, shielded wallet feeds, and developer rewards. These
+portfolios, DEX candles and developer rewards. These
 reads are eventually consistent with finalized chain state.
 
 ```python

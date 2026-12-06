@@ -5,7 +5,7 @@ finalized blocks and exposes history through node ABCI queries and the optional
 GraphQL sidecar.
 
 Use BDS for blocks, transactions, events, state history, token portfolios, DEX
-candles, shielded wallet feeds, developer rewards, and applied state patches.
+candles, developer rewards, and applied state patches.
 Use direct ABCI state queries for authoritative current values.
 
 ## Endpoints
@@ -79,13 +79,10 @@ indexed history; reindexing does not add transitions absent from its inputs.
 # Specialized projections
 /dex_candles/<market_id>/interval=5m/limit=100
 /developer_rewards/<recipient_key>
-# Historical wallet feeds only
-/shielded_output_tags/<tag>/limit=50/after_id=<cursor>/kind=sync_hint
-/shielded_wallet_history/<tag>/limit=50/after_note_index=<cursor>/kind=sync_hint
 ```
 
-Use `after_id` for resumable event consumption and `after_note_index` for
-historical shielded wallet recovery. Current private XIAN wallets scan the committed native pool ledger. Offset pagination is intended for browsing.
+Use `after_id` for resumable event consumption and offset pagination for browsing.
+Private XIAN wallets scan the committed native pool ledger.
 For `/token_contracts` and `/token_balances`, `total` counts all matching
 entries before pagination, including when the requested page is empty.
 

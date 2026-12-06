@@ -122,7 +122,7 @@ configure `rpc_url` to use a trusted archive of the same chain.
 
 BDS does not change consensus. Its results can lag finalized state. Use direct
 ABCI state queries for authoritative current values and BDS for history,
-events, portfolios, candles, shielded feeds, and projections.
+events, portfolios, candles and projections.
 
 ## Block Policy
 

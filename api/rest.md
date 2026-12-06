@@ -66,7 +66,7 @@ with `set(value)` before persistence. See
 [Storage](/smart-contracts/storage) for supported values and reserved codec tags.
 
 See [BDS Indexed Queries](/api/bds) for indexed block, transaction, event,
-state-history, token, candle, shielded, reward, and patch paths.
+state-history, token, candle, reward, and patch paths.
 
 ## Bounded Archive Pages
 

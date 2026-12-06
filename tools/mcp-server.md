@@ -139,7 +139,6 @@ Capability groups include:
 - read balances, token holdings, contract state, and contract source
 - simulate transactions for chi estimation
 - read indexed blocks, transactions, events, and state history
-- inspect shielded wallet history and shielded output tags
 - verify messages and inspect DEX prices
 
 With `XIAN_MCP_ENABLE_UNSAFE_WALLET_TOOLS=1`, it can also:
