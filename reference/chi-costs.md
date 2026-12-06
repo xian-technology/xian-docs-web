@@ -214,7 +214,15 @@ See [Hashlib](/smart-contracts/stdlib/hashlib) and
 Pool fees cover verification and reads of the referenced notes. Choose the
 chi budget locally for deposits, payments, and withdrawals. Keep the payment
 record on the device until broadcast. Estimate public allowance calls
-separately. [Private XIAN payments](/concepts/private-xian)
+separately. An allowance estimate shares the fee payer, pool and public
+allowance amount with the validating node. The exact allowance and deposit
+are two paid transactions.
+
+The experimental five-validator network completed deposits with a 5,600 chi
+cap and payments and withdrawals with a 44,000 chi cap. Choose a cap for the
+network's fee policy before signing. Admission rejects caps above the chain's
+`max_tx_chi`. In paid mode the chain charges for execution plus half of unused
+chi, rounded down. [Chain chi caps](/concepts/chi#chain-chi-caps) · [Private XIAN payments](/concepts/private-xian)
 
 ## Optimization
 

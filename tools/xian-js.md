@@ -24,7 +24,7 @@ The source revision below defaults to V2 and includes the DEX adapter. From the 
 ```bash
 git clone https://github.com/xian-technology/xian-js.git
 cd xian-js
-git checkout --detach 79d02e36bf02e9857f79d13d20dc0b5c33aef427
+git checkout --detach df9e23ef9ce5b00ee08122ebec2b6ea3373b6eab
 npm ci
 npm run build:compiler
 npm run build
@@ -132,6 +132,14 @@ const kwargs = parseContractJson('{"shares":9007199254740993,"price":1.25}');
 ```
 
 `parseContractJson` preserves the original JSON digits while creating typed argument values suitable for simulation and wallet signing.
+
+## Private XIAN wallet inputs
+
+The `@xian-tech/client/matrict-product` entry point handles wallet review and approval on a configured private XIAN network. Use `parsePrivateXianAmount("0.00000001")` to obtain the atomic amount `"1"` and `formatPrivateXianAmount("25000000")` to display `"0.25"`. Keep these values as decimal strings throughout the review.
+
+An invoice file contains one ASCII `xmi1:` invoice, optionally followed by a line ending. Check the selected file's size against `PRIVATE_XIAN_INVOICE_FILE_MAX_BYTES` before reading, then pass its text to `readPrivateXianInvoice`. This checks the spelling and size of the encoded invoice. `privateXianInvoiceFingerprint` returns the lowercase SHA-256 digest of the complete invoice text with its line ending removed. The recipient and payer can compare it through a second channel. Payment preparation checks the invoice's chain and pool binding and its recipient keys. [Private XIAN payments](/concepts/private-xian)
+
+For `deposit`, `transfer` and `withdraw`, pass an explicit numeric `chi` budget in the wallet intent. For a public pool allowance, `chi: "estimate"` opts into simulation with the configured validator. The `estimatePrivatePaymentChi` helper accepts the public allowance and returns the numeric budget for review. A failed estimate requires a new review. A prepared native payment or withdrawal already carries note-owner authorizations, so keep its record local through approval.
 
 ## Deploy Source
 

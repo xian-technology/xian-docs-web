@@ -2,15 +2,27 @@
 
 MatRiCT+ payments are an experimental, opt-in feature for isolated networks. Ordinary local and launch configurations leave the pool disabled. The experimental genesis binds the suite to one chain and one pool of native XIAN. Only test funds should enter this pool while the optimized prover’s anonymity for linked receipts and spends awaits independent review.
 
-## Making a payment
+## Send and receive private XIAN
 
-The recipient creates a single-use invoice with their private wallet. Before a first deposit, the payer approves an exact public XIAN allowance for `con_native_shielded_pool` and waits for its receipt. The deposit draws from that allowance. A new approval replaces the prior allowance, and approving zero revokes it. The wallet can then spend two private notes using the invoice. A separate public account signs the outer transaction and pays the network fee. For an exact payment the wallet can send both outputs to the recipient so the recipient can immediately spend the pair. A withdrawal sends a disclosed amount to a public Xian address and returns private change.
+1. **Set up the wallet.** Select the experimental network and a validating node you trust. Create a private wallet or restore its encrypted backup for that chain and pool. Save a copy and keep its password available. The public account that pays network fees needs its own funds and recovery material.
+2. **Receive an invoice from the recipient.** The recipient creates a fresh one-time invoice and shares the entire `xmi1:` text or invoice file directly with the payer. An invoice identifies where to deliver private notes. Anyone who sees it can look for the matching receipt.
+3. **Fund a private balance.** If the payer needs to move public XIAN into the pool, first approve the exact deposit allowance for `con_native_shielded_pool` and wait for its successful receipt. Then review and submit the deposit. Each operation has its own fee. A new allowance replaces the previous one, and zero revokes an unused allowance.
+4. **Review and pay.** Choose private XIAN, enter the amount and use the recipient’s one-time invoice. Check the destination, network, public fee payer and chi budget. Confirm once and wait for a successful receipt. The recipient can then sync their private wallet to see the finalized balance and spend eligible notes.
+5. **Withdraw to a public account.** To move XIAN out of the pool, choose withdrawal and review the public 64-character destination and disclosed payout. Change stays with the private wallet.
+
+For wallet-specific controls and recovery steps, see the [mobile wallet](/tools/xian-wallet-mobile#private-xian), [browser wallet](/tools/xian-wallet-browser#private-xian) or [terminal wallet](/tools/xian-wallet-cli#private-xian).
+
+## What other people can see
 
 A deposit publishes its two amounts. A withdrawal publishes its destination and payout. The chain also publishes the fee payer, operation, time, candidate inputs, output commitments and encrypted deliveries. Reusing a fee payer or transacting in a thin pool can link activity. Fifty candidate pairs in a proof do not guarantee fifty plausible people. An invoice or its delivery tag shared with an observer can identify the corresponding receipt.
+
+A prepared private payment or withdrawal can be relayed by someone who possesses the complete record. The wallets keep those records local through review. In the terminal wallet, authorizing creation of this record and authorizing the public transaction fee are separate decisions. Keep the resulting file on the owner’s machine. Estimating a public deposit allowance shares the payer, pool and amount with the configured node.
 
 ## What grows with the pool
 
 Each spend references 100 distinct, previously enrolled notes arranged as 50 possible input pairs. Nodes fetch those notes from committed state. A larger pool gives the wallet more pairs to choose from. The payment still carries the same number of references and proof bytes.
+
+The wallet spends two private notes. For an exact payment it can deliver both outputs to the recipient, who can then spend the received pair.
 
 | Operation | Binary record | Complete signed transaction on the five-validator testnet |
 | --- | ---: | ---: |
@@ -24,5 +36,7 @@ Every validator checks the lattice proof, both per-note ML-DSA-65 authorizations
 ## Recovery
 
 Keep an encrypted backup of the private wallet and its recovery information for the original chain and pool. Use a trusted, synchronized node when restoring. The wallet scans committed deliveries with its own keys, decrypts matching ML-KEM-768 envelopes, verifies the recovered coins, and checks which serials were spent. Restored notes can be spent once the wallet has the required input pair. Custody of a public fee-payer account alone does not recover a private wallet.
+
+A balance scan shows committed notes and spends at the reported height. If a submission was interrupted, an outstanding signed transaction can still execute after a restore. Keep the original approval and transaction hash. Check that hash on the trusted validating node and reconcile its outcome before authorizing a replacement.
 
 The protocol specification defines the exact wire encoding and authority checks. The MatRiCT+ paper describes the lattice assumptions and sampling variants. [Xian protocol](https://github.com/xian-technology/xian-contracting/blob/main/packages/xian-matrict/PROTOCOL.md) · [MatRiCT+ paper](https://eprint.iacr.org/2021/545)

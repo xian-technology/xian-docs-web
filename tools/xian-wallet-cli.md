@@ -40,7 +40,7 @@ transaction preparation.
 
 ### Registered hybrid accounts
 
-Wallet CLI 0.3 includes Ed25519 and ML-DSA-65 signing in its default installation.
+The CLI includes Ed25519 and ML-DSA-65 signing in its default installation.
 Create a native address offline using `account create-hybrid`. After funding its registration
 fee, relay the signed `registration.json` using `account register FILE --address
 ADDRESS`. Keep the master backup offline. Export the current public record from
@@ -59,7 +59,7 @@ After the new record commits, `account restore-active` can reconstruct the activ
 backup from the matching master and a freshly exported authority file.
 For the release candidate, run `uv sync --locked` in a standalone wallet checkout,
 then use `uv run --locked xian-wallet`. The wallet guide covers custody and
-recovery files. [Hybrid account workflow](https://github.com/xian-technology/xian-wallet-cli/blob/feat/comet-pq-hardening/docs/WALLET.md#hybrid-accounts)
+recovery files. [Hybrid account workflow](https://github.com/xian-technology/xian-wallet-cli/blob/main/docs/WALLET.md#hybrid-accounts)
 
 The default node RPC is `http://127.0.0.1:26657`. Use the [node CLI](/tools/xian-cli)
 to start a local network. To save a different RPC, obtain the chain ID and
@@ -163,28 +163,38 @@ A `completed` submission reports a successful finalized transaction.
 
 ## Private XIAN
 
-Select your own verifying node on a network that enables the native MatRiCT+
-pool. Its RPC must enable transaction simulation to prepare a payment. Build
-the local `xian-matrict-wallet` executable from the pinned
-`@xian-tech/client` 0.5.0 source. [Wallet installation instructions](https://github.com/xian-technology/xian-wallet-cli/blob/main/README.md#install)
+Select a trusted validating node on a network that enables the experimental native XIAN pool. Install the pinned local `xian-matrict-wallet` executable. The dashboard’s **Private XIAN** tab and the `private` command group cover setup, funding, sending, receiving and recovery. [Wallet installation instructions](https://github.com/xian-technology/xian-wallet-cli/blob/main/README.md#install)
 
-`shielded create --out private.wallet` creates an encrypted
-private wallet. `shielded invoice private.wallet --out receive.xmi` issues a
-public one-time invoice. Keep the password, backup and proof generation on the
-owner's machine.
+### Receive
 
-Prepare a public allowance with `shielded allowance --from ACCOUNT --amount
-ATOMS --out allowance.json`. One XIAN equals 100,000,000 atoms. After a
-successful receipt, `shielded prepare deposit private.wallet --from ACCOUNT
---amount ATOMS --out deposit.json` prepares the deposit. Payments use
-`shielded prepare transfer` with `--to INVOICE_FILE`. Withdrawals use
-`shielded prepare withdraw` with `--to PUBLIC_ACCOUNT`. Approve and submit
-the resulting proposal and confirm its receipt. The public fee payer,
-deposit amount, withdrawal amount and public withdrawal address are observable.
+Create an encrypted private wallet on the recipient’s machine and issue a one-time invoice. Keep the wallet backup and its password. Give the payer the complete invoice file.
 
-`shielded balance private.wallet` scans finalized notes and spent serials.
-Recover with `shielded restore BACKUP --out recovered.wallet` followed by
-`shielded sync recovered.wallet`.
+```sh
+xian-wallet private create --out recipient.wallet
+xian-wallet account backup --private-wallet recipient.wallet --out recipient.backup
+xian-wallet receive --private-wallet recipient.wallet --out receive.xmi
+```
 
-See the [wallet workflows guide](https://github.com/xian-technology/xian-wallet-cli/blob/main/docs/WALLET.md)
-for command examples and integration requirements.
+### Deposit and pay
+
+Use the sender’s private wallet and a funded public fee payer. The `private` commands and `send` accept decimal XIAN with up to eight fractional digits. The `shielded` scripting commands take integer atoms. One XIAN is 100,000,000 atoms.
+
+1. With an empty allowance, run `xian-wallet private deposit sender.wallet --from primary --amount 1.25 --out allowance.json`. Check the reported operation. The CLI simulates the public allowance using the validating node, which sees the payer, pool and amount. Approve the allowance with the fee payer and submit it. Wait for its successful receipt.
+2. Run `xian-wallet private deposit sender.wallet --from primary --amount 1.25 --chi-limit 5600 --out deposit.json`. When the finalized allowance equals the amount, this prepares the deposit. Review, approve and submit that operation separately. To cancel an unused allowance, prepare `xian-wallet private revoke --from primary --out revoke.json`, then approve and submit it.
+3. For a private payment, review the recipient’s invoice fingerprint, amount, fee payer, network and chi cap. Add `--review-only` to see these details before creating a spend record. When you authorize record creation, anyone with the resulting file can relay the approved movement. Keep it on your machine. The subsequent fee-payer signature authorizes the public account to pay the fee.
+
+For a registered hybrid fee payer named `primary`, use its active backup and the current authority record obtained independently from your validating node. The example uses local caps measured on the experimental network. Review them against your network’s fee policy. [Registered hybrid accounts](#registered-hybrid-accounts) · [Chi costs](/reference/chi-costs#native-private-payments)
+
+```sh
+xian-wallet send --private-wallet sender.wallet --from primary --to receive.xmi --amount 1.25 --chi-limit 44000 --out pay.json
+xian-wallet approve pay.json --active-backup active.json --authority authority.json --out pay.approval.json
+xian-wallet submit pay.json --approval pay.approval.json
+```
+
+Check the proposal ID from local preparation when approving the fee. You can enforce the match with `approve --expected-proposal-id ID`. To withdraw, use `xian-wallet private withdraw sender.wallet --from primary --to PUBLIC_ADDRESS --amount 1.25 --chi-limit 44000 --out withdrawal.json`, then approve and submit it. The withdrawal amount and destination are public.
+
+### Check a receipt or recover
+
+Use `receipt TX_HASH` or `activity --private --refresh` to check a submitted transaction. If submission was interrupted, keep the original proposal and approval files. Check their transaction hash on your validating node. You can retry the same signed bytes while the outcome is unresolved. A fresh balance scan only shows committed activity. Check the recipient’s private balance with `balance --private-wallet recipient.wallet`.
+
+On a fresh installation, run `account restore-backup recipient.backup --private-out restored.wallet`. Check `balance --private-wallet restored.wallet` on the original chain and pool to rediscover received notes. The public fee payer has separate signing and recovery credentials. [Wallet workflows guide](https://github.com/xian-technology/xian-wallet-cli/blob/main/docs/WALLET.md)

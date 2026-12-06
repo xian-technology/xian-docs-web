@@ -140,15 +140,28 @@ Load `apps/wallet-extension/dist/` as an unpacked extension.
 
 ## Private XIAN
 
-Open **Home → Private XIAN** in the extension. The wallet opens a dedicated extension page for payment review. Private payments start disabled on every network. Choose **Validating node profile**, paste the operator profile obtained through your trusted channel and select **Verify and enable**. The profile names the exact RPC endpoint, chain, genesis pool ID and the hash of block one. Use your own validating node or a validator service you explicitly trust over HTTPS. The node supplies complete committed note and spent-serial history. The client rechecks the chain and block around each scan. An optional fixed height and application hash provide an additional checkpoint. The client trusts the validator's application query answers.
+Choose **Send privately** from the native XIAN **Send** screen or **Receive privately** from **Receive**. The extension opens a wallet-owned page for that action. **Settings → Manage private XIAN** opens funding, balance and backup controls.
 
-Choose **Create private wallet** and save its encrypted backup and the network profile. Its password protects spending and note recovery independently of the public account. **Restore offline with this profile** authenticates a backup on the device without contacting the chain. After reconnecting, select **Check finalized balance** to rediscover receipts. A full wallet backup includes the private profiles and encrypted private backups. Keep both passwords.
+### Set up and receive
 
-If the connection drops after approval, reopen **Private XIAN** and select **Check or resubmit approved transaction**. The wallet verifies the original transaction hash with the configured validator. If the node has no receipt, the wallet resubmits the same signed bytes and fee budget. It keeps new payments disabled until the validator returns a final receipt. Keep the full wallet backup and an indexed validating node available for this recovery.
+1. On first use, paste the network profile obtained from your trusted node operator and choose **Verify and enable**. It binds the RPC endpoint, chain, genesis pool and block-one hash. The node supplies committed note and spent-serial history. Use your own synchronized validator or a service you trust over HTTPS. An optional height and application hash provide a fixed checkpoint.
+2. Choose **Create private wallet**, set its password and use **Save encrypted backup**. Keep the backup, its password and the original network profile available for recovery.
+3. Under **Receive privately**, select **Create one-time invoice**. **Save invoice (.xmi)** exports the complete invoice for another wallet. You can also copy the text. Share it directly with one payer and create a fresh invoice for the next payment.
 
-Use **New one-time invoice** for each receipt. Copy the entire invoice. Choose **Set exact deposit allowance** to authorize the pool for the exact XIAN to deposit. Review its own chi budget, confirm, and wait for its receipt. Enter zero to revoke a leftover allowance. Then choose **Deposit** and leave the recipient empty for your own private wallet. Choose **Pay** to send privately to a fresh invoice, or **Withdraw** to pay a public 64-character XIAN account. Enter XIAN as a decimal with up to eight fractional digits and an explicit maximum chi budget. Review the destination, amount, network and public fee payer before confirming. A submitted transaction can still be awaiting consensus. Check its final receipt and sync the private balance before spending a received output.
+### Fund, pay and withdraw
 
-The MatRiCT suite needs two eligible input notes and a 100-note pool for a private spend. The public fee payer and transaction size remain visible. An invoice is larger than a normal account address and must be shared intact.
+- **Add XIAN** moves funds from a public account into the private wallet. Set the exact public allowance and confirm it separately. After its successful receipt, review the deposit for the same amount. If you already approved that amount, choose **Use existing exact allowance** to check it. A zero allowance revokes unused permission.
+- **Send privately** spends private XIAN to a one-time invoice. Paste the complete invoice or use **Open invoice (.xmi)**. Check the amount, destination, chain, public fee payer and maximum fee budget before confirming. You can compare the invoice fingerprint with the recipient through a second channel.
+- **Withdraw XIAN** pays a public XIAN address. Both the payout and destination become visible on-chain.
+- **Check finalized balance** scans the committed notes and spent serials. A private spend requires two eligible notes and at least 100 enrolled notes in the pool.
+
+Set a local chi cap within the selected chain’s `max_tx_chi` for each deposit, private payment or withdrawal. For a public allowance or revocation you can ask the validating node to estimate chi. That request shares the fee payer, pool and allowance amount with the node before signing. Under the paid fee policy the chain charges for execution and half of unused chi. [Chi costs](/reference/chi-costs#native-private-payments)
+
+### Interrupted payments and recovery
+
+If confirmation is interrupted, reopen **Manage private XIAN** and use **Check or resubmit approved transaction**. The wallet checks the saved hash and can replay the exact signed transaction. Wait for its execution receipt before making a replacement payment. If the validating node keeps rejecting an unresolved transaction, keep the full wallet backup and the public transaction hash for diagnosis.
+
+On a fresh installation, **Restore offline with this profile** opens an encrypted private backup using its password. Reconnect to the trusted validating node and check the finalized balance to find received XIAN. A full wallet backup also retains configured private profiles and their encrypted backups. [Private XIAN payments](/concepts/private-xian)
 
 ## Password Protection and Recovery
 
