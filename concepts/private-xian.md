@@ -1,6 +1,6 @@
 # Private XIAN payments
 
-MatRiCT+ payments are an experimental, opt-in feature for isolated networks. Ordinary local and launch configurations leave the pool disabled. The experimental genesis binds the suite to one chain and one pool of native XIAN. Only test funds should enter this pool while the optimized prover’s anonymity for linked receipts and spends awaits independent review.
+MatRiCT+ payments are an experimental, opt-in feature for isolated networks. Ordinary local and launch configurations leave the pool disabled. The experimental genesis binds the suite to one chain and one pool of native XIAN. Only test funds should enter this pool while the optimized prover’s anonymity for linked receipts and spends awaits independent review. The [independent review brief](https://github.com/xian-technology/xian-contracting/blob/0cb374556284c67b53940cba7fdfb9e3882d74dc/packages/xian-matrict/INDEPENDENT_REVIEW.md) identifies the exact software, security claims and reproducible checks.
 
 ## Send and receive private XIAN
 
@@ -11,6 +11,8 @@ MatRiCT+ payments are an experimental, opt-in feature for isolated networks. Ord
 5. **Withdraw to a public account.** To move XIAN out of the pool, choose withdrawal and review the public 64-character destination and disclosed payout. Change stays with the private wallet.
 
 For wallet-specific controls and recovery steps, see the [mobile wallet](/tools/xian-wallet-mobile#private-xian), [browser wallet](/tools/xian-wallet-browser#private-xian) or [terminal wallet](/tools/xian-wallet-cli#private-xian).
+
+The wallet reads the transaction fee limit from the selected validating node before preparing a payment and again before the fee payer signs. A budget equal to the limit is valid. If the policy cannot be verified or the budget exceeds the current limit, review the payment again once the node is available and the budget fits. This check reads public policy data. The private payment record stays on the device until submission.
 
 ## What other people can see
 

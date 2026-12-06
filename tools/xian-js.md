@@ -24,7 +24,7 @@ The source revision below defaults to V2 and includes the DEX adapter. From the 
 ```bash
 git clone https://github.com/xian-technology/xian-js.git
 cd xian-js
-git checkout --detach 73e74162cc9e1f9f052366e84c46ef56c463b807
+git checkout --detach 0476680cc8c5e630fa0a81656da23331d3f755d1
 npm ci
 npm run build:compiler
 npm run build

@@ -155,7 +155,7 @@ Choose **Send privately** from the native XIAN **Send** screen or **Receive priv
 - **Withdraw XIAN** pays a public XIAN address. Both the payout and destination become visible on-chain.
 - **Check finalized balance** scans the committed notes and spent serials. A private spend requires two eligible notes and at least 100 enrolled notes in the pool.
 
-Set a local chi cap within the selected chain’s `max_tx_chi` for each deposit, private payment or withdrawal. For a public allowance or revocation you can ask the validating node to estimate chi. That request shares the fee payer, pool and allowance amount with the node before signing. Under the paid fee policy the chain charges for execution and half of unused chi. [Chi costs](/reference/chi-costs#native-private-payments)
+Enter the maximum chi you authorize for each deposit, private payment or withdrawal. The wallet verifies it against the selected chain’s current `max_tx_chi` before signing. Generic transaction requests from apps must supply an explicit budget for these pool calls and for granting the pool an allowance. In the private wallet screen you can ask the validating node to estimate a public allowance or revocation. That request shares the fee payer, pool and allowance amount with the node before signing. Under the paid fee policy the chain charges for execution and half of unused chi. [Chi costs](/reference/chi-costs#native-private-payments)
 
 ### Interrupted payments and recovery
 

@@ -142,7 +142,7 @@ Choose **Send → Pay with private XIAN** to pay an invoice, or **Receive → Re
 - To **send privately**, open the recipient’s invoice file or paste the entire invoice. Enter the XIAN amount with up to eight decimal places. Compare the invoice fingerprint with the recipient through a separate channel if needed. Review the amount, public fee payer, network and chi cap before confirming. The phone prepares the payment in a local prover with network access disabled.
 - **Withdraw XIAN** moves funds to a public 64-character XIAN address. The destination and amount appear on-chain. For private payments or withdrawals the wallet needs two eligible notes and at least 100 enrolled notes in the pool.
 
-Choose a local cap within the selected chain’s `max_tx_chi` for deposits, payments and withdrawals. The public fee payer signs the cap shown in the review. For a public allowance or revocation you can ask the validating node to estimate the fee before you sign. That shares the fee payer, pool and allowance amount with the node. Under the paid fee policy the chain also charges for half of unused chi. [Chi costs](/reference/chi-costs#native-private-payments)
+Choose the maximum chi you authorize for deposits, payments and withdrawals. The wallet verifies it against the selected chain’s current `max_tx_chi` before signing. The public fee payer signs the cap shown in the review. For a public allowance or revocation you can ask the validating node to estimate the fee before you sign. That shares the fee payer, pool and allowance amount with the node. Under the paid fee policy the chain also charges for half of unused chi. [Chi costs](/reference/chi-costs#native-private-payments)
 
 ### Recover a balance or interrupted payment
 
