@@ -4,17 +4,26 @@ Xian has two related linting surfaces:
 
 - the Rust compiler core's diagnostics (`xian-tech-compiler-core`, also built
   to WebAssembly as `@xian-tech/compiler` for the IDE and the playground)
-- the optional standalone `xian-linter` package and HTTP service
+- the standalone Rust executable with a local check command and an HTTP service
 
-Both use the Rust `xian-compiler-core` as the authoritative contract-language
-and diagnostic surface. The standalone package calls it directly, adds PyFlakes
-warnings and validates the compiled V2 IR with the native VM's validator
-(`xian-tech-vm-core`) by default. It does not install the contract runtime
-package `xian-tech-contracting`.
+Both use the Rust `xian-compiler-core` for contract language diagnostics.
+The standalone linter adds PyFlakes-style warnings using Ruff and validates
+the compiled IR with `xian-vm-core`. The `xian-tech-linter` package exposes the
+same engine to Python applications through the `xian_linter` module.
 
-The published PyPI package name for the standalone service is
-`xian-tech-linter`. The import package and console command remain
-`xian_linter` and `xian-linter`.
+## Running The Standalone Linter
+
+Build from the linter repository with Rust 1.98 or later:
+
+```bash
+git clone https://github.com/xian-technology/xian-linter.git
+cd xian-linter
+cargo install --path . --locked
+xian-linter check contract.py
+```
+
+`check` prints JSON and exits with status 1 when diagnostics are present.
+Use `xian-linter check -` to read standard input.
 
 ## Using The Compiler Diagnostics
 
@@ -50,27 +59,18 @@ compiler returns structured diagnostics with:
 - an optional `range` containing start/end line and column values
 
 Line numbers start at 1. Columns count Unicode code points from 0 in both
-compiler diagnostics and PyFlakes warnings.
+compiler diagnostics and standalone warnings.
 
 ## Using The Standalone HTTP Service
 
-Install the base package for inline use, or the server extra for the HTTP
-service:
-
-Use linter 0.4.3 with the [V2 compiler and VM checkout](/getting-started/dev-environment#contract-only-setup). From its parent directory:
+Start the standalone executable in service mode:
 
 ```bash
-git clone https://github.com/xian-technology/xian-linter.git
-cd xian-linter
-git checkout --detach 3f193379cf3c52ab2833222451cae1b804665cdb
-uv sync --frozen --extra server
+xian-linter serve
 ```
 
-Start the service:
-
-```bash
-uv run --no-sync xian-linter
-```
+A Python environment can also run the service. Install `xian-tech-linter` and
+use its `xian-linter` launcher without arguments.
 
 The default listen address is `http://localhost:8000`.
 
@@ -108,7 +108,7 @@ also enforces the same cap after decompression and rejects extreme gzip
 compression ratios. Compiler admission is stricter: contract source may not
 exceed `131,072` UTF-8 bytes. All endpoints accept an optional
 `whitelist_patterns` query parameter. A non-empty comma-separated list of
-exact names replaces the default list of names suppressed by PyFlakes:
+exact names replaces the default list of names suppressed in undefined-name warnings:
 
 ```text
 POST /lint?whitelist_patterns=my_helper,con_example
@@ -126,7 +126,7 @@ POST /lint?mode=xian_vm_v2
 
 ## Validation
 
-The `xian_vm_v2` mode checks compiler diagnostics, PyFlakes warnings and native
+The `xian_vm_v2` mode checks compiler diagnostics, PyFlakes-style warnings and native
 IR validity. Use runtime tests or node preflight flows to check execution,
 storage, imports and host calls.
 
@@ -143,7 +143,7 @@ errors = lint_code_sync(source)
 ```bash
 curl -X POST "http://localhost:8000/lint?mode=xian_vm_v2" \
   -H "Content-Type: text/plain" \
-  --data-binary $'import os\n\n@export\ndef hack():\n    os.system("rm -rf /")'
+  --data-binary @contract.py
 ```
 
 ### Base64 Example
@@ -185,7 +185,7 @@ The HTTP service returns:
 }
 ```
 
-`xian-linter` may also include PyFlakes warnings with code `W001`. Processing
+`xian-linter` may also include PyFlakes-style warnings with code `W001`. Processing
 errors from the wrapper itself are returned as `E000`; native VM IR validation
 failures are returned as `XVM002`. Compiler diagnostics use stable `xian.*`
 codes across the compiler and standalone service.
@@ -212,7 +212,7 @@ these bounds:
 | `xian.syntax.*` | parser or unsupported syntax-tree diagnostics |
 | `xian.ir.*` | canonical IR lowering diagnostics |
 | `xian.limit.*` | deterministic compiler admission bounds |
-| `W001` | PyFlakes warning from the standalone service |
+| `W001` | PyFlakes-style warning from the standalone service |
 | `XVM002` | native Xian VM IR validation failed |
 
 See [Valid Code & Restrictions](/smart-contracts/valid-code) for the supported
