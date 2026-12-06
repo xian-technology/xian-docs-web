@@ -50,7 +50,6 @@ anything outside a trusted local or private environment.
 - connect dapps and approve connection, signing, and transaction requests
 - switch configured networks after explicit approval
 - export and restore encrypted backups
-- keep shielded wallet snapshots with wallet backups
 
 Approval requests are bound to the displayed account, chain ID, network
 preset, and RPC endpoint. If that context changes before approval, the wallet
@@ -149,28 +148,17 @@ If the connection drops after approval, reopen **Private XIAN** and select **Che
 
 Use **New one-time invoice** for each receipt. Copy the entire invoice. Choose **Set exact deposit allowance** to authorize the pool for the exact XIAN to deposit. Review its own chi budget, confirm, and wait for its receipt. Enter zero to revoke a leftover allowance. Then choose **Deposit** and leave the recipient empty for your own private wallet. Choose **Pay** to send privately to a fresh invoice, or **Withdraw** to pay a public 64-character XIAN account. Enter XIAN as a decimal with up to eight fractional digits and an explicit maximum chi budget. Review the destination, amount, network and public fee payer before confirming. A submitted transaction can still be awaiting consensus. Check its final receipt and sync the private balance before spending a received output.
 
-The MatRiCT suite needs two eligible input notes and a 100-note pool for a private spend. The public fee payer and transaction size remain visible. An invoice is larger than a normal account address and must be shared intact. Previously exported shielded snapshots are available under **Security** or **Settings** for archive import/export and applicable historical lookups. They cannot fund this pool or authorize new legacy actions.
+The MatRiCT suite needs two eligible input notes and a 100-note pool for a private spend. The public fee payer and transaction size remain visible. An invoice is larger than a normal account address and must be shared intact.
 
 ## Password Protection and Recovery
 
 Local vaults and encrypted backup exports use AES-256-GCM with salted
 PBKDF2-HMAC-SHA256 at 600,000 iterations. Imports accept work factors from
-250,000 through 2,000,000 and validate the 16-byte salt, 12-byte nonce, and
+600,000 through 2,000,000 and validate the 16-byte salt, 12-byte nonce, and
 minimum authenticated ciphertext size before deriving a key.
 
-Historical shielded snapshots with version 3 ML-KEM note delivery can be
-imported, stored in an encrypted wallet backup and exported again. Finding
-later receipts for that format requires a full scan of encrypted outputs. The
-wallet shows this requirement when a snapshot has no indexed history hint.
-
-Password unlock verifies the encrypted account keys, mnemonic and shielded
-snapshots before saving a replacement wallet state. A wrong password or
-unreadable stored secret leaves the record intact. If the stored wallet changes
-during unlock, the wallet refuses to overwrite it and asks you to retry.
-
-Use a strong, unique wallet password. Exported backup files retain their
-original parameters until another backup is exported; encrypted backups remain
-version 2.
+Use a strong, unique wallet password. Encrypted backups use version 3 when
+they include hybrid account custody data and version 2 otherwise.
 
 Mnemonic accounts use the same indexed derivation as the mobile wallet,
 Python's `Wallet.from_mnemonic(phrase, account_index=n)`, and

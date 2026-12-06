@@ -290,8 +290,9 @@ architecture, replay height, root, and number of compared blocks. Local runs
 also flag uncommitted source changes; CI requires committed revisions so the
 replay builds can reproduce the source network.
 
-The replay tool checks the selected image's execution policy before extracting
-blocks or creating the output directory. Current-revision replay accepts
+The replay tool requires the corpus to record an execution policy and checks
+that it matches the selected image before extracting blocks or creating the
+output directory. Current-revision replay accepts
 independently built images with the same policy, so ARM64 and x86-64 can be
 compared. The recorded source image ID remains provenance, not a requirement
 that both architectures share the same image bytes.
