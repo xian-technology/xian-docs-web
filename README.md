@@ -81,9 +81,12 @@ The site is statically generated; the build output goes to
 
 ```bash
 npm ci
-npm audit --audit-level=high --omit=dev
+npm run audit:dependencies
 npm run build
 ```
+
+CI and GitHub Pages builds fail on any npm advisory, including findings in
+dev dependencies.
 
 `npm run build` checks page generation and unresolved page links. Review
 sidebar coverage and render Mermaid diagrams separately; the build does not
