@@ -184,10 +184,7 @@ deposit amount, withdrawal amount and public withdrawal address are observable.
 
 `shielded balance private.wallet` scans finalized notes and spent serials.
 Recover with `shielded restore BACKUP --out recovered.wallet` followed by
-`shielded sync recovered.wallet`. Keep historical note recovery on the
-original chain and contract. The optional `legacy-archive` extra supplies
-`shielded archive import-seed`, `shielded archive sync` and
-`shielded archive export-recovery`.
+`shielded sync recovered.wallet`.
 
 See the [wallet workflows guide](https://github.com/xian-technology/xian-wallet-cli/blob/main/docs/WALLET.md)
 for command examples and integration requirements.
