@@ -211,7 +211,10 @@ See [Hashlib](/smart-contracts/stdlib/hashlib) and
 
 ## Native private payments
 
-The native pool verifier charges for its work and reading the referenced ledger notes. Wallets simulate the exact signed payload to estimate the transaction charge. [Private XIAN payments](/concepts/private-xian)
+Pool fees cover verification and reads of the referenced notes. Choose the
+chi budget locally for deposits, payments, and withdrawals. Keep the payment
+record on the device until broadcast. Estimate public allowance calls
+separately. [Private XIAN payments](/concepts/private-xian)
 
 ## Optimization
 
@@ -219,7 +222,7 @@ The native pool verifier charges for its work and reading the referenced ledger 
 - keep keys and stored values compact
 - avoid unnecessary writes and cross-contract calls
 - paginate scans and bound returned collections
-- simulate the exact transaction before choosing a chi limit
+- simulate ordinary contract calls before choosing a chi limit
 
 See [Chi and Metering](/concepts/chi) for the fee modes and
 [Estimating Chi](/api/dry-runs) for simulation.
