@@ -191,6 +191,10 @@ The client provides:
 - CometBFT and dashboard WebSocket subscriptions
 - experimental native XIAN payment and recovery support
 
+For native XIAN pool deposits, payments, and withdrawals, keep the record
+local until broadcast and set `chiSupplied` explicitly. The client rejects RPC
+simulation for these calls.
+
 RPC calls work without a WebSocket. Dashboard watchers use the global
 `WebSocket` or the client's `webSocketFactory` option. Unsubscribing also
 stops callbacks queued for that subscription.
