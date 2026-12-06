@@ -6,9 +6,10 @@ network and the account. It uses the Xian TypeScript client for node access.
 
 
 On a network with the account registry, the wallet can enroll an existing
-account, replace its active keys, or recover it. Reopen the backup before
-submitting the transition and confirm the committed account record. Keep the
-master backup offline because it controls both spending and recovery.
+account, rotate its keys, or recover it. Rotation and recovery require the
+current recovery credential or master. Save the replacement master with a
+password of at least 12 characters and reopen it before submitting the transition.
+Confirm the committed account record and keep the encrypted master offline.
 [Account security](/concepts/account-security)
 
 ## Install or Build

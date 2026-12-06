@@ -18,7 +18,8 @@ requires both signatures from the current active role. The signed transcript
 binds the role, public keys, key epoch and canonical transaction, including
 the chain ID, nonce, call arguments and chi limit.
 
-- **Create.** Generate fresh keys for both roles, export the backup, and reopen
+- **Create.** Generate fresh keys for both roles, export the master backup
+  with a password of at least 12 characters, and reopen
   it to verify that it restores the same address and public record. On a paid
   chain, fund the derived address so it can pay for its registration. The
   holder proves possession of both new roles. Receiving a transfer alone
@@ -27,13 +28,17 @@ the chain ID, nonce, call arguments and chi limit.
   while it is trusted. Supply possession proofs for the new roles. Confirm
   the committed record before treating the address as protected. Closing
   enrollment leaves the remaining legacy accounts under Ed25519.
-- **Rotate or recover.** The current active role can rotate to two fresh roles.
-  The current recovery role can replace both roles when the active device is
-  lost. Both incoming roles must prove possession. After commit, transactions
+- **Rotate or recover.** Use the current recovery credential or its offline
+  master to approve replacement of both roles. Each incoming role must prove
+  possession. If only the spending credential is stolen, it can spend until
+  the replacement commits, but the owner retains recovery authority. After commit, transactions
   signed at the prior epoch fail. Keep the verified replacement backup before
   discarding any earlier one.
 
-An encrypted master backup can recreate both roles. Store it offline. A spend
+An encrypted master backup can recreate both roles. Store it offline and
+keep its password separately. If you lose both the recovery credential and
+access to the master, an active credential can spend the remaining funds but
+cannot replace the account keys. A spend
 service only needs the active credential. Restore into a wallet for the
 correct chain and compare its record and epoch with a trusted committed state.
 An RPC acknowledgement confirms submission; wait for a successful committed

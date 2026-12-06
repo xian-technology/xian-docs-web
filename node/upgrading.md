@@ -7,10 +7,12 @@ coordination.
 ## Execution Policy
 
 Genesis commits `__execution_policy` with execution revision
-`xvm-execution-16`, gas schedule `xvm-gas-7`, bytecode `xvm-2` and set codec
-`xian-set-1`, plus compiler admission revision `xian-admission-5` and transaction
-admission revision `xian-fastpath-admission-4`. The node requires this exact
-policy in genesis, persisted state and its native runtime. Missing or mismatched policy fails before contract
+`xvm-execution-17`, gas schedule `xvm-gas-8`, bytecode `xvm-2`, set codec
+`xian-set-1`, compiler admission `xian-admission-6`, transaction admission
+`xian-fastpath-admission-4` and account authorization
+`xian-account-authorization-2`. The node enforces the account authorization
+revision and checks the native runtime against its corresponding fields.
+Missing or mismatched policy in genesis or persisted state fails before contract
 bootstrap or state replacement. Contracts and governed state patches cannot
 change this protected record. Every field must match the selected runtime.
 Startup checks the compiler revision in both the standalone compiler and the

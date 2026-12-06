@@ -51,8 +51,9 @@ policy changes.
 Use `approve PROPOSAL --active-backup active.json --authority authority.json
 --out approval.json` to sign a reviewed proposal. The normal `submit` command
 checks the proposal and transaction signatures against the current record.
-On the offline signer, `account change-keys rotate` uses the active credential and
-`account change-keys recover` uses the recovery credential or master. Transfer
+On the offline signer, authorize `account change-keys rotate` or
+`account change-keys recover` with the current recovery credential or master.
+Save and verify the encrypted replacement master before signing. Transfer
 the signed file to your verifying node and use `account submit-transition`.
 After the new record commits, `account restore-active` can reconstruct the active
 backup from the matching master and a freshly exported authority file.
