@@ -50,7 +50,7 @@ and templates.
 | `snapshot_url`, `snapshot_signing_keys` | full node-store manifest URL and trusted publisher keys |
 | `block_policy_*` | idle-block behavior and interval |
 | `services` | BDS, dashboard, monitoring, and optional sidecars |
-| `advanced` | lower-level CometBFT, metrics, and nonce settings |
+| `advanced` | lower-level CometBFT and metrics settings |
 
 `xian_vm_v2` is fixed by the node runtime and is not a profile choice.
 
@@ -83,8 +83,7 @@ node to stay connected. The value is re-rendered into `config.toml` on every
 `xian node init` and `xian-deploy` deploy, so set it in the profile rather than
 editing `config.toml`.
 
-Numeric polling intervals, metrics refresh intervals and nonce-expiry settings
-must be finite numbers. Profile validation rejects `NaN`,
+Numeric polling and metrics refresh intervals must be finite numbers. Profile validation rejects `NaN`,
 infinity and numbers too large to represent as finite runtime settings.
 
 ## Create and Inspect Profiles
