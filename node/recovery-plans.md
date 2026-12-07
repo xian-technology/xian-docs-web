@@ -121,6 +121,20 @@ checkpoint. Its full-store verifier checks the archive's own checkpoint,
 configured trust and genesis; `--yes` confirms the operator has reviewed the
 incident plan. Confirm the planned height and hashes before starting the node.
 
+## Malachite Replica Bootstrap
+
+Start a fresh Malachite replica against the trusted genesis and let ValueSync
+fetch certified blocks. Operators can also export committed history with
+`checkpoint-export` on a stopped node and replay it with `checkpoint-restore`.
+Obtain the archive checksum and checkpoint commitments through a trusted
+channel. Use a replica configuration without a validator key.
+
+Both paths re-execute committed blocks. Before replay, install the approved
+state-patch bundles used by that history in the replica's application
+configuration. Xian verifies their hashes against the on-chain approvals.
+Distribute the bundles through the same operator channel used for scheduled
+activations. [Native checkpoint reference](https://github.com/xian-technology/xian-abci/blob/xian-malachite/malachite-node/README.md#consensus-and-durable-state)
+
 ## Full Node-Store Bootstrap
 
 Use a coherent full node-store snapshot for node bootstrap. It includes Xian
