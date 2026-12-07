@@ -50,15 +50,21 @@ Use the application metrics endpoint for trends.
 
 | Scope | What it helps investigate |
 | --- | --- |
+| `check_tx_lock_wait` | time a mempool request waits for the application state lock |
+| `check_tx_new`, `check_tx_recheck` | admission time after acquiring the lock, split between new arrivals and rechecks |
 | `check_tx_native_admission` | signed transaction validation or cache lookup, and native checks against committed state |
+| `check_tx_compact_live` | lookup and live checks for a compact account transaction on the native cache path |
 | `check_tx_live_admission` | application-side checks for requests that require the Python state view |
+| `block_packing` | time spent selecting transactions for a proposal after acquiring the state lock |
 | `finalize_decode` | validation of the block's transaction sequence |
+| `tx_process_total` | transaction processing time, including preparation, execution and receipt handling |
 | `tx_native_prepare`, `tx_native_execute` | preparation of VM inputs, followed by contract execution and fee settlement |
 | `tx_native_receipt_encoding`, `tx_native_to_python`, `tx_receipt_conversion` | successful receipt encoding and conversion of execution results into node data |
 | `finalize_result_assembly` | staging nonces and assembling ABCI results and events |
 | `finalize_state_root` | application-hash preparation |
 
-Some scopes contain other scopes. Compare each stage with the elapsed time
+The native phase timings and receipt conversion are included in
+`tx_process_total`. Compare each stage with the elapsed time
 between commits. If that interval grows while execution stays steady, inspect
 the mempool backlog, proposal preparation, and consensus rounds. With
 rechecking enabled, a larger mempool increases the number of transactions
@@ -71,6 +77,13 @@ cache budget. CheckTx and rechecks enforce the current signing authority,
 committed nonce, and chi limits. On paid chains, the sender must also be able to
 cover the full fee budget. Transfer amounts are checked during execution. Track
 the committed receipt to see whether a transfer succeeded.
+
+With profiling enabled, finalized blocks report cache statistics in
+`recent_blocks[].metadata.admission_cache` in the performance snapshot.
+Subtract successive `hits`, `misses`, and `evictions` from the same process
+to measure activity between blocks. `entries` and `retained_bytes` describe
+the cache at the end of the block. Use process RSS to measure total resident
+memory.
 
 ## Include Optional Services
 
