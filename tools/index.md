@@ -43,6 +43,11 @@ between the last height where the nonce was still open and the first where it
 was consumed, never from the node's transaction index, and requires two such
 observations at least 30 seconds apart before the payout is treated as
 dropped.
+
+A full transaction pool is temporary. The bridge keeps the exact signed
+payout pending and checks for its receipt before rebroadcasting it. Operators
+can let the worker reconcile the existing payout as the node recovers.
+
 [Bridge setup, supported tokens and refund workflow](https://github.com/xian-technology/xian-bridge#readme)
 
 ## Developer Productivity Tools
