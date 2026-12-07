@@ -15,14 +15,14 @@ The stack and a directly started dashboard process use port `8080` by default.
 flowchart TD
   App["App, wallet, or explorer"]
   Dashboard["Dashboard /ws<br/>subscription filters and routing"]
-  Comet["CometBFT /websocket<br/>NewBlock and Tx subscriptions"]
+  Node["Node /websocket<br/>NewBlock and Tx subscriptions"]
   ABCI["xian-abci FinalizeBlock<br/>state changes and contract events"]
   Runtime["xian_vm_v2 contract execution"]
 
   App -->|"subscribe and unsubscribe"| Dashboard
-  Dashboard -->|"persistent subscriptions"| Comet
-  Runtime --> ABCI -->|"committed ABCI events"| Comet
-  Comet -->|"block and transaction events"| Dashboard
+  Dashboard -->|"persistent subscriptions"| Node
+  Runtime --> ABCI -->|"committed execution events"| Node
+  Node -->|"block and transaction events"| Dashboard
   Dashboard -->|"matching live messages"| App
 ```
 
@@ -74,8 +74,7 @@ precision-preserving client.
 ```
 
 Omit `event` for every event from the matching contract. Both fields support
-wildcards. The dashboard preserves event names and attribute text as sent by
-CometBFT.
+wildcards. The dashboard preserves event names and attribute text from the node.
 
 ```json
 {
@@ -129,8 +128,11 @@ address, state and event subscriptions, inbound message size, and queued
 outbound messages. A slow consumer can lose its connection; reconnect and
 resubscribe.
 
-This feed is live and non-durable. Use BDS event IDs and SDK watchers when an
-application must resume without missing events.
+Subscriptions are live. To resume on Malachite, persist the last processed
+height and page through [`/committed_blocks`](/api/#malachite-committed-history)
+after reconnecting. Use the block height, transaction position, and event
+position to deduplicate observations. For indexed event cursors, use BDS event
+IDs and SDK watchers.
 
 The dashboard is outside consensus. Restarting it drops subscriptions but does
 not affect block production.

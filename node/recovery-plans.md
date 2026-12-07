@@ -1,5 +1,37 @@
 # Recovery Plans
 
+## Malachite Replica Bootstrap
+
+Export committed public history from a stopped Malachite node. The command
+reports the archive SHA-256, height, block hash, and application root. Obtain
+these commitments through your operator trust channel before using an archive.
+
+```bash
+xian-malachite --config ./node.json checkpoint-export --output ./checkpoint.bin
+```
+
+Prepare a replica with the agreed genesis and an independent networking key.
+Start its Xian application on the configured private Unix socket, then replay
+the verified archive before starting the consensus process.
+
+```bash
+xian-malachite --config ./replica/node.json checkpoint-restore \
+  --archive ./checkpoint.bin --height "$TRUSTED_HEIGHT" \
+  --block-hash "$TRUSTED_BLOCK_HASH" --app-hash "$TRUSTED_APP_HASH" \
+  --sha256 "$TRUSTED_ARCHIVE_SHA256"
+```
+
+Replay verifies certificates, recomputes application state, and reconstructs
+committed receipts. Its duration grows with the archive history. After
+restore, start the application and consensus processes together under the
+normal node supervisor. Validator signer recovery requires the matching
+application store, Rust store,
+consensus WAL, and signing journal owned by that validator. Keep a single
+running signer per validator and rotate the key through governance if the
+private signing state is lost.
+
+## CometBFT Recovery Plans
+
 Recovery plans are the operator-side answer to the question: "What if we
 actually need to roll back or restore to a known-good state?"
 

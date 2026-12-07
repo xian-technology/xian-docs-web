@@ -2,13 +2,10 @@
 
 Use `xian network localnet` to run a fresh Xian chain on Malachite. Each
 validator runs a Rust consensus node with its own Xian application process.
-The stack stores genesis, Ed25519 validator keys, chain data, and logs in the
-localnet home. Use separate homes for separate chains.
-
-Remote deployment, manifest-backed joins, and full-store snapshot tools in
-the node operations guide apply to the CometBFT stack. Malachite localnet
-validator-set changes use on-chain governance. Automatic downtime penalties
-and equivocation evidence processing are features of the CometBFT stack.
+The stack stores genesis, separate networking and validator keys, chain data,
+and logs in the localnet home. Initialize a separate home and obtain new keys
+for each fresh network. Protect each validator key and its signing state as a
+unit. Use a single live signer per validator.
 
 ## Prepare the Workspace
 
@@ -50,6 +47,34 @@ Use the RPC URL with [Xian CLI client commands](/tools/xian-cli#query-and-submit
 to query the chain and submit transactions. The `init` report includes
 `founder_key_file`, the path to the funded development account's private key.
 Keep the key and the localnet home out of version control.
+
+## Start With the Experimental Private Pool
+
+Select the MatRiCT profile when creating an isolated test chain. Its genesis
+commits the private pool, the strict account policy, and ML-DSA-65 validator
+keys. The standard profile leaves the pool disabled.
+
+```bash
+uv run --project xian-cli xian network localnet init \
+  --home ./private-dev --genesis-profile matrict
+uv run --project xian-cli xian network localnet start --home ./private-dev
+```
+
+The initialization report gives the path to `founder_account_file`, the
+funded development account's private account material. Keep it private and use
+test funds only. [Private XIAN payments](/concepts/private-xian)
+
+## Check Readiness
+
+`/health` reports whether the RPC responds. `/ready` checks for a recent
+committed block and agreement between the application and Rust checkpoints.
+It returns HTTP 503 during catch-up or while a checkpoint is being published.
+Use `/status` to inspect the chain ID and latest committed height. Use the
+[committed history feed](/api/#malachite-committed-history) to resume block and
+receipt processing after a disconnect.
+
+For native node configurations, set `metrics_addr` to a private socket address
+to enable the separate OpenMetrics listener. Scrape `/metrics` on that address.
 
 ## Read Logs and Stop
 

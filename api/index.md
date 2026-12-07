@@ -5,25 +5,43 @@ different jobs and they are not all equally authoritative.
 
 ## Native XIAN private pool queries
 
-Use CometBFT JSON-RPC `abci_query` on a trusted, synchronized validator. `/matrict/status` returns the enabled flag, suite, chain and pool IDs, committed height and app hash, and note and spent-serial counts. `/matrict/notes/start=0/limit=16` returns an append-only slice of public notes and encrypted delivery records. `/matrict/serials/start=0/limit=128` returns spent serials. For a consistent scan, capture the starting counts and stop at those counts. Wallets confirm the pinned chain and pool identity before processing data. A block header authenticates an application hash. These page responses still rely on the trusted RPC. [Private XIAN payments](/concepts/private-xian)
+Use the node's JSON-RPC `abci_query` on a trusted, synchronized node. `/matrict/status` returns the enabled flag, suite, chain and pool IDs, committed height and app hash, and note and spent-serial counts. `/matrict/notes/start=0/limit=16` returns an append-only slice of public notes and encrypted delivery records. `/matrict/serials/start=0/limit=128` returns spent serials. For a consistent scan, capture the starting counts and stop at those counts. Wallets confirm the pinned chain and pool identity before processing data. The page responses rely on the trusted RPC. [Private XIAN payments](/concepts/private-xian)
+
+## Malachite committed history
+
+Poll `GET /committed_blocks?after_height=0&limit=1` to read blocks and their
+execution receipts in height order. Save `next_after_height` after processing
+each page. Resume from that value after a disconnect. At the tip, set
+`wait_ms` to long-poll for the next block. Requests allow up to four blocks
+per page and a wait of up to 10 seconds. An omitted cursor starts at the tip.
+Only blocks whose application state and receipts are durably published are
+visible to readers. This lets a consumer catch up after it restarts.
+
+`GET /commit?height=H` returns the header and the native certificate for a
+committed block. Malachite returns the base64 certificate in
+`signed_header.commit.malachite.certificate`. Use your synchronized node as
+the source of the projected JSON header. `header.app_hash` is the input state
+root at H. The result root at H appears in the header at H+1. The certificate
+uses the native Malachite wire format. CometBFT light-client verification
+requires the CometBFT protocol.
 
 ## Main Surfaces
 
 | Surface | What it is for |
 |---------|-----------------|
-| CometBFT RPC | canonical node RPC for blocks, tx broadcast, tx lookup, and ABCI query |
+| Node RPC | canonical node RPC for blocks, tx broadcast, tx lookup, and ABCI query |
 | ABCI query paths | current contract state, contract metadata, simulation, and optional indexed reads |
 | BDS indexed queries | optional ABCI query paths for indexed blocks, transactions, events, state history, token portfolios and patch history |
 | dashboard REST | optional convenience API for explorer and operator UX |
 | dashboard WebSocket | optional real-time subscriptions for dashboards, dapps, and monitors |
 | Xian app metrics | Prometheus metrics for runtime, execution, and BDS health |
-| CometBFT metrics | Prometheus metrics for consensus, networking, and mempool health |
+| Consensus metrics | Prometheus or OpenMetrics for consensus and networking health |
 | GraphQL | optional PostGraphile layer over the BDS Postgres database |
 
 ```mermaid
 flowchart TD
   App["Wallets, SDKs, dapps, services"]
-  RPC["CometBFT RPC :26657"]
+  RPC["Node RPC"]
   ABCI["ABCI query paths"]
   Node["xian-abci node process"]
   Dashboard["Dashboard REST + WebSocket :8080"]
@@ -52,7 +70,7 @@ finalized blocks.
 
 Use the canonical node surfaces when correctness matters most:
 
-- CometBFT RPC for block/tx lifecycle work
+- Node RPC for block and transaction lifecycle work
 - ABCI query for current state and core Xian queries
 
 The current-state ABCI path `/evidence_policy` reports schema version 1, the

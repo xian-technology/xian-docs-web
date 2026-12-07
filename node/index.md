@@ -47,9 +47,31 @@ xian setup node --mode join --name validator-1 \
 Verify genesis, chain ID, peers, snapshot trust, image digests, and release
 provenance before starting.
 
+## Fresh Malachite Network
+
+Agree on one genesis file and independently verify its SHA-256 before
+provisioning. Generate a networking identity for each node with
+`xian-malachite keygen --output network.key`. Generate a separate validator
+key with `xian-malachite keygen --suite ml_dsa_65 --output validator.key` for
+a strict genesis. Collect only the public key and consensus address for the
+genesis roster.
+
+Prepare a new home on each host with `xian node malachite prepare`. Supply
+the private peer interface and the approved consensus and transaction relay
+peers. A replica uses the same command with the validator key option omitted.
+Keep validator clocks synchronized for live proposal validation.
+
+Use the native deployment playbook with an independently accepted signed
+release manifest and pinned image digest. Start the initial validator group
+together so it can reach quorum. Keep RPC loopback-bound on validators and
+restrict consensus, relay, and optional metrics traffic to the approved
+private network. The node serves `/ready` after the Rust and application
+checkpoints agree on a recent block. [Deployment repository](https://github.com/xian-technology/xian-deploy)
+
 ## Runtime Shape
 
-CometBFT and `xian-abci` run supervised in one node container.
+Each node runs its selected consensus engine and `xian-abci` as supervised
+processes in the node container.
 
 Dashboard, BDS, GraphQL, monitoring, and other sidecars do not participate in
 consensus. The local development template enables the self-contained core set;
