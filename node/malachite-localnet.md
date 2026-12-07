@@ -48,6 +48,23 @@ to query the chain and submit transactions. The `init` report includes
 `founder_key_file`, the path to the funded development account's private key.
 Keep the key and the localnet home out of version control.
 
+## Open the Dashboard
+
+Start the dashboard against the same RPC URL shown in localnet status.
+
+```bash
+uv run --project xian-abci --locked xian-dashboard --rpc-url "$XIAN_NODE_URL"
+```
+
+Open `http://127.0.0.1:8080` for live blocks, validators, and the explorer.
+Block details show the parent block, the previous application root, and the
+root after execution. Indexed event and address history require BDS on the
+selected node. Configure `[bds].rpc_url` to use that node's Malachite RPC.
+
+For Linux deployment, set `xian_malachite_dashboard: true` for the node in
+the deployment inventory. The optional dashboard starts from the same signed
+image and listens on the host's loopback interface.
+
 ## Start With Strict Account Authorization
 
 Select `strict` for a fresh test chain with paid metering, version-2 accounts,
