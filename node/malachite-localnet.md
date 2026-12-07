@@ -110,6 +110,21 @@ receipt processing after a disconnect.
 For native node configurations, set `metrics_addr` to a private socket address
 to enable the separate OpenMetrics listener. Scrape `/metrics` on that address.
 
+## Synchronize Validator Host Clocks
+
+Malachite uses the operating system's UTC clock for live proposals. Linux
+containers share the host clock. A validator whose clock runs ahead can
+propose a timestamp that other validators reject. The live future allowance
+is five seconds. Historical replay uses the committed timestamps.
+
+On Linux validator hosts, run Chrony with the infrastructure's trusted time
+sources. The Ansible deployment checks `chronyc tracking` and requires an
+estimated host clock error at or below 250 milliseconds for validator deploy
+and restart. Set `xian_malachite_manage_chrony: true` to install and enable it
+on supported Debian or Ubuntu hosts. Use `chronyc tracking` and
+`chronyc sources -v` to monitor existing installations and direct container
+restarts. [Chrony tracking reference](https://chrony-project.org/doc/latest/chronyc.html#tracking)
+
 ## Read Logs and Stop
 
 Validator indices start at zero. Inspect the recent logs for one validator,

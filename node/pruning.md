@@ -1,5 +1,25 @@
 # Pruning and History Retention
 
+## Malachite Replica Retention
+
+Malachite keeps the full block and receipt history by default. Keep a separate
+archival source for full replay and historical clients. To prune a stopped
+verifier-only replica, run its local Xian application on the private socket
+and confirm the archival source still serves the range you will remove.
+
+```bash
+xian-malachite --config ./replica/node.json prune-history \
+  --retain-from "$FIRST_RETAINED_HEIGHT" --archive-confirmed
+```
+
+The command checks the exact committed application checkpoint and its evidence
+policy before advancing the history floor. It keeps the live evidence window
+and retains historical validator and time metadata for proof validation. The
+replica advertises the new floor to ValueSync and the committed history API.
+Route older receipt and event requests to archival infrastructure.
+
+## CometBFT Retention
+
 Pruning limits local CometBFT block history. It reduces disk use but also limits
 historical RPC, replay, forensics, and local BDS rebuilds.
 

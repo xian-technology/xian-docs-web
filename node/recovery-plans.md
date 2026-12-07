@@ -2,6 +2,56 @@
 
 ## Malachite Replica Bootstrap
 
+### Install a Certified State Snapshot
+
+Prepare a replica with the agreed genesis and an independent networking key.
+Keep its application and consensus processes stopped during installation.
+Obtain the archive SHA-256, height, block hash, and application root through
+your operator trust channel.
+
+```bash
+xian-malachite --config ./replica/node.json snapshot-restore \
+  --app-home ./replica/app --archive ./state.bin --height "$TRUSTED_HEIGHT" \
+  --block-hash "$TRUSTED_BLOCK_HASH" --app-hash "$TRUSTED_APP_HASH" \
+  --sha256 "$TRUSTED_ARCHIVE_SHA256"
+```
+
+The installer recomputes the LMDB root and verifies the certificate on the
+successor block, which commits the snapshot root. The trusted digest also
+authenticates the retained receipts and historical validator context. The
+archive contains no signer keys, WAL, or signer journal. If installation is
+interrupted, retry with the same archive before starting the replica. The
+installer accepts identical staged data and refuses to replace other stores.
+
+To publish a snapshot, stop a source replica at height H. Use a second stopped
+archival replica that has committed H+1 as the witness. Both must use the same
+genesis. Publish the command's checkpoint commitments through the operator
+trust channel.
+
+```bash
+xian-malachite --config ./source/node.json snapshot-export \
+  --app-home ./source/app --witness-config ./witness/node.json \
+  --output ./state.bin
+```
+
+When the witness is on another host, inspect the stopped source with
+`xian-abci --inspect-malachite-lmdb ./source/app/xian/lmdb` to get its exact
+height. Copy only the witness file across hosts.
+
+```bash
+xian-malachite --config ./witness/node.json snapshot-witness \
+  --snapshot-height "$HEIGHT" --output ./witness.bin
+xian-malachite --config ./source/node.json snapshot-export \
+  --app-home ./source/app --witness ./witness.bin --output ./state.bin
+```
+
+### Replay Certified History
+
+ValueSync can fetch certified blocks from an archival peer. Before replay,
+install the approved state-patch bundles used by that history. Xian verifies
+each bundle against its on-chain approval. Keep the bundles needed for future
+activations available to restored replicas as well.
+
 Export committed public history from a stopped Malachite node. The command
 reports the archive SHA-256, height, block hash, and application root. Obtain
 these commitments through your operator trust channel before using an archive.
@@ -24,11 +74,44 @@ xian-malachite --config ./replica/node.json checkpoint-restore \
 Replay verifies certificates, recomputes application state, and reconstructs
 committed receipts. Its duration grows with the archive history. After
 restore, start the application and consensus processes together under the
-normal node supervisor. Validator signer recovery requires the matching
-application store, Rust store,
-consensus WAL, and signing journal owned by that validator. Keep a single
-running signer per validator and rotate the key through governance if the
-private signing state is lost.
+normal node supervisor.
+
+## Malachite Validator Signing and Recovery
+
+For a remote validator signer, generate the consensus key on the signing
+host with `signer-keygen --home "$SIGNER_HOME" --suite ml_dsa_65`. Use its
+public key in the agreed genesis or a governed validator enrollment. Generate
+the node's independent networking key with `keygen` and use its reported
+peer ID to enroll the signer. Use `--network-key` and
+`--remote-signer-public-key` when preparing the node.
+
+On the signing host, bind the key and journal to the genesis and peer. Run
+the signer under the site's service supervisor.
+
+```bash
+xian-malachite signer-init --home "$SIGNER_HOME" \
+  --genesis "$GENESIS" --peer-id "$NODE_PEER_ID"
+xian-malachite signer-serve --home "$SIGNER_HOME" \
+  --genesis "$GENESIS" --peer-id "$NODE_PEER_ID"
+```
+
+Connect the node's private `signer.sock` to the signer host over authenticated
+Unix-socket forwarding. Supervise the forward on the validator host and
+restrict its SSH identity to this connection. The node uses a single signer
+session, so a connection loss requires restarting the node after the forward
+recovers. [OpenSSH socket forwarding](https://man.openbsd.org/ssh#L)
+
+For a planned move, stop the old node and its forward. Move its matching
+application and Rust stores, WAL, and network key together, then start the
+replacement against the same signer. The signer keeps the consensus key and
+durable journal throughout. Keep one authoritative signing home.
+
+If the node stores or WAL are lost, restore a certified snapshot into a
+fresh replica home using the original network key. Before its first start,
+configure the same remote signer. The certified height must cover every
+height already signed. The signer records this boundary before it grants the
+replacement session. If the signer key or authoritative journal is lost,
+retire the old key and enroll a new validator key through governance.
 
 ## CometBFT Recovery Plans
 
@@ -120,20 +203,6 @@ manual confirmation. The CLI does not compare those fields with the restored
 checkpoint. Its full-store verifier checks the archive's own checkpoint,
 configured trust and genesis; `--yes` confirms the operator has reviewed the
 incident plan. Confirm the planned height and hashes before starting the node.
-
-## Malachite Replica Bootstrap
-
-Start a fresh Malachite replica against the trusted genesis and let ValueSync
-fetch certified blocks. Operators can also export committed history with
-`checkpoint-export` on a stopped node and replay it with `checkpoint-restore`.
-Obtain the archive checksum and checkpoint commitments through a trusted
-channel. Use a replica configuration without a validator key.
-
-Both paths re-execute committed blocks. Before replay, install the approved
-state-patch bundles used by that history in the replica's application
-configuration. Xian verifies their hashes against the on-chain approvals.
-Distribute the bundles through the same operator channel used for scheduled
-activations. [Native checkpoint reference](https://github.com/xian-technology/xian-abci/blob/xian-malachite/malachite-node/README.md#consensus-and-durable-state)
 
 ## Full Node-Store Bootstrap
 
