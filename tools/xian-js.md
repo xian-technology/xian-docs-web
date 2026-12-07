@@ -185,6 +185,13 @@ The provider supports account connection, prepared or intent-based
 transactions, message signing, network switching, watched assets, and provider
 events. The wallet remains responsible for approval policy and secret custody.
 
+When preparing or sending a call after simulation, set the intent's
+`expectedSender` to the account used in simulation. The wallet requires that
+account to match its active signer. `InjectedXianWallet` checks
+`capabilities.expectedSender` before forwarding a bound intent, so older
+wallets cannot silently ignore the binding. Callers using the raw provider
+request interface should check that capability themselves.
+
 ## Reads, Simulation, and Events
 
 Public-key account identifiers use 64 lowercase hexadecimal characters.
