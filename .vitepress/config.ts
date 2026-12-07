@@ -194,6 +194,7 @@ export default defineConfig({
           items: [
             { text: 'System Requirements', link: '/node/requirements' },
             { text: 'Installation & Setup', link: '/node/installation' },
+            { text: 'Malachite Localnet', link: '/node/malachite-localnet' },
             { text: 'Configuration', link: '/node/configuration' },
             { text: 'Config Taxonomy', link: '/node/config-taxonomy' },
             { text: 'Runtime Features', link: '/node/runtime-features' },

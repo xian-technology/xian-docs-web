@@ -15,6 +15,9 @@ network or an explicitly accepted operator manifest.
 
 ## Local Workflow
 
+For a fresh native Xian chain, see [Malachite Localnet](/node/malachite-localnet).
+The manifest-backed workflow below uses the CometBFT stack.
+
 ```bash
 xian setup node --mode local --network local-dev --name validator-1 \
   --key-mode generate --start --yes
@@ -55,6 +58,7 @@ operator and public-network profiles may choose a narrower service posture.
 ## Documentation Map
 
 - [Architecture](/node/architecture)
+- [Malachite Localnet](/node/malachite-localnet)
 - [Requirements](/node/requirements)
 - [Performance and Capacity](/node/performance)
 - [Installation and Setup](/node/installation)

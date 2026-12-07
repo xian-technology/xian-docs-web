@@ -1,7 +1,9 @@
 # Installation and Setup
 
 The maintained operator path uses `xian-cli`, `xian-stack`, and
-`xian-configs` in a sibling workspace.
+`xian-configs` in a sibling workspace. This page covers the manifest-backed
+CometBFT stack. For a fresh native chain, follow
+[Malachite Localnet](/node/malachite-localnet).
 
 ## Requirements
 

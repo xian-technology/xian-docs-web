@@ -1,7 +1,10 @@
 # Consensus & Finality
 
-Xian uses CometBFT for Byzantine fault-tolerant consensus. Verify the node's
-binary against your network's [release recipe](/node/upgrading#consensus-backend-compatibility).
+Xian uses Byzantine fault-tolerant consensus to agree on the block sequence.
+[Malachite Localnet](/node/malachite-localnet) runs a fresh development chain
+with Malachite consensus. This reference covers the manifest-backed CometBFT
+stack. Verify the node's binary against your network's
+[release recipe](/node/upgrading#consensus-backend-compatibility).
 
 ## What CometBFT Does
 

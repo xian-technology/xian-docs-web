@@ -28,6 +28,7 @@ sibling checkouts or through explicit directory flags.
 | `xian network template` | list and inspect network templates |
 | `xian network create` | create a local/operator-managed manifest and profile |
 | `xian network join` | create a node profile from a manifest |
+| `xian network localnet` | initialize, start, inspect, and stop a fresh [Malachite localnet](/node/malachite-localnet) |
 | `xian node` | initialize, start, stop, inspect, and recover a node |
 | `xian doctor` | diagnose profiles, artifacts, services, and live endpoints |
 | `xian snapshot` / `xian recovery` | export/restore verified full node stores or apply explicit recovery plans |
