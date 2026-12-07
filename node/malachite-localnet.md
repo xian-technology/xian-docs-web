@@ -2,11 +2,13 @@
 
 Use `xian network localnet` to run a fresh Xian chain on Malachite. Each
 validator runs a Rust consensus node with its own Xian application process.
-The stack stores genesis, validator keys, chain data, and logs in the localnet
-home. Use separate homes for separate chains.
+The stack stores genesis, Ed25519 validator keys, chain data, and logs in the
+localnet home. Use separate homes for separate chains.
 
 Remote deployment, manifest-backed joins, and full-store snapshot tools in
-the node operations guide apply to the CometBFT stack.
+the node operations guide apply to the CometBFT stack. Malachite localnet
+validator-set changes use on-chain governance. Automatic downtime penalties
+and equivocation evidence processing are features of the CometBFT stack.
 
 ## Prepare the Workspace
 
