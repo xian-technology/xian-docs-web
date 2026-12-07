@@ -135,6 +135,9 @@ ansible-playbook playbooks/deploy.yml
 ansible-playbook playbooks/health.yml
 ```
 
+Run `playbooks/stop.yml` or `playbooks/status.yml` with the node profile to
+manage the installed runtime without loading the BDS password into Ansible.
+
 If the node profile enables monitoring, pin `xian-monitoring.tar` from a
 versioned `xian-stack` release in `xian_monitoring_bundle_source` and put
 its verified SHA-256 in `xian_monitoring_bundle_sha256`. The source can be an

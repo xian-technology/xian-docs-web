@@ -204,6 +204,11 @@ sell. Amounts are sent as exact decimals and `deadline_min` becomes the Xian VM
 datetime payload. The target network must already have the canonical DEX
 contracts and liquidity for the requested pair.
 
+On a trusted local server, set `XIAN_ACTIVE_BACKUP_FILE` and
+`XIAN_BACKUP_PASSWORD` to use an encrypted active signing credential. Omit
+`private_key` from the buy or sell request in this mode. The helper quotes
+and submits with the same signing account.
+
 ## Tool Errors and Result Encoding
 
 A transaction tool returns the CheckTx submission (`tx_hash`, `accepted`,

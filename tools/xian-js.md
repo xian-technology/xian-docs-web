@@ -230,9 +230,11 @@ the original call executed.
 
 - `async`: return after broadcast
 - `checktx`: wait for mempool validation
-- `commit`: wait through the RPC commit response
+- `commit`: wait for block inclusion and return the execution receipt
 
-Use `waitForTx: true` when the application needs a finalized receipt.
+Use `waitForTx: true` to poll for a receipt after `async` or `checktx`.
+`finalized` indicates inclusion in a committed block. Check `receipt.success`
+for the execution outcome.
 
 ## Transaction encoding
 
@@ -251,9 +253,11 @@ runtime wrappers recursively through nested arrays and objects.
 
 ## Persisting transaction identity before submission
 
-`prepareTransaction(signedTransaction)` returns immutable `json`, `rpcHex`, and
-`txHash` strings. The hash identifies the exact ASCII hex bytes submitted to
-CometBFT, which are also the base64-decoded bytes returned in a block.
+`prepareTransaction(signedTransaction)` returns immutable `json`, `rpcHex`,
+`rpcBase64`, and `txHash` strings. The SDK sends `rpcBase64` as the `tx`
+parameter in the JSON-RPC POST body. Its decoded value is the exact transaction
+bytes CometBFT stores and hashes, including the ASCII-hex envelope for Ed25519
+transactions and the binary frame for compact account transactions.
 
 Pass an asynchronous `onPreparedTransaction` callback to `client.sendTx()` to
 persist these values before broadcast. The client awaits the callback. If

@@ -152,9 +152,15 @@ than replayable delivery.
 
 ## Submission Modes and Errors
 
-Submission modes are `async`, `checktx`, and `commit`. Prefer `checktx` plus
-`wait_for_tx=True` for most application flows. Transport retries apply to safe
-reads; ambiguous writes are not silently resubmitted.
+Use `async` to return after broadcast, `checktx` to wait for mempool validation,
+or `commit` to wait for block inclusion and receive the execution receipt.
+Prefer `checktx` with `wait_for_tx=True` for most application flows. `finalized`
+indicates inclusion in a committed block. Check `receipt.success` for the
+execution outcome.
+
+Transport retries apply to safe reads. Reconcile ambiguous writes by hash.
+
+The receipt timeout covers RPC lookups, block scans, and delays between polls.
 
 Catch the SDK's structured exceptions when behavior depends on failure type:
 

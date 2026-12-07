@@ -64,6 +64,10 @@ full XSC-0005 surface:
 Image content can contain a UTF-8 HTTP(S) or IPFS URL; the marketplace resolves
 that URL as an image source. Embedded image bytes and SVG content remain supported.
 
+If an upload stops during a chunked mint, select the same collection, enter the
+same token ID, and upload the original media again. PixelSnek checks the existing
+mint on-chain and skips matching chunks before locking the content.
+
 ```bash
 cd xian-nft
 npm install
