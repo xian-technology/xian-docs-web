@@ -154,9 +154,9 @@ make localnet-e2e LOCALNET_E2E_SUITE=intentkit-x402 LOCALNET_E2E_INTENTKIT_X402=
 
 This runs bootstrap, health, live ABCI consistency, x402 settlement, and the
 IntentKit x402 buyer phase. A skipped phase fails this suite. The separate
-`IntentKit x402 Integration` GitHub workflow pins sibling revisions, runs weekly
-and on relevant pull requests, and supports manual dispatch. Core node CI does
-not require IntentKit.
+`IntentKit x402 Integration` GitHub workflow uses the Malachite release pins,
+runs weekly and on relevant pull requests, and supports manual dispatch.
+The core suite runs independently of IntentKit.
 
 The test uses a local HTTP seller, generated test wallets and real settlement
 on the five-node chain. It checks payment state, consumed allowance and buyer/
