@@ -8,8 +8,9 @@ machine with five validators, the fixed Xian VM, and optional indexed services.
 | Goal | Command |
 | --- | --- |
 | disposable five-node network | `LOCALNET_NODES=5 make localnet-init && make localnet-up` |
-| core chain E2E | `make localnet-e2e` |
-| broad whole-stack E2E | `make localnet-e2e LOCALNET_E2E_SUITE=full` |
+| core Malachite chain E2E | `make localnet-e2e` |
+| full Malachite integration | `make localnet-e2e LOCALNET_E2E_SUITE=full` |
+| full CometBFT integration | `make localnet-e2e LOCALNET_E2E_ENGINE=cometbft LOCALNET_E2E_SUITE=full` |
 | DEX and automation recovery | `make localnet-e2e LOCALNET_E2E_SUITE=dex` |
 | x402 settlement | `make localnet-e2e LOCALNET_E2E_SUITE=x402` |
 | load and soak | `make localnet-e2e LOCALNET_E2E_SUITE=load` |
@@ -30,16 +31,27 @@ make localnet-e2e
 Machine-facing equivalent:
 
 ```bash
-python3 ./scripts/backend.py localnet-e2e
+python3 ./scripts/backend.py localnet-e2e --engine malachite
 ```
 
-By default, `make localnet-e2e` rebuilds the node image from the local
+Malachite E2E starts five fresh validator processes with one-second periodic
+blocks and a disposable PostgreSQL container. The runner builds the release
+binary from the sibling `xian-abci` checkout. Set `LOCALNET_E2E_BUILD=0` to
+reuse that binary. Install the Rust toolchain, Docker, the Python workspace
+dependencies, and the wallet SDK prerequisites for core and full runs. If a
+native phase fails, start a fresh run. The runner stops the validator and
+database processes and keeps the artifacts for inspection.
+Selecting a port offset reserves a native RPC and peer port triplet per
+validator, one triplet for the observer, and a separate five-triplet range
+for the private-transfer network. Use distinct ranges for concurrent runs.
+
+The CometBFT lane rebuilds the node image from the local
 `xian-abci`, `xian-configs`, `xian-contracting` and `xian-py` checkouts.
 Update those checkouts before running if you want to test current `main`.
 Local edits are included in the build. Setting `LOCALNET_E2E_BUILD=0` reuses
 an existing image, so its compiler and VM can differ from the host checkout.
 
-The E2E harness uses periodic block production at a one-second interval,
+The CometBFT harness uses periodic block production at a one-second interval,
 including when throughput tuning is selected. Agreement and result-hash checks
 need subsequent proof blocks even when the mempool is empty. Set
 `XIAN_LOCALNET_BLOCK_POLICY_INTERVAL` to keep another periodic interval; an
@@ -58,10 +70,11 @@ To reproduce a hosted run locally, check out those same commits before building.
 Core and full suites require the five-validator MatRiCT+ scenario. Build the wallet SDK, runtime and node from the same release inputs. A missing prover or skipped privacy phase leaves qualification incomplete.
 
 ```bash
-.venv/bin/python scripts/localnet_matrict.py --output-dir .artifacts/matrict-localnet
+.venv/bin/python scripts/localnet_malachite_matrict.py --home .artifacts/malachite-matrict
 ```
 
-The standalone runner saves `matrict-receipts.json`. It uses an isolated, explicitly enabled genesis. Ordinary network defaults leave the pool off.
+The standalone runner saves its qualification report from an isolated,
+explicitly enabled genesis. Ordinary network defaults leave the pool off.
 
 Artifacts are written under:
 
@@ -78,7 +91,7 @@ Unavailable probes are recorded as errors without replacing the original
 failure. The protocol safety harness captures the same diagnostics in its
 own artifact directory.
 
-A failed run can resume from a supported phase with the
+A failed CometBFT run can resume from a supported phase with the
 backend's `--start-phase` and `--resume-dir` options. Select the original
 suite with `--suite`. Resume at a phase that
 has not begun. Use a fresh run when repeating a partially executed recovery,
@@ -86,6 +99,30 @@ nonce, accounting, or replay scenario: those checks retain stateful fixtures
 and refuse to reuse existing observer or replay directories.
 
 ## Coverage
+
+### Malachite Protocol Checks
+
+Application, SDK, and product scenarios share the E2E phase definitions
+across both engines. The Malachite summary records the engine and the phases
+that use native checks. The full suite includes an optional IntentKit task
+when `LOCALNET_E2E_INTENTKIT_X402=1` is set.
+
+- A live 4/1 peer partition checks continued consensus and transaction
+  progress. A 3/2 partition checks that both sides halt. The harness cuts
+  consensus and mempool traffic while keeping all five RPC endpoints accessible.
+- Three process crashes exercise the native application commit boundaries.
+  The runner compares the receipt, resulting state, and committed nonce after
+  each recovery, then follows the chain from genesis with a fresh non-voting
+  observer.
+- The full suite checks the monotonic committed clock, native block and
+  transaction byte limits, the committed-block feed against a native
+  certificate and successor header, and offline certified checkpoint
+  restoration into a fresh application before rejoining the chain.
+
+The CometBFT lane owns its block-policy and stale-unbond timing rehearsals,
+independent BDS reindex drill, full-store archive scenarios, and the ARM64
+and x86-64 replay-corpus comparison. See the [recovery guide](/node/recovery-plans)
+for operator recovery procedures.
 
 ### Core Suite
 
@@ -131,7 +168,9 @@ private network/configuration files and signed payment payloads.
 
 ### Full Suite
 
-The layered harness covers:
+The layered harness covers the shared application and product scenarios below.
+The CometBFT lane exercises the engine-specific cadence, archives, and replay
+listed here. Malachite exercises the native protocol checks described above.
 
 - five-node startup, health, peers, validator count, and app-hash agreement
 - application version, submission-name admission, and query-height/error
@@ -207,7 +246,7 @@ The `15-native-xian-matrict` phase checks a funded 50-pair ring. An independent 
 
 ## Recovery and Accounting Checks
 
-Recovery phases temporarily stop validators, disconnect Docker networks, and
+CometBFT recovery phases temporarily stop validators, disconnect Docker networks, and
 terminate an application process at a selected persistence boundary. Each
 crash scenario checks that the network recovers without losing or duplicating
 the transaction. Crash hooks are installed only in disposable test containers;
@@ -243,7 +282,7 @@ reproduces the generated choices; network timing and block grouping can vary.
 
 ## Replay Across Architectures
 
-A successful full E2E run exports `replay-corpus/` and performs a local replay. The
+A successful full CometBFT E2E run exports `replay-corpus/` and performs a local replay. The
 corpus contains public configuration, CometBFT block databases, expected
 result digests, source revisions, execution policy and the source image ID.
 Application state and validator private
