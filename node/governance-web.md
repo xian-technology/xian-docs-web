@@ -115,6 +115,10 @@ The verifier rejects duplicate change keys and direct generated-artifact patches
 It accepts standard JSON with finite numbers, up to 1 MiB of text and 128 nesting
 levels; use the original bundle file when verifying numeric values.
 
+In the state-patch proposal form, **Compute & use bundle hash** fills in the
+patch ID, activation height, and hash from the same bundle. To change the ID or
+height, update the bundle and compute its hash again before submitting.
+
 - Confirm the wallet, RPC response, manifest, and console all show the same
   chain ID.
 - Review the exact proposal target, function, payload, voter snapshot, and

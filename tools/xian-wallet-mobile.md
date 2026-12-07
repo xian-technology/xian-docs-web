@@ -56,6 +56,10 @@ For the V2 chain, build the wallet from current source with the
 The browser and mobile wallets use compatible mnemonic derivation. Backups are
 encrypted and re-encrypted for local storage on import.
 
+**Activity** can show wallet submissions before they appear in indexed history.
+For an asynchronous WalletConnect submission, **Pending** means the wallet has
+a transaction hash and has yet to confirm admission or execution.
+
 ## Connect to a Local Node
 
 `127.0.0.1` on a physical phone refers to the phone. Use an address reachable

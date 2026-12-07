@@ -176,6 +176,10 @@ Plans are short-lived, single-use, bounded in memory, and local to one server
 process. A submission attempt consumes the plan before wallet checks,
 simulation, or transaction submission, including when an approval succeeds but
 a later router call fails. Concurrent submission and replay therefore fail.
+An error response includes any transaction results already returned by the
+SDK in `transactions`. Check their receipts or look up their transaction
+hashes to reconcile the approvals and the router call before creating a new
+plan.
 Plans also become invalid after expiry, oldest-first capacity eviction, or a
 server restart; create and confirm a fresh plan rather than retrying an old ID.
 Simulation is enabled by default.
