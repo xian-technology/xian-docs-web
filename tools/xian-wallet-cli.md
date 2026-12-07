@@ -99,7 +99,8 @@ call. Use a plain decimal string for transfer amounts and
 `portfolio ACCOUNT` shows native and watched-token balances. Use
 `activity --refresh` to check locally tracked approvals and receipts against
 the selected node. `incoming ACCOUNT --token CONTRACT` reads a page of
-BDS-indexed transfers. Use the returned `next_offset` to continue scanning.
+BDS-indexed transfers with amounts represented as exact decimal strings. Use
+the returned `next_offset` to continue scanning.
 
 If submission is interrupted or reports `pending`, use `receipt TX_HASH`
 with the hash in the approval file. Retrying with the same proposal and

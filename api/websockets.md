@@ -74,7 +74,8 @@ precision-preserving client.
 ```
 
 Omit `event` for every event from the matching contract. Both fields support
-wildcards.
+wildcards. The dashboard preserves event names and attribute text as sent by
+CometBFT.
 
 ```json
 {

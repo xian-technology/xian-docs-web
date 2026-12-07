@@ -103,6 +103,10 @@ console.log(submission.txHash, submission.finalized);
 Do not put private keys in browser application code. Browser dapps should use
 an injected wallet provider.
 
+WebSocket subscriptions append `/ws` to the `dashboardUrl` path and preserve
+its query parameters. For example, `https://dashboard.example/xian/?route=node`
+connects to `wss://dashboard.example/xian/ws?route=node`.
+
 `requestTimeoutMs` bounds the full HTTP request, including reading the JSON
 response body, for RPC clients. A caller's abort signal
 cancels the same operation. The web-kit RPC store also supports session-only

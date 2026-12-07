@@ -101,6 +101,9 @@ The service accepts raw, base64, or gzip request bodies:
 - `POST /lint_base64`
 - `POST /lint_gzip`
 
+The gzip endpoint joins the decompressed bytes from every gzip member before
+linting the source.
+
 Request bodies are streamed with a `1,000,000` byte cap before decoding; raw
 and base64 endpoints stop reading once the cap is exceeded, regardless of
 Content-Length. `/lint_gzip`

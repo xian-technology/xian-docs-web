@@ -118,6 +118,9 @@ levels; use the original bundle file when verifying numeric values.
 In the state-patch proposal form, **Compute & use bundle hash** fills in the
 patch ID, activation height, and hash from the same bundle. To change the ID or
 height, update the bundle and compute its hash again before submitting.
+The form estimates the earliest activation height from the next possible
+block and the configured delay. If the proposal is included in a later block,
+the on-chain minimum rises with that block height.
 
 - Confirm the wallet, RPC response, manifest, and console all show the same
   chain ID.

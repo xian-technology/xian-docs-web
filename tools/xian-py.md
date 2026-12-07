@@ -150,6 +150,10 @@ For resumable consumers, use indexed event IDs and BDS cursors. Use
 `watch_live_events()` or `.watch_live()` only when low latency matters more
 than replayable delivery.
 
+`SQLiteProjectionState` stores named integer cursors on a standard SQLite
+connection. Its `list_ints(prefix=...)` filter matches a literal,
+case-sensitive prefix.
+
 ## Submission Modes and Errors
 
 Use `async` to return after broadcast, `checktx` to wait for mempool validation,

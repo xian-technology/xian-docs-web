@@ -17,8 +17,11 @@ Enabled services in the node profile start and stop with the node, including
 the dashboard, monitoring, BDS, IntentKit, and DEX automation.
 
 `status` combines local artifacts, backend state, image information, and live
-RPC data. `health` is the concise machine-readable readiness view. `endpoints`
-prints the effective host URLs and ports, including Docker remapping.
+RPC data. For a stack-managed node, it uses the published RPC port unless
+you pass `--rpc-url`. It requires the RPC response to identify the chain in
+the network manifest and reports a mismatch in `rpc_error`. `health` is the
+concise machine-readable readiness view. `endpoints` prints the effective
+host URLs and ports, including Docker remapping.
 
 For a broader preflight:
 

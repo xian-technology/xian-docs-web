@@ -57,8 +57,14 @@ The browser and mobile wallets use compatible mnemonic derivation. Backups are
 encrypted and re-encrypted for local storage on import.
 
 **Activity** can show wallet submissions before they appear in indexed history.
-For an asynchronous WalletConnect submission, **Pending** means the wallet has
-a transaction hash and has yet to confirm admission or execution.
+**Pending** means the wallet has a transaction hash and has yet to confirm
+admission or execution. A transaction included in a block with a failed
+execution receipt appears as **Failed** in Activity, even when the receipt
+has no error message.
+
+Transfer review shows the exact recipient, token, and amount used for the fee
+estimate. For boolean arguments in the advanced transaction screen, enter
+`true` or `false`.
 
 ## Connect to a Local Node
 

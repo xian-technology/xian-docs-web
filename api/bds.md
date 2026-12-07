@@ -186,6 +186,8 @@ xian-bds-reindex --rpc-url http://127.0.0.1:26657
 
 The default range starts after the indexed height and ends at the RPC source's
 latest height. `--start-height` and `--end-height` select an explicit range.
+The completion summary reports the highest height from the starting index and
+the completed range.
 `--reset` deletes the BDS schema and local spool before rebuilding; reserve it
 for a deliberate full rebuild with the required history available.
 

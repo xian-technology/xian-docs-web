@@ -129,6 +129,11 @@ The dashboard returns the transaction object at the top level.
 - `tx_decoded` and `tx_result.data_decoded` give the corresponding decoded
   values when the dashboard can decode them.
 
+The dashboard decodes both hex JSON envelopes and compact hybrid-account
+transactions. Block responses expose decoded transaction entries in
+`decoded_txs`, with each transaction hash computed from its original submitted
+bytes.
+
 SDKs should normally decode these shapes instead of duplicating dashboard
 response handling.
 

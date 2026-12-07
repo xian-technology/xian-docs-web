@@ -72,7 +72,8 @@ playground does not run that node driver merely because its block-height control
 changes. A full offline lifecycle test needs an explicit canonical-service and
 checkpoint fixture. Use a matching node for the integrated workflow.
 
-The hub keeps source versions immutable. Import the accepted owner bundle as a
+The hub keeps source versions immutable. Bundle checksums cover the original
+UTF-8 source bytes, including line endings. Import the accepted owner bundle as a
 new version and select that version when opening source in the playground. Its
 source-only handoff does not install runtime dependencies. Pin the deployed
 source version and its matching runtime dependencies.

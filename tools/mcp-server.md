@@ -103,6 +103,9 @@ In HTTP mode, the same tool registry is exposed as:
 - `GET /tools` for discovery
 - `POST /tools/{name}` for invocation
 
+Missing or unexpected tool arguments return HTTP 422. Unexpected failures
+inside a tool return HTTP 500 with a generic message.
+
 For local read-only HTTP use:
 
 ```bash
