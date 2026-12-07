@@ -48,11 +48,28 @@ to query the chain and submit transactions. The `init` report includes
 `founder_key_file`, the path to the funded development account's private key.
 Keep the key and the localnet home out of version control.
 
+## Start With Strict Account Authorization
+
+Select `strict` for a fresh test chain with paid metering, version-2 accounts,
+and ML-DSA-65 validator keys. Spending requires both the account's Ed25519
+and ML-DSA-65 signatures. The private pool is disabled in this profile.
+The default `standard` profile uses Ed25519 validators and legacy accounts.
+
+```bash
+uv run --project xian-cli xian network localnet init \
+  --home ./strict-dev --genesis-profile strict
+uv run --project xian-cli xian network localnet start --home ./strict-dev
+```
+
+The initialization report gives the path to `founder_account_file`, the
+funded development account's private account material. Keep it private and use
+test funds only.
+
 ## Start With the Experimental Private Pool
 
 Select the MatRiCT profile when creating an isolated test chain. Its genesis
 commits the private pool, the strict account policy, and ML-DSA-65 validator
-keys. The standard profile leaves the pool disabled.
+keys. The `strict` and `standard` profiles leave the pool disabled.
 
 ```bash
 uv run --project xian-cli xian network localnet init \

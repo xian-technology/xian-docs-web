@@ -68,6 +68,13 @@ restrict consensus, relay, and optional metrics traffic to the approved
 private network. The node serves `/ready` after the Rust and application
 checkpoints agree on a recent block. [Deployment repository](https://github.com/xian-technology/xian-deploy)
 
+In a strict genesis, ML-DSA-65 protects validator signatures and version-2
+accounts require hybrid authorization. The separate libp2p network identity
+uses Ed25519, and the TCP transport uses X25519 Noise. Use an operator-managed,
+authenticated private network for validator traffic. Operators who want the
+protection of a preshared-key WireGuard mesh must provision their own overlay
+and keys for the native deployment. [libp2p Noise specification](https://github.com/libp2p/specs/blob/master/noise/README.md)
+
 ## Runtime Shape
 
 Each node runs its selected consensus engine and `xian-abci` as supervised
