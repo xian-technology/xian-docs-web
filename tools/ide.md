@@ -13,6 +13,8 @@ The editor compiles and simulates for `xian_vm_v2`. Enter decimal arguments as d
 The editor, language tooling, compiler WebAssembly, and editor worker are bundled
 with the static site. Loading the editor does not require third-party CDN
 scripts; contract execution still uses the selected RPC endpoint.
+An operation keeps the RPC endpoint it started with. A network change applies
+to the next operation.
 
 ## Hosting the IDE
 
