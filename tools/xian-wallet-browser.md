@@ -111,6 +111,8 @@ const accounts = wallet ? await wallet.connect() : [];
 The provider supports account discovery, prepared and intent-based
 transactions, chain switching, watched assets, message signing, and provider
 events.
+When a dapp supplies an expected sender, the wallet checks it against the
+active account before opening an approval or applying an auto-approval rule.
 
 ## Build From Source
 

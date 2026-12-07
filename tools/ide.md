@@ -10,6 +10,11 @@ compiled contract.
 
 The editor compiles and simulates for `xian_vm_v2`. Enter decimal arguments as decimal text. Integer, decimal and nested JSON argument fields preserve the digits you enter through simulation and wallet signing.
 
+**Execute** simulates with the displayed wallet account and requests signing
+for that same account. If the account changes during the operation, review the
+call with the selected account and try again. Signed actions require an
+injected wallet that supports sender binding.
+
 The editor, language tooling, compiler WebAssembly, and editor worker are bundled
 with the static site. Loading the editor does not require third-party CDN
 scripts; contract execution still uses the selected RPC endpoint.
