@@ -33,7 +33,7 @@ uv run --project xian-cli xian network localnet start --home ./malachite-dev
 uv run --project xian-cli xian network localnet status --home ./malachite-dev
 ```
 
-Startup waits for the validators to report progress. The default RPC ports
+Startup waits for each validator's `/ready` check. The default RPC ports
 are `37000`, `37003`, `37006`, and `37009`, all bound to `127.0.0.1`. If those
 ports are in use, pass `--port-offset` during `init`. Pass `--nodes 1` for
 a single-validator development chain.
@@ -41,6 +41,7 @@ a single-validator development chain.
 ```bash
 export XIAN_NODE_URL=http://127.0.0.1:37000
 curl --fail "$XIAN_NODE_URL/status"
+curl --fail "$XIAN_NODE_URL/ready"
 ```
 
 Use the RPC URL with [Xian CLI client commands](/tools/xian-cli#query-and-submit)
@@ -115,15 +116,17 @@ to enable the separate OpenMetrics listener. Scrape `/metrics` on that address.
 Malachite uses the operating system's UTC clock for live proposals. Linux
 containers share the host clock. A validator whose clock runs ahead can
 propose a timestamp that other validators reject. The live future allowance
-is five seconds. Historical replay uses the committed timestamps.
+is five seconds. When the certified parent is already beyond that allowance,
+the next proposal may advance its time by one nanosecond. Historical replay
+checks the order of the committed timestamps independently of the host clock.
 
 On Linux validator hosts, run Chrony with the infrastructure's trusted time
 sources. The Ansible deployment checks `chronyc tracking` and requires an
-estimated host clock error at or below 250 milliseconds for validator deploy
-and restart. Set `xian_malachite_manage_chrony: true` to install and enable it
-on supported Debian or Ubuntu hosts. Use `chronyc tracking` and
-`chronyc sources -v` to monitor existing installations and direct container
-restarts. [Chrony tracking reference](https://chrony-project.org/doc/latest/chronyc.html#tracking)
+estimated host clock error at or below 250 milliseconds for validator deploy,
+restart, and status. Set `xian_malachite_manage_chrony: true` to install and
+enable it on supported Debian or Ubuntu hosts. Monitor the host continuously
+with `chronyc tracking` and `chronyc sources -v`. Docker can restart a
+container independently of the Ansible check. [Chrony tracking reference](https://chrony-project.org/doc/latest/chronyc.html#tracking)
 
 ## Read Logs and Stop
 

@@ -4,7 +4,7 @@ Xian contracts do not see local wall-clock time. They see chain time.
 
 ## What `now` Means
 
-The `now` variable exposed to contracts is derived from the finalized CometBFT
+The `now` variable exposed to contracts is derived from the finalized
 block timestamp agreed by consensus.
 
 - every validator sees the same `now` for a given block
@@ -24,7 +24,9 @@ tracks consensus time and can lag the external clock. See
 
 ## Supported Block Policies
 
-Xian supports three block-production policies:
+The settings below apply to the manifest-backed CometBFT stack. For Malachite,
+see the [native clock requirements](/node/malachite-localnet#synchronize-validator-host-clocks)
+and [localnet cadence](/node/localnet-e2e#run-the-harness).
 
 ### `on_demand`
 

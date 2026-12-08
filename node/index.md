@@ -58,9 +58,19 @@ signing, stage the key on the signing host and follow the
 [signer enrollment guide](/node/recovery-plans#malachite-validator-signing-and-recovery).
 Collect only the public key and consensus address for the genesis roster.
 
-Prepare a new home on each host with `xian node malachite prepare`. Supply
-the private peer interface and the approved consensus and transaction relay
-peers. A replica uses the same command without signing options. Keep
+Prepare a new home on each host using the released native binary. Pass one
+`--peer` per consensus multiaddress and one `--relay-peer` per transaction
+relay address.
+
+```bash
+xian node malachite prepare --home "$NODE_HOME" --moniker "$MONIKER" \
+  --genesis "$GENESIS" --genesis-sha256 "$GENESIS_SHA256" \
+  --private-ip "$PRIVATE_IP" --network-key "$NETWORK_KEY" \
+  --peer "$CONSENSUS_PEER" --relay-peer "$RELAY_PEER"
+```
+
+This prepares a replica. For a validator, add `--validator-key` for local
+signing or `--remote-signer-public-key` for remote signing. Keep
 [validator clocks synchronized](/node/malachite-localnet#synchronize-validator-host-clocks)
 for live proposal validation.
 
@@ -68,8 +78,12 @@ Use the native deployment playbook with an independently accepted signed
 release manifest and pinned image digest. Start the initial validator group
 together so it can reach quorum. Keep RPC loopback-bound on validators and
 restrict consensus, relay, and optional metrics traffic to the approved
-private network. The node serves `/ready` after the Rust and application
-checkpoints agree on a recent block. [Native deployment guide](https://github.com/xian-technology/xian-deploy/tree/xian-malachite/roles/xian_malachite)
+private network. The node reports readiness at `/ready` once the Rust and
+application checkpoints agree on a recent block. Before moving a production
+quorum to a release, rehearse validator recovery and snapshot restore on
+independent hosts. Keep an archival replica for
+[bootstrap and replay](/node/recovery-plans#malachite-replica-bootstrap).
+[Native deployment guide](https://github.com/xian-technology/xian-deploy/tree/xian-malachite/roles/xian_malachite)
 
 In a strict genesis, ML-DSA-65 protects validator signatures and version-2
 accounts require hybrid authorization. The separate libp2p network identity

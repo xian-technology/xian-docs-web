@@ -163,11 +163,12 @@ address, state and event subscriptions, inbound message size, and queued
 outbound messages. A slow consumer can lose its connection; reconnect and
 resubscribe.
 
-Subscriptions are live. To resume on Malachite, persist the last processed
-height and page through [`/committed_blocks`](/api/#malachite-committed-history)
-after reconnecting. Use the block height, transaction position, and event
-position to deduplicate observations. For indexed event cursors, use BDS event
-IDs and SDK watchers.
+Subscriptions are live. On Malachite, use WebSocket notifications to trigger
+reads from [`/committed_blocks`](/api/#malachite-committed-history) when you need
+guaranteed continuity. Save the cursor after processing the full page of
+receipts, and resume the feed from that cursor after a disconnect. The block
+height, transaction position, and event position identify a receipt event
+within that chain. For indexed event cursors, use BDS event IDs and SDK watchers.
 
 The dashboard is outside consensus. Restarting it drops subscriptions but does
 not affect block production.

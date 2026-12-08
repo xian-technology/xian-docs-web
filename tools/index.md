@@ -44,9 +44,10 @@ was consumed, never from the node's transaction index, and requires two such
 observations at least 30 seconds apart before the payout is treated as
 dropped.
 
-A full transaction pool is temporary. The bridge keeps the exact signed
-payout pending and checks for its receipt before rebroadcasting it. Operators
-can let the worker reconcile the existing payout as the node recovers.
+On Malachite, a full transaction pool or an ambiguous admission response
+leaves the exact signed payout pending. The bridge checks for its receipt
+before rebroadcasting. If pruning removed a block needed to prove that the
+payout was dropped, point the bridge at an archival node that retains it.
 
 [Bridge setup, supported tokens and refund workflow](https://github.com/xian-technology/xian-bridge#readme)
 

@@ -22,6 +22,13 @@ engine. The manifest-backed CometBFT stack uses the `xian-cli` and
 `xian-stack` workflow below. [Native Malachite deployment](/node/#fresh-malachite-network)
 uses a prepared home with the native image.
 
+On Malachite, the Rust node orders transactions, relays them to peers, and
+publishes blocks and receipts. The Xian application executes transactions
+over a private Unix socket and commits state to LMDB. The node serves a block
+after both processes agree on its committed checkpoint. BDS indexes the
+[committed history feed](/api/#malachite-committed-history), which clients
+can also replay from a saved height.
+
 ```mermaid
 flowchart TD
   Operator["Operator"]

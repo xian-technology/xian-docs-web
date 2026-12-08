@@ -15,8 +15,9 @@ machine with five validators, the fixed Xian VM, and optional indexed services.
 | x402 settlement | `make localnet-e2e LOCALNET_E2E_SUITE=x402` |
 | load and soak | `make localnet-e2e LOCALNET_E2E_SUITE=load` |
 | installed proposal and logging smoke | `make smoke` |
-| validator/governance safety | `make localnet-protocol-safety` |
-| release-grade gate | `make release-safety` |
+| CometBFT validator and governance safety | `make localnet-protocol-safety` |
+| native release qualification | [Malachite release checks](#malachite-release-checks) |
+| CometBFT release qualification | `make release-safety` |
 
 Use the clean localnet for interactive debugging. Use the E2E or release gate
 when you need recorded cross-repo evidence.
@@ -60,7 +61,7 @@ bootstrap. This requirement applies to each E2E suite. An interactive
 localnet can use on-demand production and is expected to stop advancing while
 idle.
 
-For scheduled and manually dispatched **Localnet Safety** runs, the selected
+For scheduled and manually dispatched CometBFT **Localnet Safety** runs, the selected
 `xian-stack` revision determines the inputs. Its `release-manifest.json` pins
 the four node build repositories by commit. The shared checkout action in
 `.github/actions/checkout-localnet/action.yml` pins the CLI and, for the full
@@ -346,6 +347,25 @@ alone cannot reproduce a run made from uncommitted sources; retain the exact
 image or a verified source/build bundle for that run.
 
 ## Release Safety
+
+### Malachite Release Checks
+
+The Stack release workflow checks out the immutable inputs in
+`release-manifest.malachite.json`. It verifies the native Cargo lock hash,
+runs the full Rust test suite, checks live relay and restart, rehearses
+remote signer recovery, and runs the full five-validator suite before
+signing the native image. Reproduce those checks from `xian-stack` with the
+same pinned sibling checkouts.
+
+```bash
+cargo build --locked --release --manifest-path ../xian-abci/malachite-node/Cargo.toml
+cargo test --locked --release --manifest-path ../xian-abci/malachite-node/Cargo.toml
+XIAN_MALACHITE_E2E_NODE_BIN="$PWD/../xian-abci/malachite-node/target/release/xian-malachite" \
+  uv run --locked pytest -q tests/test_malachite_localnet.py tests/test_malachite_signer_recovery.py
+make localnet-e2e LOCALNET_E2E_ENGINE=malachite LOCALNET_E2E_SUITE=full LOCALNET_E2E_BUILD=0
+```
+
+### CometBFT Release Checks
 
 ```bash
 make release-safety

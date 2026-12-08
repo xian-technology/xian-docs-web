@@ -16,9 +16,10 @@ xian-malachite --config ./replica/node.json snapshot-restore \
   --sha256 "$TRUSTED_ARCHIVE_SHA256"
 ```
 
-The installer recomputes the LMDB root and verifies the certificate on the
-successor block, which commits the snapshot root. The trusted digest also
-authenticates the retained receipts and historical validator context. The
+The installer recomputes the LMDB root and verifies the certificates on the
+snapshot block and its successor. The successor commits the snapshot root.
+The trusted digest also authenticates the retained receipts and historical
+validator context. The
 archive contains no signer keys, WAL, or signer journal. If installation is
 interrupted, retry with the same archive before starting the replica. The
 installer accepts identical staged data and refuses to replace other stores.
@@ -73,9 +74,9 @@ xian-malachite --config ./replica/node.json checkpoint-restore \
 ```
 
 Replay verifies certificates, recomputes application state, and reconstructs
-committed receipts. Its duration grows with the archive history. After
-restore, start the application and consensus processes together under the
-normal node supervisor.
+committed receipts. Its duration grows with the archive history. The
+application process used for the replay exits when the replay disconnects.
+Start both processes under the normal node supervisor after restore.
 
 ## Malachite Validator Signing and Recovery
 
@@ -129,6 +130,10 @@ configure the same remote signer. The certified height must cover every
 height already signed. The signer records this boundary before it grants the
 replacement session. If the signer key or authoritative journal is lost,
 retire the old key and enroll a new validator key through governance.
+
+On deployed Linux nodes, use the same signed image for these recovery
+commands. The [deployment guide](https://github.com/xian-technology/xian-deploy/tree/xian-malachite/roles/xian_malachite#replica-recovery)
+covers running the commands against stopped container homes.
 
 ## CometBFT Recovery Plans
 

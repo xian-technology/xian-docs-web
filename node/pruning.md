@@ -17,7 +17,9 @@ policy before advancing the history floor. A block must exceed both the
 evidence age in blocks and the evidence age in chain time before pruning. The
 replica retains historical validator and time metadata for proof validation
 and advertises the new floor to ValueSync and the committed history API.
-Route older receipt and event requests to archival infrastructure.
+Route older receipt and event requests to archival infrastructure. A BDS
+index behind that floor needs the missing blocks from an archival source to
+catch up. Pruning the replica leaves rows already indexed in PostgreSQL.
 
 ## CometBFT Retention
 

@@ -14,13 +14,16 @@ blocks and their execution receipts from height 1. Save `next_after_height`
 after processing each page and resume from that value after a disconnect.
 At the tip, set `wait_ms` to long-poll for the next block. Requests allow up to
 four blocks per page and a wait of up to 10 seconds. An omitted cursor starts
-at the tip. Blocks become visible after durable publication.
+at the tip. An empty page leaves the cursor unchanged. Each entry contains
+`block_id`, `block`, and `block_results` for the same durably published block.
+Receipts follow transaction order within that block.
 
 The response includes `earliest_height` and `latest_height`. A replica that
 has [pruned history](/node/pruning#malachite-replica-retention) rejects a cursor
 that would request blocks below its earliest retained height. Resume at the
-same saved cursor against an archival node on that chain to recover the
-missing history.
+same saved cursor against an archival node to recover the missing history.
+Check the response's `chain_id` before advancing a saved cursor after changing
+endpoints.
 
 `GET /commit?height=H` returns the header and the native certificate for a
 committed block. Malachite returns the base64 certificate in
@@ -97,7 +100,12 @@ Use optional convenience surfaces when you want ergonomics:
 
 ## Exposure Model In The Maintained Stack
 
-The maintained `xian-stack` runtime keeps these surfaces private by default:
+The [native Malachite deployment](/node/#fresh-malachite-network) binds
+validator RPC and the optional dashboard to loopback. Use a replica for
+client traffic and archival history. The native metrics listener, when
+enabled, binds to the node's private peer interface.
+
+The manifest-backed CometBFT stack keeps these surfaces private by default:
 
 - CometBFT RPC
 - CometBFT and Xian metrics
@@ -134,7 +142,10 @@ Keep this split clear:
 
 ## Examples
 
-The backend defaults below use dashboard port `8080`; the `single-node-dev`
+Use the RPC address reported by [Malachite Localnet](/node/malachite-localnet#start-four-validators)
+when following these examples on a native development chain.
+
+The manifest-backed defaults below use dashboard port `8080`; the `single-node-dev`
 template publishes it on `18080`. Use `xian node endpoints <name>` for the
 selected profile:
 

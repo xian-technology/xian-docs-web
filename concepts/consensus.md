@@ -1,10 +1,18 @@
 # Consensus & Finality
 
 Xian uses Byzantine fault-tolerant consensus to agree on the block sequence.
-[Malachite Localnet](/node/malachite-localnet) runs a fresh development chain
-with Malachite consensus. This reference covers the manifest-backed CometBFT
-stack. Verify the node's binary against your network's
+Malachite runs fresh Xian networks and CometBFT runs the manifest-backed stack.
+Verify the node's binary against your network's
 [release recipe](/node/upgrading#consensus-backend-compatibility).
+
+## What Malachite Does
+
+Malachite coordinates block proposals and validator votes. The Xian Rust
+node uses Malachite certificates to record decisions and synchronize with
+archival peers. It handles transaction admission and relay and publishes
+the [committed block and receipt feed](/api/#malachite-committed-history).
+Use [Malachite Localnet](/node/malachite-localnet) to run a fresh development
+chain.
 
 ## What CometBFT Does
 
@@ -28,7 +36,7 @@ Once a block is committed, it is final. Xian does not use probabilistic
 reorg-style finality.
 
 Consensus starts at round zero for each height. Validators can move to a later
-round at the same height when they cannot agree on a proposal. The proposal
+round at the same height when they cannot agree on a proposal. In CometBFT, the proposal
 timeout controls how long a validator waits in that round for the proposal
 block before voting nil. See
 [CometBFT configuration](/node/configuration#rendered-home).
@@ -40,7 +48,9 @@ validators sign proposals and votes with their dedicated FIPS 204 consensus
 keys. A valid commit carries precommits from strictly more than two thirds of
 the relevant voting power. Safety assumes less than one third Byzantine
 voting power. Progress also depends on timely communication among a quorum.
-A node's staking address and its Comet peer ID have separate jobs.
+A validator's account, consensus signing key, and peer identity have separate
+roles. See [Malachite networking and signing keys](/node/#fresh-malachite-network)
+for the native transport and deployment requirements.
 
 CometBFT uses Ed25519 and X25519 for peer transport even when consensus
 uses ML-DSA-65. A peer connection alone cannot authenticate a validator
@@ -80,7 +90,12 @@ independently obtained pins. [Deployment approval](/node/upgrading#independently
 
 ## Block Time
 
-Contract time comes from the finalized block timestamp. CometBFT uses the
+Contract time comes from the finalized block timestamp. Malachite proposes
+time from the validator host clock and checks it against the certified parent
+and the receiving validator's clock. Follow the
+[validator clock requirements](/node/malachite-localnet#synchronize-validator-host-clocks).
+
+CometBFT uses the
 genesis time for the first block. For subsequent blocks, it takes the
 voting-power-weighted median of timestamps in the previous block's commit
 votes. See [CometBFT block construction](https://github.com/cometbft/cometbft/blob/v0.40.0/state/state.go#L216-L275).

@@ -84,9 +84,10 @@ Inspect `GET /runs` for `pending` status, the transaction hash, and
 `details.recovery_error`. Confirmed success updates the run, baseline, and
 cooldown atomically; cooldown starts when success is reconciled. Confirmed
 failure or a definitive first-attempt rejection does not advance rule state.
-When the receipt is missing, recovery checks the saved signer's committed nonce
-on the original chain. If the nonce
-is consumed, the run becomes `outcome_unknown` with reason
+When the receipt is missing, recovery checks the saved signer's committed
+nonce on the original chain. If it is consumed, the worker checks the same
+receipt again in case the transaction committed during the nonce check.
+If the receipt is still missing, the run becomes `outcome_unknown` with reason
 `nonce_consumed_receipt_missing`. The signed transaction is retained without
 rebroadcasting, and the shared queue is released. Independent rules can trade
 from fresh state using the same wallet; only the affected rule returns
