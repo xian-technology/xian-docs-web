@@ -118,6 +118,11 @@ when `LOCALNET_E2E_INTENTKIT_X402=1` is set.
   transaction byte limits, the committed-block feed against a native
   certificate and successor header, and offline certified checkpoint
   restoration into a fresh application before rejoining the chain.
+- The recovery phase also installs a successor-certified state snapshot,
+  verifies a historical receipt, and checks that replica pruning cannot remove
+  history inside the live evidence window. The release gate separately tests
+  a successful prune with an expired-history fixture and remote signer
+  replacement on a five-validator ML-DSA-65 network.
 
 The CometBFT lane owns its block-policy and stale-unbond timing rehearsals,
 independent BDS reindex drill, full-store archive scenarios, and the ARM64
