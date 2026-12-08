@@ -14,6 +14,9 @@ you open the contract again.
 
 The editor compiles and simulates for `xian_vm_v2`. Enter decimal arguments as decimal text. Integer, decimal and nested JSON argument fields preserve the digits you enter through simulation and wallet signing.
 
+Compiler diagnostics highlight the original text in the editor. Deployment
+stores normalized source and canonical Xian VM IR.
+
 **Execute** simulates with the displayed wallet account and requests signing
 for that same account. If the account changes during the operation, review the
 call with the selected account and try again. Signed actions require an
