@@ -253,6 +253,13 @@ Use `waitForTx: true` to poll for a receipt after `async` or `checktx`.
 `finalized` indicates inclusion in a committed block. Check `receipt.success`
 for the execution outcome.
 
+`client.getTx(hash)` queries the node's transaction index. If that lookup
+fails, `client.waitForTx(hash)` can also find a recently submitted transaction
+in committed blocks and read its execution result. The scan starts within
+the latest eight heights the node retains and follows new blocks until the
+deadline. For older receipts, use a node with a transaction index covering
+that history. A timeout alone does not establish the transaction's outcome.
+
 ## Transaction encoding
 
 Use the SDK's transaction builder and signer together so signing and broadcast
