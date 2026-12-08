@@ -108,6 +108,10 @@ injected browser wallet provider for writes:
 | `/liquidity` | add/remove liquidity, new-pair creation, router and LP-token approvals |
 | `/portfolio` | all token balances plus every LP position |
 
+The frontend waits for a successful approval receipt before sending a dependent
+liquidity transaction. A submission with a hash stays pending while its
+execution outcome is being checked.
+
 On a pair page, pan left or choose **Load older candles** to load more trade
 history while keeping your place on the chart. Candles show executed trade
 prices and volume. Blank slots mark periods with no trades, with one slot
