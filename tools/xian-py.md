@@ -168,9 +168,8 @@ Prefer `checktx` with `wait_for_tx=True` for most application flows.
 `"rejected"`, or `"unknown"`. An acknowledgement, an RPC refusal before
 CheckTx, or a duplicate report can leave admission unknown. A receipt can
 confirm inclusion while admission remains unknown.
-`finalized` indicates inclusion in a committed block. Check `receipt.success`
-for the execution outcome. The legacy `accepted` field keeps its existing
-behavior for deployed callers.
+`submitted=False` indicates a refusal before CheckTx. `finalized` indicates
+inclusion in a committed block. Check `receipt.success` for the execution outcome.
 
 Transport retries apply to safe reads. Reconcile ambiguous writes by hash.
 

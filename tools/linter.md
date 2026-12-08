@@ -58,8 +58,9 @@ compiler returns structured diagnostics with:
 - `severity`
 - an optional `range` containing start/end line and column values
 
-Line numbers start at 1. Columns count Unicode code points from 0 in both
-compiler diagnostics and standalone warnings.
+Diagnostic ranges refer to the source you passed to the compiler, including
+when a check runs after normalization. Line numbers start at 1. Columns count
+Unicode code points from 0 in both compiler diagnostics and standalone warnings.
 
 ## Using The Standalone HTTP Service
 
