@@ -17,7 +17,10 @@ deterministic core, operator UX, and runtime backend stay cleanly separated.
 
 ## Runtime Shape
 
-The node runs as a single container:
+The integrated image runs `xian-abci` alongside the network's consensus
+engine. The manifest-backed CometBFT stack uses the `xian-cli` and
+`xian-stack` workflow below. [Native Malachite deployment](/node/#fresh-malachite-network)
+uses a prepared home with the native image.
 
 ```mermaid
 flowchart TD
@@ -42,12 +45,11 @@ a separate container.
 
 ## Optional Services
 
-- Dashboard and explorer: separate HTTP/WebSocket service backed by CometBFT
-  RPC
+- Dashboard and explorer: separate HTTP/WebSocket service backed by node RPC
 - Monitoring: optional Prometheus/Grafana stack plus the Xian app metrics
   endpoint
 - BDS: optional indexed storage layer with asynchronous block ingestion,
-  automatic catch-up from CometBFT RPC, and replay/reindex tooling
+  automatic catch-up from node RPC, and replay/reindex tooling
 - GraphQL: optional PostGraphile v5 layer over the BDS Postgres database for
   convenience queries only
 - Host-backed storage growth comes from chain data, Xian state,

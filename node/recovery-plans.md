@@ -52,9 +52,10 @@ install the approved state-patch bundles used by that history. Xian verifies
 each bundle against its on-chain approval. Keep the bundles needed for future
 activations available to restored replicas as well.
 
-Export committed public history from a stopped Malachite node. The command
-reports the archive SHA-256, height, block hash, and application root. Obtain
-these commitments through your operator trust channel before using an archive.
+Export committed public history from a stopped archival Malachite node. The
+command reports the archive SHA-256, height, block hash, and application root.
+Obtain these commitments through your operator trust channel before using an
+archive.
 
 ```bash
 xian-malachite --config ./node.json checkpoint-export --output ./checkpoint.bin
@@ -78,6 +79,11 @@ normal node supervisor.
 
 ## Malachite Validator Signing and Recovery
 
+To restart a locally signed validator, keep its original network and validator
+keys, application and Rust stores, consensus WAL, and signing journal
+together. Fresh same-key recovery from a certified snapshot requires the
+original remote signer and its authoritative journal.
+
 For a remote validator signer, generate the consensus key on the signing
 host with `signer-keygen --home "$SIGNER_HOME" --suite ml_dsa_65`. Use its
 public key in the agreed genesis or a governed validator enrollment. Generate
@@ -95,11 +101,22 @@ xian-malachite signer-serve --home "$SIGNER_HOME" \
   --genesis "$GENESIS" --peer-id "$NODE_PEER_ID"
 ```
 
-Connect the node's private `signer.sock` to the signer host over authenticated
-Unix-socket forwarding. Supervise the forward on the validator host and
-restrict its SSH identity to this connection. The node uses a single signer
-session, so a connection loss requires restarting the node after the forward
-recovers. [OpenSSH socket forwarding](https://man.openbsd.org/ssh#L)
+On the validator host, forward the socket in the prepared node home to the
+socket in the remote signing home. Use absolute paths for `NODE_HOME` on
+the validator and `SIGNER_HOME` on the signing host. Run the forward as the
+node-home owner, normally root when using the native deployment role. Set
+`SIGNER_SSH_HOST` to the approved account that can access the remote signer
+socket and preinstall its verified host key. Restrict the SSH identity to this
+connection and supervise a single forward per validator.
+
+```bash
+ssh -NT -o BatchMode=yes -o StrictHostKeyChecking=yes \
+  -o ExitOnForwardFailure=yes -o StreamLocalBindUnlink=yes \
+  -L "$NODE_HOME/signer.sock:$SIGNER_HOME/signer.sock" "$SIGNER_SSH_HOST"
+```
+
+The node exits when a signer exchange fails. Restore the forward before
+restarting the node. [OpenSSH socket forwarding](https://man.openbsd.org/ssh#L)
 
 For a planned move, stop the old node and its forward. Move its matching
 application and Rust stores, WAL, and network key together, then start the

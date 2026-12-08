@@ -13,9 +13,10 @@ xian-malachite --config ./replica/node.json prune-history \
 ```
 
 The command checks the exact committed application checkpoint and its evidence
-policy before advancing the history floor. It keeps the live evidence window
-and retains historical validator and time metadata for proof validation. The
-replica advertises the new floor to ValueSync and the committed history API.
+policy before advancing the history floor. A block must exceed both the
+evidence age in blocks and the evidence age in chain time before pruning. The
+replica retains historical validator and time metadata for proof validation
+and advertises the new floor to ValueSync and the committed history API.
 Route older receipt and event requests to archival infrastructure.
 
 ## CometBFT Retention

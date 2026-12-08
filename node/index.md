@@ -51,22 +51,25 @@ provenance before starting.
 
 Agree on one genesis file and independently verify its SHA-256 before
 provisioning. Generate a networking identity for each node with
-`xian-malachite keygen --output network.key`. Generate a separate validator
-key with `xian-malachite keygen --suite ml_dsa_65 --output validator.key` for
-a strict genesis. Collect only the public key and consensus address for the
-genesis roster.
+`xian-malachite keygen --output network.key`. For a strict genesis with local
+signing, generate the separate validator key with
+`xian-malachite keygen --suite ml_dsa_65 --output validator.key`. For remote
+signing, stage the key on the signing host and follow the
+[signer enrollment guide](/node/recovery-plans#malachite-validator-signing-and-recovery).
+Collect only the public key and consensus address for the genesis roster.
 
 Prepare a new home on each host with `xian node malachite prepare`. Supply
 the private peer interface and the approved consensus and transaction relay
-peers. A replica uses the same command with the validator key option omitted.
-Keep validator clocks synchronized for live proposal validation.
+peers. A replica uses the same command without signing options. Keep
+[validator clocks synchronized](/node/malachite-localnet#synchronize-validator-host-clocks)
+for live proposal validation.
 
 Use the native deployment playbook with an independently accepted signed
 release manifest and pinned image digest. Start the initial validator group
 together so it can reach quorum. Keep RPC loopback-bound on validators and
 restrict consensus, relay, and optional metrics traffic to the approved
 private network. The node serves `/ready` after the Rust and application
-checkpoints agree on a recent block. [Deployment repository](https://github.com/xian-technology/xian-deploy)
+checkpoints agree on a recent block. [Native deployment guide](https://github.com/xian-technology/xian-deploy/tree/xian-malachite/roles/xian_malachite)
 
 In a strict genesis, ML-DSA-65 protects validator signatures and version-2
 accounts require hybrid authorization. The separate libp2p network identity

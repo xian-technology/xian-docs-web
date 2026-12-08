@@ -9,21 +9,27 @@ Use the node's JSON-RPC `abci_query` on a trusted, synchronized node. `/matrict/
 
 ## Malachite committed history
 
-Poll `GET /committed_blocks?after_height=0&limit=1` to read blocks and their
-execution receipts in height order. Save `next_after_height` after processing
-each page. Resume from that value after a disconnect. At the tip, set
-`wait_ms` to long-poll for the next block. Requests allow up to four blocks
-per page and a wait of up to 10 seconds. An omitted cursor starts at the tip.
-Only blocks whose application state and receipts are durably published are
-visible to readers. This lets a consumer catch up after it restarts.
+Poll `GET /committed_blocks?after_height=0&limit=1` on an archival node to read
+blocks and their execution receipts from height 1. Save `next_after_height`
+after processing each page and resume from that value after a disconnect.
+At the tip, set `wait_ms` to long-poll for the next block. Requests allow up to
+four blocks per page and a wait of up to 10 seconds. An omitted cursor starts
+at the tip. Blocks become visible after durable publication.
+
+The response includes `earliest_height` and `latest_height`. A replica that
+has [pruned history](/node/pruning#malachite-replica-retention) rejects a cursor
+that would request blocks below its earliest retained height. Resume at the
+same saved cursor against an archival node on that chain to recover the
+missing history.
 
 `GET /commit?height=H` returns the header and the native certificate for a
 committed block. Malachite returns the base64 certificate in
 `signed_header.commit.malachite.certificate`. Use your synchronized node as
-the source of the projected JSON header. `header.app_hash` is the input state
-root at H. The result root at H appears in the header at H+1. The certificate
-uses the native Malachite wire format. CometBFT light-client verification
-requires the CometBFT protocol.
+the source of the projected JSON header. `header.app_hash` is the hexadecimal
+input state root at H. The result root at H appears in the header at H+1
+and in `block_results.app_hash` as base64 in the committed history response.
+The certificate uses the native Malachite wire format. CometBFT light-client
+verification requires the CometBFT protocol.
 
 ## Main Surfaces
 

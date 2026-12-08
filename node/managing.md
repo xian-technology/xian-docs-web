@@ -3,6 +3,11 @@
 Use `xian-cli` for operator-facing node lifecycle. Use `xian-stack` directly
 for backend debugging and `xian-deploy` for remote Linux hosts.
 
+The commands and log paths below apply to the manifest-backed CometBFT
+stack. See [Malachite Localnet](/node/malachite-localnet#read-logs-and-stop) for
+native local lifecycle commands and [Node Operations](/node/#fresh-malachite-network)
+for a native deployment.
+
 ## Lifecycle Commands
 
 ```bash

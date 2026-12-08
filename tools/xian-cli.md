@@ -30,6 +30,7 @@ sibling checkouts or through explicit directory flags.
 | `xian network join` | create a node profile from a manifest |
 | `xian network localnet` | initialize, start, inspect, and stop a fresh [Malachite localnet](/node/malachite-localnet) |
 | `xian node` | initialize, start, stop, inspect, and recover a node |
+| `xian node malachite prepare` | prepare a private native validator or replica home for [Malachite deployment](/node/#fresh-malachite-network) |
 | `xian doctor` | diagnose profiles, artifacts, services, and live endpoints |
 | `xian snapshot` / `xian recovery` | export/restore verified full node stores or apply explicit recovery plans |
 | `xian contract` | build offline artifacts and validate hash-pinned bundles |
