@@ -9,6 +9,13 @@ Starting a node does not add its key to the active validator set.
 
 ## Prepare the Node
 
+For native Malachite, follow [Fresh Malachite Network](/node/#fresh-malachite-network)
+to prepare the networking and signing keys and the validator home. Founding
+validators are enrolled in the agreed genesis. Later validators use the
+on-chain lifecycle below.
+
+For a manifest-backed CometBFT network, use the CLI profile workflow.
+
 ```bash
 xian keys validator generate --out-dir ./keys/validator-1
 
@@ -105,8 +112,11 @@ active validator but does not jail it.
 
 ## Liveness and Activation Limits
 
-Two rules keep validators that never sign from halting the chain (CometBFT
-needs more than 2/3 of the voting power to commit a block).
+Both engines require more than two-thirds of voting power to commit a block.
+Malachite verifies duplicate-vote evidence that a proposer observed and
+included. Automatic downtime jailing and light-client attack evidence belong
+to the CometBFT workflow. On Malachite, monitor prolonged downtime and handle
+removals through governance while quorum remains available.
 
 **Newcomer power cap.** In `auto_top_n` and `hybrid` mode a rebalance admits
 newcomers (into empty seats and as replacements, within
@@ -120,7 +130,7 @@ a third or more of the power, so one that never signs halts the chain: approve
 only candidates whose node is already synced with the registered consensus
 key.
 
-**Downtime jailing.** Every block, FinalizeBlock reads the votes of the
+**CometBFT downtime jailing.** Every block, FinalizeBlock reads the votes of the
 decided last commit (part of the agreed block, so every node sees the same
 votes). When an active validator's signature is absent, or a missed-block
 count is open, the unmetered system transaction
@@ -160,9 +170,10 @@ smaller set `unjail()` keeps refusing, and governance lifts the jail with
 not capped).
 
 If validators holding a third or more of the power stop at once, no block
-commits and no transaction can repair the set; the remaining operators
-restart the chain with a recovery genesis (see
-[Halt Recovery](/node/validator-operations-runbook#halt-recovery)).
+commits and no transaction can repair the set. Use the procedure for your
+engine. [CometBFT halt recovery](/node/validator-operations-runbook#halt-recovery)
+and [Malachite validator recovery](/node/recovery-plans#malachite-validator-signing-and-recovery)
+describe the available operations.
 
 `add_member`, `remove_member` and `jail_member` proposals are re-checked when
 they finalize. A proposal whose target is no longer eligible (a jailed
@@ -215,5 +226,6 @@ unbond. Delegations stay in the validator's pool (earning nothing) until each
 delegator undelegates; their unbonding clock starts at the exit. Stake becomes
 claimable only after the configured unbonding period.
 
-Use the [Validator Operations Runbook](/node/validator-operations-runbook) for
-the reviewed checklist and [Staking Mechanics](/node/staking) for value flows.
+Use [Staking Mechanics](/node/staking) for value flows and the
+[CometBFT Validator Operations Runbook](/node/validator-operations-runbook)
+for the CometBFT operations checklist.

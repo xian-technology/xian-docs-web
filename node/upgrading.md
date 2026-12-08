@@ -4,6 +4,11 @@ Choose the upgrade procedure with the network's operators before changing a
 validator. A compatible runtime update and a hardfork require different
 coordination.
 
+The rollout commands on this page apply to the manifest-backed CometBFT
+stack. For a fresh native network, use the
+[Malachite deployment guide](https://github.com/xian-technology/xian-deploy/tree/xian-malachite/roles/xian_malachite)
+and the network's approved native release.
+
 ## Execution Policy
 
 Genesis commits `__execution_policy` with execution revision

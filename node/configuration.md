@@ -1,6 +1,10 @@
 # Configuration
 
-Xian node configuration has three layers:
+This page covers manifest-backed CometBFT configuration. For native node
+homes, peer interfaces, and release pins, follow
+[Fresh Malachite Network](/node/#fresh-malachite-network).
+
+Manifest-backed node configuration has three layers:
 
 1. a network manifest defines network-wide identity and defaults
 2. a node profile records operator-local intent

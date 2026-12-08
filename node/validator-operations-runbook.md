@@ -1,7 +1,9 @@
 # Validator Operations Runbook
 
-Use this runbook on local or explicitly managed private networks. The current
-codebase has no active public testnet or mainnet.
+Use this runbook for local or explicitly managed CometBFT networks. The
+current codebase has no active public testnet or mainnet. For Malachite,
+follow [native validator setup](/node/#fresh-malachite-network) and
+[native signing and recovery](/node/recovery-plans#malachite-validator-signing-and-recovery).
 
 On a network with ML-DSA-65 voting keys, keep the account address, validator
 FilePV key and Comet node key separate. Generate and back up the FilePV
