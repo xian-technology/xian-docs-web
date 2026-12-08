@@ -5,8 +5,12 @@ checks, contract queries, simulation, and wallet-based deployment and calls.
 Private keys stay in the injected wallet. Select the same network in the IDE
 and wallet before signing.
 
-The contract explorer lists the exported methods recorded in the selected node's
-compiled contract.
+Opening a contract from a node creates a read-only source tab with its
+original chain ID and RPC endpoint. The tab keeps its source when you switch
+networks. The explorer and contract calls require both values to match the
+selected network. Choose **Reopen on selected network** to create a separate
+tab. Older saved tabs without provenance show **Unknown network** until
+you open the contract again.
 
 The editor compiles and simulates for `xian_vm_v2`. Enter decimal arguments as decimal text. Integer, decimal and nested JSON argument fields preserve the digits you enter through simulation and wallet signing.
 

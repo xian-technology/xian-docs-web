@@ -51,6 +51,10 @@ anything outside a trusted local or private environment.
 - switch configured networks after explicit approval
 - export and restore encrypted backups
 
+Wallet activity can show local submissions while indexed history catches up.
+Each submission stays with the account and network it used, even if you
+switch accounts or networks while the result is pending.
+
 Approval requests are bound to the displayed account, chain ID, network
 preset, and RPC endpoint. If that context changes before approval, the wallet
 rejects the request.
