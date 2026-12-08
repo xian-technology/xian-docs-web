@@ -33,6 +33,12 @@ recipient, and original refund address returns the same transfer while it is
 open. A changed request or a finished transfer returns `409`. An omitted or
 `null` refund address means no address was supplied.
 
+Deposit the quoted amount. Before moving or burning source tokens, the bridge
+enforces the quote and per-transfer limits, reserves rolling daily capacity,
+and reserves liquidity for transfers paid from a destination wallet.
+A deposit that requires a refund stays at its deposit address for operator
+review.
+
 Set `XIAN_CHAIN_ID` explicitly for the bridge's signing context, or let the
 service discover it from `/status` at the configured Xian RPC. Discovery uses
 `result.node_info.network` and does not require downloading the genesis file.

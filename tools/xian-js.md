@@ -250,8 +250,13 @@ the original call executed.
 - `commit`: wait for block inclusion and return the execution receipt
 
 Use `waitForTx: true` to poll for a receipt after `async` or `checktx`.
+`admission` reports the observed CheckTx response as `"accepted"`,
+`"rejected"`, or `"unknown"`. An acknowledgement, an RPC refusal before
+CheckTx, or a duplicate report can leave admission unknown. A receipt can
+confirm inclusion while admission remains unknown.
 `finalized` indicates inclusion in a committed block. Check `receipt.success`
-for the execution outcome.
+for the execution outcome. The legacy `accepted` field keeps its existing
+behavior for deployed callers.
 
 `client.getTx(hash)` queries the node's transaction index. If that lookup
 fails, `client.waitForTx(hash)` can also find a recently submitted transaction

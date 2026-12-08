@@ -158,9 +158,14 @@ case-sensitive prefix.
 
 Use `async` to return after broadcast, `checktx` to wait for mempool validation,
 or `commit` to wait for block inclusion and receive the execution receipt.
-Prefer `checktx` with `wait_for_tx=True` for most application flows. `finalized`
-indicates inclusion in a committed block. Check `receipt.success` for the
-execution outcome.
+Prefer `checktx` with `wait_for_tx=True` for most application flows.
+`admission` reports the observed CheckTx response as `"accepted"`,
+`"rejected"`, or `"unknown"`. An acknowledgement, an RPC refusal before
+CheckTx, or a duplicate report can leave admission unknown. A receipt can
+confirm inclusion while admission remains unknown.
+`finalized` indicates inclusion in a committed block. Check `receipt.success`
+for the execution outcome. The legacy `accepted` field keeps its existing
+behavior for deployed callers.
 
 Transport retries apply to safe reads. Reconcile ambiguous writes by hash.
 

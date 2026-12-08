@@ -22,8 +22,8 @@ requires explicit opt-in and does not publish live RPC.
 ## Consistency
 
 After each commit, BDS fetches missing blocks and execution receipts from
-CometBFT RPC in height order. Each block and its indexed rows commit together
-in Postgres. On restart, the last indexed height determines where to resume.
+the node RPC in height order. Each block and its indexed rows commit together
+in Postgres. On restart, BDS resumes after the highest contiguous height.
 A transaction may be finalized before its indexed rows are visible.
 
 High-signal `/bds_status` fields include:
@@ -35,6 +35,10 @@ High-signal `/bds_status` fields include:
 | `indexed.indexed_height` | highest contiguous indexed height |
 | `height_lag` | difference between node and indexed height |
 | `alerts` | operator warnings and errors |
+
+If the database has missing heights, BDS reports `db_status: "error"` and
+an `index_history_gap` alert. Indexed height and lag are unavailable until
+the index is rebuilt or restored from a contiguous snapshot.
 
 For read-after-write behavior, wait for the indexed height to reach the
 transaction's block or poll the indexed transaction path.
@@ -164,14 +168,11 @@ const events = await client.listEvents("currency", "Transfer", { afterId: 0 });
 Choose a source that retains the missing block range before starting a
 rebuild. Pruned local history cannot reconstruct older indexed rows.
 
-The V2 index uses BDS database schema version 8. The database, snapshot, and RPC source must use the same execution
-policy as the node: execution revision `xvm-execution-16`, gas schedule
-`xvm-gas-7`, bytecode `xvm-2`, and set codec `xian-set-1`. BDS records this policy
-in database metadata and checks the RPC source's protected committed
-`__execution_policy` value before backfill or a reset. The RPC `/genesis` response
-does not include Xian's custom application genesis fields. A
-missing or different policy is rejected. Initialize the index from the target
-chain or restore a snapshot with its matching execution policy.
+The database, snapshot, and RPC source must match the node's execution
+policy. BDS records the policy in database metadata and checks the RPC
+source's protected committed `__execution_policy` before backfill or a
+reset. Initialize the index from the target chain or restore a matching
+snapshot.
 
 Run maintenance commands in the matching node runtime, with the intended
 node home mounted at `~/.cometbft` and its BDS connection settings available.
@@ -185,15 +186,22 @@ xian-bds-reindex --rpc-url http://127.0.0.1:26657
 ```
 
 The default range starts after the indexed height and ends at the RPC source's
-latest height. `--start-height` and `--end-height` select an explicit range.
-The completion summary reports the highest height from the starting index and
-the completed range.
-`--reset` deletes the BDS schema and local spool before rebuilding; reserve it
-for a deliberate full rebuild with the required history available.
+latest height. Use `--end-height` to stop earlier. `--start-height` must match
+the next height the index needs. For a database with gaps, restore a verified
+snapshot or use `--reset` to rebuild from the chain's initial height.
+A reset replaces the BDS schema and preserves the local spool.
 
-BDS snapshot format version 2 carries the execution policy. Snapshot import checks policy, table files,
-row counts, and encoded runtime values before resetting the target schema;
-export refuses incompatible database metadata.
+If the local node has pruned the required blocks, use
+`xian-bds-reindex --trusted-archive-rpc-url <url>` with an archive you operate
+or administer. The archive must retain the requested history, match the
+chain and execution policy, and share a verified committed checkpoint with
+the local node. Archive replay stops at that checkpoint. The local writer can
+index subsequent blocks once it resumes. This option explicitly trusts the
+archive's older blocks and execution results. An ordinary `--rpc-url`
+override compares each block and its results with the local node.
+
+BDS snapshot format version 2 carries the execution policy. Import verifies
+the archive and its indexed range before replacing the target schema.
 
 A BDS snapshot provides another starting point:
 
@@ -202,8 +210,13 @@ xian-bds-snapshot export --output-path ./xian-bds-snapshot.tar.gz
 ```
 
 Use `xian-bds-snapshot import --input-path <archive>` in the prepared maintenance
-runtime to restore it. The import checks the snapshot against the configured
-RPC source. Resume the writer afterward and verify that indexed height reaches the committed head.
+runtime. Import checks the snapshot checkpoint against the configured local
+node. If the checkpoint has been pruned, pass `--expected-sha256 <digest>`
+using the archive's SHA-256 from an independently trusted publisher.
+The archive must carry chain and genesis identity that match the configured
+node. If import fails, the previous index and spool are preserved.
+Resume the writer afterward and verify that indexed height reaches the
+committed head.
 
 Runtime values retain their tagged JSON representation in BDS JSONB columns.
 For example, contract sets and frozen sets keep their `__set__` or

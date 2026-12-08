@@ -58,6 +58,9 @@ Rules:
 ## Exported Functions
 
 `@export` defines the public API of the contract.
+Exported function names and explicit named parameters start with an ASCII
+letter. Subsequent characters may be ASCII letters, digits, or underscores.
+This keeps the public API callable through a transaction.
 
 ```python
 @export

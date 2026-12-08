@@ -8,7 +8,7 @@ coordination.
 
 Genesis commits `__execution_policy` with execution revision
 `xvm-execution-17`, gas schedule `xvm-gas-8`, bytecode `xvm-2`, set codec
-`xian-set-1`, compiler admission `xian-admission-6`, transaction admission
+`xian-set-1`, compiler admission `xian-admission-7`, transaction admission
 `xian-fastpath-admission-4` and account authorization
 `xian-account-authorization-2`. The node enforces the account authorization
 revision and checks the native runtime against its corresponding fields.

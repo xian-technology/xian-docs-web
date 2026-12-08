@@ -34,6 +34,11 @@ The actual schema contains additional validated defaults and advanced sections;
 do not copy this abbreviated example over an existing profile.
 Set `schema_version` to the JSON integer `1` in profiles, network manifests
 and templates.
+The CLI and remote deployment validate profile fields using the same
+versioned contract. Use JSON booleans such as `false` and JSON integers
+such as `100000` for fields of those types. Quoted values are strings and
+fail validation. Remote deployments keep their credentials and inventory
+settings outside this profile contract.
 
 ## Important Fields
 
