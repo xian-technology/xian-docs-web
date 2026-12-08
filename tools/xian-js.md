@@ -210,6 +210,12 @@ RPC calls work without a WebSocket. Dashboard watchers use the global
 `WebSocket` or the client's `webSocketFactory` option. Unsubscribing also
 stops callbacks queued for that subscription.
 
+Use `client.watch.stateV2(key, listener)` for exact state keys from execution
+receipts, or pass `{ match: "prefix" }` as the third argument for a literal
+prefix. The listener receives the receipt's JSON value, including any numeric
+wrappers. Use `onError` to handle subscription rejection. [Dashboard state
+subscriptions](/api/websockets#receipt-based-state-subscriptions)
+
 Indexed event `dataIndexed` and `data` are separate records: identifiers such as
 NFT token IDs can be in `dataIndexed`, while values such as prices can be in
 `data`. Both fields, and indexed transaction `payload`, accept the node's JSON

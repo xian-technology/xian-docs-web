@@ -32,12 +32,44 @@ flowchart TD
 | --- | --- |
 | `new_block` | a committed block; broadcast to every client |
 | `node_status` | dashboard connection status for the node |
-| `state_change` | a subscribed state key changed |
+| `state_change_v2` | a matching state write from a committed transaction receipt |
+| `state_change` | a state update from the legacy event subscription |
 | `contract_event` | a subscribed `LogEvent` was emitted |
 
 Subscriptions are connection-local and must be recreated after reconnecting.
 
-## State Subscriptions
+## Receipt-Based State Subscriptions
+
+Use `state_v2` for exact receipt keys. Exact matching is the default. Use
+`"match":"prefix"` for a literal prefix. Characters such as `_`, `*`, `?`,
+and `[` are literal in both modes.
+
+```json
+{"action":"subscribe","type":"state_v2","key":"con_token.balances:alice_bob"}
+```
+
+```json
+{"action":"subscribe","type":"state_v2","key":"con_token.balances:","match":"prefix"}
+```
+
+```json
+{
+  "type": "state_change_v2",
+  "key": "con_token.balances:alice_bob",
+  "value": {"__fixed__":"999.5"}
+}
+```
+
+Values use the execution receipt's JSON representation, including numeric
+wrappers and `null`. The subscription includes any committed writes recorded
+in a failed transaction's receipt, such as a fee debit. It reports transaction
+receipt writes. Block-level writes outside those receipts have other read APIs.
+
+## Legacy State Subscriptions
+
+The legacy `state` subscription uses the node's `StateChange` event attributes.
+The attribute naming convention can collapse distinct keys containing
+underscores and separators. Use `state_v2` when key identity matters.
 
 ```json
 {"action":"subscribe","type":"state","key":"currency.balances:alice"}
@@ -92,12 +124,15 @@ wildcards. The dashboard preserves event names and attribute text from the node.
 ```text
 {"action":"list"}
 {"action":"unsubscribe","type":"state","key":"currency.balances:alice"}
+{"action":"unsubscribe","type":"state_v2","key":"con_token.balances:","match":"prefix"}
 {"action":"unsubscribe","type":"event","contract":"currency","event":"Transfer"}
 {"action":"unsubscribe_all"}
 ```
 
 Every command returns `{"status":"ok", ...}` or
 `{"status":"error", ...}`.
+`list` includes `state_v2` filters when the connection has any. Legacy and
+receipt-based state filters share the per-client state subscription limit.
 
 ## Minimal Client
 
