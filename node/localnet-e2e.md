@@ -109,7 +109,8 @@ The default five-validator suite checks:
 ### IntentKit Payment Integration
 
 Run the focused five-validator payment suite from `xian-stack` with a sibling
-`xian-intentkit` checkout:
+`xian-intentkit` checkout and the PostgreSQL client library (libpq) installed on
+the host. The suite uses libpq with the Psycopg version in IntentKit's lockfile.
 
 ```bash
 make localnet-e2e LOCALNET_E2E_SUITE=intentkit-x402 LOCALNET_E2E_INTENTKIT_X402=1
