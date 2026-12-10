@@ -40,6 +40,18 @@ If the database has missing heights, BDS reports `db_status: "error"` and
 an `index_history_gap` alert. Indexed height and lag are unavailable until
 the index is rebuilt or restored from a contiguous snapshot.
 
+For frequent monitoring, scrape the node's Prometheus metrics. BDS checks
+continuity when the follower starts and reads the indexed tip on each metrics
+refresh. Use `/bds_status` when you need exact row counts or a fresh continuity
+check. Periodic metrics omit the exact transaction count.
+
+The `retained_history_margin_blocks` metric is the next required BDS height
+minus the node's earliest retained height. Zero means the next block to index
+is also the oldest block still available. A negative margin triggers
+`index_history_pruned` and requires recovery from a snapshot or archive.
+`indexed_time_lag_seconds` compares the indexed tip with the committed tip
+using block timestamps, so an idle chain does not accumulate time lag.
+
 For read-after-write behavior, wait for the indexed height to reach the
 transaction's block or poll the indexed transaction path.
 
