@@ -60,6 +60,9 @@ encrypted and re-encrypted for local storage on import.
 **Pending** marks a submission with a hash whose admission or execution is
 still unconfirmed. A refusal before execution or a failed committed receipt
 appears as **Failed** in Activity.
+The wallet saves a pending private payment in Activity after signing and
+before broadcast. If you resume it and recover its final receipt, Activity
+updates the original account and network entry.
 
 Transfer review shows the exact recipient, token, and amount used for the fee
 estimate. For boolean arguments in the advanced transaction screen, enter
