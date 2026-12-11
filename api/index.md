@@ -1,29 +1,60 @@
 # APIs & Interfaces
 
-Xian exposes several read and interaction surfaces. They are useful for
-different jobs and they are not all equally authoritative.
+Use the native node RPC for submission, committed blocks and receipts, and
+current application queries. The RPC keeps CometBFT-shaped methods and result
+fields for existing Xian clients. Supported reads include `status`, `block`,
+`block_results`, `commit`, `tx`, and `abci_query`. The client broadcast methods
+remain `broadcast_tx_async`, `broadcast_tx_sync`, and `broadcast_tx_commit`.
+Use the native committed feed or BDS for event history and filtered search.
 
 ## Native XIAN private pool queries
 
-Use CometBFT JSON-RPC `abci_query` on a trusted, synchronized validator. `/matrict/status` returns the enabled flag, suite, chain and pool IDs, committed height and app hash, and note and spent-serial counts. `/matrict/notes/start=0/limit=16` returns an append-only slice of public notes and encrypted delivery records. `/matrict/serials/start=0/limit=128` returns spent serials. For a consistent scan, capture the starting counts and stop at those counts. Wallets confirm the pinned chain and pool identity before processing data. A block header authenticates an application hash. These page responses still rely on the trusted RPC. [Private XIAN payments](/concepts/private-xian)
+Use the node's JSON-RPC `abci_query` on a trusted, synchronized node. `/matrict/status` returns the enabled flag, suite, chain and pool IDs, committed height and app hash, and note and spent-serial counts. `/matrict/notes/start=0/limit=16` returns an append-only slice of public notes and encrypted delivery records. `/matrict/serials/start=0/limit=128` returns spent serials. For a consistent scan, capture the starting counts and stop at those counts. Wallets confirm the pinned chain and pool identity before processing data. The page responses rely on the trusted RPC. [Private XIAN payments](/concepts/private-xian)
+
+## Malachite committed history
+
+Poll `GET /committed_blocks?after_height=0&limit=1` on an archival node to read
+blocks and their execution receipts from height 1. Save `next_after_height`
+after processing each page and resume from that value after a disconnect.
+At the tip, set `wait_ms` to long-poll for the next block. Requests allow up to
+four blocks per page and a wait of up to 10 seconds. An omitted cursor starts
+at the tip. An empty page leaves the cursor unchanged. Each entry contains
+`block_id`, `block`, and `block_results` for the same durably published block.
+Receipts follow transaction order within that block.
+
+The response includes `earliest_height` and `latest_height`. A replica that
+has [pruned history](/node/pruning#malachite-replica-retention) rejects a cursor
+that would request blocks below its earliest retained height. Resume at the
+same saved cursor against an archival node to recover the missing history.
+Check the response's `chain_id` before advancing a saved cursor after changing
+endpoints.
+
+`GET /commit?height=H` returns the header and the native certificate for a
+committed block. Malachite returns the base64 certificate in
+`signed_header.commit.malachite.certificate`. Use your synchronized node as
+the source of the projected JSON header. `header.app_hash` is the hexadecimal
+input state root at H. The result root at H appears in the header at H+1
+and in `block_results.app_hash` as base64 in the committed history response.
+The certificate uses the native Malachite wire format. CometBFT light-client
+verification requires the CometBFT protocol.
 
 ## Main Surfaces
 
 | Surface | What it is for |
 |---------|-----------------|
-| CometBFT RPC | canonical node RPC for blocks, tx broadcast, tx lookup, and ABCI query |
+| Node RPC | canonical node RPC for blocks, tx broadcast, tx lookup, and ABCI query |
 | ABCI query paths | current contract state, contract metadata, simulation, and optional indexed reads |
 | BDS indexed queries | optional ABCI query paths for indexed blocks, transactions, events, state history, token portfolios and patch history |
 | dashboard REST | optional convenience API for explorer and operator UX |
 | dashboard WebSocket | optional real-time subscriptions for dashboards, dapps, and monitors |
 | Xian app metrics | Prometheus metrics for runtime, execution, and BDS health |
-| CometBFT metrics | Prometheus metrics for consensus, networking, and mempool health |
+| Consensus metrics | Prometheus or OpenMetrics for consensus and networking health |
 | GraphQL | optional PostGraphile layer over the BDS Postgres database |
 
 ```mermaid
 flowchart TD
   App["Wallets, SDKs, dapps, services"]
-  RPC["CometBFT RPC :26657"]
+  RPC["Node RPC"]
   ABCI["ABCI query paths"]
   Node["xian-abci node process"]
   Dashboard["Dashboard REST + WebSocket :8080"]
@@ -52,7 +83,7 @@ finalized blocks.
 
 Use the canonical node surfaces when correctness matters most:
 
-- CometBFT RPC for block/tx lifecycle work
+- Node RPC for block and transaction lifecycle work
 - ABCI query for current state and core Xian queries
 
 The current-state ABCI path `/evidence_policy` reports schema version 1, the
@@ -73,23 +104,14 @@ Use optional convenience surfaces when you want ergonomics:
 
 ## Exposure Model In The Maintained Stack
 
-The maintained `xian-stack` runtime keeps these surfaces private by default:
+The [native Malachite deployment](/node/#fresh-malachite-network) binds
+validator RPC and the optional dashboard to loopback. Use a replica for
+client traffic and archival history. The native metrics listener, when
+enabled, binds to the node's private peer interface.
 
-- CometBFT RPC
-- CometBFT and Xian metrics
-- dashboard REST / WebSocket
-- GraphQL / PostGraphile
-
-Public exposure is explicit and split by job:
-
-- `public-rpc`: live node RPC, broadcast, tx lookup, raw `abci_query`
-- `public-query`: dashboard and BDS / GraphQL query surfaces
-- `public-metrics`: Prometheus endpoints
-
-`public-query` does not imply `public-rpc`. That separation lets operators keep
-analytics and explorer traffic away from the live validator RPC path. The
-dashboard is part of this query surface, so exposing it publicly should be a
-deliberate operator decision.
+Choose exposure separately for node RPC, query and dashboard services, and
+metrics. Limit network access and apply request budgets on the selected
+replica. [Native bind addresses](/node/configuration#public-exposure)
 
 ## Current-State Vs Indexed Reads
 
@@ -110,21 +132,17 @@ Keep this split clear:
 
 ## Examples
 
-The backend defaults below use dashboard port `8080`; the `single-node-dev`
-template publishes it on `18080`. Use `xian node endpoints <name>` for the
-selected profile:
+The first validator in a default [localnet](/node/malachite-localnet#start-four-validators)
+uses port 37000. The optional dashboard uses port 8080.
 
-```text
-GET http://localhost:26657/status
-GET http://localhost:26657/abci_query?path="/get/currency.balances:alice"
-GET http://localhost:26657/abci_query?path="/keys/currency.balances/limit=50"
-GET http://localhost:8080/api/status
-GET http://localhost:8080/api/abci_query/contract_info/currency
-GET http://localhost:8080/api/abci_query/blocks/limit=20/offset=0
-GET http://localhost:9108/metrics
-GET http://localhost:26660/metrics
-GET http://localhost:5000/graphql
+```bash
+export XIAN_NODE_URL=http://127.0.0.1:37000
+curl --fail "$XIAN_NODE_URL/status"
+curl --fail --get "$XIAN_NODE_URL/abci_query" \
+  --data-urlencode 'path="/get/currency.balances:alice"'
+curl --fail "$XIAN_NODE_URL/committed_blocks?after_height=0&limit=1"
+curl --fail http://127.0.0.1:8080/api/status
 ```
 
-When a local endpoint uses an IPv6 literal, bracket the host in the URL, for
-example `GET http://[::1]:26657/status` or `GET http://[::1]:8080/api/status`.
+Use the reported RPC URL if you select a localnet port offset. Bracket IPv6
+literals in URLs, for example `http://[::1]:37000/status`.

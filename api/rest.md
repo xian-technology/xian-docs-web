@@ -1,7 +1,7 @@
 # REST API Reference
 
 The REST API belongs to the optional Xian dashboard service. It proxies selected
-CometBFT calls and adds explorer-oriented convenience routes. It is not the
+node RPC calls and adds explorer-oriented convenience routes. It is not the
 node's consensus RPC.
 
 Dashboard backend default (`single-node-dev` publishes port `18080` instead):
@@ -121,7 +121,7 @@ See [Unbonding](/node/staking#unbonding).
 through the node query layer. The stored IR is available through
 `contract_ir/<name>`.
 
-Look up a transaction by its CometBFT transaction hash with `GET /api/tx/{hash}`.
+Look up a transaction by its RPC transaction hash with `GET /api/tx/{hash}`.
 The dashboard returns the transaction object at the top level.
 
 - `tx` is the base64-encoded submitted transaction.
@@ -140,7 +140,7 @@ response handling.
 ## Explorer
 
 Open **Block explorer** and choose **Blocks**, **Contracts**, **Addresses**,
-or **Events**. Search accepts block heights, CometBFT transaction hashes,
+or **Events**. Search accepts block heights, RPC transaction hashes,
 addresses, contract names, and state keys. Use the detail URLs to share a block,
 transaction, contract, or address.
 
@@ -165,7 +165,7 @@ The explorer labels indexed rows sourced from genesis as **Chain genesis**.
 That label identifies the chain's initial state.
 
 Block details and stored contract source come from the node. Transaction
-lookups and receipt rewards use its CometBFT transaction index. Indexed address
+lookups and receipt rewards use the node's transaction index. Indexed address
 and event history and reward summaries use BDS. The backend restricts
 explorer targets to the configured node and known peers.
 
@@ -185,7 +185,7 @@ Check `/api/abci_query/bds_status` when an indexed read must include a recent
 transaction. Database waits run outside the consensus state lock, so an
 unavailable indexer does not hold transaction admission or block commits.
 
-Direct CometBFT `abci_query` requests accept `height=0` or the exact latest
+Direct `abci_query` requests accept `height=0` or the exact latest
 committed Xian height. Other heights and `prove=true` return a nonzero ABCI
 response code with an explanation. The response envelope reports the committed
 application height; indexed rows may refer to earlier blocks.
@@ -201,7 +201,7 @@ proxy.
 
 The maintained stack requires both `--public-query` and
 `XIAN_PUBLIC_QUERY_ENABLED=1` before publishing query services. This does not
-publish the live CometBFT RPC.
+publish the live validator RPC.
 
 The dashboard enforces configurable REST rate, burst, concurrency, and tracked
 client limits. Broad explorer and `/api/abci_query/...` routes use the more

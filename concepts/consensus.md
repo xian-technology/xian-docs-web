@@ -1,104 +1,47 @@
 # Consensus & Finality
 
-Xian uses CometBFT for Byzantine fault-tolerant consensus. Verify the node's
-binary against your network's [release recipe](/node/upgrading#consensus-backend-compatibility).
-
-## What CometBFT Does
-
-- gossips transactions and blocks between peers
-- orders transactions into blocks
-- coordinates validator voting
-- finalizes blocks once the validator threshold is reached
-
-## What Xian Adds
-
-Xian provides the deterministic application behind that consensus engine:
-
-- contract execution
-- state storage and app-hash generation
-- query surfaces
-- node-local runtime features such as simulation, metrics, and indexed services
+Xian uses Malachite Byzantine fault-tolerant consensus to agree on the block
+sequence. The native node coordinates block proposals and validator votes,
+relays pending transactions, and synchronizes certified decisions with its
+peers. Start a [localnet](/node/malachite-localnet) to try these workflows.
 
 ## Finality Model
 
-Once a block is committed, it is final. Xian does not use probabilistic
-reorg-style finality.
+Consensus starts at round zero for each height. Validators can progress to a
+later round when agreement fails. A valid commit carries precommits from
+strictly more than two thirds of the relevant voting power. Safety assumes
+less than one third Byzantine voting power. Progress also requires timely
+communication among a quorum.
 
-Consensus starts at round zero for each height. Validators can move to a later
-round at the same height when they cannot agree on a proposal. The proposal
-timeout controls how long a validator waits in that round for the proposal
-block before voting nil. See
-[CometBFT configuration](/node/configuration#rendered-home).
+A committed block has deterministic finality. The node publishes it after
+the Rust store and Xian application agree on its committed checkpoint. Clients
+can consume the [committed block and receipt feed](/api/#malachite-committed-history).
+Validator-set updates apply two heights after the block that committed them.
 
-## Validator and peer keys
+## Validator and Peer Keys
 
-A network selects a consensus key suite at genesis. On an ML-DSA-65 network,
-validators sign proposals and votes with their dedicated FIPS 204 consensus
-keys. A valid commit carries precommits from strictly more than two thirds of
-the relevant voting power. Safety assumes less than one third Byzantine
-voting power. Progress also depends on timely communication among a quorum.
-A node's staking address and its Comet peer ID have separate jobs.
-
-CometBFT uses Ed25519 and X25519 for peer transport even when consensus
-uses ML-DSA-65. A peer connection alone cannot authenticate a validator
-commit or a bootstrap checkpoint. A peer transport break can isolate a node
-or prevent progress.
-
-### Private validator links
-
-Operators of a fixed validator set can put peer traffic inside a WireGuard
-mesh. Give each pair of peers a distinct, randomly generated 256-bit preshared
-key through an independently authenticated channel. WireGuard mixes this
-secret into the handshake. If Curve25519 fails, an outsider still needs the
-pair's secret to exchange authenticated transport data. A compromised peer
-can withhold traffic, and a compromised host can expose its own pairwise
-secrets. If elliptic-curve key exchange fails, later disclosure of a
-preshared key also puts recorded traffic from that key's lifetime at risk.
-For a fully connected set of `n` nodes, operators maintain
-`n(n−1)/2` secrets across the mesh. [WireGuard protocol](https://www.wireguard.com/protocol/)
-
-In `xian-deploy`, set `xian_private_validator_transport` in the private
-inventory. It identifies an operator-provisioned namespace anchor container,
-its WireGuard interface and its enrolled peers. Each entry binds a WireGuard
-public key to a Comet peer ID and literal overlay IP address. Configure the
-same peers in the node profile. Keep preshared keys in the hosts' WireGuard
-configuration. Keep discovery, public RPC, public P2P, metrics and dashboard
-services off the private validator. An attached node uses the anchor's
-immutable container ID and exposes RPC on loopback inside the namespace.
-
-The operator controls the host, the underlay and the anchor. Deployment and
-restart verify the approved peer set and that peer routes use WireGuard.
-The namespace permits loopback and WireGuard as its active interfaces.
-Linux kernel fallback tunnel devices can remain present only in their
-recognized, down, unaddressed and unrouted form. A regular Docker network
-or a missing pairwise key fails the check. Public full nodes continue to use
-Comet's stock peer handshake. Release and bootstrap trust still require
-independently obtained pins. [Deployment approval](/node/upgrading#independently-approve-a-deployment)
+The genesis selects the consensus key suite. On an ML-DSA-65 network,
+validators sign proposals and votes with dedicated FIPS 204 consensus keys.
+The validator account, consensus key, and networking identity have separate
+roles. The libp2p peer identity uses Ed25519 and TCP transport uses X25519 Noise.
+Use an operator-managed authenticated private network for validator traffic.
+[Prepare a fresh network](/node/#fresh-malachite-network)
 
 ## Block Time
 
-Contract time comes from the finalized block timestamp. CometBFT uses the
-genesis time for the first block. For subsequent blocks, it takes the
-voting-power-weighted median of timestamps in the previous block's commit
-votes. See [CometBFT block construction](https://github.com/cometbft/cometbft/blob/v0.40.0/state/state.go#L216-L275).
+Contract time comes from the finalized block timestamp. Malachite proposes
+time from the validator host clock and checks it against the certified parent
+and the receiving validator's clock. Historical replay validates committed
+time independently of the local clock.
 
-That means:
-
-- `now` in contracts uses chain time
-- every transaction in the same block sees the same `now`
-- consensus preserves nanosecond timestamps; contract `now` has UTC
-  microsecond precision
-- block policy controls when new blocks appear during idle periods
-
-See [Time & Block Policy](/concepts/time-and-blocks) for precision, scheduling
-and deadline rules.
+All transactions in one block see the same time. Consensus preserves
+nanosecond timestamps and contract `now` exposes UTC microseconds. See
+[Time and Block Policy](/concepts/time-and-blocks) and
+[validator clock requirements](/node/malachite-localnet#synchronize-validator-host-clocks).
 
 ## Version Discipline
 
-Consensus depends on validators producing the same application state. In Xian,
-validators must stay aligned on:
-
-- network configuration
-- `xian-abci` and `xian-contracting` versions
-- the fixed `xian_vm_v2` runtime and gas policy
-- the canonical Rust compiler and validator-derived VM IR
+Validators must use the agreed genesis, a compatible pinned node and
+application release, and the same compiler, VM, execution policy, and
+governed state-patch bundles. See [Upgrading](/node/upgrading) for coordinated
+changes.

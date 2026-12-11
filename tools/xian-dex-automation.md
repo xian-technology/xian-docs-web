@@ -86,9 +86,10 @@ Inspect `GET /runs` for `pending` status, the transaction hash, and
 `details.recovery_error`. Confirmed success updates the run, baseline, and
 cooldown atomically; cooldown starts when success is reconciled. Confirmed
 failure or a definitive first-attempt rejection does not advance rule state.
-When the receipt is missing, recovery checks the saved signer's committed nonce
-on the original chain. If the nonce
-is consumed, the run becomes `outcome_unknown` with reason
+When the receipt is missing, recovery checks the saved signer's committed
+nonce on the original chain. If it is consumed, the worker checks the same
+receipt again in case the transaction committed during the nonce check.
+If the receipt is still missing, the run becomes `outcome_unknown` with reason
 `nonce_consumed_receipt_missing`. The signed transaction is retained without
 rebroadcasting, and the shared queue is released. Independent rules can trade
 from fresh state using the same wallet; only the affected rule returns
@@ -208,42 +209,24 @@ The first contract version supports one pair, one direction, and plain
 single-pair exact-input swaps. It does not support multi-hop or fee-on-transfer
 routes, owner rotation, or cumulative-budget increases.
 
-## Stack-Managed Setup
+## Local Setup
 
-The target network must contain the DEX contracts, a usable pair and BDS-backed
-`con_pairs.Sync` history for the event worker's persisted cursor. Manual
-evaluation and transaction recovery use direct RPC reads.
-For local testing:
+Point `network.rpc_url` and `network.chain_id` at a trusted
+[localnet or replica](/node/malachite-localnet). The network needs deployed
+[DEX contracts](/node/local-dex-bootstrap), a usable pair, and BDS-backed
+`con_pairs.Sync` history for the worker's persisted cursor. Manual evaluation
+and receipt recovery use direct RPC reads.
 
 ```bash
-cd ../xian-dex
-uv run python scripts/bootstrap_dex.py --recipe local-demo
-
-cd ../xian-stack
+cp config.example.yaml config.yaml
 export XIAN_DEX_AUTOMATION_ADMIN_TOKEN="$(python3 -c 'import secrets; print(secrets.token_urlsafe(32))')"
-python3 ./scripts/backend.py start --bds-enabled --dex-automation
-python3 ./scripts/backend.py endpoints --bds-enabled --dex-automation
+uv run xian-dex-automation validate-config --config config.yaml
+uv run xian-dex-automation serve --config config.yaml --host 127.0.0.1 --port 8787 --with-worker
 ```
 
-The stack-managed admin UI/API defaults to `http://127.0.0.1:38280`. When creating
-service configuration, the stack creates a local key file under
-`.artifacts/dex-automation/`; execution remains disabled until the operator
-enables it. An existing configuration keeps its selected credential source.
-The stack does not create an unused default key or inject a default key-file
-environment override into that configuration. Explicit environment overrides
-remain operator-controlled.
-
-Stack status and setup results report the effective source in
-`dex_automation_credential_source`: a file path or an environment-variable name,
-never the private key. `dex_automation_wallet_key_path` contains the resolved
-file path when a file supplies the key, and is `null` for an environment key.
-If the configuration cannot be inspected, the source is unavailable and
-`dex_automation_credential_source_error` reports that condition.
-
-When creating service configuration, the stack rejects an existing empty keeper
-key file. The strategy-vault bootstrap rejects empty files in both preview and
-execute mode. Restore the intended key from backup before continuing. An empty
-file is not treated as permission to generate a replacement identity.
+Open `http://127.0.0.1:8787` for the administration UI. Select the intended
+keeper credential before enabling execution. The worker starts with execution
+disabled in a fresh configuration.
 
 ### Operational Logs
 

@@ -29,7 +29,8 @@ runtime behavior:
 - use the sibling-workspace layout
 - use Python `3.14`
 - install `uv`
-- install Docker with Compose
+- install a stable Rust toolchain for the native node
+- install Docker with Compose for indexed E2E and deployment-image checks
 
 The maintained core workspace is:
 

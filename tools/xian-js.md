@@ -6,7 +6,7 @@ Node.js applications.
 
 Use `HybridAccountSigner` with the active credential to sign for a registered account.
 The trusted chain policy determines the wire encoding. Retain the exact
-signed transaction for retry and use the CometBFT hash of its submitted bytes
+signed transaction for retry and use the RPC hash of its submitted bytes
 to look up its receipt. See [account creation and recovery](/concepts/account-security).
 
 ## Packages
@@ -207,7 +207,7 @@ The client provides:
 - explicit transaction building, signing, broadcast, and finality waiting
 - contract and token convenience clients
 - BDS-backed blocks, transactions, events, state history, and DEX candles
-- CometBFT and dashboard WebSocket subscriptions
+- node and dashboard WebSocket subscriptions
 - experimental native XIAN payment and recovery support
 
 Set `chiSupplied` explicitly for [native XIAN pool calls](/reference/chi-costs#native-private-payments).
@@ -285,7 +285,7 @@ runtime wrappers recursively through nested arrays and objects.
 `prepareTransaction(signedTransaction)` returns immutable `json`, `rpcHex`,
 `rpcBase64`, and `txHash` strings. The SDK sends `rpcBase64` as the `tx`
 parameter in the JSON-RPC POST body. Its decoded value is the exact transaction
-bytes CometBFT stores and hashes, including the ASCII-hex envelope for Ed25519
+bytes the node stores and hashes, including the ASCII-hex envelope for Ed25519
 transactions and the binary frame for compact account transactions.
 
 Pass an asynchronous `onPreparedTransaction` callback to `client.sendTx()` to

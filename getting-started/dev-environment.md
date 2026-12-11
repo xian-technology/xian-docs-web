@@ -30,7 +30,8 @@ Useful optional siblings depending on your work:
 |------|-----------------------------|
 | Python | `3.14` for the core repos |
 | `uv` | preferred Python environment and command runner |
-| Docker | required for `xian-stack`, localnet, and most node workflows |
+| Rust | stable toolchain for the native consensus node and compiler |
+| Docker | used for indexed E2E, image builds, and Linux deployment |
 | Git | needed for the sibling workspace |
 
 The Python repos in the maintained workspace use Python `3.14`.
@@ -70,28 +71,20 @@ cd ../xian-abci
 uv run pytest tests/abci_methods/test_query.py tests/abci_methods/test_finalize_block.py
 
 cd ../xian-stack
-make smoke-cli
+make localnet-e2e
 ```
 
-`make smoke` and `make smoke-cli` build private images and use temporary node
+`make smoke` and `make localnet-e2e` build private images and use temporary node
 homes, credentials, Compose projects and loopback ports. They ignore inherited
 runtime overrides and clean up their own resources when they finish; existing
 local node homes and image tags are not reused.
 
 ## Local Multi-Node Testing
 
-Use `xian-stack` when you need a realistic local validator environment:
-
-```bash
-cd ~/xian/xian-stack
-python3 ./scripts/backend.py localnet-init --nodes 4 --clean
-python3 ./scripts/backend.py localnet-up --wait-for-health
-python3 ./scripts/backend.py localnet-status
-```
-
-For deeper whole-stack validation, use the maintained harnesses in
-`xian-stack`, including the broader localnet e2e flows and the VM-oriented
-localnet runs.
+Use [Localnet](/node/malachite-localnet) to start four native validators,
+check their readiness, and open the optional dashboard. Use the
+[release harness](/node/localnet-e2e) for the five-validator integration
+and recovery checks.
 
 ## Contract-Only Setup
 

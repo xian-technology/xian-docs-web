@@ -17,7 +17,7 @@ built around programmable networks, easy contracts, and clean integration.
 
 Like an app-chain stack, Xian separates:
 
-- consensus and networking (`CometBFT`)
+- consensus and networking (`xian-malachite`)
 - application logic (`xian-abci`)
 - deterministic runtime (`xian-contracting`)
 

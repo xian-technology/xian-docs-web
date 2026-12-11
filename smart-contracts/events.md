@@ -26,7 +26,7 @@ def transfer(amount: decimal, to: str):
     TransferEvent({"from": ctx.caller, "to": to, "amount": amount})
 ```
 
-Indexed fields can be filtered by CometBFT event search. Keep indexing limited
+BDS stores indexed fields for filtered queries. Keep indexing limited
 to fields applications actually query.
 
 `indexed` requires at least one positional argument. `indexed(int, str)` and
@@ -103,27 +103,22 @@ flowchart TD
   Buffer["Validate schema, charge chi, and buffer the event"]
   Outcome{"Execution succeeds?"}
   Discard["Discard buffered event"]
-  ABCI["FinalizeBlock encodes an ABCI event"]
-  Comet["CometBFT indexes the event"]
-  Search["CometBFT event search"]
+  Receipt["Published transaction receipt"]
+  Node["Native node WebSocket"]
   Dashboard["Dashboard WebSocket subscribers"]
   BDS["BDS durable event history"]
 
   Contract --> Buffer --> Outcome
   Outcome -->|"no"| Discard
-  Outcome -->|"yes"| ABCI --> Comet
-  ABCI --> BDS
-  Comet --> Search
-  Comet --> Dashboard
+  Outcome -->|"yes"| Receipt --> Node
+  Receipt --> BDS
+  Node --> Dashboard
 ```
 
 ## Read Events
 
-CometBFT search can filter indexed attributes:
-
-```text
-GET /tx_search?query="Transfer.to='bob'"
-```
+Use [committed block receipts](/api/#malachite-committed-history) to replay
+events. Use [BDS indexed events](/api/bds) for bounded historical queries.
 
 The dashboard WebSocket provides live, non-durable delivery:
 

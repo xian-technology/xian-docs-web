@@ -24,59 +24,29 @@ sibling checkouts or through explicit directory flags.
 
 | Group | Purpose |
 | --- | --- |
-| `xian setup node` | guided local network creation or manifest-backed join |
-| `xian network template` | list and inspect network templates |
-| `xian network create` | create a local/operator-managed manifest and profile |
-| `xian network join` | create a node profile from a manifest |
-| `xian node` | initialize, start, stop, inspect, and recover a node |
-| `xian doctor` | diagnose profiles, artifacts, services, and live endpoints |
-| `xian snapshot` / `xian recovery` | export/restore verified full node stores or apply explicit recovery plans |
+| `xian network localnet` | initialize, start, inspect, and stop a fresh [localnet](/node/malachite-localnet) |
+| `xian node malachite prepare` | prepare a private validator or replica home for [native deployment](/node/#fresh-malachite-network) |
 | `xian contract` | build offline artifacts and validate hash-pinned bundles |
 | `xian client` | wallet, query, call, simulation, and transaction automation |
 
-The checked-in `testnet` and draft `mainnet` manifests are configuration and
-rehearsal assets. The current codebase has no active public testnet or mainnet.
+The local and draft mainnet assets are rehearsal inputs. Use an explicitly
+approved manifest and genesis for a network deployment.
 
 ## Create a Local Node
 
 ```bash
-xian network create local-dev \
-  --chain-id xian-local-1 \
-  --template single-node-dev \
-  --generate-validator-key \
-  --init-node
-
-xian node start local-dev
-xian node health local-dev
-xian node endpoints local-dev
+xian network localnet init --home ./xian-dev --nodes 1
+xian network localnet start --home ./xian-dev
+xian network localnet status --home ./xian-dev
 ```
 
-The canonical `single-node-dev` template enables BDS/Postgres, GraphQL and the
-GraphiQL browser UI, the dashboard, Prometheus, and Grafana. The generated
-profile keeps host-facing endpoints on loopback unless public exposure is
-explicitly requested.
-
-Use `xian setup node` for an interactive flow. Add `--plan` or `--dry-run` to
-review supported setup and recovery operations before writing files.
-
-### Create a strict local network
-
-For generated local genesis, add `--validator-key-type ml_dsa_65` to
-`xian network create`. Bind each named initial signer with
-`--validator-account NAME=ADDRESS`, supply `--founder-private-key-file`
-separately, and pass `--account-registry PATH`. The registry JSON contains
-two public fields. Set `policy` to `{"version": 2, "transition_chi": 1000}`
-to charge 1,000 chi per transition, or choose another positive cost.
-Populate `records` with the initial active and recovery public descriptors,
-keyed by the 64-hex addresses for funded accounts, the founder, validators
-and reward recipients. Keep private keys and wallet backups outside the
-registry. Verify the generated genesis digest before distributing the manifest.
-[Account security](/concepts/account-security)
+Follow [Localnet](/node/malachite-localnet) to build the node, use its generated
+development account, or select a strict genesis profile.
 
 ## Query and Submit
 
 ```bash
-export XIAN_NODE_URL=http://127.0.0.1:26657
+export XIAN_NODE_URL=http://127.0.0.1:37000
 
 xian client wallet generate --private-key-out ./wallet.key
 xian client query balance <address>
@@ -106,20 +76,12 @@ keys, which can leak through shell history and process listings.
 
 ## Operator Notes
 
-- Manifests and node profiles are explicit files; inspect them before starting
-  a node.
-- Use `xian node status`, `health`, and `endpoints` instead of scraping Docker
-  output.
-- `xian node health` and `xian doctor <name>` report validation of the node
-  profile under `profile_config` and the installed CometBFT configuration
-  under `cometbft_config`.
+- Use localnet status or the prepared deployment inventory for RPC addresses.
+- Verify chain ID and readiness before sending a transaction.
 - Product repositories own product bootstrap scripts. The CLI validates their
-  contract bundles but does not install every product automatically.
-- Automation should consume JSON output rather than human status text.
-- Peer-to-peer application state sync is disabled. Bootstrap through genesis
-  replay or a verified full node-store snapshot. See
-  [Snapshot Publication and Restore](/node/recovery-plans#publish-and-restore-a-signed-snapshot)
-  for the export command, publisher trust and key-preserving restore flow.
+  contract bundles.
+- Use [certified recovery](/node/recovery-plans) to prepare a replacement
+  verifier-only replica or recover a validator.
 
 ## Related Pages
 

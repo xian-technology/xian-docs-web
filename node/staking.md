@@ -127,7 +127,7 @@ mainnet rehearsal bundle uses 14 days. The policy active on the target chain is
 authoritative.
 
 `unbonding_period_days` must be an integer from 0 through 106750. The upper
-bound keeps the period plus one retention day within CometBFT's duration range.
+bound keeps the period plus one retention day within the supported duration range.
 
 Active validators also have a fixed leave-announcement delay before `leave()`.
 An announcement preserves active eligibility during that delay; ordinary stake
@@ -136,8 +136,8 @@ After leave, removal, or withdrawal, stake follows the normal unbonding clock.
 
 ## Slashing and Evidence
 
-Governance can slash a validator. The runtime can also apply supported
-CometBFT evidence during block finalization.
+Governance can slash a validator. The runtime can also apply verified duplicate-vote
+evidence included in a committed Malachite block.
 
 Fresh genesis gives evidence a time window of at least the seeded unbonding
 period plus one day. Mainnet's 14-day unbonding therefore starts with at least
@@ -177,7 +177,7 @@ pending increase does not itself force a repeated idle proof-block loop.
 Block production follows the configured
 [block policy](/concepts/time-and-blocks); no timer executes in the background.
 
-CometBFT expires evidence only after both its block age and its time age exceed
+Malachite expires evidence after both its block age and its time age exceed
 their limits. A block-count pruning setting is therefore not a substitute for
 the committed time window. A full node-store snapshot must preserve the
 historical consensus data needed for the complete live evidence window,
@@ -196,7 +196,6 @@ Checked-in development bundles apply these defaults:
 | Evidence | Slash | Jail |
 | --- | ---: | --- |
 | duplicate vote | 500 bps | yes |
-| light-client attack | 1,000 bps | yes |
 
 Evidence IDs are deduplicated. Slashed value is sent to the configured
 `slash_destination`.

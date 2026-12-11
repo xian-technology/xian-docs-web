@@ -10,22 +10,22 @@ repositories.
 flowchart TD
   Apps["Wallets, applications, and services"]
   SDKs["xian-py and xian-js"]
-  RPC["CometBFT RPC and optional dashboard APIs"]
-  Comet["CometBFT consensus and block ordering"]
+  RPC["Node RPC and optional dashboard APIs"]
+  Consensus["Native Malachite consensus and block ordering"]
   ABCI["xian-abci application"]
   Runtime["Native xian_vm_v2 and deterministic host operations"]
   State["LMDB application state"]
 
   Apps --> SDKs
   SDKs --> RPC
-  RPC --> Comet
-  Comet --> ABCI
+  RPC --> Consensus
+  Consensus --> ABCI
   ABCI --> Runtime
   Runtime --> State
 ```
 
-CometBFT owns peer networking, consensus, block ordering, and finality.
-`xian-abci` implements the deterministic application behind the ABCI boundary.
+`xian-malachite` owns peer networking, consensus, block ordering, and finality.
+The `xian-abci` application runs behind a private Unix socket.
 It validates transactions, executes blocks, commits state, answers application
 queries, and coordinates snapshots. `xian-contracting` defines the contract
 language, compiler, storage model, metering, and standard-library bridges.
@@ -35,7 +35,7 @@ language, compiler, storage model, metering, and standard-library bridges.
 | Repository | Responsibility |
 | --- | --- |
 | `xian-contracting` | restricted Python contract language, canonical compiler, native VM, local test client |
-| `xian-abci` | CometBFT application, transaction processing, queries, state, snapshots, BDS, metrics, optional dashboard |
+| `xian-abci` | native consensus node, deterministic application, queries, state, snapshots, BDS, metrics, optional dashboard |
 | `xian-configs` | network manifests, templates, genesis contract bundles, launch assets |
 | `xian-cli` | operator-facing network, node, recovery, and client commands |
 | `xian-stack` | Docker images, Compose topology, localnet, monitoring, optional services |
@@ -45,7 +45,7 @@ language, compiler, storage model, metering, and standard-library bridges.
 network is running. The current codebase has no active public testnet or
 mainnet.
 
-Operators pin the compiler, VM and consensus backend for each network. See
+Operators pin the compiler, VM and node release for each network. See
 [Upgrading](/node/upgrading) for release validation and coordinated updates.
 
 ## Contract Execution
@@ -88,6 +88,6 @@ between sibling repositories for release or network assets.
 ## Related Pages
 
 - [Transaction Lifecycle](/concepts/transaction-lifecycle)
-- [The ABCI Layer](/concepts/abci)
+- [The Application Boundary](/concepts/abci)
 - [The Xian VM](/concepts/xian-vm)
 - [Node Architecture](/node/architecture)

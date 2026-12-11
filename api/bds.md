@@ -186,15 +186,15 @@ source's protected committed `__execution_policy` before backfill or a
 reset. Initialize the index from the target chain or restore a matching
 snapshot.
 
-Run maintenance commands in the matching node runtime, with the intended
-node home mounted at `~/.cometbft` and its BDS connection settings available.
+Run maintenance commands in the matching node runtime, with the prepared application home at `$NODE_HOME/app` and its BDS connection
+settings available.
 Stop the normal BDS writer while performing a manual reindex or import; keep
 Postgres and the selected RPC source available.
 
 To continue from the database's indexed height:
 
 ```bash
-xian-bds-reindex --rpc-url http://127.0.0.1:26657
+xian-bds-reindex --home "$NODE_HOME/app" --rpc-url http://127.0.0.1:26657
 ```
 
 The default range starts after the indexed height and ends at the RPC source's
@@ -204,7 +204,7 @@ snapshot or use `--reset` to rebuild from the chain's initial height.
 A reset replaces the BDS schema and preserves the local spool.
 
 If the local node has pruned the required blocks, use
-`xian-bds-reindex --trusted-archive-rpc-url <url>` with an archive you operate
+`xian-bds-reindex --home <app-home> --trusted-archive-rpc-url <url>` with an archive you operate
 or administer. The archive must retain the requested history, match the
 chain and execution policy, and share a verified committed checkpoint with
 the local node. Archive replay stops at that checkpoint. The local writer can
@@ -218,10 +218,10 @@ the archive and its indexed range before replacing the target schema.
 A BDS snapshot provides another starting point:
 
 ```bash
-xian-bds-snapshot export --output-path ./xian-bds-snapshot.tar.gz
+xian-bds-snapshot --home "$NODE_HOME/app" export --output-path ./xian-bds-snapshot.tar.gz
 ```
 
-Use `xian-bds-snapshot import --input-path <archive>` in the prepared maintenance
+Use `xian-bds-snapshot --home <app-home> import --input-path <archive>` in the prepared maintenance
 runtime. Import checks the snapshot checkpoint against the configured local
 node. If the checkpoint has been pruned, pass `--expected-sha256 <digest>`
 using the archive's SHA-256 from an independently trusted publisher.
@@ -237,7 +237,7 @@ balances and are not converted to SQL numbers. Transaction envelopes retain the
 original transaction JSON separately from decoded runtime results.
 
 A BDS snapshot contains indexed history. It does not replace the Xian
-application-state snapshot, CometBFT data, or validator configuration needed
+application state, certified consensus history, or validator configuration needed
 for node recovery. Set a retention policy for each storage layer and periodically
 restore a backup into an isolated environment to confirm it is usable.
 

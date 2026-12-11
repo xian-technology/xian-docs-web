@@ -105,7 +105,7 @@ GraphQL is not:
 
 - the authoritative source of current state
 - required to run a validator
-- a substitute for CometBFT RPC or direct ABCI query when you need the core
+- a substitute for node RPC or direct ABCI query when you need the core
   node contract
 
 ## Consistency Model
@@ -123,7 +123,7 @@ block during catch-up or recovery.
 
 ## Practical Guidance
 
-- use CometBFT RPC and direct ABCI query for canonical state and submission
+- use node RPC and direct ABCI query for canonical state and submission
   flows
 - use GraphQL when indexed querying is more important than absolute immediacy
 - inspect the generated schema directly instead of hard-coding assumptions about

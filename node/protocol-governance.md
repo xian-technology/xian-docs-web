@@ -76,7 +76,7 @@ activation height.
 Place bundles in:
 
 ```text
-<cometbft-home>/config/state-patches/
+<prepared-node-home>/app/config/state-patches/
 ```
 
 Minimal shape:
@@ -86,7 +86,7 @@ Minimal shape:
   "version": 1,
   "patch_id": "metering_fix_1",
   "activation_height": 123456,
-  "chain_id": "xian-local-1",
+  "chain_id": "xian-malachite-local-1",
   "summary": "Correct deterministic state",
   "changes": [
     {"key": "con_example.value", "value": "patched"}

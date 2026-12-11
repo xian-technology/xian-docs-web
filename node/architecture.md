@@ -17,37 +17,38 @@ deterministic core, operator UX, and runtime backend stay cleanly separated.
 
 ## Runtime Shape
 
-The node runs as a single container:
+The localnet runs two native processes per validator. The Linux deployment
+runs the same node and application together in a digest-pinned image.
 
 ```mermaid
 flowchart TD
-  Operator["Operator"]
-  CLI["xian-cli"]
-  Stack["xian-stack backend"]
-  Container["Integrated node container"]
-  ABCI["xian-abci"]
-  Comet["CometBFT"]
+  Client["Client or dashboard"]
+  Node["xian-malachite consensus node"]
+  App["xian-abci deterministic application"]
+  State["LMDB application state"]
+  Store["redb consensus, block, and receipt store"]
+  BDS["Optional indexed history"]
 
-  Operator --> CLI
-  CLI --> Stack
-  Stack --> Container
-  Container --> ABCI
-  Container --> Comet
-  Comet <--> ABCI
+  Client -->|Node RPC| Node
+  Node <-->|Private Unix socket| App
+  Node --> Store
+  App --> State
+  Node -->|Committed history| BDS
 ```
 
-One container is simple to run and upgrade, uses an immutable image, and
-supervises both processes natively. The dashboard runs from the same image as
-a separate container.
+The Rust node orders and relays transactions. The application executes them
+and commits the next state root to LMDB. The node serves a block after both
+processes agree on the committed checkpoint. BDS indexes the
+[committed history feed](/api/#malachite-committed-history), which clients can
+also replay from a saved height.
 
 ## Optional Services
 
-- Dashboard and explorer: separate HTTP/WebSocket service backed by CometBFT
-  RPC
+- Dashboard and explorer: separate HTTP/WebSocket service backed by node RPC
 - Monitoring: optional Prometheus/Grafana stack plus the Xian app metrics
   endpoint
 - BDS: optional indexed storage layer with asynchronous block ingestion,
-  automatic catch-up from CometBFT RPC, and replay/reindex tooling
+  automatic catch-up from node RPC, and replay/reindex tooling
 - GraphQL: optional PostGraphile v5 layer over the BDS Postgres database for
   convenience queries only
 - Host-backed storage growth comes from chain data, Xian state,
@@ -62,7 +63,7 @@ reads are indexed and eventually consistent.
 Consensus-sensitive behavior lives in `xian-abci` and `xian-contracting`:
 
 - transaction validation and execution
-- ABCI request handling
+- private application protocol and query handling
 - state storage and app-hash generation
 - instruction metering and linter rules
 

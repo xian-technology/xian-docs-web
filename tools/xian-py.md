@@ -6,7 +6,7 @@ operator scripts. The PyPI package is `xian-tech-py`; imports use `xian_py`.
 
 Use `HybridWallet` with the active credential to sign for a registered account.
 The trusted chain policy determines the wire encoding. Retain the exact
-signed transaction for retry and use the CometBFT hash of its submitted bytes
+signed transaction for retry and use the RPC hash of its submitted bytes
 to look up its receipt. See [account creation and recovery](/concepts/account-security).
 
 ## Install
@@ -149,6 +149,11 @@ with Xian("http://127.0.0.1:26657") as client:
 For resumable consumers, use indexed event IDs and BDS cursors. Use
 `watch_live_events()` or `.watch_live()` only when low latency matters more
 than replayable delivery.
+
+`XianAsync.watch_events()` in auto mode reads from its saved BDS cursor
+between WebSocket reconnect attempts. `XianAsync.watch_blocks()` raises
+`RpcError` when the next requested height is below the node's retention
+floor. Resume at that height against an archival node to preserve continuity.
 
 `SQLiteProjectionState` stores named integer cursors on a standard SQLite
 connection. Its `list_ints(prefix=...)` filter matches a literal,

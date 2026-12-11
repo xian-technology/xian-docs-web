@@ -5,13 +5,15 @@
 - Linux on x86-64 or ARM64, the primary server platform
 - macOS on Apple Silicon (M-series)
 
-The supported runtime path is Docker-based on both platforms.
+Local development runs native processes on supported hosts. The Linux
+deployment uses Docker Compose.
 Windows node operation is not supported. Availability of a compiler or SDK
 package for another platform does not establish node support.
 
 ## Tooling
 
-- Docker with Compose v2
+- Stable Rust (use the versions pinned by the node release)
+- Docker with Compose v2 for Linux deployment and image validation
 - `uv`
 - Git
 
@@ -52,5 +54,5 @@ Before running a node:
 ```bash
 cd ~/xian/xian-stack
 make validate
-make smoke-cli
+make localnet-e2e
 ```

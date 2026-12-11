@@ -76,14 +76,10 @@ from the device:
 | Android emulator | `10.0.2.2` |
 | physical device | development machine's LAN address |
 
-Start the node, inspect its endpoints, and configure matching RPC, dashboard,
-and chain-ID values in the wallet:
-
-```bash
-cd ../xian-stack
-python3 ./scripts/backend.py start --no-bds-enabled --dashboard
-python3 ./scripts/backend.py endpoints --no-bds-enabled --dashboard
-```
+Start a [localnet](/node/malachite-localnet), record its RPC URL and chain ID,
+and start the optional dashboard if you need explorer links. On Android,
+substitute the emulator's host address for loopback. A physical phone needs a
+deliberately exposed development replica or proxy on a trusted network.
 
 RPC endpoints must use HTTP or HTTPS. Plain HTTP to a non-loopback host requires an explicit preset opt-in. Use it
 only on a trusted local/private network; prefer HTTPS elsewhere.

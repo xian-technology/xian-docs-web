@@ -71,7 +71,7 @@ The application computes a 32-byte Merkle root over canonical consensus state.
 Each leaf commits to a consensus key and the exact bytes stored for its value
 (the canonical V2 storage encoding), so two states hash alike only when they
 store the same values: a datetime and its text, or bytes and equal text, are
-different leaves. CometBFT records that `app_hash` in the next block header. Validators that
+different leaves. Malachite records that `app_hash` in the next block header. Validators that
 execute the same block differently produce a different root and cannot remain
 aligned with the network.
 
@@ -86,7 +86,7 @@ Direct state queries read committed state, not an in-flight transaction:
 Use direct ABCI state queries for authoritative current values. BDS history
 and GraphQL are derived indexed views and may lag finalization briefly.
 
-The direct query API serves current state. For CometBFT's `abci_query`:
+The direct query API serves current state. For the node's `abci_query`:
 
 - omit `height` or use `height=0` to select the latest committed state
 - an explicit height must equal the node's latest committed height; earlier,
@@ -95,7 +95,7 @@ The direct query API serves current state. For CometBFT's `abci_query`:
 
 The ABCI response's `height` identifies Xian's committed application height
 `H`, including when the query returns an error. It is `0` before the first
-block is committed. The corresponding `app_hash` appears in CometBFT block
+block is committed. The corresponding `app_hash` appears in Malachite block
 `H + 1`; response height does not refer to that later header.
 
 An explicit latest height can become unavailable if another block commits

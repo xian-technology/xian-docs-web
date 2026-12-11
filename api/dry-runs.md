@@ -24,7 +24,7 @@ Dashboard form:
 GET /api/abci_query/simulate_tx/<hex_encoded_payload>
 ```
 
-The SDK usually talks to the underlying CometBFT RPC `abci_query` endpoint
+The SDK usually talks to the node RPC `abci_query` endpoint
 directly. When a transaction omits its chi limit, the Python and JavaScript
 SDKs simulate the call with the nonce they will sign. A successful estimate
 supplies the estimated chi plus the SDK's 2-chi margin. A failed simulation
@@ -34,7 +34,7 @@ stops automatic submission.
 flowchart TD
   SDK["SDK or caller builds JSON payload"]
   Encode["Hex-encode simulate_tx payload"]
-  Query["CometBFT abci_query"]
+  Query["Node abci_query"]
   Worker["Committed snapshot and matching state fork (worker thread)"]
   Runtime["Metered Rust execution; estimate-sized fee reservation when affordable"]
   Drop["Drop simulated writes"]

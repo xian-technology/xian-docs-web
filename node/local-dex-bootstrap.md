@@ -27,8 +27,8 @@ from `xian-dex/contract-bundle.json` by default.
 ```mermaid
 flowchart TD
   Bundle["xian-dex DEX bundle"]
-  Node["Running localnet or single stack node"]
-  Bootstrap["xian-dex bootstrap or localnet-dex-bootstrap"]
+  Node["Running localnet or replica"]
+  Bootstrap["xian-dex bootstrap"]
   Check["Check existing contracts and pool reserves"]
   Contracts["Deploy con_pairs, con_dex, and optional helper"]
   Demo["Optional demo token, LP token, and XIAN/XDT pool"]
@@ -44,63 +44,33 @@ flowchart TD
   Event --> Consumers
 ```
 
-## Multi-Node Localnet
+## Deploy to a Localnet
 
-From `xian-stack`:
-
-The resilient bootstrap and automatic simulation-based chi budgeting described
-here require `xian-stack` version `0.3.0` or newer.
-
-```bash
-make localnet-init
-make localnet-up
-make localnet-dex-bootstrap
-```
-
-Equivalent manual flow:
+Start a [localnet](/node/malachite-localnet) with the standard genesis
+profile and use the RPC URL and `founder_key_file` reported by initialization.
+The DEX repository owns the bootstrap script and bundle.
 
 ```bash
-make localnet-up
-make localnet-dex-bootstrap
+cd xian-dex
+uv run python scripts/bootstrap_dex.py --recipe local-demo \
+  --rpc-url "$XIAN_NODE_URL" --deployer-key-file "$FOUNDER_KEY_FILE"
 ```
 
-The command reads `.localnet/network.json`, uses the generated local founder
-wallet, and deploys to the first localnet RPC endpoint.
-
-## Single Local Stack Node
-
-For a stack-managed single node, such as a local IntentKit test node on
-`127.0.0.1:26657`, pass the RPC endpoint explicitly:
-
-```bash
-XIAN_DEX_BOOTSTRAP_RPC_URL=http://127.0.0.1:26657 make localnet-dex-bootstrap
-```
-
-The script derives the local deployer key from
-`.cometbft/config/priv_validator_key.json`. For a different deployer wallet,
-point `XIAN_DEX_DEPLOYER_KEY_FILE` (or `--deployer-key-file`) at a file holding
-the hex private key, or set `XIAN_DEX_DEPLOYER_PRIVATE_KEY`. A key is never
-accepted on the command line, where `ps` and shell history would show it.
-
-Machine-facing form:
-
-```bash
-python3 ./scripts/backend.py localnet-dex-bootstrap \
-  --rpc-url http://127.0.0.1:26657
-```
+Use `--recipe core` to deploy only the core DEX contracts. Use a protected
+key file or the deployment key environment variable.
 
 ## Useful Options
 
 Top up an existing demo pool:
 
 ```bash
-LOCALNET_DEX_TOP_UP_LIQUIDITY=1 make localnet-dex-bootstrap
+uv run python scripts/bootstrap_dex.py --recipe local-demo --top-up-liquidity
 ```
 
 Emit one small swap event after deployment:
 
 ```bash
-LOCALNET_DEX_EMIT_TEST_SWAP=1 make localnet-dex-bootstrap
+uv run python scripts/bootstrap_dex.py --recipe local-demo --emit-test-swap
 ```
 
 Control local demo amounts:
@@ -110,7 +80,7 @@ LOCALNET_DEX_DEMO_TOKEN_SUPPLY=1000000 \
 LOCALNET_DEX_LIQUIDITY_CURRENCY_AMOUNT=10000 \
 LOCALNET_DEX_LIQUIDITY_DEMO_TOKEN_AMOUNT=10000 \
 LOCALNET_DEX_TEST_SWAP_AMOUNT=10 \
-make localnet-dex-bootstrap
+uv run python scripts/bootstrap_dex.py --recipe local-demo
 ```
 
 The bootstrap parses these numeric values as exact decimal contract values. Use
@@ -126,20 +96,13 @@ transactions.
 Use a different hash-pinned DEX bundle:
 
 ```bash
-XIAN_DEX_BUNDLE=../xian-dex/contract-bundle.json make localnet-dex-bootstrap
-```
-
-For a normal DEX install, run the product repo bootstrap directly:
-
-```bash
-cd ../xian-dex
-uv run python scripts/bootstrap_dex.py --recipe local-demo
+XIAN_DEX_BUNDLE=../xian-dex/contract-bundle.json uv run python scripts/bootstrap_dex.py --recipe local-demo
 ```
 
 For development only, override the raw DEX contract source directory:
 
 ```bash
-XIAN_DEX_CONTRACTS_DIR=../xian-dex/src make localnet-dex-bootstrap
+XIAN_DEX_CONTRACTS_DIR=../xian-dex/src uv run python scripts/bootstrap_dex.py --recipe local-demo
 ```
 
 ## Automation Prerequisites
@@ -160,7 +123,5 @@ DEX transactions emitted by the bootstrap use Xian VM datetime deadline
 payloads, so the same local setup is suitable for testing MCP DEX helper flows
 against the supported VM runtime.
 
-After bootstrapping the contracts, start the deterministic sidecar with
-`--dex-automation` or a node profile created with `--enable-dex-automation`.
-The sidecar starts in dry-run mode; enable `wallet.execute` only after
-the rule output is correct.
+After bootstrapping, follow [DEX automation setup](/tools/xian-dex-automation#local-setup).
+Review the rule output before enabling `wallet.execute`.

@@ -10,29 +10,15 @@ Use IntentKit when a model should interpret a goal or choose a workflow. Use a
 deterministic service such as [xian-dex-automation](/tools/xian-dex-automation)
 when explicit rules fully define the action.
 
-## Stack-Managed Setup
+## Connect to a Node
 
-The stack attaches IntentKit as a separate Compose project:
+Run IntentKit using its [deployment instructions](https://github.com/xian-technology/xian-intentkit#readme).
+Point it to a reachable [Xian localnet](/node/malachite-localnet) or an approved
+replica, and verify the RPC URL and chain identity before funding an agent
+wallet. Use BDS when the agent needs indexed triggers.
 
-```bash
-cd ../xian-stack
-python3 ./scripts/backend.py start --bds-enabled --intentkit
-python3 ./scripts/backend.py endpoints --bds-enabled --intentkit
-python3 ./scripts/backend.py health --bds-enabled --intentkit
-```
-
-Default local endpoints are:
-
-- frontend: `http://127.0.0.1:38000`
-- API: `http://127.0.0.1:38080`
-
-`xian-stack` generates the deployment environment from the node profile and
-operator configuration. IntentKit retains ownership of its application,
-database, frontend, channel adapters, and Compose topology.
-
-The current Xian codebase has no active public testnet or mainnet. Point agents
-at a local or operator-managed network and verify the chain ID and RPC URL
-before funding an agent wallet.
+The [IntentKit localnet payment test](/node/localnet-e2e#intentkit-payment-integration)
+exercises the native Xian integration with a local seller and funded test wallets.
 
 ## Agent Setup
 

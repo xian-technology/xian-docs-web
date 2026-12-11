@@ -1,36 +1,21 @@
 # Starting, Stopping and Monitoring
 
-Use `xian-cli` for operator-facing node lifecycle. Use `xian-stack` directly
-for backend debugging and `xian-deploy` for remote Linux hosts.
+Use [Localnet](/node/malachite-localnet#read-logs-and-stop) for native development
+processes and `xian-deploy` for prepared homes on Linux.
 
 ## Lifecycle Commands
 
 ```bash
-xian node start validator-1
-xian node status validator-1
-xian node endpoints validator-1
-xian node health validator-1
-xian node stop validator-1
+ansible-playbook -i "$INVENTORY" playbooks/status.yml
+ansible-playbook -i "$INVENTORY" playbooks/health.yml
+ansible-playbook -i "$INVENTORY" playbooks/restart.yml --limit validator-1
+ansible-playbook -i "$INVENTORY" playbooks/stop.yml --limit validator-1
 ```
 
-Enabled services in the node profile start and stop with the node, including
-the dashboard, monitoring, BDS, IntentKit, and DEX automation.
-
-`status` combines local artifacts, backend state, image information, and live
-RPC data. For a stack-managed node, it uses the published RPC port unless
-you pass `--rpc-url`. It requires the RPC response to identify the chain in
-the network manifest and reports a mismatch in `rpc_error`. `health` is the
-concise machine-readable readiness view. `endpoints` prints the effective
-host URLs and ports, including Docker remapping.
-
-For a broader preflight:
-
-```bash
-xian doctor validator-1
-xian doctor validator-1 --skip-live-checks
-```
-
-The offline form validates artifacts without requiring a running node.
+Check `/health` for RPC responsiveness and `/ready` for agreement between
+the Rust and application checkpoints at a recent height. Verify the chain ID
+and head with `/status`. Restart one validator at a time and confirm readiness
+against trusted peers before proceeding.
 
 ## What to Monitor
 
@@ -38,7 +23,7 @@ At minimum, alert on:
 
 - latest height and block age
 - `catching_up` and peer count
-- CometBFT and Xian process availability
+- Malachite and Xian application process availability
 - validator signing and missed-block behavior
 - disk space and retained history
 - application errors and transaction rejection rate
@@ -49,13 +34,10 @@ stale. Compare against trusted peers.
 
 ## Logs
 
-Xian application logs are separate from CometBFT logs. The active application
-file is `<node-home>/xian/logs/xian-abci.log`; timestamped segments in the same
-directory hold older entries. Settings live in `config/xian.toml`.
-
-```bash
-tail -F ~/.cometbft/xian/logs/xian-abci.log
-```
+Use localnet `logs --home <home> --node <index>` to read native development
+process logs. For a container, inspect the node's Compose service logs and the
+rotating application logs under the prepared application home. Application log
+settings live in `config/xian.toml`.
 
 Start at `INFO`, use `DEBUG` for focused diagnosis, and use `TRACE` only
 briefly. Keep `transaction_trace_logging` disabled during normal operation.
@@ -67,7 +49,7 @@ Xian-owned records have a UTC timestamp with milliseconds, severity, component,
 message and named context. For a failed transaction, search its hash, then
 compare its block height, stage and outcome across nodes. Node `tx_hash` is the
 canonical execution hash recorded as `hash` inside the finalized execution
-receipt. The CometBFT RPC/submission hash identifies the submitted bytes and is
+receipt. The RPC/submission hash identifies the submitted bytes and is
 a different digest; it appears as `raw_tx_hash` in stages that receive raw bytes.
 Hex letter case can differ, but changing case does not convert one digest to the
 other. Keep both identifiers when collecting an incident. Off-chain services use
@@ -109,21 +91,16 @@ record is dropped and later writes/cleanup retry. Failure of stderr itself does
 not stop the node. Alert on these diagnostics and disk usage: retention cannot
 recover space when the filesystem denies access.
 
-Set size limits through `xian setup node`, `xian network create`, or
-`xian network join` with `--app-log-max-file-mb` and
-`--app-log-max-total-mb`. Both must be positive integers, and the total must be
+Set size limits in the application configuration. Both must be positive integers, and the total must be
 at least the segment limit. Restart the application after changing logging
 configuration.
 
-Stack containers use Docker's `local` logging driver with 50 MiB segments and
-five retained segments per container. Docker copies are size/count bounded;
-they do **not** have a seven-day age guarantee. Third-party services such as
-CometBFT and PostgreSQL retain their native record formats. Recreate existing
+Check the selected deployment's Docker logging driver for its separate
+container log limits. PostgreSQL and the Rust node retain their native record formats. Recreate existing
 containers to apply changed driver options. Do not delete or truncate files
 inside Docker's log storage directly.
 
-Docker limits are configurable through `XIAN_DOCKER_LOG_MAX_FILE_MB` and
-`XIAN_DOCKER_LOG_MAX_FILES`. The detached DEX worker has bounded process-capture logs available through its backend status path. The limits use `XIAN_SERVICE_LOG_MAX_FILE_MB`, `XIAN_SERVICE_LOG_MAX_TOTAL_MB`
+The detached DEX worker has bounded process-capture logs available through its backend status path. The limits use `XIAN_SERVICE_LOG_MAX_FILE_MB`, `XIAN_SERVICE_LOG_MAX_TOTAL_MB`
 and `XIAN_SERVICE_LOG_RETENTION_DAYS` with the same 50/250 MiB and seven-day
 defaults. Capture rotates hourly and checks expiry every five minutes, including
 quiet periods. Restart these services to change their capture limits.
@@ -136,9 +113,9 @@ backups, exported incident evidence and E2E artifacts have separate retention.
 
 | Surface | Use |
 | --- | --- |
-| CometBFT RPC | canonical node, block, transaction, and consensus reads |
+| Node RPC | canonical node, block, transaction, and consensus reads |
 | direct ABCI query | canonical Xian state and runtime queries |
-| Xian and CometBFT metrics | alerts and time-series monitoring |
+| Xian and Malachite metrics | alerts and time-series monitoring |
 | dashboard REST/WebSocket | operator and explorer UI |
 | BDS queries | indexed history and event feeds |
 | GraphQL | optional generated query layer over BDS |
@@ -146,44 +123,11 @@ backups, exported incident evidence and E2E artifacts have separate retention.
 Dashboard, GraphQL, and BDS are outside consensus. BDS can lag the finalized
 head while it catches up.
 
-The shipped Prometheus rules cover stalled blocks, peers, the local validator's
-signing and missed blocks, disk pressure, and BDS health. Ansible deployments
-with monitoring enabled use a SHA-256-pinned Stack monitoring bundle. They
-load shared-network rules for `shared_network` profiles and add the CometBFT
-committed-height stall alert for `idle_interval` and `periodic`. Configure
-Alertmanager receivers to deliver notifications. See the
-[Stack monitoring guide](https://github.com/xian-technology/xian-stack/blob/main/monitoring/README.md#alerts).
-
-## Local Backend Debugging
-
-From `xian-stack`:
-
-```bash
-python3 ./scripts/backend.py start --no-bds-enabled --no-dashboard --no-monitoring
-python3 ./scripts/backend.py status --no-bds-enabled --no-dashboard --no-monitoring
-python3 ./scripts/backend.py endpoints --no-bds-enabled --no-dashboard --no-monitoring
-python3 ./scripts/backend.py health --no-bds-enabled --no-dashboard --no-monitoring
-python3 ./scripts/backend.py stop --no-bds-enabled --no-dashboard --no-monitoring
-```
-
-The backend is a machine-facing contract. Prefer `xian node ...` for routine
-operator work.
-
-## Public Monitoring
-
-The stack binds query and monitoring services to loopback by default. Public
-exposure requires explicit enablement and appropriate TLS, authentication,
-firewalling, and rate limits. Do not publish Prometheus admin endpoints or raw
-node RPC simply to make a dashboard reachable.
+Alert on validator participation, peer count, stalled blocks, disk pressure,
+and BDS lag. Check the [clock requirements](/node/malachite-localnet#synchronize-validator-host-clocks)
+when peers reject proposals or finality slows.
 
 ## Recovery and Maintenance
 
-Use the page that owns the procedure:
-
-- [Recovery Plans](/node/recovery-plans) for snapshot restore and
-  emergency recovery choices
-- [Pruning and Retention](/node/pruning) for history and disk policy
-- [Protocol Governance and State Patches](/node/protocol-governance) for
-  governed forward patches
-- [BDS Indexed Queries](/api/bds) for indexed consistency and query behavior
-- [5-Validator Localnet E2E](/node/localnet-e2e) for whole-stack validation
+Use [Recovery Plans](/node/recovery-plans) for certified recovery and
+[Pruning and Retention](/node/pruning) for historical storage maintenance.

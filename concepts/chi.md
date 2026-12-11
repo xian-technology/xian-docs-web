@@ -177,21 +177,10 @@ estimate plus the SDKs' 2-chi margin pays one chi more than its estimate.
 sender whose balance cannot cover its reservation when the transaction
 executes pays the failure charge from what is left, as any failure does.
 
-A node whose `xian.toml` sets `tx_fee_mode`, `max_tx_chi` or `max_block_chi`
-refuses to start, and node profiles that set them are rejected. Choose the
-policy when the network is created:
-
-```bash
-xian network create <name> --tx-fee-mode free_metered \
-  --max-tx-chi 200000 --max-block-chi 500000
-```
-
-`xian setup node --mode local` accepts the same options, and each cap flag
-works in both fee modes; an omitted field takes the default above. A bundle
-network records the canonical policy as `fee_policy` in its manifest and every
-`xian node init` builds it into genesis; joining nodes cannot choose it.
-`xian-stack` takes the same genesis inputs as `XIAN_TX_FEE_MODE`,
-`XIAN_MAX_TX_CHI` and `XIAN_MAX_BLOCK_CHI`.
+Choose the policy in the network genesis. For local development, select a
+[localnet genesis profile](/node/malachite-localnet) with the fee mode and
+account authorization required for the test. Joining nodes use the committed
+policy from the agreed genesis.
 
 Contract balances and application-level payment rules remain unchanged.
 

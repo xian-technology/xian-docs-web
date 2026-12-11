@@ -200,7 +200,7 @@ const pair = await client.contract("con_pairs").call("pairFor", {
 
 `xian-mcp-server` exposes two complementary DEX event tools:
 
-- `dex_wait_live_event` opens a bounded CometBFT WebSocket wait. It sees
+- `dex_wait_live_event` opens a bounded node WebSocket wait. It sees
   finalized events with low latency and does not require BDS. Start it before
   the activity being observed.
 - `dex_list_events` reads BDS-indexed history with an `after_id` cursor. Use it

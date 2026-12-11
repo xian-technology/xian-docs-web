@@ -8,7 +8,7 @@ browser wallet. It is an optional application, not part of a validator node.
 
 - Node.js and npm
 - a trusted Xian RPC endpoint
-- a Xian browser wallet build that supports binding a transaction to the connected account for signed actions
+- a Xian browser wallet build with sender binding for signed actions
 - an active validator account for proposal and voting actions
 
 Read-only users can inspect governance state without validator authority.
@@ -27,15 +27,15 @@ cp .env.example .env
 npm run dev
 ```
 
-Minimal local configuration:
+For the first validator in a default [localnet](/node/malachite-localnet), configure:
 
 ```bash
 PORT=4173
 XIAN_GOVERNANCE_HOST=127.0.0.1
 XIAN_NETWORK_ID=local
 XIAN_NETWORK_NAME="Local Xian"
-XIAN_CHAIN_ID=xian-local-1
-XIAN_RPC_URL=http://127.0.0.1:26657
+XIAN_CHAIN_ID=xian-malachite-local-1
+XIAN_RPC_URL=http://127.0.0.1:37000
 XIAN_GOVERNANCE_CONTRACT=governance
 XIAN_MEMBERSHIP_CONTRACT=validators
 ```
@@ -94,8 +94,8 @@ fee-paying transaction's actual reward recipients and amounts.
 ### Validator Policy Proposals
 
 In **Create → Validator Governance → Update policy**, you can set the maximum
-new voting power, the consecutive missed-block threshold for jailing a validator,
-the downtime slash, and the downtime unjail cooldown. If preflight simulation
+new voting power. Monitor validator downtime in the operators' node health
+and participation data. If preflight simulation
 rejects a proposal or vote, the console displays the contract error.
 
 ## Validator Registry

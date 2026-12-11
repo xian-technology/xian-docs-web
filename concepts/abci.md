@@ -1,110 +1,50 @@
-# The ABCI Layer
+# The Application Boundary
 
-ABCI is the boundary between CometBFT and the Xian application.
+A Xian node runs Malachite consensus and the deterministic application as two
+processes. They communicate through a versioned private Unix socket. Client
+requests go to the node's HTTP RPC, including the familiar `abci_query` method.
 
-In practice:
+## What the Consensus Node Owns
 
-- CometBFT orders transactions, runs the validator protocol, and commits blocks
-- `xian-abci` validates, executes, queries, snapshots, and exposes the
-  application behavior behind that consensus engine
+`xian-malachite` handles peer networking, the bounded transaction queue and
+relay, proposal and vote coordination, and certified block history. It
+publishes blocks, execution receipts, and current-state query results at the
+committed checkpoint.
 
-## What CometBFT Owns
+## What the Application Owns
 
-CometBFT is responsible for:
+`xian-abci` checks transaction and proposal inputs, executes the decided
+sequence through `xian_vm_v2`, and commits the resulting state in LMDB. It
+also serves contract state, read-only simulation, and optional indexed
+queries.
 
-- peer networking
-- mempool propagation
-- block proposal and voting
-- final block commit
-- canonical RPC for blocks, transactions, and consensus status
+## Transaction Path Across the Boundary
 
-CometBFT does not understand contract semantics. It only knows how to drive a
-deterministic application through the ABCI contract.
+1. A client submits signed bytes through the node RPC. The node checks
+   admission before queuing and relaying the transaction.
+2. The proposer selects transactions within the byte and chi limits.
+   Validators check the ordered proposal against the committed parent.
+3. Malachite decides the block. The application stages execution and returns
+   transaction results, validator updates, and the next application root.
+4. The node stores the decided block and receipts. The application commits
+   the exact block ID, height, and root in LMDB. Once both stores agree, the
+   node publishes the checkpoint and advances the RPC head.
 
-## What `xian-abci` Owns
-
-`xian-abci` is the application implementation for Xian. It handles:
-
-- mempool-side transaction checks
-- block execution in `FINALIZE_BLOCK`
-- state commit and app-hash production
-- read-only query paths
-- application snapshot export/import
-- optional dashboard HTTP and WebSocket services
-
-It also wires the fixed `xian_vm_v2` execution runtime.
-
-## Transaction Path Across The Boundary
-
-At a high level, one transaction moves through these stages:
-
-1. CometBFT receives the signed payload and calls `CheckTx`. Accepted
-   transactions enter the local mempool and can be gossiped to peers. With
-   rechecking enabled, CometBFT checks the remaining mempool transactions
-   against the application state after each commit.
-2. `PrepareProposal` selects transactions within CometBFT's total transaction
-   byte budget and the configured chi policy. A transaction that does not fit
-   is skipped without consuming its sender's proposal nonce; smaller valid
-   transactions can still be selected. Selection stops when the byte or chi
-   budget is full. `ProcessProposal` validates the proposed transactions and
-   their chi total. Both callbacks require each sender's nonces to increase
-   from the committed nonce in proposal order.
-3. CometBFT reaches a consensus decision on the ordered block.
-4. `FinalizeBlock` executes that decided block and returns transaction results
-   with their VM-encoded receipts, validator updates, and `app_hash`.
-   Application writes remain buffered.
-5. `Commit` persists the application transition. CometBFT can then advance to
-   the next height, whose header carries the preceding block's `app_hash`.
-
-```mermaid
-flowchart TD
-  Payload["Signed transaction payload"]
-  Check["CheckTx admission"]
-  Mempool["Mempool and gossip"]
-  Proposal["PrepareProposal and ProcessProposal"]
-  Decision["CometBFT decides the ordered block"]
-  Execute["FinalizeBlock executes xian_vm_v2"]
-  Result["Return results and app_hash; buffer writes"]
-  Commit["Commit persists application state"]
-  Next["Next consensus height"]
-
-  Payload --> Check --> Mempool --> Proposal --> Decision
-  Decision --> Execute --> Result --> Commit --> Next
-```
-
-That separation is why Xian can evolve contract execution without replacing the
-consensus engine itself.
-
-See the [CometBFT ABCI lifecycle](https://github.com/cometbft/cometbft/blob/v0.40.0/spec/abci/abci%2B%2B_methods.md#finalizeblock)
-for the consensus/application handoff.
+A pending checkpoint lets the node finish or verify the interrupted commit
+during startup. Public reads use separate bounded sessions to keep application
+queries and indexer delays off the consensus path.
 
 ## Query Surfaces
 
-CometBFT's `/abci_info` reports the `xian-abci` software release in
-`response.version`. The numeric `response.app_version` identifies the
-application protocol version and is a separate value. CometBFT's own software
-version is available through `/status`.
+Use the node RPC for chain status, blocks, and receipts. Use `abci_query` for
+current contract state, metadata, simulation, and optional BDS reads. The
+dashboard uses the same RPC to provide explorer and WebSocket views.
 
-The ABCI side is also where Xian exposes application queries.
+The client-facing JSON follows CometBFT conventions for supported methods.
+Malachite commit certificates use their own wire format. See
+[APIs and Interfaces](/api/) and [Transaction Lifecycle](/concepts/transaction-lifecycle).
 
-Important query families include:
+## Previous CometBFT Deployments
 
-- current contract state and contract metadata
-- transaction simulation
-- indexed/BDS-backed history reads when BDS is enabled
-- performance and runtime health summaries
-- application snapshot coordination
-
-The dashboard service sits next to this layer. It does not change consensus; it
-simply wraps or enriches CometBFT and ABCI-facing data for operator and
-explorer use.
-
-## Why This Boundary Matters
-
-The ABCI split keeps responsibilities clear:
-
-- CometBFT gives Xian finality and validator coordination
-- Xian defines the application state machine
-
-That is why Xian can remain Python-authored and contract-focused while
-using a mature BFT consensus engine underneath.
+For existing CometBFT deployments, use the
+[ABCI lifecycle for that release](https://github.com/xian-technology/xian-docs-web/blob/58492295be26fe32dafbf8d5d50c4d5f583f9785/concepts/abci.md).

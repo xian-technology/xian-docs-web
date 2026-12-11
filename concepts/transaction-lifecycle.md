@@ -7,12 +7,12 @@ deterministic execution, atomic commit, and optional indexing.
 flowchart TD
   Build["Build payload with chain ID, nonce, call, and chi limit"]
   Sign["Sign with the account’s current authority"]
-  Broadcast["Broadcast through CometBFT RPC"]
+  Broadcast["Broadcast through node RPC"]
   Check["CheckTx admission"]
   Mempool["Mempool"]
-  Consensus["Proposal checks and CometBFT block decision"]
-  Execute["FinalizeBlock executes and returns app_hash"]
-  Commit["Commit persists the LMDB transition"]
+  Consensus["Proposal checks and Malachite block decision"]
+  Execute["Application executes and calculates the state root"]
+  Commit["Node publishes the committed checkpoint"]
   Read["Committed state and transaction results"]
   BDS["Asynchronous BDS history"]
 
@@ -60,8 +60,8 @@ the other becomes invalid. `/get_next_nonce/<address>` returns the latest
 committed nonce plus one, or zero when no transaction has committed for that
 sender.
 
-With mempool rechecking enabled, CometBFT sends queued transactions through
-`CheckTx` again after a block commits. The node can reuse static validation for
+After a block commits, the native node rechecks queued transactions against
+committed state. The node can reuse static validation for
 identical signed bytes and checks the applicable fee, balance, and nonce rules
 against the current state.
 
@@ -77,11 +77,11 @@ Committing a transaction with nonce 13 makes every lower nonce unusable
 for that sender, even if some transactions are still pending. A committed
 call that fails also consumes its nonce. If one call depends on the outcome
 of another, wait for the first call's successful receipt before submitting
-the second. See [The ABCI Layer](/concepts/abci#transaction-path-across-the-boundary)
+the second. See [The Application Boundary](/concepts/abci#transaction-path-across-the-boundary)
 and [Chain Chi Caps](/concepts/chi#chain-chi-caps).
 
-CometBFT agrees on the transaction order and the block timestamp.
-`FinalizeBlock` executes the calls in that order through `xian_vm_v2`, with
+Malachite decides the transaction order and block timestamp. The Xian
+application executes the calls in that order through `xian_vm_v2`, with
 the same block timestamp for every transaction.
 
 For each transaction, the runtime:
@@ -99,9 +99,9 @@ Transactions in a block run one after another in block order. See
 
 Successful transaction effects and required fee accounting are assembled into
 one block transition. Xian commits state, nonce data, height, block time, and
-the state-root marker atomically in LMDB. `FinalizeBlock` returns the computed
-`app_hash` before this persistence step; `Commit` makes the corresponding
-transition durable. CometBFT includes the hash in the next block header.
+the state-root marker atomically in LMDB. The Rust node publishes the decided
+block and receipts once LMDB records the matching height, block ID, and root.
+The next block header carries that application root.
 
 The LMDB marker is authoritative on restart; auxiliary JSON metadata is only a
 repairable convenience copy.
@@ -109,12 +109,12 @@ repairable convenience copy.
 ## Results
 
 The native VM encodes the receipt for each executed transaction.
-CometBFT carries the encoded receipt in `tx_result.data`. The decoded payload
+The RPC carries the encoded receipt in `tx_result.data`. The decoded payload
 includes the following fields.
 
 | Field | Meaning |
 | --- | --- |
-| `hash` | Xian execution-result hash; distinct from the CometBFT RPC transaction hash |
+| `hash` | Xian execution-result hash; distinct from the node RPC transaction hash |
 | `status` | `0` success, `1` failure |
 | `chi_used` | metered chi charged/reported (in paid mode including the [unused-chi charge](/concepts/chi#unused-chi-charge)) |
 | `result` | encoded function result or error |
@@ -125,7 +125,7 @@ includes the following fields.
 SDK receipts wrap this together with the original transaction, RPC metadata,
 and success/error helpers.
 
-Use the CometBFT transaction hash returned by broadcast for RPC receipt lookup
+Use the RPC transaction hash returned by broadcast for RPC receipt lookup
 and BDS queries. The embedded execution-result hash uses a separate Xian hash
 calculation and is not interchangeable with that lookup identifier.
 
@@ -149,7 +149,7 @@ still be pending, use `wait_for_tx` with the original hash.
 
 ## Indexing
 
-CometBFT RPC and transaction search expose finalized data. Dashboard WebSockets
+The node RPC exposes committed blocks and transaction receipts. Dashboard WebSockets
 provide live non-durable notifications. BDS indexes blocks asynchronously, so
 history/event rows can appear shortly after finality.
 

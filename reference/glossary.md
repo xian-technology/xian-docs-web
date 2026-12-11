@@ -5,7 +5,7 @@ Key terms used throughout the Xian documentation.
 ## A
 
 ### ABCI
-Application BlockChain Interface. The protocol that connects CometBFT (consensus) to the Xian application layer. Defines methods like `CHECK_TX`, `FINALIZE_BLOCK`, `COMMIT`, and `QUERY`.
+Application BlockChain Interface. The application protocol of previous CometBFT deployments. Current clients also use the Comet-shaped `abci_query` RPC method. The native node and Xian application communicate over a private Unix socket.
 
 ## B
 
@@ -32,7 +32,7 @@ per XIAN in the canonical bundles. In `free_metered` mode, chi
 meter execution without charging a native-token execution fee.
 
 ### CometBFT
-The Byzantine Fault Tolerant consensus engine used by Xian. Handles peer-to-peer networking, block proposal, and validator voting.
+The consensus engine for previous Xian deployments. Current native nodes use Malachite and keep CometBFT-shaped RPC methods for Xian clients.
 
 ### Construct
 The `@construct` decorator marks a function that runs once when a contract is deployed. It initializes state and is never callable again after deployment.
@@ -69,6 +69,10 @@ The `@export` decorator marks a function as publicly callable -- by user transac
 A key-value mapping that persists on-chain. Supports up to 16 key dimensions. Declared with `Hash()` or `Hash(default_value=0)`.
 
 ## M
+
+### Malachite
+
+The Byzantine fault-tolerant consensus engine used by the native Xian node. It coordinates block proposals, validator votes, and certified decisions.
 
 ### Metering
 The system that charges contract execution work. Xian uses the native

@@ -9,23 +9,14 @@ Starting a node does not add its key to the active validator set.
 
 ## Prepare the Node
 
-```bash
-xian keys validator generate --out-dir ./keys/validator-1
+For native Malachite, follow [Fresh Malachite Network](/node/#fresh-malachite-network)
+to prepare the networking and signing keys and the validator home. Founding
+validators are enrolled in the agreed genesis. Later validators use the
+on-chain lifecycle below.
 
-xian network join validator-1 \
-  --network private-net \
-  --network-manifest /path/to/accepted/manifest.json \
-  --validator-key-ref ./keys/validator-1/validator_key_info.json \
-  --stack-dir ../xian-stack
-
-xian node init validator-1
-xian node start validator-1
-xian node health validator-1
-```
-
-Verify genesis, chain ID, image digests, peers, snapshot trust, and the
-operator contact process. The current codebase has no active public testnet or
-mainnet; do not treat checked-in rehearsal manifests as onboarding endpoints.
+Verify the agreed genesis, image digest, private peers, and independent
+recovery source before starting. Use the rehearsal manifests for local
+qualification until a public network manifest is approved.
 
 ## On-Chain Lifecycle
 
@@ -65,11 +56,10 @@ associations for evidence referring to earlier heights.
 
 Malformed identities are excluded from consensus updates. An empty or entirely
 invalid desired set does not erase the last effective nonempty validator set,
-and neither does a set with an invalid power or a total power above CometBFT's
-`MaxTotalVotingPower` (`MaxInt64 / 8`). Operators must correct the on-chain
-membership rather than treating these cases as successful removals. The effective consensus baseline is
-persisted in application state so later updates remain consistent after restart
-or snapshot restore.
+and neither does a set with an invalid power or a total power above the
+application limit of `MaxInt64 / 8`. Operators must correct the on-chain
+membership. The effective consensus baseline persists in application state so
+later updates remain consistent after restart or snapshot restore.
 
 ## Selection Modes
 
@@ -105,8 +95,9 @@ active validator but does not jail it.
 
 ## Liveness and Activation Limits
 
-Two rules keep validators that never sign from halting the chain (CometBFT
-needs more than 2/3 of the voting power to commit a block).
+Committing a block requires strictly more than two thirds of voting power.
+Malachite verifies duplicate-vote evidence included in a proposal. Monitor
+prolonged downtime and use governance for removals while quorum is available.
 
 **Newcomer power cap.** In `auto_top_n` and `hybrid` mode a rebalance admits
 newcomers (into empty seats and as replacements, within
@@ -120,49 +111,9 @@ a third or more of the power, so one that never signs halts the chain: approve
 only candidates whose node is already synced with the registered consensus
 key.
 
-**Downtime jailing.** Every block, FinalizeBlock reads the votes of the
-decided last commit (part of the agreed block, so every node sees the same
-votes). When an active validator's signature is absent, or a missed-block
-count is open, the unmetered system transaction
-`validators.record_liveness(absent)` counts consecutive misses per validator
-(a signature or a nil vote resets the count; `missed_blocks` in the
-validator record). At `downtime_jail_blocks` consecutive misses the validator
-is jailed through the evidence penalty path with infraction `DOWNTIME`,
-slashed by `downtime_slash_bps`, and its power drops at the next block. Nobody
-is jailed while more than a third of the active power is absent at once (a
-partition, not one validator's downtime), and never the last active
-validator.
-
-A validator jailed for downtime lifts the jail itself with `unjail()` once
-`downtime_unjail_cooldown_hours` have passed since the jail. Downtime is not
-malicious, so the validator's minimum stake must hold, and if a seat is free it re-enters the
-active set at once (in every selection mode, `manual` included) with its
-requested power (`manual`) or its selection power (automatic modes) and a
-fresh missed-block count. The re-entry counts against the same
-`max_new_power_bps` budget as the epoch's rebalance newcomers: when the
-newcomers admitted in the current selection epoch (rebalance interval) would
-then exceed the cap, `unjail()` is refused ("retry next epoch") and the
-validator stays jailed until it calls again in a later epoch. Without a free
-seat the jail is lifted and the validator waits as an approved candidate.
-Evidence and governance jails keep their path: governance lifts them, and the
-validator returns as an approved candidate (re-added by `add_member` in
-`manual` mode, re-selected by the next rebalance otherwise). A governance `jail_member` cannot use the reason `downtime`, which marks a
-runtime downtime jail.
-
-If the account has already withdrawn, left, or been removed, self-unjailing
-only clears its downtime jail. It must register again and escrow the
-registration bond before becoming a candidate or re-entering the active set.
-
-With equal power and the 20% cap a validator re-enters directly only into a
-set of at least four active validators (its 10 of 50 power is the cap); in a
-smaller set `unjail()` keeps refusing, and governance lifts the jail with
-`unjail_member` and re-adds the validator with `add_member` (governance is
-not capped).
-
-If validators holding a third or more of the power stop at once, no block
-commits and no transaction can repair the set; the remaining operators
-restart the chain with a recovery genesis (see
-[Halt Recovery](/node/validator-operations-runbook#halt-recovery)).
+Long outages that take the available voting power below quorum halt block
+production and prevent governance transactions from executing. Follow the
+[validator recovery runbook](/node/validator-operations-runbook#halt-recovery).
 
 `add_member`, `remove_member` and `jail_member` proposals are re-checked when
 they finalize. A proposal whose target is no longer eligible (a jailed
@@ -180,7 +131,7 @@ is finalized as `rejected` without side effects.
 A single validator's power is at most `10^12` (`MAX_VALIDATOR_POWER`):
 registration, `update_registration`, genesis powers and `set_member_power`
 reject larger values. Every power change also keeps the active total within
-CometBFT's `MaxTotalVotingPower` (`MaxInt64 / 8`), so no selection produces a
+the application limit of `MaxInt64 / 8`, so no selection produces a
 validator update that consensus would reject.
 
 The checked-in local/dev/test bundles use manual selection and equal power. The
@@ -190,12 +141,8 @@ and a minimum total bond of 500,000 XIAN (required for `add_member`), a
 720-block rebalance interval and a one-epoch activation delay for a later
 switch to automatic selection, and a churn limit of one newcomer per
 rebalance. Newcomers add at most 20% of the power per rebalance
-(`max_new_power_bps` 2000), a validator is jailed after 500 consecutive
-missed blocks (`downtime_jail_blocks`; about 40 minutes at the idle 5 s block
-interval, less under load), downtime is not slashed (`downtime_slash_bps` 0)
-and a downtime jail can be lifted after 24 hours
-(`downtime_unjail_cooldown_hours`). These values remain launch inputs until
-an accepted operator manifest is published.
+(`max_new_power_bps` 2000). These values are rehearsal inputs for the final
+operator launch decision.
 
 ## Governance and Overrides
 
@@ -215,5 +162,6 @@ unbond. Delegations stay in the validator's pool (earning nothing) until each
 delegator undelegates; their unbonding clock starts at the exit. Stake becomes
 claimable only after the configured unbonding period.
 
-Use the [Validator Operations Runbook](/node/validator-operations-runbook) for
-the reviewed checklist and [Staking Mechanics](/node/staking) for value flows.
+Use [Staking Mechanics](/node/staking) for value flows and the
+[Validator Operations Runbook](/node/validator-operations-runbook) for
+operator checks.

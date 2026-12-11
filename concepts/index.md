@@ -8,9 +8,9 @@ not just how to call one contract function at a time.
 - [Account Security](/concepts/account-security) for address custody, enrollment and recovery
 - [Transaction Lifecycle](/concepts/transaction-lifecycle) for the path from
   signed payload to finalized block
-- [Consensus & Finality](/concepts/consensus) for the CometBFT boundary and
+- [Consensus & Finality](/concepts/consensus) for Malachite consensus and
   validator agreement
-- [The ABCI Layer](/concepts/abci) for what `xian-abci` actually owns
+- [The Application Boundary](/concepts/abci) for what `xian-abci` actually owns
 - [State Model](/concepts/state-model) for how contract data is stored and
   committed
 - [Chi & Metering](/concepts/chi) for execution pricing and limits

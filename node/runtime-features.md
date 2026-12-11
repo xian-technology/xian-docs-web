@@ -1,8 +1,7 @@
 # Runtime Features
 
-Runtime features are rendered from manifests and node profiles into
-`config/xian.toml`. Validators on one chain must agree on settings that affect
-transaction validity, fees, or deterministic execution.
+Set local application options in `config/xian.toml`. The agreed genesis and
+committed policy govern transaction validity, fees, and deterministic execution.
 
 ## Execution Runtime
 
@@ -62,10 +61,8 @@ Both modes carry the same hard chi caps: `max_tx_chi` (default 200,000) bounds
 one transaction's `chi_supplied` and `max_block_chi` (default 500,000) bounds
 the block's total. `free_metered` does not make execution unlimited.
 
-The mode and caps are fixed in genesis as the hashed consensus state value
-`__fee_policy`. They are not node settings: `xian.toml` fee keys are rejected
-at startup, and `configure_node` accepts `--tx-fee-mode`, `--max-tx-chi` and
-`--max-block-chi` only together with `--genesis-bundle`. See
+The genesis commits the mode and caps in the protected consensus state value
+`__fee_policy`. Changes require an approved network policy transition. See
 [Chain Chi Caps](/concepts/chi#chain-chi-caps) for the rules and enforcement.
 
 ## Block Execution
@@ -76,23 +73,12 @@ executor. See
 
 ## Metrics and Health
 
-Xian application metrics and CometBFT metrics are separate endpoints. App
-metrics include runtime timing and, when BDS is enabled, indexed height, lag, database pool use,
-and storage alerts.
+Set `metrics_addr` on a private interface in the native node configuration to
+enable the separate OpenMetrics listener. App metrics cover runtime timing and
+BDS indexed height, lag, database pool use, and storage alerts when enabled.
 
-Inside the container the node serves application metrics on `0.0.0.0:9108`.
-The profile's `advanced.metrics.host` and `advanced.metrics.port` only choose
-where that port is published on the host (`XIAN_APP_METRICS_HOST` and
-`XIAN_APP_METRICS_PORT` in `xian-stack`, default `127.0.0.1:9108`).
-
-Use:
-
-```bash
-xian node health <name>
-xian node endpoints <name>
-```
-
-for the effective service and endpoint view.
+Use `/health` for RPC availability and `/ready` for a recent matching
+checkpoint. See [Starting, Stopping and Monitoring](/node/managing).
 
 ## BDS
 
@@ -109,7 +95,7 @@ read from the file named by `[bds] password_file`. See
 
 A commit wakes the indexer once for the whole block. BDS reads the local
 committed height, fetches each missing block and its receipts from the
-configured CometBFT RPC, and writes one block at a time. A burst of blocks
+configured native committed-history feed, and writes one block at a time. A burst of blocks
 can share one wake-up. The database records the last indexed height, so
 the worker resumes after a restart or database outage. BDS startup and
 database retries run in the background.
@@ -117,23 +103,17 @@ database retries run in the background.
 `catchup_poll_seconds` controls the periodic height check while idle.
 Setting `catchup_enabled = false` disables that timer. Startup, commit
 notifications, and retries continue to process every missing height.
-Keep CometBFT blocks and ABCI results for the longest expected outage, or
+Retain committed blocks and execution receipts for the longest expected outage, or
 configure `rpc_url` to use a trusted archive of the same chain.
 
 BDS does not change consensus. Its results can lag finalized state. Use direct
 ABCI state queries for authoritative current values and BDS for history,
 events, portfolios, candles and projections.
 
-## Block Policy
+## Block Time
 
-`block_policy_mode` controls idle block production:
-
-- `on_demand`: no scheduled idle blocks
-- `idle_interval`: create an empty block after a configured idle period
-- `periodic`: maintain scheduled empty-block production
-
-Contract `now` always comes from finalized block time. See
-[Time and Block Policy](/concepts/time-and-blocks).
+Contract `now` comes from finalized block time. Keep validator host clocks
+synchronized. See [Time and Block Policy](/concepts/time-and-blocks).
 
 ## Related Pages
 

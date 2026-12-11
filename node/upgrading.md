@@ -1,8 +1,8 @@
 # Upgrading
 
-Choose the upgrade procedure with the network's operators before changing a
-validator. A compatible runtime update and a hardfork require different
-coordination.
+Agree on the target release and maintenance procedure with network operators
+before changing a validator. Validate on a disposable localnet and rehearse
+recovery with the same release and genesis.
 
 ## Execution Policy
 
@@ -46,141 +46,36 @@ the protected policy in its application-root commitment.
 
 ## Consensus Backend Compatibility
 
-The stack builds stock **CometBFT v0.40.0**. The Stack `release-manifest.json`
-pins the upstream source commit and archive checksum under `build`. Verify both
-against `/usr/local/share/xian/cometbft-provenance.json` in the image.
+Use the schema-two Stack `release-manifest.json` for the
+`xian-node-malachite` image. It pins the native node source and dependencies.
+Keep the Rust node and Xian application from the same release.
 
-For this build, `cometbft version` reports `0.39.0+<source-commit>`. Match the
-commit to the release manifest and the image digest to your network's approved pin.
+Existing CometBFT networks require their own pinned tooling and recovery
+procedures. Start Malachite from a fresh agreed genesis. Compatibility of the
+HTTP RPC describes supported client requests and responses.
 
-The application uses a version-2 `__evidence_policy` growth schedule to track
-evidence retention and security checkpoints.
+## Independently Approve a Deployment
 
-A consensus-sensitive backend change requires a fresh chain or a separately
-reviewed network upgrade. Do not swap a different backend into an existing
-development or live chain merely because the processes speak ABCI. See
-[Bootstrap and Snapshots](/node/configuration#bootstrap-and-snapshots)
-for replay and full node-store restore requirements.
+Obtain the release manifest SHA-256, image digest, and genesis SHA-256
+through an independently trusted channel. Pin the Stack release workflow's
+exact signing certificate identity and issuer in the inventory. Verify the
+signed manifest, image, and prepared home's public identity before startup.
+See the [deployment role](https://github.com/xian-technology/xian-deploy/tree/main/roles/xian_malachite).
 
 ## Choose the Procedure
 
 | Change | Procedure |
 | --- | --- |
-| Compatible image or operational update | Validate first, then restart nodes in the agreed maintenance order |
-| Compiler, execution, metering, state format, or consensus-rule change | Coordinated network upgrade with an agreed activation boundary |
+| Compatible image or operational update | Rehearse on localnet and use the agreed one-host-at-a-time maintenance order. Check readiness and the committed checkpoint between hosts. |
+| Compiler, execution, metering, state format, or consensus-rule change | Coordinate an activation boundary and a recovery plan with the network's operators. Validate exact replay compatibility. |
 
-The `xian-deploy` upgrade playbook rolls hosts one at a time. After each host
-it waits until CometBFT RPC reports `catching_up: false` and stops the rollout
-when that does not happen within `xian_upgrade_health_timeout_seconds` (default
-600, polled every `xian_upgrade_health_poll_seconds`). Set
-`xian_upgrade_rpc_status_url` when RPC is not reachable on
-`127.0.0.1:<rpc port>` from the host. Use that flow only when the deployed and
-target versions can participate in the same network during the rollout. It
-does not coordinate a hardfork activation height.
+Run the [native release checks](/node/localnet-e2e#release-safety), verify
+artifacts on the deployment architectures, and keep an independently checked
+archival replica. Rehearse both certified replay and state snapshot restore.
+Preserve existing validator stores and signing history during a compatible
+update. Treat reversal after a consensus or execution change as coordinated
+recovery. [Recovery Plans](/node/recovery-plans)
 
-## Independently approve a deployment
-
-For `xian-deploy`, put the accepted pair in the private inventory:
-
-```yaml
-xian_trusted_release:
-  network_manifest_sha256: <sha256 of the exact manifest.json file>
-  node_image: <repository>@sha256:<approved OCI digest>
-```
-
-Record both values through an independently authenticated channel. The manifest
-must pin the genesis file hash and identify the chain. Deploy and snapshot
-restore compare the manifest and the selected node image with these inventory
-values. Restart checks the installed node container as well. Changing a tag,
-replacing a downloaded manifest, or replaying an older approved image with a
-different digest fails the check. Approval depends on how the controller
-obtained those pins and on the integrity of the controller and host.
-
-## Prepare the Release
-
-Use one accepted release bundle for the fleet. Record:
-
-- exact repository revisions and immutable node image digests
-- compiler, VM, runtime-types, and CometBFT versions
-- network manifest, genesis, and effective shared configuration
-- the expected state at the transition and the restart procedure
-
-The `xian_vm_v2` name alone is not a compatibility guarantee: two releases can
-use that name while differing in compiler output, VM behavior, or metering.
-The genesis fee policy (fee mode and the `max_tx_chi`/`max_block_chi` caps) is
-chain state and therefore identical on every node of one chain.
-Ed25519 signature acceptance is also consensus-sensitive: stricter rejection
-rules in transaction admission or contract `crypto.verify` require coordinated
-deployment, even though the signature algorithm and ordinary signing API stay
-the same.
-
-Validate the exact release before the maintenance window:
-
-```bash
-cd ~/xian/xian-stack
-make validate
-make smoke-cli
-```
-
-Use [5-Validator Localnet E2E](/node/localnet-e2e) and its release gate when
-execution or network behavior changes. A test against current workspace
-checkouts does not validate different revisions pinned in a release manifest.
-
-## Compatible Runtime Update
-
-1. Confirm that mixed versions are supported during the rollout.
-2. Validate the target release and prepare backups before stopping a node.
-3. Stop the node cleanly and capture its committed height and application hash.
-4. Select the accepted image and matching profile/configuration.
-5. Start the node and verify chain identity, catch-up, and runtime versions.
-6. Continue with the next validator only after the current node is healthy.
-
-```mermaid
-flowchart TD
-  Target["Select and validate an exact release"]
-  Kind{"Compatible during a rolling update?"}
-  Rolling["Stop, update, and verify one node at a time"]
-  Rehearse["Validate network upgrade and agree activation boundary"]
-  Cutover["Coordinate stop, state preparation, and restart"]
-  Verify["Verify matching app hashes and application behavior"]
-
-  Target --> Kind
-  Kind -->|yes| Rolling --> Verify
-  Kind -->|no| Rehearse --> Cutover --> Verify
-```
-
-The lifecycle commands are:
-
-```bash
-xian node stop validator-1
-# Select the agreed release image and configuration before restarting.
-xian node start validator-1
-xian node status validator-1
-xian node health validator-1
-```
-
-## Backups and Recovery
-
-Preserve a recoverable set of node configuration, validator signing state,
-CometBFT data, and Xian application state at the agreed boundary. BDS history
-requires its own database backup or a verified archival source for rebuilding.
-An application-state snapshot alone is not a full node-home backup.
-
-Rehearse restoring the artifacts on an isolated node before relying on them.
-After the target runtime has committed blocks, switching the image back is not
-by itself a rollback procedure. Use an agreed [Recovery Plan](/node/recovery-plans)
-if coordinated restoration is required.
-
-## Verify the Transition
-
-Check more than container health:
-
-- expected chain identity, height progression, and runtime versions
-- matching `app_hash` values from multiple validators at the same height
-- representative transfers, contract calls, events, and governance queries
-- validator participation and peer connectivity
-- BDS indexed height and recovery of optional services
-
-Application state at height `H` is represented by the `app_hash` in block
-`H + 1`. Compare hashes at matching heights rather than comparing each node's
-latest response while the chain is advancing.
+After each host is ready, verify the expected image and chain ID, compare its
+block ID and application root with trusted peers, and confirm validator
+participation and BDS catch-up where enabled.
