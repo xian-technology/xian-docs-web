@@ -8,7 +8,7 @@ recovery with the same release and genesis.
 
 Genesis commits `__execution_policy` with execution revision
 `xvm-execution-17`, gas schedule `xvm-gas-8`, bytecode `xvm-2`, set codec
-`xian-set-1`, compiler admission `xian-admission-8`, transaction admission
+`xian-set-1`, compiler admission `xian-admission-9`, transaction admission
 `xian-fastpath-admission-4` and account authorization
 `xian-account-authorization-2`. The node enforces the account authorization
 revision and checks the native runtime against its corresponding fields.
@@ -19,8 +19,9 @@ Startup checks the compiler revision in both the standalone compiler and the
 compiler linked into the VM.
 
 Failed source deployments report diagnostic ranges in the submitted text.
-Those ranges are included in execution receipts. Redeploy local networks from
-fresh genesis when changing to this revision.
+An unexpected end of input marks a point at the end of the source. These
+ranges are included in execution receipts. Redeploy local networks from fresh
+genesis when changing to this revision.
 
 Use the native `xian-tech-vm-core` build required by the ABCI package in the
 accepted release. At startup the node verifies the native interfaces it needs
