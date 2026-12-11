@@ -22,6 +22,9 @@ def client(tmp_path):
 
 ## Submit and Call
 
+When you pass a Python function to `submit()`, the client extracts its body as
+contract source and preserves whitespace inside multiline string literals.
+
 ```python
 def token_contract():
     balances = Hash(default_value=0)

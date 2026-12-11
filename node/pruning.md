@@ -37,15 +37,17 @@ It does not remove current Xian LMDB state or already indexed BDS rows.
 }
 ```
 
-When the current height exceeds the window, Xian returns:
+Use a boolean for `pruning_enabled` and a positive integer for `blocks_to_keep`.
+With pruning enabled and the current height above the window, Xian returns:
 
 ```text
 retain_height = current_height - blocks_to_keep
 ```
 
-`blocks_to_keep` is a block count, not a duration. An on-demand network can
-cover a very different wall-clock period with the same value as a periodic
-network.
+CometBFT retains `retain_height` itself. Once the window fills, the node keeps
+the latest block body and `blocks_to_keep` preceding block bodies. An on-demand
+network can cover a different wall-clock period than a periodic network with
+the same setting.
 
 ## Choose a Retention Window
 

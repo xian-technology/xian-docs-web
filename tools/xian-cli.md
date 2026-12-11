@@ -95,6 +95,9 @@ xian client tx submit-source ./contracts/con_counter.s.py \
   --mode commit
 ```
 
+Pass `--nonce` to set the transaction nonce explicitly with `client tx transfer`,
+`client tx send`, or `client tx submit-source`.
+
 `xian contract build-artifacts` builds an offline V2 artifact for inspection and CI. It calls the
 Rust compiler core directly, so its artifact is byte-identical to the one the
 IDE's WebAssembly compiler builds. The node does not accept those artifacts as
