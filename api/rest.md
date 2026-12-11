@@ -4,7 +4,7 @@ The REST API belongs to the optional Xian dashboard service. It proxies selected
 node RPC calls and adds explorer-oriented convenience routes. It is not the
 node's consensus RPC.
 
-Dashboard backend default (`single-node-dev` publishes port `18080` instead):
+The dashboard defaults to:
 
 ```text
 http://127.0.0.1:8080
@@ -199,9 +199,8 @@ The dashboard does not provide wallet authentication or TLS termination. Bind
 it to loopback/private infrastructure or place it behind a protected reverse
 proxy.
 
-The maintained stack requires both `--public-query` and
-`XIAN_PUBLIC_QUERY_ENABLED=1` before publishing query services. This does not
-publish the live validator RPC.
+Use a replica for client-facing queries. Configure dashboard access separately
+from [validator RPC](/node/configuration#public-exposure).
 
 The dashboard enforces configurable REST rate, burst, concurrency, and tracked
 client limits. Broad explorer and `/api/abci_query/...` routes use the more

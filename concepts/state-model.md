@@ -86,6 +86,13 @@ Direct state queries read committed state, not an in-flight transaction:
 Use direct ABCI state queries for authoritative current values. BDS history
 and GraphQL are derived indexed views and may lag finalization briefly.
 
+For a string value, the raw ABCI response has `info: "str"` and base64-encoded
+UTF-8 in `value`. An empty string has `value: ""`. A literal NUL string has
+`value: "AA=="` with that same type marker. Both are stored values. Missing
+state normally has `value: null`; older responses can use the untyped
+`"AA=="` sentinel. The current Python and JavaScript SDKs preserve the
+typed strings and return `None` or `null` for missing state.
+
 The direct query API serves current state. For the node's `abci_query`:
 
 - omit `height` or use `height=0` to select the latest committed state

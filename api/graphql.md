@@ -3,7 +3,7 @@
 GraphQL in Xian is an optional convenience layer over the BDS Postgres
 database.
 
-It is available only when the stack runs BDS and the GraphQL sidecar.
+It requires BDS and a separately configured GraphQL service.
 
 ## What It Runs On
 
@@ -35,10 +35,9 @@ That means GraphQL is:
 - useful for exploratory and history-heavy queries
 - outside the deterministic consensus path
 
-The maintained stack publishes it on port `5000` when enabled.
-
-The canonical `single-node-dev` template enables BDS and this GraphQL sidecar,
-so a default local development setup includes both endpoints below.
+The Stack PostGraphile configuration uses port `5000`. A default native
+localnet starts the consensus and application processes. Configure BDS and
+start the query service separately when you need GraphQL.
 
 ## Endpoint And Browser UI
 
@@ -71,12 +70,12 @@ running the corresponding lookup query.
 
 ## Deployment Posture
 
-In the maintained `xian-stack` runtime:
+When using the `xian-stack` PostGraphile configuration:
 
 - GraphQL is available only on nodes with BDS enabled
 - it binds to `127.0.0.1` by default
-- public exposure is explicit through `--public-query` or
-  `XIAN_PUBLIC_QUERY_ENABLED=1`
+- expose the query service separately from validator RPC and set an explicit
+  access policy on the query host or proxy
 - it runs against a dedicated read-only Postgres role, not the primary BDS
   owner account
 - generated default mutations are disabled in the stack PostGraphile preset
@@ -128,8 +127,7 @@ block during catch-up or recovery.
 - use GraphQL when indexed querying is more important than absolute immediacy
 - inspect the generated schema directly instead of hard-coding assumptions about
   every table-derived field name
-- prefer bounded connection queries, especially on public `--public-query`
-  endpoints
+- prefer bounded connection queries, especially on a publicly reachable endpoint
 
 ## Common Queries
 

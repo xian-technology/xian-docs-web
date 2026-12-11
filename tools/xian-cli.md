@@ -50,10 +50,14 @@ export XIAN_NODE_URL=http://127.0.0.1:37000
 
 xian client wallet generate --private-key-out ./wallet.key
 xian client query balance <address>
+xian client query block --height <height>
 xian client call currency balance_of --kwargs-json '{"address":"<address>"}'
 xian client simulate currency transfer \
   --kwargs-json '{"to":"bob","amount":1}'
 ```
+
+Use `xian client query block --block-hash <hash>` against a BDS-enabled node.
+The height lookup reads from the node's retained block history.
 
 Submit contract source:
 

@@ -97,6 +97,9 @@ indexed history; reindexing does not add transitions absent from its inputs.
 /developer_rewards/<recipient_key>
 ```
 
+Pass `/block_by_hash/<hash>` as an ABCI query path on a node with BDS.
+For a retained block's height, use the native RPC `/block?height=<height>`.
+
 Use `after_id` for resumable event consumption and offset pagination for browsing.
 Private XIAN wallets scan the committed native pool ledger.
 For `/token_contracts` and `/token_balances`, `total` counts all matching
