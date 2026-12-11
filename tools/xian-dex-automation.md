@@ -60,9 +60,10 @@ The service persists event cursors and run records. Dry-run evaluations record
 the planned action without broadcasting it.
 
 Swap quotes round the input down to the source token's declared precision, as
-the router does. An input that rounds to zero fails the quote. After a confirmed
-swap, the worker refreshes the pair's reserves before evaluating another rule
-for that pair.
+the router does. An input that rounds to zero fails the quote. The worker reads
+both reserves in one `getReserves` call and uses that pair for price evaluation
+and quoting. After a confirmed swap, it refreshes the reserves before evaluating
+another rule for the same pair.
 
 Rejected transactions and receipts reporting failed execution are recorded as
 failed runs, with the transaction hash retained when available. These failures

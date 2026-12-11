@@ -55,7 +55,8 @@ full XSC-0005 surface:
 - collection browsing, registration of any XSC-0005 collection by contract
   address, and auto-discovery of new collections via indexer events
 - token detail with buy, list, cancel, transfer, burn, like, and
-  prove-ownership actions; list and buy settle in native XIAN (`currency`)
+  prove-ownership actions. Listings and purchase confirmations show the full
+  on-chain price in native XIAN (`currency`)
 - minting into any collection you operate, including an in-browser
   pixel-grid editor with palette and animation-frame support
 - per-token and collection-wide approval management

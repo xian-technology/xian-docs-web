@@ -140,7 +140,8 @@ Bootstrap *starts* the transfer to the chain `governance` contract.
 Acceptance happens through ordinary governance proposals that call
 `accept_governance()` on each protocol contract. If handoff was skipped for
 local testing (`--no-start-governance-handoff`), start it later by re-running
-the bootstrap script.
+the bootstrap script. A handoff already pending to the configured governance
+contract stays in place when bootstrap is run again.
 
 ## Deployment Readiness
 
