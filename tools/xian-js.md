@@ -257,9 +257,10 @@ confirm inclusion while admission remains unknown.
 `submitted: false` indicates a refusal before CheckTx. `finalized` indicates
 inclusion in a committed block. Check `receipt.success` for the execution outcome.
 
-`client.getTx(hash)` queries the node's transaction index. If that lookup
-fails, `client.waitForTx(hash)` can also find a recently submitted transaction
-in committed blocks and read its execution result. The scan starts within
+`client.getTx(hash)` queries the node's transaction index. A receipt must match
+the requested hash and include a positive block height and an execution result.
+If the index cannot supply a complete receipt, `client.waitForTx(hash)` can find
+a recently submitted transaction in committed blocks. The scan starts within
 the latest eight heights the node retains and follows new blocks until the
 deadline. For older receipts, use a node with a transaction index covering
 that history. A timeout alone does not establish the transaction's outcome.

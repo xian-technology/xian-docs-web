@@ -8,10 +8,14 @@ browser wallet. It is an optional application, not part of a validator node.
 
 - Node.js and npm
 - a trusted Xian RPC endpoint
-- the Xian browser wallet for signed actions
+- a Xian browser wallet build that supports binding a transaction to the connected account for signed actions
 - an active validator account for proposal and voting actions
 
 Read-only users can inspect governance state without validator authority.
+Release the compatible browser wallet before deploying this console for signed
+actions. When the connected wallet lacks sender binding, the console asks the
+operator to update the wallet before requesting a signature. Read-only views
+and simulations remain available.
 
 ## Run Locally
 
@@ -123,7 +127,7 @@ block and the configured delay. If the proposal is included in a later block,
 the on-chain minimum rises with that block height.
 
 - Confirm the wallet, RPC response, manifest, and console all show the same
-  chain ID.
+  chain ID. Each signed action is bound to the connected wallet account.
 - Review the exact proposal target, function, payload, voter snapshot, and
   threshold before signing.
 - Signed governance actions require the validator account. Use a secured

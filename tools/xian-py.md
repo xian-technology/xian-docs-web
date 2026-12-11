@@ -231,7 +231,8 @@ An explicit `nonce=` bypasses automatic coordination and is the caller's
 responsibility. Client instances do not share reservations. Persist signed
 transactions and their hashes if recovery must survive application restarts.
 
-Receipt recovery can scan recent blocks when transaction indexing is
-unavailable. It hashes the exact submitted bytes and requires an actual
-execution result; missing or pruned block results are reported as unknown/error,
-never as successful execution.
+A receipt from the transaction index must match the requested hash and include
+a positive block height and an execution result. When the index cannot supply
+a complete receipt, recovery can scan recent blocks. It hashes the exact
+submitted bytes and checks the corresponding execution result. Missing or
+pruned block results leave the outcome unknown.

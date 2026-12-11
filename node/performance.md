@@ -148,8 +148,11 @@ counts transactions in blocks after the starting height through the ending heigh
 Its duration runs from the starting block's timestamp through the ending block's
 timestamp, including the interval for the first counted block. The report labels
 that basis `chain_time`. It uses `elapsed_time` when there is no preceding block
-or the chain timestamps do not advance. Use larger operation counts for capacity
-investigations and compare runs from the same runner class and topology.
+or the chain timestamps do not advance. The aggregate profiling summary selects
+the latest nonempty block heights across all available validator histories and
+computes each median from the validators that recorded that height. Use larger
+operation counts for capacity investigations and compare runs from the same
+runner class and topology.
 Five validators on one host measure that host and configuration.
 
 Compare against an accepted report from the same configuration and runner class:
@@ -159,8 +162,9 @@ make localnet-vm-tps-bench LOCALNET_TPS_BENCH_OPS='1000' \
   LOCALNET_TPS_BENCH_ARGS='--baseline /absolute/path/reference.json --max-regression-percent 25'
 ```
 
-A median TPS drop greater than the tolerance fails. Missing measurements,
-failed runs, fewer than three measured samples, different fee/consensus policy,
+A median TPS drop greater than the tolerance fails. The comparison uses the
+unrounded percentage change. Missing measurements, failed runs, fewer than
+three measured samples, different fee/consensus policy,
 runner class, CPU count, container resource limits, workload settings or topology
 reject the comparison.
 The report records source commits and dirty status; use committed inputs for
