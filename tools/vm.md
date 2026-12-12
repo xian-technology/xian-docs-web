@@ -55,6 +55,10 @@ stored values as wire text to preserve exact decimals and large integers.
 Use `{ __fixed__: "1.5" }` for decimal input. Set `commit: false` for a dry run.
 TypeScript request and result types are available through
 `import type { CallRequest, DeployRequest, TxOutcome } from "@xian-tech/vm/types"`.
+The generated `VmChain` declaration uses `Symbol.dispose`. If your project
+targets ES2022, add `"ESNext.Disposable"` to the existing `compilerOptions.lib`
+list in `tsconfig.json`. The example calls `free()` explicitly so it also
+works in runtimes without automatic disposal.
 
 ## Run untrusted contracts in a browser
 
