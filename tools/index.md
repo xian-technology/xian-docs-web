@@ -9,6 +9,7 @@ for isolated tests. To interact with a chain, use the URL from
 | Tool | Main use |
 |------|----------|
 | [xian-cli](/tools/xian-cli) | operator CLI plus JSON-first wallet, query, and transaction automation |
+| [WebAssembly VM](/tools/vm) | deploy and call contracts offline in JavaScript or TypeScript |
 | [xian-js](/tools/xian-js) | TypeScript client, provider contract, and browser integration |
 | [xian-wallet-cli](/tools/xian-wallet-cli) | terminal wallet with encrypted accounts, transaction review, and agent signing grants |
 | [xian-wallet-browser](/tools/xian-wallet-browser) | browser wallet extension and injected provider |

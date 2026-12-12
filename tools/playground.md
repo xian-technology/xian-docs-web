@@ -78,13 +78,13 @@ not run consensus, real transaction admission, fee settlement or node keepers.
 
 ### Hosting
 
-To build the WebAssembly VM locally, install Rust with the `wasm32-unknown-unknown` target, `wasm-pack`, and Clang with `llvm-ar` for the native payment verifier. On macOS the build detects Homebrew LLVM installed with `brew install llvm`. With Node.js 24 or newer and matching `xian-contracting` and `xian-js` siblings,
-run these commands from `xian-playground-web`.
+Use Node.js 24.5 or newer and the [WebAssembly VM build tools](/tools/vm#build-the-package).
+Check out `xian-contracting` alongside `xian-playground-web` at the
+[revision used by CI](https://github.com/xian-technology/xian-playground-web/blob/main/.github/workflows/validate.yml).
+The compiler and shared SDK types come from npm. From `xian-playground-web`, run
 
 ```bash
 npm run build:wasm
-npm ci --prefix ../xian-js
-npm run build:sdk
 npm ci
 npm run dev
 ```

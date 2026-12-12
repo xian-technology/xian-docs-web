@@ -245,6 +245,7 @@ export default defineConfig({
             { text: 'xian-wallet-cli', link: '/tools/xian-wallet-cli' },
             { text: 'Browser IDE', link: '/tools/ide' },
             { text: 'Playgrounds', link: '/tools/playground' },
+            { text: 'WebAssembly VM', link: '/tools/vm' },
             { text: 'xian-py', link: '/tools/xian-py' },
             { text: 'xian-intentkit', link: '/tools/xian-intentkit' },
             { text: 'xian-dex-automation', link: '/tools/xian-dex-automation' },
