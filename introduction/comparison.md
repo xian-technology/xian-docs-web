@@ -1,47 +1,24 @@
-# How It Compares
+# Where to run your code
 
-Xian is best understood as a Python-first decentralized application platform
-built around programmable networks, easy contracts, and clean integration.
+A Xian application can combine contracts, application services and an indexer.
+Choose where each operation belongs by asking who must verify the result.
 
-## Compared with General-Purpose Smart-Contract Chains
+| Task | Where it runs | Why |
+| --- | --- | --- |
+| Check a balance and debit an account | Contract | Every validator applies the same rules to committed state. |
+| Show a user their balance | SDK or node query | A read needs no signed transaction. |
+| Search a month of transfers | [BDS](/api/bds) or an application index | Indexed history supports filtering and pagination. Check the indexed height. |
+| Fetch an external price | Off-chain service | Contracts cannot make network requests. Validate the authority and freshness of any submitted price. |
+| Trigger a scheduled payment | Off-chain worker and contract | A worker submits the call. The contract checks block time and whether payment is due. |
 
-| Topic | Xian | Typical general-purpose chain |
-|------|------|------------------------------|
-| Primary goal | easy programmable networks and integration | shared public execution and broad ecosystem reach |
-| Contract language | restricted Python | Solidity / Vyper / Move / Rust-like stacks |
-| Product emphasis | ease of use, flexibility, operations | ecosystem scale, liquidity, broad compatibility |
-| Runtime model | Python-authored contracts with deterministic Xian execution | chain-specific VM and contract model |
-| Best fit | app-specific decentralized backends | broad public smart-contract ecosystems |
+## Local tests and network execution
 
-## Compared with App-Chains
+Use [ContractingClient](/smart-contracts/testing/) to test exports against
+isolated state. You can choose a test signer and set up balances directly.
+A local test does not exercise transaction signatures, consensus or the
+node’s fee policy.
 
-Like an app-chain stack, Xian separates:
-
-- consensus and networking (`xian-malachite`)
-- application logic (`xian-abci`)
-- deterministic runtime (`xian-contracting`)
-
-What is unusual is the developer-facing model: Python contracts, Python SDKs,
-Python-heavy workflows, and a stronger emphasis on making decentralization feel
-like ordinary software infrastructure.
-
-## Compared with Enterprise Blockchain Stacks
-
-Compared with heavier enterprise stacks, Xian aims to stay more direct:
-
-- easier to reason about for normal developers
-- easier to script and automate
-- easier to integrate with application code and services
-- easier to run as a focused programmable network rather than as a sprawling platform exercise
-
-## Compared with Monorepo Stacks
-
-Xian keeps the repos split so that:
-
-- deterministic runtime changes stay isolated
-- operator UX can evolve independently
-- runtime/backend and docs stay modular
-
-The tradeoff is that the contracts between repos need to be explicit and
-validated. That is why manifests, node profiles, and backend JSON surfaces are
-treated as formal interfaces.
+Use a [localnet](/node/malachite-localnet) to test the complete path.
+Sign with a funded development account, submit through RPC and check the
+[receipt](/concepts/transaction-lifecycle) before reading the result.
+Enable the indexer separately if the application needs historical queries.

@@ -7,7 +7,7 @@ consensus.
 ## Authoring and Execution
 
 Contract authors write familiar Python syntax. Before deployment, the Xian
-compiler validates that source and lowers it to canonical `xian_vm_v2` IR.
+compiler validates that source and lowers it to canonical `xian_ir_v1` for `xian_vm_v2`.
 Validators execute that IR through the fixed native runtime.
 
 This distinction is important: Python is the source language, while Xian
@@ -23,6 +23,8 @@ defines the executable semantics.
   language-specific contract toolchain.
 
 ```python
+balances = Hash(default_value=0)
+
 @export
 def transfer(amount: decimal, to: str):
     assert amount > 0, "Amount must be positive"
@@ -39,7 +41,7 @@ disagree:
 - no file, network, subprocess, or operating-system access
 - no unrestricted imports or dynamic code execution
 - no classes, async, generators, or broad reflection
-- `now` comes from finalized block time
+- `now` comes from the execution block’s timestamp
 - contract `decimal` values use fixed-point arithmetic with 30 fractional places
 - `random` is reproducible from public execution context and is not secret
 - storage, events, imports, cryptography, and native payment verification use explicit

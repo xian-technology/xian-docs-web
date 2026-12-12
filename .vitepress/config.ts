@@ -7,7 +7,7 @@ const getStartedSidebar = [
       { text: 'What is Xian?', link: '/introduction/' },
       { text: 'Why Python?', link: '/introduction/why-python' },
       { text: 'Architecture Overview', link: '/introduction/architecture-overview' },
-      { text: 'How It Compares', link: '/introduction/comparison' }
+      { text: 'Where to Run Your Code', link: '/introduction/comparison' }
     ]
   },
   {

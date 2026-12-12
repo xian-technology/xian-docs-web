@@ -1,88 +1,92 @@
 ---
 layout: home
-
-hero:
-  name: Xian
-  text: Build With Python. Run Decentralized.
-  tagline: Python-authored smart contracts, a fixed Xian VM runtime, indexed services, and an experimental native XIAN payment pool.
-  actions:
-    - theme: brand
-      text: Get Started
-      link: /introduction/
-    - theme: alt
-      text: View on GitHub
-      link: https://github.com/xian-technology
-
-features:
-  - icon: 🚀
-    title: Get Started
-    details: Learn what Xian is, choose the right developer setup, and deploy your first contract without guessing which repo does what.
-    link: /introduction/
-    linkText: Start here
-  - icon: 🐍
-    title: Smart Contracts
-    details: Write contracts in a restricted, deterministic Python subset with storage, events, imports, testing tools, and security patterns.
-    link: /smart-contracts/
-    linkText: Write contracts
-  - icon: ⚙️
-    title: Core Concepts
-    details: Understand transactions, consensus, chi, the ABCI boundary, the Xian VM, and how the optional native XIAN pool works.
-    link: /concepts/
-    linkText: Explore concepts
-  - icon: 🖥️
-    title: Node & Validators
-    details: Operate nodes with `xian-cli`, `xian-stack`, and `xian-abci`, including runtime configuration, upgrades, localnet testing, and validator posture.
-    link: /node/
-    linkText: Run a node
-  - icon: 🔌
-    title: API & Integration
-    details: Use canonical RPC and ABCI queries, dashboard REST and WebSocket feeds, BDS-backed indexed reads, and optional GraphQL.
-    link: /api/
-    linkText: View APIs
-  - icon: 🛠️
-    title: Tools & SDKs
-    details: Use `xian-js`, `xian-py`, wallets, the contract hub, MCP server, playground, proving tools, and other developer-facing surfaces.
-    link: /tools/
-    linkText: Browse tools
+title: Xian Documentation
+description: Write and test Xian smart contracts in Python, run a local blockchain and connect your application.
 ---
 
+<div class="xian-intro">
+  <div>
+    <p class="network-note">Local development</p>
+    <h1>Smart contracts<br/>in <span>Python</span></h1>
+    <p class="intro-text">Write a contract, test it in the Xian VM and deploy it to a local blockchain. There’s no public testnet or mainnet.</p>
+    <div class="start-links">
+      <a href="/getting-started/">Get started</a>
+      <a href="/introduction/">What is Xian?</a>
+    </div>
+  </div>
+  <div class="contract-preview">
+    <div class="preview-title">con_counter.py</div>
+
+```python
+count = Variable(default_value=0)
+
+@export
+def increment() -> int:
+    count.set(count.get() + 1)
+    return count.get()
+```
+
+<div class="test-link">
+
+[Test a counter locally →](/getting-started/first-contract)
+
+</div>
+  </div>
+</div>
+
 <div class="home-sections">
+<section>
+  <h2>Write contracts</h2>
 
-<div class="home-section">
-  <h3>Tutorials</h3>
-  <p class="section-desc">Build concrete Xian patterns instead of reading isolated API snippets.</p>
-  <div class="home-links">
-    <a href="/tutorials/creating-a-token">Creating a Fungible Token</a>
-    <a href="/concepts/private-xian">Private XIAN payments</a>
-    <a href="/tutorials/dice-game">Building a Dice Game</a>
-    <a href="/tutorials/multi-contract-dapp">Multi-Contract dApp</a>
-    <a href="/tutorials/streaming-payments">Streaming Payments</a>
-  </div>
-</div>
+- [Language rules](/smart-contracts/valid-code)
+- [Contract structure](/smart-contracts/contract-structure)
+- [Testing contracts](/smart-contracts/testing/)
+- [Security checklist](/smart-contracts/security/audit-checklist)
 
-<div class="home-section">
-  <h3>Products &amp; Reference Workflows</h3>
-  <p class="section-desc">Inspect optional products, install post-genesis product bundles, or explore SDK-backed reference workflows.</p>
-  <div class="home-links">
-    <a href="/products/">Products</a>
-    <a href="/products/dex">Xian DEX</a>
-    <a href="/products/nft">Xian NFT</a>
-    <a href="/products/stable-protocol">Stable Protocol</a>
-    <a href="/tools/xian-py">xian-py SDK</a>
-    <a href="/node/local-dex-bootstrap">Local DEX Bootstrap</a>
-  </div>
-</div>
+</section>
+<section>
+  <h2>Connect an app</h2>
 
-<div class="home-section">
-  <h3>Reference</h3>
-  <p class="section-desc">Use the reference section for fast answers while coding or operating a node.</p>
-  <div class="home-links">
-    <a href="/reference/cheat-sheet">Cheat Sheet</a>
-    <a href="/reference/errors">Error Reference</a>
-    <a href="/reference/chi-costs">Chi Cost Table</a>
-    <a href="/reference/submission-internals">Submission Internals</a>
-    <a href="/reference/glossary">Glossary</a>
-  </div>
-</div>
+- [Python SDK](/tools/xian-py)
+- [TypeScript SDK](/tools/xian-js)
+- [Node RPC and APIs](/api/)
+- [Wallets and tools](/tools/)
 
+</section>
+<section>
+  <h2>Run a network</h2>
+
+- [Start a localnet](/node/malachite-localnet)
+- [Node configuration](/node/configuration)
+- [Validator operations](/node/validator-operations-runbook)
+- [Monitoring](/node/managing)
+
+</section>
+<section>
+  <h2>Understand Xian</h2>
+
+- [Core concepts](/concepts/)
+- [Transaction lifecycle](/concepts/transaction-lifecycle)
+- [Chi and fees](/concepts/chi)
+- [Consensus and finality](/concepts/consensus)
+
+</section>
+<section>
+  <h2>Try an example</h2>
+
+- [Create a token](/tutorials/creating-a-token)
+- [Build a dice game](/tutorials/dice-game)
+- [Call another contract](/tutorials/multi-contract-dapp)
+- [Explore products](/products/)
+
+</section>
+<section>
+  <h2>Reference</h2>
+
+- [Cheat sheet](/reference/cheat-sheet)
+- [Chi cost table](/reference/chi-costs)
+- [Error reference](/reference/errors)
+- [Glossary](/reference/glossary)
+
+</section>
 </div>

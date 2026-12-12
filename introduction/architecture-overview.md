@@ -10,7 +10,7 @@ repositories.
 flowchart TD
   Apps["Wallets, applications, and services"]
   SDKs["xian-py and xian-js"]
-  RPC["Node RPC and optional dashboard APIs"]
+  RPC["Node RPC"]
   Consensus["Native Malachite consensus and block ordering"]
   ABCI["xian-abci application"]
   Runtime["Native xian_vm_v2 and deterministic host operations"]
@@ -18,7 +18,8 @@ flowchart TD
 
   Apps --> SDKs
   SDKs --> RPC
-  RPC --> Consensus
+  RPC -->|Signed transactions| Consensus
+  RPC -->|State queries| ABCI
   Consensus --> ABCI
   ABCI --> Runtime
   Runtime --> State
@@ -41,9 +42,7 @@ language, compiler, storage model, metering, and standard-library bridges.
 | `xian-stack` | Docker images, Compose topology, localnet, monitoring, optional services |
 | `xian-deploy` | remote Linux deployment playbooks |
 
-`xian-configs` contains checked-in `local` and draft `mainnet` manifests. These are configuration assets, not evidence that a public
-network is running. The current codebase has no active public testnet or
-mainnet.
+Use the `local` manifest for development. The draft `mainnet` manifest is for launch rehearsals. There is no public testnet or mainnet.
 
 Operators pin the compiler, VM and node release for each network. See
 [Upgrading](/node/upgrading) for release validation and coordinated updates.

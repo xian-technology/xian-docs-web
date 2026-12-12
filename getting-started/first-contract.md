@@ -4,11 +4,7 @@ Use `ContractingClient` to compile and test contracts without running a node.
 
 ## Install
 
-Xian's core Python packages require Python 3.14.
-
-Use the V2 source checkout and environment described in [Contract-only setup](/getting-started/dev-environment#contract-only-setup). Run the examples with its `uv run` command.
-
-The package name is `xian-tech-contracting`; imports use `contracting`.
+Follow [Contract-only setup](./dev-environment#contract-only-setup) and stay in the `xian-contracting` directory. The `xian-tech-contracting` package provides the `contracting` import.
 
 ## Contract and Test
 
@@ -55,8 +51,12 @@ def test_increment(client):
 
 def test_only_owner_can_reset(client):
     counter = client.get_contract_proxy("con_counter")
+    counter.increment()
     with pytest.raises(AssertionError, match="Only the owner"):
         counter.reset(signer="alice")
+    assert counter.increment() == 2
+    counter.reset()
+    assert counter.increment() == 1
 ```
 
 Run it from the checkout's environment, naming the file (a bare `pytest` there
@@ -65,6 +65,8 @@ runs the checkout's own test suite):
 ```bash
 uv run --no-sync pytest -q test_counter.py
 ```
+
+Expect `2 passed`. The default signer (`sys`) deploys the contract and becomes its owner. Alice’s failed reset leaves the count intact. The owner can reset it.
 
 `Variable` stores durable contract state. `@construct` runs once at deployment,
 and `@export` marks externally callable functions. Failed assertions roll back
