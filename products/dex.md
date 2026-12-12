@@ -63,6 +63,12 @@ Behavior worth knowing before integrating:
 - LP transfers, approvals, and mint recipients require lowercase hexadecimal
   public keys or exact named accounts. Mixed-case public-key spellings are
   rejected before updating the LP ledger.
+- `con_pairs.getPoolSnapshot(pair)` returns one committed view of a pool's
+  token IDs, reserves, and total LP supply. SnakX uses that view to refresh
+  quotes before submitting a swap or liquidity transaction.
+- SnakX scopes transaction history to the active chain and wallet account.
+  If either changes during liquidity approvals, the remaining steps stop.
+  Confirmed approvals stay visible in the history for their original account.
 - An account's LP balance and allowances live in that pair's bound
   `con_lp_token` instance — read `<lpToken>.balances` / `<lpToken>.approvals`,
   not `con_pairs`. To remove liquidity, approve the router (`con_dex`) on the LP

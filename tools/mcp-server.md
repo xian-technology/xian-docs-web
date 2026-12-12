@@ -218,11 +218,17 @@ and submits with the same signing account.
 
 ## Tool Errors and Result Encoding
 
-A transaction tool returns the submission with its `tx_hash`, `admission`,
-`nonce`, and chi. When the node refuses submission or CheckTx rejects it,
-`send_transaction`, `send_tokens`, `buy_on_dex`, and `sell_on_dex` report a
-tool error (`isError: true`) with the node's reason. Use
-`get_transaction(tx_hash)` to confirm committed execution.
+`send_transaction`, `send_tokens`, `buy_on_dex`, and `sell_on_dex` return
+the same transaction statuses over MCP and HTTP.
+
+- `rejected` includes the node's reason for refusing admission.
+- `pending` includes the signed transaction's `tx_hash`. Admission can be
+  `accepted` or `unknown`, including when the submit reply is lost. Check
+  `get_transaction(tx_hash)` before submitting another transaction.
+- `committed` includes a receipt for the same hash. Check `receipt.success`
+  for the execution outcome.
+
+Invalid arguments and authorization failures remain tool errors.
 
 `get_dex_price` reports a missing pair as a tool error rather than a successful
 result with an error field.

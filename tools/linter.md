@@ -24,6 +24,8 @@ xian-linter check contract.py
 
 `check` prints JSON and exits with status 1 when diagnostics are present.
 Use `xian-linter check -` to read standard input.
+Files and standard input must contain valid UTF-8. Invalid source encoding
+produces an error on standard error and exit status 2.
 
 ## Using The Compiler Diagnostics
 
@@ -101,6 +103,9 @@ The service accepts raw, base64, or gzip request bodies:
 - `POST /lint`
 - `POST /lint_base64`
 - `POST /lint_gzip`
+
+The source bytes must be valid UTF-8 after base64 decoding or gzip decompression.
+Malformed source encoding returns HTTP 400.
 
 The gzip endpoint joins the decompressed bytes from every gzip member before
 linting the source.

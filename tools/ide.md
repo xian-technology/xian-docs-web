@@ -28,6 +28,12 @@ scripts; contract execution still uses the selected RPC endpoint.
 An operation keeps the RPC endpoint it started with. A network change applies
 to the next operation.
 
+**Deploy Contract** compiles the active file and opens a typed form when its
+constructor takes arguments. Optional fields use the contract defaults when
+left blank. The form preserves large integers and fixed-point decimals exactly.
+If the file, account, or network changes while the form is open, reopen it to
+review the current deployment.
+
 ## Hosting the IDE
 
 Build with optional `VITE_XIAN_RPC_URL` and `VITE_XIAN_NETWORK_LABEL`

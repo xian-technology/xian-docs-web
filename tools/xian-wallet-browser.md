@@ -48,6 +48,12 @@ anything outside a trusted local or private environment.
 - send tokens and review indexed activity
 - manage assets, contacts, and network presets
 - connect dapps and approve connection, signing, and transaction requests
+
+Dapp transaction requests return `rejected`, `pending`, or `committed`.
+A pending request includes the signed transaction hash even if the reply was
+lost. The wallet protects that account's nonce across restarts while the
+submission is unresolved. Use the hash to check execution. A committed receipt
+has its own `success` field.
 - switch configured networks after explicit approval
 - export and restore encrypted backups
 
