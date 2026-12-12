@@ -64,6 +64,11 @@ Diagnostic ranges refer to the source you passed to the compiler, including
 when a check runs after normalization. Line numbers start at 1. Columns count
 Unicode code points from 0 in both compiler diagnostics and standalone warnings.
 
+The V2 compiler diagnostics flag an undeclared name used as a statement, such
+as a stray `s` on its own line. A function name already in scope, such as
+`seed` inside the constructor, resolves without an undefined-name diagnostic.
+The IDE shows these diagnostics in **Check Contract** before you deploy.
+
 ## Using The Standalone HTTP Service
 
 Start the standalone executable in service mode:

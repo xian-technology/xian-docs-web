@@ -41,6 +41,8 @@ XIAN_MEMBERSHIP_CONTRACT=validators
 ```
 
 `XIAN_DASHBOARD_URL` is optional and used for navigation and observability.
+The header displays the configured network name. A dropdown appears when the
+console offers multiple networks.
 
 ## Voting Model
 
@@ -97,6 +99,11 @@ In **Create → Validator Governance → Update policy**, you can set the maximu
 new voting power. Monitor validator downtime in the operators' node health
 and participation data. If preflight simulation
 rejects a proposal or vote, the console displays the contract error.
+
+In the proposal form, review the target and arguments under **Exact call to
+sign**. Use **Copy call** to copy those details, **Simulate** to check the
+call against current chain state, and **Submit with wallet** to request a
+signature.
 
 ## Validator Registry
 
