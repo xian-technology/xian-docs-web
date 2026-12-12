@@ -7,10 +7,11 @@ Quick reference for Xian contract development.
 ```python
 owner = Variable()
 balances = Hash(default_value=0)
+approvals = Hash(default_value=0)
 metadata = Hash()
 
 foreign_owner = ForeignVariable(
-    foreign_contract="currency",
+    foreign_contract="foundation",
     foreign_name="owner",
 )
 
@@ -142,7 +143,7 @@ def deploy_child(
 Validators compile child source with the canonical compiler. Submitted
 deployment artifacts are rejected.
 
-Deployed contracts record immutable provenance in state:
+Deployment metadata includes two immutable fields and a mutable developer:
 
 - `__deployer__`: immediate deployer
 - `__initiator__`: original external signer
@@ -195,19 +196,19 @@ assert ctx.caller == ctx.signer, "Direct calls only"
 ```python
 @export
 def transfer(amount: decimal, to: str):
-    ...
+    pass
 
 @export
 def approve(amount: decimal, to: str):
-    ...
+    pass
 
 @export
 def transfer_from(amount: decimal, to: str, main_account: str):
-    ...
+    pass
 
 @export
 def balance_of(address: str) -> decimal:
-    ...
+    pass
 ```
 
 ## Disallowed Patterns

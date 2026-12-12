@@ -26,7 +26,7 @@ Each spend references 100 distinct, previously enrolled notes arranged as 50 pos
 
 The wallet spends two private notes. For an exact payment it can deliver both outputs to the recipient, who can then spend the received pair.
 
-| Operation | Binary record | Complete signed transaction on the five-validator testnet |
+| Operation | Binary record | Complete signed transaction on the five-validator localnet |
 | --- | ---: | ---: |
 | Private payment | 97,241 bytes | 133,299 bytes |
 | Withdrawal | 97,742 bytes | 133,972 bytes |

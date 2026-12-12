@@ -34,7 +34,8 @@ The account policy determines which signatures authorize the call. Registered
 accounts require Ed25519 and ML-DSA-65 signatures from the active key epoch.
 See [Account security](/concepts/account-security).
 
-The chain ID prevents cross-network replay. The nonce protects each sender
+Use a distinct chain ID for each network to prevent cross-network replay.
+The nonce protects each sender
 against replay on the same chain. A transaction can use any nonce greater
 than the sender's latest committed nonce. The first transaction can use
 any nonce from zero through 9,007,199,254,740,991. Committing the maximum

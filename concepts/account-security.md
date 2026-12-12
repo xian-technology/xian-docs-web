@@ -1,13 +1,12 @@
 # Account security
 
-A Xian address is 64 lowercase hexadecimal characters. Contracts can continue
-using this address for balances, allowances and `ctx.signer`. On a network with
+A Xian address is 64 lowercase hexadecimal characters. Contracts use this address for balances, allowances and `ctx.signer`. On a network with
 the account registry, a registered address identifies a record containing the
 current active and recovery public keys and a key epoch.
 
 | Network policy | What a holder can do |
 | --- | --- |
-| No registry | Spend using the existing Ed25519 account. |
+| No registry | Spend using the Ed25519 key for that address. |
 | Migration policy (v1) | Enroll an existing address while enrollment is open. Its balance and address carry over. Unenrolled addresses still depend on Ed25519. |
 | Strict policy (v2) | Use an account provisioned at genesis, or create a new address from the initial active and recovery public keys. The chain requires hybrid authorization for outgoing transactions. |
 
@@ -27,7 +26,7 @@ the chain ID, nonce, call arguments and chi limit.
 - **Enroll.** On a v1 network, authorize migration with the current Ed25519 key
   while it is trusted. Supply possession proofs for the new roles. Confirm
   the committed record before treating the address as protected. Closing
-  enrollment leaves the remaining legacy accounts under Ed25519.
+  enrollment leaves the unenrolled accounts under Ed25519.
 - **Rotate or recover.** Use the current recovery credential or its offline
   master to approve replacement of both roles. Each incoming role must prove
   possession. If only the spending credential is stolen, it can spend until
@@ -46,17 +45,16 @@ receipt and check the resulting record before relying on a transition.
 
 ## What the account protects
 
-A registered account rejects a legacy signature even when it uses the right
+A registered account rejects an Ed25519-only signature even when it uses the right
 address, nonce and call. Contracts that authorize through a separate signer,
 external bridge, or custom proof have their own trust assumptions. Native
 Ed25519-only permits cannot substitute for hybrid spending authority in the
-strict execution profile. The current runtime retires BN254 verification. The experimental MatRiCT+ native XIAN pool requires a separate genesis selection.
+strict execution profile. The experimental [private XIAN pool](/concepts/private-xian) requires a separate genesis selection.
 
-The bridge and Telegram deposit services currently generate classical
+The bridge and Telegram deposit services generate Ed25519
 deposit keys. On a strict network they decline to issue those addresses.
 The bridge returns HTTP 503 before allocating a Xian deposit address.
-Before a migration, drain or migrate outstanding service-controlled
-addresses while the old keys can still prove ownership. Assets and custody
+Assets and custody
 on an external chain also depend on that chain's signing rules.
 
 Validator votes use separately provisioned consensus keys. Peer connections,

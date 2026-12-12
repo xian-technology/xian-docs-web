@@ -1,9 +1,8 @@
 # Block Execution
 
 Every validator executes a block's transactions one after another in the
-canonical block order. The result of a block is fully determined by that
-order, so every validator reaches the same state, receipts, chi, events and
-`app_hash`.
+canonical block order. Given the same parent state, block data and execution
+policy, validators produce the same receipts, events and `app_hash`.
 
 ## Execution Model
 
@@ -25,7 +24,7 @@ events, chi, and any fee payouts. Contract failures produce receipts and
 roll back application writes and events. A host fault such as unreadable
 state or a storage error halts the node.
 
-Before the paid loop, the node applies agreed evidence/liveness and advances
+Before processing transactions, the node applies agreed evidence/liveness and advances
 bounded time-checkpoint and staking-anchor work. After it, the node advances
 pending penalties and epoch selection, applies approved patches, and stages
 the evidence policy and state root. These system effects also contribute to

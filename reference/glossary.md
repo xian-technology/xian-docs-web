@@ -5,9 +5,12 @@ Key terms used throughout the Xian documentation.
 ## A
 
 ### ABCI
-Application BlockChain Interface. The application protocol of previous CometBFT deployments. Current clients also use the Comet-shaped `abci_query` RPC method. The native node and Xian application communicate over a private Unix socket.
+Application Blockchain Interface. Clients use the node’s `abci_query` RPC method to read application data. The [Xian application](/concepts/abci) communicates with the consensus node over a private Unix socket.
 
 ## B
+
+### BDS
+The Blockchain Data Service indexes committed blocks, transactions, events and state changes in PostgreSQL. [Check index progress](/api/bds) before relying on a recent result.
 
 ### Block
 A batch of transactions ordered and agreed upon by validators through consensus. Each block has a height (sequential number), a hash, a timestamp, and a list of transactions.
@@ -15,8 +18,7 @@ A batch of transactions ordered and agreed upon by validators through consensus.
 ### Bundle
 A hash-pinned set of artifacts used for deterministic packaging or recovery.
 Examples include genesis contract bundles, product contract bundles, generated
-operator handoff bundles, governed state-patch bundles, and shielded proving
-bundles. See [Config Taxonomy](/node/config-taxonomy).
+operator handoff bundles, and governed state-patch bundles. See [Config Taxonomy](/node/config-taxonomy).
 
 ## C
 
@@ -25,20 +27,15 @@ The immediate caller of a contract function, available as `ctx.caller`. When a u
 
 ### Chi
 Xian's name for transaction execution energy and the unit of computation cost
-on the network, analogous to gas on Ethereum. Chi is not a separate token or an
-acronym. Every operation costs chi. In the default paid fee mode, chi are
-purchased with XIAN at the on-chain `chi_cost.S:value` rate, initially 20 chi
+on the network. In the default paid fee mode, users pay for chi with XIAN at the on-chain `chi_cost.S:value` rate, initially 20 chi
 per XIAN in the canonical bundles. In `free_metered` mode, chi
 meter execution without charging a native-token execution fee.
-
-### CometBFT
-The consensus engine for previous Xian deployments. Current native nodes use Malachite and keep CometBFT-shaped RPC methods for Xian clients.
 
 ### Construct
 The `@construct` decorator marks a function that runs once when a contract is deployed. It initializes state and is never callable again after deployment.
 
 ### Contract
-A Python source file deployed to the Xian blockchain. Contains state declarations, an optional constructor, and one or more exported functions. User-submitted contracts must have names starting with `con_`, and all deployed contract names must use lowercase ASCII letters, digits, and underscores only.
+A Python source file deployed to the Xian blockchain. Contains state declarations, an optional constructor, and one or more exported functions. User-submitted contracts must have names of at most 64 characters starting with `con_`, and all deployed contract names must use lowercase ASCII letters, digits, and underscores only.
 
 ### Contract Bundle
 A hash-pinned manifest for a deployable set of contract source files. Product
@@ -68,6 +65,11 @@ The `@export` decorator marks a function as publicly callable -- by user transac
 ### Hash
 A key-value mapping that persists on-chain. Supports up to 16 key dimensions. Declared with `Hash()` or `Hash(default_value=0)`.
 
+## I
+
+### IR
+Intermediate representation. Validators compile submitted source into [canonical IR](/concepts/xian-vm) for the native VM to execute.
+
 ## M
 
 ### Malachite
@@ -82,7 +84,7 @@ chi accounting.
 ## N
 
 ### Nonce
-A sequential counter for each address. Each transaction from an address must have the next expected nonce. Prevents replay attacks (submitting the same transaction twice).
+A per-sender number that prevents replay. A transaction must exceed the sender’s last committed nonce. Gaps are allowed. Committing a higher nonce invalidates lower pending ones, even if execution fails. See [Transaction Lifecycle](/concepts/transaction-lifecycle).
 
 ## O
 
@@ -106,6 +108,14 @@ shipped in node images. See [Products](/products/).
 A node-local JSON contract that tells `xian-cli`, `xian-stack`, and
 `xian-deploy` what one node should run. Profiles are usually generated from a
 network manifest and a template. See [Node Profiles](/node/profiles).
+
+## R
+
+### Receipt
+The result of an included transaction. Check the execution status as well as the transaction hash. A failed transaction consumes its nonce and can incur a fee.
+
+### RPC
+The node’s remote procedure call interface. Use the [node RPC](/api/) to submit transactions, read committed state and inspect block history.
 
 ## S
 

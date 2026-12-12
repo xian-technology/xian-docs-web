@@ -23,71 +23,24 @@ flowchart TD
 
 ## Source Submission
 
-Xian deployments are source-backed.
+Submit `name` and `code` to `submission.submit_contract`. Pass optional
+`constructor_args` as a dictionary. Set `owner` only if all calls should be
+restricted to that [runtime owner](/smart-contracts/context#runtime-ownership).
+Use the [deployment example](/getting-started/deploying) for a public export.
 
-`xian_vm_v2` requires submitted source for native deployment. Validators derive
-the stored VM IR with the canonical Rust compiler and reject submitted
-`deployment_artifacts`.
+Validators compile the source and reject client-supplied executable artifacts.
+If compilation fails, inspect the diagnostic range in the submitted text.
+Unexpected end of input points to the end of the source.
 
 ## Important Constraints
 
-- user contracts must use the `con_` prefix
-- contract names must use lowercase ASCII letters, digits, and underscores
-- imports resolve to deployed contracts, not Python packages
-- constructor args are supplied as a dictionary
-- source must pass the linter
-- source is compiled by the authoritative Rust compiler on every validator
-- compiler admission allows at most 128 KiB source, 50,000 syntax nodes,
-  nesting depth 64, 100,000 tokens total, and 4,096 tokens per logical line
-  (an f-string counts one token per character of its content); its
-  whole-program analyses take work linear in the source and stop at
-  1,000,000 work units
-- child deployments use the same submission surface
-
-## Low-level Deployment Helpers
-
-The active `submission` contract can use `Contract.deploy(...)` or the
-instance-style submit helper:
-
-```python
-helper = Contract()
-helper.submit(
-    name,
-    code,
-    owner=None,
-    constructor_args=None,
-    developer=None,
-    deployer=None,
-    initiator=None,
-)
-```
-
-`submit` accepts these arguments positionally or by keyword and returns `None`.
-It can be retrieved as `send = helper.submit`; the unbound form is
-`Contract.submit(helper, ...)`, with `self=helper` also accepted. Both forms use
-the same source-backed deployment, constructor, metadata and metering path.
-Missing, duplicate and unknown arguments are rejected.
-
-These helpers require the currently executing contract to be `submission`.
-Ordinary contracts, including child constructors, do not acquire that authority
-by constructing a handle, retrieving an alias or supplying deployment metadata.
-Factories should call `submission.submit_contract(...)` through an imported
-contract. Child deployment and its constructor roll back with a failing parent
-transaction.
-
-`Contract()` creates an opaque execution-local handle. `Contract(None)` and
-`Contract(driver=None)` are equivalent; other driver arguments are rejected
-inside a contract. It does not expose the
-storage driver or allow selecting another writable storage namespace. Handles
-cannot be persisted, returned as public transaction results or transferred
-across contract boundaries, including inside containers. The existing
-`get_info`, `set_owner`, `set_developer` and `deploy` class methods can also be
-retrieved from the handle; their authority checks remain unchanged.
-
-For low-level metadata arguments, `None` selects the contextual default for
-`developer`, `deployer` and `initiator`. An explicit value, including an empty
-string, is preserved. The public submission contract supplies and validates
-metadata on the normal application deployment path.
+- [Contract names](/smart-contracts/#deployment-names) must be unused.
+- Deploy imported contracts first.
+- Check [compiler limits](/tools/linter#response-shape), including 128 KiB
+  of source and 1 MiB of canonical IR.
+- Factories call `submission.submit_contract`. Only `submission` can invoke
+  `Contract.deploy`. Child deployment and its constructor roll back with a
+  failing parent transaction.
 
 ## What Gets Stored
 
@@ -134,24 +87,10 @@ Deployment accounting includes:
 - metadata writes
 - constructor execution
 
-This is why contract deployment is materially more expensive than a trivial
-state update.
+## Changing metadata
 
-## Why Submission Is Security-Sensitive
-
-Submission defines the long-lived executable identity behind a contract name.
-
-That is why the submission path participates in:
-
-- lint enforcement
-- canonical source and VM IR generation and validation
-- contract metadata ownership and developer attribution
-
-The same contract also owns the narrow metadata mutation surface for:
-
-- `submission.change_developer(...)`
-- `submission.change_owner(...)`
-
-Ordinary contracts do not get a generic low-level metadata mutation escape
-hatch. Runtime owner and developer changes are intentionally routed through the
-built-in `submission` contract path.
+The current developer can call `submission.change_developer` to redirect
+developer attribution. The current runtime owner can call
+`submission.change_owner` to transfer authority. A contract deployed with
+no runtime owner cannot acquire one through this call. Neither operation
+changes the executable source or application-defined ownership variables.

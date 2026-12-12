@@ -12,11 +12,11 @@ If execution runs out of chi, its state and events roll back.
 ## Accounting
 
 ```text
-chi_used = (raw_meter_cost // 1000) + 5
+execution_chi = (raw_meter_cost // 1000) + 5
 ```
 
 The 5-chi base counts against the submitted chi limit: execution runs out of
-chi as soon as `chi_used` would exceed it, so `chi_used` never exceeds the
+chi as soon as the cost would exceed it, so the charge never exceeds the
 limit and a transaction must supply its full cost, base included. In `paid_metered` mode, the
 sender must be able to cover that limit during admission and at execution.
 Execution reserves the full supplied budget at the entry chi rate; contracts
@@ -103,7 +103,7 @@ chi budget. The VM charges encoded storage and return bytes as well as
 computation. The [Chi Cost Table](/reference/chi-costs) lists the VM's byte costs
 and operation-specific limits.
 
-Local `ContractingClient` tests use native V2 metering, but their state, call
+With `metering=True`, `ContractingClient` tests use native V2 metering, but their state, call
 context and supplied transaction bytes can differ from a submitted transaction.
 Use a node simulation to estimate the intended transaction.
 
@@ -133,9 +133,8 @@ of the state hash, so every validator applies the same policy.
 | `max_tx_chi` | largest `chi_supplied` one transaction may submit | 200,000 |
 | `max_block_chi` | largest sum of `chi_supplied` over one block's transactions | 500,000 |
 
-Chi is the only deterministic bound on execution time, and blocks execute
-serially, so these caps bound how long one transaction and one block can delay
-everything after them. A valid policy keeps
+Blocks execute serially. These caps bound the metered work in each block.
+Elapsed time also depends on the validator’s hardware and storage. A valid policy keeps
 `0 < max_tx_chi <= max_block_chi <= 10,000,000`, and `max_tx_chi` must not
 exceed the VM's per-transaction ceiling (`runtime_info()["max_tx_chi"]`,
 1,000,000 chi). Genesis building and node startup both refuse a policy that
@@ -171,8 +170,9 @@ chi_used (receipt) = used + (chi_supplied - used) // 2
 transaction that runs out of chi used its whole limit and leaves nothing
 unused). The charge is burned: fee rewards are computed on `used` alone, so
 no validator, delegator or contract developer earns from wasted capacity.
-A 1-chi margin costs nothing, and a transaction that supplies the simulated
-estimate plus the SDKs' 2-chi margin pays one chi more than its estimate.
+For example, if execution uses 50 chi, supplying 51 costs 50 chi and
+supplying 52 costs 51 chi. Actual execution can differ from a simulation
+if the state changes before inclusion.
 `free_metered` chains charge no fees, so they charge no unused chi either. A
 sender whose balance cannot cover its reservation when the transaction
 executes pays the failure charge from what is left, as any failure does.
@@ -182,48 +182,31 @@ Choose the policy in the network genesis. For local development, select a
 account authorization required for the test. Joining nodes use the committed
 policy from the agreed genesis.
 
-Contract balances and application-level payment rules remain unchanged.
+On a `free_metered` network, contracts can still require payments or deposits.
 
 ## Estimate Before Submission
 
-Readonly simulation returns the measured `chi_used` without committing state.
-It runs the transaction as it will be submitted: the source/argument bytes,
-the signed envelope with the payload's `nonce` when the request gives one
-(else the sender's next committed nonce) and the estimate itself as
-`chi_supplied`, and, when the sender can pay it, the fee reservation of the
-estimate. So a call that writes the sender's native balance (a XIAN
-transfer, for example) stores the same reserved balance in simulation as in
-execution, and pays for the same stored digits. A sender who cannot pay the
-estimate still gets one; nothing is reserved then.
-For the same chain state, execution charges exactly the simulated `chi_used`,
-and supplying one chi less runs out of chi. Rarely, the digits of the
-reserved balance make no supply use exactly itself (supplying 254 chi uses
-255, supplying 255 uses 254); the estimate is then the smallest supply that
-pays for its own run, and execution charges the chi that run used, a chi or
-two less. A transaction that lands between
-the estimate and execution can change that state, though: a stored value can
-grow by a byte, and the call then costs one chi more. So when a transaction
-omits an explicit chi limit, xian-py and xian-js (and the wallets and apps
-built on them) supply the simulated chi plus a fixed margin of 2 chi
-(`CHI_ESTIMATE_MARGIN`), never more than the chain's default per-transaction
-cap of 200,000 chi; an estimate above that cap is refused before signing.
-`estimate_chi`/`estimateChi` return the simulated value as `estimated`, and
-`chi_to_supply(estimated)`/`chiToSupply(estimated)` apply the rule. The
-unused-chi charge takes half of the margin, rounded down, so the margin costs
-one chi. An explicit chi limit is supplied unchanged; a generous one pays half
-of what it leaves unused.
+For ordinary calls, [simulate](/api/dry-runs) with the intended sender,
+arguments and nonce. The estimate accounts for transaction size and, when
+affordable, reserves the estimated fee against the sender’s balance. The
+reservation can change the number of digits in a balance write, so the
+smallest sufficient supply can slightly exceed measured work. An estimate
+alone does not establish that the account can pay.
 
-Estimates can fail when a node disables simulation, caps it below the target
-transaction, or has different state from the eventual execution block. If the
-state changes more than the margin covers between the estimate and execution
-(a pool moved, a recipient was created), the transaction can run out of chi:
-it fails with `Out of chi.`, pays for the chi it used and changes nothing else.
-Wallets and apps report that as a state change; estimate again and resubmit.
-The node never simulates with more than the chain's `max_tx_chi`, so a dry run
-cannot report success for work that no admitted transaction could pay for.
+When you omit the limit, `xian-py` and `xian-js` add two chi to a successful
+estimate, capped at 200,000. The helpers `chi_to_supply` and `chiToSupply`
+reject larger estimates. A chain can set a different `max_tx_chi`. Check
+its policy when choosing an explicit limit.
 
-Supply the simulated chi plus the margin (or let the SDK do it). Do not copy
-historical benchmark values into a transaction policy.
+For example, if execution uses 400 chi and you supply 402, the unused
+charge is one chi. A paid receipt reports 401 chi. At 20 chi per XIAN,
+the fee is 20.05 XIAN. The reward split applies to the 400 execution chi.
+
+State can change before inclusion. If execution runs out of chi, the
+contract’s changes roll back, the nonce is consumed and paid mode charges
+the supplied budget. Confirm failure in the receipt before estimating a
+replacement. Use a [local budget](/reference/chi-costs#native-private-payments)
+for experimental private payments.
 
 ## Contract Design
 

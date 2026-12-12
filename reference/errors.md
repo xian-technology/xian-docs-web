@@ -26,7 +26,7 @@ These happen before execution, during mempool admission:
 
 - invalid signature
 - wrong `chain_id`
-- nonce mismatch
+- nonce at or below the sender’s last committed nonce
 - `chi_supplied` above the chain's per-transaction cap (`max_tx_chi`, in every
   fee mode): "Transaction chi_supplied ... exceeds the chain's per-transaction
   limit of ... chi"
@@ -35,8 +35,7 @@ These happen before execution, during mempool admission:
   (log reason `insufficient_chi`)
 - on paid-fee networks, a `currency.transfer` whose amount plus the fee
   reservation exceeds the balance: "currency.transfer amount plus the
-  chi_supplied fee reservation exceeds the sender's balance" (log reason
-  `transfer_exceeds_balance`)
+  chi_supplied fee reservation exceeds the sender's balance"
 
 These transactions do not enter the block execution path.
 
@@ -66,7 +65,7 @@ using its result.
 
 Effects:
 
-- state changes for that transaction are rolled back
+- contract writes roll back, but the included transaction consumes its nonce
 - consumed chi are recorded; paid mode also charges half of unused supplied
   chi, rounded down, under the [fee policy](/concepts/chi#unused-chi-charge)
 - emitted events from that transaction are discarded

@@ -119,11 +119,7 @@ stream function in a later block.
 
 ### Governance Expiry
 
-A proposal expiry like:
-
-```python
-votes[proposal_id, "expiry"] = now + datetime.timedelta(days=7)
-```
-
-means voting remains valid until a later transaction is executed in a block
-whose `now` is past that expiry.
+The `validators` contract sets a proposal’s expiry seven days after
+creation. A vote requires `now < votes[proposal_id]["expiry"]`. At the
+exact expiry timestamp voting is closed and `expire_vote(proposal_id)`
+can mark the proposal expired.

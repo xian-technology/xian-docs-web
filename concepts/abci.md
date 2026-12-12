@@ -2,7 +2,7 @@
 
 A Xian node runs Malachite consensus and the deterministic application as two
 processes. They communicate through a versioned private Unix socket. Client
-requests go to the node's HTTP RPC, including the familiar `abci_query` method.
+requests go to the node's HTTP RPC, including the `abci_query` method.
 
 ## What the Consensus Node Owns
 
@@ -40,11 +40,5 @@ Use the node RPC for chain status, blocks, and receipts. Use `abci_query` for
 current contract state, metadata, simulation, and optional BDS reads. The
 dashboard uses the same RPC to provide explorer and WebSocket views.
 
-The client-facing JSON follows CometBFT conventions for supported methods.
 Malachite commit certificates use their own wire format. See
 [APIs and Interfaces](/api/) and [Transaction Lifecycle](/concepts/transaction-lifecycle).
-
-## Previous CometBFT Deployments
-
-For existing CometBFT deployments, use the
-[ABCI lifecycle for that release](https://github.com/xian-technology/xian-docs-web/blob/58492295be26fe32dafbf8d5d50c4d5f583f9785/concepts/abci.md).

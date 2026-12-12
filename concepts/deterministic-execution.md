@@ -87,8 +87,6 @@ system syscalls.
 
 ## Decimal, Time, and Randomness
 
-Xian also replaces the most common semantic footguns with deterministic rules.
-
 ### Exact Numbers
 
 The compiler reads decimal literals from their original digits. Validators perform integer and scaled-integer arithmetic in the native VM. The type, bounds and rounding of each operation are part of the execution profile. See [Numbers, division and rounding](/smart-contracts/numbers).
@@ -119,17 +117,14 @@ State encoding is deterministic as well:
 This matters because storage encoding contributes directly to the committed app
 state.
 
-## What Usually Causes Divergence
+## If validators disagree
 
-Divergence risks include implementation edge cases as well as operator drift.
-
-Common examples:
-
-- validators running different runtime versions
-- validators running mismatched compiler or VM versions
-- local forks of consensus-sensitive repos
-- corrupted or inconsistent local state
-- ambient process state, collection ordering, and numeric boundary differences
+Compare the block ID and application root at the **same height**. The
+header at height H contains the input root for H. Use the result for H or
+the header at H+1 for the output root. Check genesis, execution policy,
+compiler and VM versions, patch bundles and local store integrity.
+Preserve the disputed checkpoint and follow the
+[validator runbook](/node/validator-operations-runbook#halt-recovery).
 
 ## Testing Determinism
 
@@ -146,26 +141,3 @@ These checks complement five-node block replay and expected-output fixtures
 for the Rust block executor. They provide evidence for the tested programs and environments, not a proof for
 every possible contract. Determinism and correctness are separate requirements:
 a consistently wrong result must also fail a semantic test.
-
-## If Determinism Breaks
-
-When a validator diverges from the network:
-
-1. its application results diverge
-2. its `app_hash` differs from the validator majority
-3. it falls out of consensus until the runtime and state are corrected
-
-Forward state patches are useful after consensus is live. They do not replace
-the need to restore deterministic execution first.
-
-## Summary
-
-| Source of nondeterminism | How Xian controls it |
-|--------------------------|----------------------|
-| local time | `now` is the finalized block timestamp |
-| system randomness | contract `random` is seeded from public chain context |
-| file/network I/O | forbidden by the sandbox |
-| numeric drift | explicit numeric policies and cross-platform boundary tests |
-| hidden mutable process state | durable state lives in contract storage, not module globals |
-| runtime-version drift | validators must align on `xian_vm_v2`, its native runtime, and canonical compiler |
-| encoding differences | deterministic compact encoding rules |

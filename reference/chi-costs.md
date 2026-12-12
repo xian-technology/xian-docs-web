@@ -1,16 +1,17 @@
 # Chi Cost Table
 
 These costs describe the native `xian_vm_v2` runtime with execution revision
-`xvm-execution-16` and gas schedule `xvm-gas-7`. Use readonly simulation
-against the target node for a complete operation estimate. The V2 gas schedule includes the following arithmetic charges.
+`xvm-execution-17` and gas schedule `xvm-gas-8`. Use readonly simulation
+against the target node for a complete operation estimate.
 
 ## Accounting
 
 ```text
-chi_used = (raw_meter_cost // 1000) + 5
+execution_chi = (raw_meter_cost // 1000) + 5
 ```
 
-The result is capped by the transaction's submitted chi limit. The chain's fee
+Execution stops at the supplied limit. Paid receipts include the
+[unused-chi charge](/concepts/chi#unused-chi-charge) in `chi_used`. The chain's fee
 policy caps that limit at `max_tx_chi` (200,000 chi by default), and the VM
 never runs one V2 transaction past 1,000,000 chi; see
 [Resource Limits](#resource-limits).
@@ -26,7 +27,7 @@ never runs one V2 transaction past 1,000,000 chi; see
 | contract deployment | 15,000,000 plus 100 per submitted source byte, charged before compiling (a source that fails to compile pays it too) |
 
 VM computation and host operations use deterministic policy constants, not
-measured execution time. The runtime uses `xvm-gas-7`. Validators must use
+measured execution time. Validators must use
 matching runtime policies. See the [upgrade procedure](/node/upgrading).
 
 Module initialization also charges for building interface metadata and the
@@ -218,9 +219,9 @@ separately. An allowance estimate shares the fee payer, pool and public
 allowance amount with the validating node. The exact allowance and deposit
 are two paid transactions.
 
-The experimental five-validator network completed deposits with a 5,600 chi
-cap and payments and withdrawals with a 44,000 chi cap. Choose a cap for the
-network's fee policy before signing. Admission rejects caps above the chain's
+The [terminal wallet examples](/tools/xian-wallet-cli) use a 5,600 chi cap
+for deposits and 44,000 for payments and withdrawals. Check your network’s
+fee policy before signing. Admission rejects caps above the chain's
 `max_tx_chi`. In paid mode the chain charges for execution plus half of unused
 chi, rounded down. [Chain chi caps](/concepts/chi#chain-chi-caps) · [Private XIAN payments](/concepts/private-xian)
 

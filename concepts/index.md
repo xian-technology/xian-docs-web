@@ -1,16 +1,16 @@
 # Core Concepts
 
-These pages explain how Xian behaves as a deterministic application platform,
-not just how to call one contract function at a time.
+Follow a transaction from signing to finality, then explore how validators
+compute fees, execute contracts and agree on state.
 
-## Start With These Mental Models
+## Transactions and consensus
 
 - [Account Security](/concepts/account-security) for address custody, enrollment and recovery
 - [Transaction Lifecycle](/concepts/transaction-lifecycle) for the path from
   signed payload to finalized block
 - [Consensus & Finality](/concepts/consensus) for Malachite consensus and
   validator agreement
-- [The Application Boundary](/concepts/abci) for what `xian-abci` actually owns
+- [The Application Boundary](/concepts/abci) for how the application and node communicate
 - [State Model](/concepts/state-model) for how contract data is stored and
   committed
 - [Chi & Metering](/concepts/chi) for execution pricing and limits
