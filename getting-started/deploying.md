@@ -54,6 +54,11 @@ lowercase ASCII letters, digits, and underscores. User-submitted contracts
 must use the `con_` prefix, so names like `con_example_token` are valid
 while names like `con-example`, `con.example`, or `1con_bad` are rejected.
 
+In the Xian IDE, the name in **Deploy Contract** starts with the draft's
+filename stem. Edit that field to choose a valid on-chain name while keeping
+the draft's filename. Run **Check Contract** to review compiler diagnostics
+before submitting the deployment through your wallet.
+
 ## Simulate Before You Send
 
 ```python
