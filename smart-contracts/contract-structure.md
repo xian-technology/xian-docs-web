@@ -129,7 +129,7 @@ The linter rejects names that start or end with `_`:
 
 That rule exists to block Python internals and avoid sandbox escapes.
 
-Other important naming rules:
+Names on chain are limited to 64 characters, including the prefix.
 
 - deployed contract names must start with `con_` unless they are seeded system
   contracts

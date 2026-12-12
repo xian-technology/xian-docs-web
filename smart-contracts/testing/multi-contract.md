@@ -1,6 +1,9 @@
 # Testing Multi-Contract Interactions
 
-Many contracts depend on other contracts -- a DEX imports a token, a game imports a currency, a governance contract imports a staking module. `ContractingClient` handles this by letting you submit multiple contracts and test their interactions.
+Save the Python blocks on this page in `test_dex.py`. Run
+`uv run --no-sync pytest -q test_dex.py` in the
+[contract environment](/getting-started/dev-environment#contract-only-setup).
+The example tests token custody and allowances. It omits trading and pricing.
 
 ## The Key Rule
 
@@ -62,6 +65,7 @@ def dex_contract():
 
     @export
     def withdraw(amount: decimal):
+        assert amount > 0, "Amount must be positive"
         assert pools[ctx.caller] >= amount, "Insufficient pool balance"
         pools[ctx.caller] -= amount
         con_token.transfer(amount=amount, to=ctx.caller)
@@ -75,13 +79,14 @@ def dex_contract():
 
 ```python
 import unittest
+from tempfile import TemporaryDirectory
 from contracting.local import ContractingClient
 
 
 class TestDex(unittest.TestCase):
     def setUp(self):
-        self.client = ContractingClient()
-        self.client.flush()
+        home = self.enterContext(TemporaryDirectory())
+        self.client = self.enterContext(ContractingClient(storage_home=home))
 
         # Submit token first (the DEX depends on it)
         self.client.submit(token_contract, name="con_token")
@@ -90,9 +95,6 @@ class TestDex(unittest.TestCase):
         # Submit DEX second
         self.client.submit(dex_contract, name="con_dex")
         self.dex = self.client.get_contract_proxy("con_dex")
-
-    def tearDown(self):
-        self.client.flush()
 
     def test_deposit(self):
         # sys has 1,000,000 tokens from constructor
@@ -141,10 +143,6 @@ class TestDex(unittest.TestCase):
 
         self.assertEqual(self.dex.pool_balance(address="sys"), 1000)
         self.assertEqual(self.dex.pool_balance(address="alice"), 500)
-
-
-if __name__ == "__main__":
-    unittest.main()
 ```
 
 ## Context Flow in Multi-Contract Calls
@@ -180,8 +178,8 @@ def registry_contract():
 
 class TestRegistry(unittest.TestCase):
     def setUp(self):
-        self.client = ContractingClient()
-        self.client.flush()
+        home = self.enterContext(TemporaryDirectory())
+        self.client = self.enterContext(ContractingClient(storage_home=home))
         self.client.submit(token_contract, name="con_token")
         self.client.submit(registry_contract, name="con_registry")
         self.registry = self.client.get_contract_proxy("con_registry")
@@ -195,6 +193,6 @@ class TestRegistry(unittest.TestCase):
 ## Tips
 
 - Always submit dependencies before the contracts that import them.
-- Use `client.signer` to simulate different users in the same test.
+- Pass `signer=` to a proxy call to act as a different user.
 - Use `client.set_var()` to set up preconditions (e.g., pre-fund an account) without going through contract functions.
-- Call `client.flush()` between tests to prevent state leakage.
+- Use a separate temporary directory per test. `enterContext` closes the client before removing its directory.

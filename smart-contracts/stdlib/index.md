@@ -7,12 +7,14 @@ contract environment.
 
 ## Available Runtime Modules
 
-- `datetime`
-- `hashlib`
-- `random`
-- `importlib`
-- `crypto`
-- `decimal(value)` (numeric constructor)
+| Global | Use |
+| --- | --- |
+| [`datetime`](./datetime) | Parse deadlines and calculate durations |
+| [`hashlib`](./hashlib) | Hash text or hexadecimal inputs |
+| [`random`](./random) | Generate reproducible, publicly predictable values |
+| [`importlib`](/smart-contracts/imports/dynamic-imports) | Resolve and inspect deployed contracts |
+| [`crypto`](./crypto) | Verify signatures |
+| [`decimal(value)`](/smart-contracts/numbers) | Construct a fixed-point value |
 
 These are runtime-provided globals. They are not general-purpose Python imports.
 

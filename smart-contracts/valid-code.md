@@ -73,6 +73,7 @@ violations as `xian.lint.E0xx`.
 | `Variable`, `Hash` or `LogEvent` called anywhere except as the whole value of a module-level `name = X(...)` | `xian.lint.E022` | storage and events are declared once, at module level |
 | positional or `*args` arguments to `Variable`/`Hash`/`ForeignVariable`/`ForeignHash`, `**kwargs` to any of these or `LogEvent`, or a `ForeignVariable`/`ForeignHash` without `foreign_contract=` and `foreign_name=` or with `contract=`/`name=` | `xian.lint.E023` | declarations use explicit keyword arguments; `LogEvent` takes its event name and params positionally |
 | a `Variable` or `ForeignVariable` (`foreign_name=`) name longer than 446 bytes, or a `Hash` or `ForeignHash` name longer than 445 bytes | `xian.lint.E024` | under the longest (64-byte) contract name, the storage key `contract.name` (plus `:` for a hash) must fit the node's 511-byte limit |
+| invalid export or argument name | `xian.lint.E025` | start with an ASCII letter, then use only ASCII letters, digits and underscores |
 
 ## Allowed Builtins
 
@@ -145,6 +146,8 @@ Use `decimal` for fractional values. Numeric annotations are enforced even on pl
 Examples:
 
 ```python
+balances = Hash(default_value=0)
+
 @export
 def balance_of(address: str) -> decimal:
     return balances[address]
@@ -164,12 +167,16 @@ example `list[int]` and `dict[str, int]`.
 `@export` may be used in either of these forms:
 
 ```python
+balances = Hash(default_value=0)
+
 @export
 def balance_of(address: str) -> decimal:
     return balances[address]
 
 @export(typecheck=True)
 def transfer(amount: decimal, to: str):
+    assert amount > 0, "Amount must be positive"
+    assert balances[ctx.caller] >= amount, "Insufficient balance"
     balances[ctx.caller] -= amount
     balances[to] += amount
 ```

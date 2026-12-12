@@ -27,14 +27,25 @@ Keep a small registry that points to the current implementation:
 
 ```python
 implementation = Variable()
+owner = Variable()
+
+@construct
+def seed():
+    owner.set(ctx.caller)
+
+@export
+def current():
+    return implementation.get()
+
 
 @export
 def set_implementation(name: str):
     assert ctx.caller == owner.get(), "Only owner"
+    assert importlib.exists(name), "Unknown contract"
     implementation.set(name)
 ```
 
-Clients query the registry, not hard-coded implementation addresses.
+Clients call `current()` before using the implementation. It returns `None` until the owner sets a target. Existence alone does not establish compatibility. Review the [interface](/smart-contracts/imports/interface-patterns) and source before approving a target.
 
 ### 3. Governance-Controlled Migration
 

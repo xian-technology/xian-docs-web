@@ -188,7 +188,7 @@ Failed assertions:
 
 - abort execution
 - roll back writes and events from that transaction
-- consume chi up to the failure point
+- consume chi up to the failure point. Paid transactions also incur the [unused-chi charge](/concepts/chi#unused-chi-charge)
 
 ## Disallowed Function Patterns
 

@@ -1,8 +1,8 @@
 # Smart Contracts
 
-Xian smart contracts are written in Python, but not in unrestricted CPython.
-They run inside a deterministic sandbox with a small, explicit language
-surface, persistent state primitives, and chi metering.
+Write Xian contracts in a restricted subset of Python. The native VM runs
+each call with persistent storage, explicit host operations and a chi budget.
+Start with [a runnable counter](/getting-started/first-contract).
 
 Use the [Numbers, division and rounding](/smart-contracts/numbers) reference for contract amounts, settlement precision and wire values.
 
@@ -15,8 +15,8 @@ Use the [Numbers, division and rounding](/smart-contracts/numbers) reference for
 - **Persistent state primitives**: `Variable`, `Hash`, `ForeignVariable`,
   `ForeignHash`, and `LogEvent` are the storage/event building blocks.
 - **Metered execution**: compute and storage both consume chi.
-- **Explicit imports**: contracts can import deployed contracts and a small
-  runtime stdlib, not arbitrary Python modules.
+- **Explicit imports**: import deployed contracts by name. The VM provides
+  [standard library helpers](/smart-contracts/stdlib/) directly.
 
 ## Contract Anatomy
 
@@ -55,7 +55,7 @@ outside public submission.
 - exported function arguments must be annotated
 - exported function return annotations are allowed, but only with the same
   whitelisted types accepted for arguments
-- exported functions may opt into runtime argument / return checks with
+- the VM checks numeric arguments and results on every export. Enable full annotation checks with
   `@export(typecheck=True)`
 - identifiers inside contract source starting or ending with `_` are rejected
 - classes, nested functions, `try/except`, `lambda`, `async`, `yield`, and

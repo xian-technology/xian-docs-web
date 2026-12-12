@@ -18,20 +18,20 @@ def counter_contract():
         return counter.get()
 
 
-client = ContractingClient(metering=True)
-client.flush()
-client.submit(counter_contract, name="con_counter")
+def test_cost(tmp_path):
+    with ContractingClient(storage_home=tmp_path, metering=True) as client:
+        client.submit(counter_contract, name="con_counter")
 
-output = client.executor.execute(
-    sender="sys",
-    contract_name="con_counter",
-    function_name="increment",
-    kwargs={},
-    chi=100_000,
-)
+        output = client.executor.execute(
+            sender="sys",
+            contract_name="con_counter",
+            function_name="increment",
+            kwargs={},
+            chi=100_000,
+        )
 
-assert output["status_code"] == 0
-assert output["chi_used"] < 10_000
+        assert output["status_code"] == 0
+        assert 0 < output["chi_used"] < 10_000
 ```
 
 Keep local assertions broad enough to detect regressions without treating one
@@ -41,17 +41,9 @@ transaction.
 
 ## Node Estimate
 
-Before submission, simulate the real call through an SDK:
-
-```python
-preview = client.simulate(
-    contract="currency",
-    function="transfer",
-    kwargs={"amount": 10, "to": "alice"},
-)
-
-chi_used = preview["chi_used"]
-```
+Use the [SDK simulation example](/api/dry-runs#sdk-example) with a funded
+sender. Check `status` before reading `chi_used`. The local contract client
+and the node SDK have different APIs.
 
 Simulation does not commit state. The SDKs supply the simulated estimate plus a fixed 2-chi margin
 (`chi_to_supply` in xian-py, `chiToSupply` in xian-js). Paid receipts include
@@ -61,8 +53,8 @@ slightly less than the smallest sufficient supply. See
 [Estimate Before Submission](/concepts/chi#estimate-before-submission). If the
 state changes more than that before the transaction is included, the
 transaction can run out of chi; it
-then fails, pays for the chi it used and changes nothing else, and can be
-estimated again and resubmitted.
+then fails and rolls back contract effects. An included failure consumes the
+nonce and pays the applicable fee. Check the receipt before retrying.
 
 ## Cost Drivers
 

@@ -7,6 +7,8 @@ must read a value later.
 ## Define and Emit
 
 ```python
+balances = Hash(default_value=0)
+
 TransferEvent = LogEvent(
     "Transfer",
     {

@@ -6,7 +6,7 @@ rollback under `xian_vm_v2`.
 
 ## Setup
 
-Use the V2 source checkout and environment described in [Contract-only setup](/getting-started/dev-environment#contract-only-setup). Run the examples with its `uv run` command.
+Save the first two blocks as `test_token.py` in the [contract environment](/getting-started/dev-environment#contract-only-setup). Run `uv run --no-sync pytest -q test_token.py`. The remaining snippets belong inside `test_transfer`.
 
 ```python
 import pytest
@@ -74,7 +74,6 @@ client-wide signer instead, create a new proxy afterward.
 Use direct state access only for assertions and controlled test setup:
 
 ```python
-owner = client.get_var("con_app", "owner")
 balance = client.get_var("con_token", "balances", arguments=["alice"])
 
 client.set_var("con_token", "balances", arguments=["alice"], value=500)
@@ -100,9 +99,7 @@ effective network runtime and configuration.
 
 ## Isolation
 
-Create a fresh client per test or call `flush()` between tests. Do not let
-contracts, state, signer selection, or environment overrides leak across test
-cases.
+Use the `tmp_path` fixture to give each test its own database. `flush()` clears the entire selected store and reloads the submission contract.
 
 ## Related Pages
 

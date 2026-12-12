@@ -9,6 +9,12 @@ Use `ctx.caller` for direct authorization and allowance checks. Use
 `ctx.caller == ctx.signer` when a function must reject contract-mediated calls.
 
 ```python
+owner = Variable()
+
+@construct
+def seed():
+    owner.set(ctx.caller)
+
 @export
 def admin_action():
     assert ctx.caller == owner.get(), "Only owner"
@@ -23,6 +29,8 @@ Negative or unchecked amounts can reverse a transfer or create negative
 balances.
 
 ```python
+balances = Hash(default_value=0)
+
 @export
 def transfer(amount: decimal, to: str):
     assert to != "", "Recipient is required"

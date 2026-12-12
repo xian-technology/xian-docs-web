@@ -1,66 +1,83 @@
 # Multi-Contract dApp
 
-Multi-contract architecture is a normal pattern in Xian. You do not need to
-force all business logic into one contract.
+An application can use one contract to record scores and another to enforce
+game rules. Only the game should be able to award points. A player calling
+the scoreboard directly must fail, even though the same player signs both
+transactions.
 
-## A Practical Split
+## Deploy the scoreboard first
 
-A common split is:
+Save the Python blocks below in `test_game.py` in the
+[contract environment](/getting-started/dev-environment#contract-only-setup).
 
-- one contract for token or accounting state
-- one contract for domain logic
-- one contract for governance, registry, or upgrade coordination
+```python
+import pytest
+from contracting.local import ContractingClient
 
-This keeps each contract smaller and makes permission boundaries easier to
-reason about.
 
-## The Main Building Blocks
+def scoreboard():
+    scores = Hash(default_value=0)
+    game = Variable()
 
-Xian supports several composition tools:
+    @export
+    def bind():
+        assert game.get() is None, "Already bound"
+        assert ctx.caller == "con_game", "Game only"
+        game.set(ctx.caller)
 
-- static imports for fixed dependencies
-- `importlib.import_module(...)` for runtime-selected contracts
-- `importlib.exists(...)` and `importlib.has_export(...)` for safe probing
-- `importlib.call(...)` for dynamic exported-function dispatch
-- `importlib.enforce_interface(...)` for contract-shape checks
-- `ForeignVariable` and `ForeignHash` for read-only state access
-- `importlib.contract_info(...)` and `importlib.code_hash(...)` for metadata and
-  artifact verification
+    @export
+    def award(player: str):
+        assert ctx.caller == game.get(), "Game only"
+        scores[player] += 1
 
-## Security Rules
+    @export
+    def score(player: str):
+        return scores[player]
+```
 
-The biggest design trap is confusing the immediate caller with the original
-signer.
+## Call the scoreboard from the game
 
-Across a contract-to-contract call:
+```python
+def game():
+    import con_scores
 
-- `ctx.caller` becomes the calling contract
-- `ctx.signer` stays the original external user
+    played = Hash(default_value=False)
 
-Use that split deliberately when designing permission checks.
+    @construct
+    def seed():
+        con_scores.bind()
 
-## Recommended Workflow
+    @export
+    def play():
+        assert not played[ctx.caller], "Already played"
+        played[ctx.caller] = True
+        con_scores.award(player=ctx.caller)
+```
 
-1. define the stable contract interfaces first
-2. keep cross-contract writes explicit and minimal
-3. use interface checks for anything that can be swapped or chosen dynamically
-4. test the contracts together with `ContractingClient`
-5. if you need allowlists, persist contract names or code hashes explicitly
+## Verify who can award a point
 
-## When Dynamic Dispatch Makes Sense
+```python
+def test_score(tmp_path):
+    with ContractingClient(storage_home=tmp_path) as client:
+        client.submit(scoreboard, name="con_scores")
+        client.submit(game, name="con_game")
+        scores = client.get_contract_proxy("con_scores")
+        active = client.get_contract_proxy("con_game")
+        with pytest.raises(AssertionError, match="Game only"):
+            scores.award(player="alice", signer="alice")
+        active.play(signer="alice")
+        with pytest.raises(AssertionError, match="Already played"):
+            active.play(signer="alice")
+        assert scores.score(player="alice") == 1
+```
 
-Dynamic dispatch is useful for:
+Run `uv run --no-sync pytest -q test_game.py`. Inside `award`,
+`ctx.caller` is `con_game` and `ctx.signer` is Alice. Checking only the
+signer would fail to distinguish these two routes.
 
-- plugin registries
-- governance-selected modules
-- factory-driven integrations
-- adapter patterns
-
-If the dependency is fixed forever, prefer static imports instead.
-
-## Related Pages
-
-- [Imports Overview](/smart-contracts/imports/)
-- [Importing Other Contracts](/smart-contracts/imports/importing-contracts)
-- [Dynamic Imports](/smart-contracts/imports/dynamic-imports)
-- [Multi-Contract Testing](/smart-contracts/testing/multi-contract)
+This example assumes you control the local deployment names. On a shared
+network, verify the deployed game’s identity before granting it authority.
+An attacker could register a predictable name first. See
+[interface patterns](/smart-contracts/imports/interface-patterns) for
+verifying dependencies and [multi-contract testing](/smart-contracts/testing/multi-contract)
+for token allowances.

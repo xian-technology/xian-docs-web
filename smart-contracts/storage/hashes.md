@@ -7,6 +7,7 @@
 ```python
 balances = Hash(default_value=0)
 metadata = Hash()
+allowances = Hash(default_value=0)
 ```
 
 ## Basic Access

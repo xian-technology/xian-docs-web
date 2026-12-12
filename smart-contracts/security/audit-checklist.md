@@ -26,6 +26,7 @@ Use this list before shipping a contract to a real network.
 
 - balances cannot become negative through missing checks
 - approvals overwrite or decrement exactly as intended
+- escrow credits match the amount actually received, including when a token charges a transfer fee
 - stream / vesting math is tested around boundaries and time transitions
 
 ## Events And Observability

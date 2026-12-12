@@ -13,34 +13,28 @@ state and transaction context for fee estimates.
 Proxies expose the same exported functions that a transaction can call. Test
 private helpers through an exported function.
 
-## What It Gives You
+## Run a test
 
-`ContractingClient` includes:
-
-- the contract linter
-- the local execution runtime
-- storage behavior close to the real chain model
-- support for multi-contract tests, events, and return-value inspection
+Use the [contract environment](/getting-started/dev-environment#contract-only-setup).
+Save the following as `test_read.py` and run `uv run --no-sync pytest -q test_read.py`.
 
 ```python
 from contracting.local import ContractingClient
 
-client = ContractingClient()
-client.flush()
 
-client.submit(my_contract_func, name="con_example")
-contract = client.get_contract_proxy("con_example")
-result = contract.some_function()
+def test_read(tmp_path):
+    source = """
+@export
+def read() -> int:
+    return 42
+"""
+    with ContractingClient(storage_home=tmp_path) as client:
+        client.submit(source, name="con_example")
+        assert client.get_contract_proxy("con_example").read() == 42
 ```
 
-## What It Is Best For
-
-Use it for:
-
-- unit tests of contract logic
-- storage and event assertions
-- cross-contract integration tests
-- checking source and artifacts before submitting source to a live network
+Use a distinct `storage_home` for each test. Calling `flush()` clears the
+entire selected store, including contracts unrelated to the test.
 
 ## Related Guides
 
@@ -48,9 +42,3 @@ Use it for:
 - [Return Values & Events](/smart-contracts/testing/return-values)
 - [Multi-Contract Testing](/smart-contracts/testing/multi-contract)
 - [Measuring Chi Costs](/smart-contracts/testing/chi-costs)
-
-## Installation
-
-Use the V2 source checkout and environment described in [Contract-only setup](/getting-started/dev-environment#contract-only-setup). Run the examples with its `uv run` command.
-
-The base installation includes the native VM.

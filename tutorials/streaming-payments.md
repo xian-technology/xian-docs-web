@@ -1,8 +1,6 @@
 # Streaming Payments
 
-The maintained streaming-payment implementation is the standalone
-`con_stream_payments` package in `xian-contracts`, not the canonical
-`currency` contract.
+Use [`con_stream_payments`](https://github.com/xian-technology/xian-contracts/tree/main/contracts/stream-payments) to stream an existing token. Deploy it alongside the token contract.
 
 ## What The Package Does
 
@@ -53,6 +51,28 @@ Permit signatures are checked against the exact supplied receiver value.
 
 Encode `begins`, `closes`, permit deadlines, and close-time updates as
 `YYYY-MM-DD HH:MM:SS`.
+
+## Example budget
+
+For a stream of 2 tokens per second over one minute, approve 120 tokens
+for `con_stream_payments`. Wait for the approval receipt before the sender
+calls `create_stream`. Use an actual receiver address and a start time
+appropriate for your chain.
+
+```json
+{
+  "token_contract": "currency",
+  "receiver": "<recipient-address>",
+  "rate": 2,
+  "begins": "2030-01-01 12:00:00",
+  "closes": "2030-01-01 12:01:00"
+}
+```
+
+Save the returned stream ID. At chain time `12:00:15`, `claimable_amount`
+is 30 tokens if nobody has claimed. Either party can call `balance_stream`
+to pay the receiver. A successful claim of 30 leaves 90 tokens in escrow
+for this stream. Budget for transaction fees separately.
 
 ## Important Behavior
 

@@ -34,8 +34,7 @@ compare, multiply or `round()` like any other decimal:
 ```python
 random.seed()
 chance = random.random()            # e.g. 0.341585206632285841914278737654
-if chance < decimal("0.25"):
-    ...
+won = chance < decimal("0.25")
 percent = round(chance * 100, 2)    # a decimal with 2 places
 ```
 

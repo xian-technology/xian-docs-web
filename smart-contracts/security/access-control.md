@@ -14,6 +14,7 @@ original external account is intentionally the authority.
 
 ```python
 owner = Variable()
+config = Hash()
 
 @construct
 def seed():
@@ -44,6 +45,8 @@ Reject contract-mediated calls when the operation must come directly from the
 signing account:
 
 ```python
+claimed = Hash(default_value=False)
+
 @export
 def claim():
     assert ctx.caller == ctx.signer, "Direct call required"
@@ -57,6 +60,7 @@ Delegated token spending uses the owner and immediate spender as a two-part
 key:
 
 ```python
+balances = Hash(default_value=0)
 approvals = Hash(default_value=0)
 
 @export

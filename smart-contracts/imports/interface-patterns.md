@@ -190,7 +190,7 @@ retain their declared receiver and storage authority. Retrieving a method from
 The native contract API excludes these helper surfaces:
 
 - Direct low-level deployment from ordinary contracts; call
-  `submission.submit_contract(...)`. The [deployment helpers](/reference/submission-internals#low-level-deployment-helpers)
+  `submission.submit_contract(...)`. The [deployment helpers](/reference/submission-internals#important-constraints)
   are restricted to the active `submission` contract.
 - Imported-module data globals, raw storage/event handles and private-function
   aliases. [Public callable aliases](/smart-contracts/imports/importing-contracts#public-callable-aliases)

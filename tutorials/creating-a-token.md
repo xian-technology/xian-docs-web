@@ -3,6 +3,9 @@
 This example implements the required XSC-0001 functions, separate balances and
 allowances, display metadata, and transfer/approval events.
 
+Save the first two Python blocks in `test_token.py` in your
+[contract environment](/getting-started/dev-environment#contract-only-setup).
+
 ## Contract
 
 ```python
@@ -88,39 +91,33 @@ allowance stored at `approvals[owner, spender]`.
 ```python
 from contracting.local import ContractingClient
 
-client = ContractingClient()
-client.flush()
-client.submit(TOKEN_CODE, name="con_example_token")
-token = client.get_contract_proxy("con_example_token")
+import pytest
 
-token.transfer(amount=100, to="alice")
-assert token.balance_of(address="alice") == 100
-assert token.balance_of(address="sys") == 999_900
+
+def test_allowance(tmp_path):
+    with ContractingClient(storage_home=tmp_path) as client:
+        client.submit(TOKEN_CODE, name="con_example_token")
+        token = client.get_contract_proxy("con_example_token")
+        token.approve(amount=100, to="alice")
+        token.transfer_from(amount=60, to="bob", main_account="sys", signer="alice")
+        with pytest.raises(AssertionError, match="Insufficient allowance"):
+            token.transfer_from(amount=41, to="bob", main_account="sys", signer="alice")
+        assert token.balance_of(address="bob") == 60
+        assert token.balance_of(address="sys") == 999_940
+        assert client.get_var("con_example_token", "approvals", arguments=["sys", "alice"]) == 40
 ```
 
-Add failure tests for negative amounts, insufficient balances, allowance
-limits, unauthorized metadata changes, and empty recipients.
+Run `uv run --no-sync pytest -q test_token.py`. Alice can spend 60 of the
+100 approved units. The second call exceeds her remaining allowance by one
+and leaves both balances and the allowance intact.
 
 ## Deploy Source
 
-```python
-from xian_py import Wallet, Xian
-
-wallet = Wallet(private_key="your_private_key_hex")
-with Xian("http://127.0.0.1:26657", wallet=wallet) as client:
-    result = client.deploy_contract(
-        "con_example_token",
-        TOKEN_CODE,
-        args={"name": "Example Token", "symbol": "EXT"},
-        mode="checktx",
-        wait_for_tx=True,
-    )
-```
-
-The SDK estimates the deployment's chi through simulation and supplies that
-estimate plus a fixed 2-chi margin; an explicit `chi` must stay within the chain's per-transaction cap. Validators
-compile the submitted source. See
-[XSC-0001](/smart-contracts/standards/xsc-0001) before adding extensions.
+Follow the [deployment guide](/getting-started/deploying) with
+`name = "con_example_token"` and `TOKEN_CODE` as the source. Pass
+`args={"name": "Example Token", "symbol": "EXT"}` to `deploy_contract`
+to set the constructor arguments. Verify the sender’s balance and inspect
+`metadata` using the keys `token_name` and `token_symbol`.
 
 ## Reflection Tokens
 

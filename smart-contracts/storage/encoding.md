@@ -25,7 +25,7 @@ For numeric values, this means:
 
 - integers outside the JSON safe range use the `__big_int__` marker
 - decimal values are encoded with the `__fixed__` marker
-- the same numeric value always produces the same stored representation
+- the type matters. Integer `1` and decimal `1` compare equal but have different encodings
 
 Time values use arrays of integers:
 

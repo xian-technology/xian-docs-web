@@ -111,30 +111,15 @@ This read-only condition checks a caller-supplied deadline. A minimum custody
 period uses a captured successor anchor; see
 [Financial Timer Anchors](/concepts/time-and-blocks#financial-timer-anchors).
 
-## Policy Examples
+## When Time Advances
 
-The meaning of `now` stays the same across all networks. What changes is
-whether chain time advances while the network is idle.
+Every transaction in a block sees the same `now`. The runtime converts the
+consensus block timestamp to UTC and discards fractions smaller than one
+microsecond. See [Time and block policy](/concepts/time-and-blocks).
 
-On an `on_demand` network:
+A deadline passing does not invoke a contract. For example, a withdrawal
+guarded by `now >= deadline` still needs a caller to submit the withdrawal.
+If block production pauses, the next block's timestamp can lag the wall clock.
 
-- no idle blocks are produced
-- `now` does not move until another block is created
-
-On a `periodic` network with `10s` empty blocks:
-
-- empty blocks are scheduled at a 10-second interval; consensus timing and
-  execution also affect when blocks finalize
-- deadlines can expire even if no user transactions are submitted
-
-That means contracts should treat time as a condition checked during execution,
-not as a background scheduler.
-
-## Notes
-
-- `now` comes from block context, not local wall-clock time
-- `now` is the finalized consensus block timestamp converted to UTC microseconds;
-  submicrosecond nanoseconds are discarded without rounding
-- every transaction in the same block sees the same `now`
-- the exposed `Datetime` and `Timedelta` types are restricted runtime wrappers
-- these types are also valid for exported-function annotations
+The runtime wrappers `datetime.datetime` and `datetime.timedelta` are also
+valid [export annotations](/smart-contracts/valid-code).

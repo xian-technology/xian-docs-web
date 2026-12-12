@@ -11,8 +11,8 @@ token_balances = ForeignHash(
     foreign_name="balances",
 )
 
-token_owner = ForeignVariable(
-    foreign_contract="currency",
+foundation_owner = ForeignVariable(
+    foreign_contract="foundation",
     foreign_name="owner",
 )
 ```

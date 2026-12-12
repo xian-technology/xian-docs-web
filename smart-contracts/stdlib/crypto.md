@@ -21,8 +21,9 @@ crypto.key_is_valid(key)
 
 If the key and signature decode cleanly but the signature does not verify, it
 returns `False`. Malformed hex inputs or an invalid Ed25519 public-key shape
-can raise before signature verification runs, so validate untrusted public keys
-with `crypto.key_is_valid(...)` before calling `crypto.verify(...)`.
+can raise before signature verification runs. `crypto.key_is_valid(...)` checks
+the format of an account identifier. A string that passes this check can still
+fail to decode as an Ed25519 point.
 
 The message is limited to 1 MiB (1,048,576) UTF-8 bytes. The public-key and
 signature strings are limited to 64 and 128 encoded UTF-8 bytes, respectively;
@@ -67,8 +68,9 @@ In native execution, a string with the wrong byte length returns `False`
 without copying or scanning its contents. This predicate does not perform
 Ed25519 verification.
 
-This is a format check, not a proof that the key controls funds or belongs to a
-specific account role.
+To authorize an action for a [registered account](/concepts/account-security),
+check its active keys and policy. The account identifier alone does not tell
+you which keys currently control it.
 
 ## Design Guidance
 

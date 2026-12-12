@@ -14,7 +14,7 @@ flowchart LR
   V["owner = Variable()"] --> KV1["con_token.owner"]
   H1["balances['alice']"] --> KV2["con_token.balances:alice"]
   H2["approvals['alice', 'con_dex']"] --> KV3["con_token.approvals:alice:con_dex"]
-  FV["ForeignVariable(currency, owner)"] -.read only.-> KV4["currency.owner"]
+  FV["ForeignVariable(foundation, owner)"] -.read only.-> KV4["foundation.owner"]
   KV1 --> LMDB["LMDB key-value state"]
   KV2 --> LMDB
   KV3 --> LMDB

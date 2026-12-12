@@ -2,7 +2,7 @@
 
 Contracts can depend on other deployed contracts.
 
-## Two Patterns
+## Choosing a dependency
 
 - static import: `import currency`
 - dynamic import: `importlib.import_module("con_example")`
@@ -37,13 +37,9 @@ That is why token contracts check `ctx.caller`: when another contract calls
 This is contract import resolution, not Python package importing. Imports are
 resolved against deployed contracts in state.
 
-## Related Tools
+## Examples
 
-- `importlib.import_module(...)`
-- `importlib.exists(...)`
-- `importlib.has_export(...)`
-- `importlib.call(...)`
-- `importlib.enforce_interface(...)`
-- `importlib.owner_of(...)`
-- `importlib.contract_info(...)`
-- `importlib.code_hash(...)`
+- [Static imports](./importing-contracts) for fixed dependencies
+- [Dynamic imports](./dynamic-imports) for runtime-selected contracts
+- [Interface checks](./interface-patterns) before dispatch
+- [Test two contracts together](/tutorials/multi-contract-dapp)
