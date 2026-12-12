@@ -4,7 +4,6 @@
 and iOS. It signs transactions on-device using the authority selected by the
 network and the account. It uses the Xian TypeScript client for node access.
 
-
 On a network with the account registry, the wallet can enroll an existing
 account, rotate its keys, or recover it. Rotation and recovery require the
 current recovery credential or master. Save the replacement master with a
@@ -18,7 +17,7 @@ Android release APKs are published on the
 [GitHub releases page](https://github.com/xian-technology/xian-wallet-mobile/releases).
 Verify the release source before installing and importing a funded account.
 
-For local development, build the sibling SDK first:
+From `xian-wallet-mobile`, build the [sibling SDK](/tools/xian-js#packages) first. Choose one launch command for your platform.
 
 ```bash
 cd ../xian-js
@@ -27,7 +26,8 @@ npm run build
 
 cd ../xian-wallet-mobile
 npm install
-npm run start
+npm run start     # Expo development server
+# Or build and run a native app
 npm run android   # connected device or emulator
 npm run ios       # macOS with Xcode
 ```

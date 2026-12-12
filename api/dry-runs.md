@@ -1,14 +1,10 @@
 # Estimating Chi
 
-Xian supports dry runs through the `simulate_tx` ABCI query path. This executes
-contract logic against the node's committed application state and then drops
-the simulated writes.
-
-A dry run executes with the same Rust code a block uses. The node captures a
-committed storage snapshot, matching height/time and a pending-state fork under
-the state lock, runs the call on a worker thread, and drops the simulated writes. The chi budget bounds the
-work; the node's concurrency cap and timeout bound how many run and how long a
-query waits.
+Use `simulate_tx` to estimate an ordinary contract call before signing.
+The node runs the call with the Rust VM against a committed snapshot and
+discards the writes. Anyone with access to the RPC can see the arguments.
+Keep [private payment records](/concepts/private-xian) on the device and
+choose their [budget locally](/reference/chi-costs#native-private-payments).
 
 ## Query Path
 
@@ -69,28 +65,17 @@ the sender has transactions waiting in the mempool:
 
 ## Response Shape
 
-The simulator returns:
+A transfer response includes the payload, execution status, events, write
+preview, estimated chi and return value. This abbreviated example shows
+the result fields for a failed assertion. The cost depends on the arguments
+and state.
 
 ```json
 {
-  "payload": {
-    "sender": "sender_public_key",
-    "contract": "currency",
-    "function": "transfer",
-    "kwargs": {
-      "amount": 100,
-      "to": "recipient_public_key"
-    }
-  },
-  "status": 0,
-  "state": [
-    {
-      "key": "currency.balances:sender_public_key",
-      "value": {"__fixed__": "999900"}
-    }
-  ],
-  "chi_used": 342,
-  "result": null
+  "status": 1,
+  "events": [],
+  "chi_used": 339,
+  "result": "AssertionError('Not enough coins to send.')"
 }
 ```
 
@@ -98,7 +83,8 @@ Key fields:
 
 - `status`: `0` for success, `1` for failure
 - `chi_used`: estimated chi consumed
-- `state`: preview of writes that would occur
+- `state`: preview of writes during simulation. Discard the preview on failure
+- `events`: simulated contract events
 - `result` contains the return value or a failure description. The raw ABCI response uses `{"__fixed__":"1.25"}` for a decimal and `{"__big_int__":"9007199254740993"}` for a wide integer, `{"__delta__":[1,0]}` for a timedelta and `{"__bytearray__":"00ff"}` for a bytearray, including inside write previews and nested objects. Tuples become arrays. Persistable sets retain their `__set__` or `__frozenset__` envelope. If a returned dictionary has a non-string key at any nesting depth, V2 reports a failed call and discards its writes and events.
 
 The Python and JavaScript SDKs decode the raw envelope according to their result types. MCP presents decimals as strings. See [Numeric wire values](/smart-contracts/numbers#transactions-and-sdks).
@@ -114,21 +100,25 @@ When the node refuses or aborts a dry run, you get the same envelope with
 
 ## SDK Example
 
+Use the [localnet environment variables](/getting-started/deploying#connect-to-localnet)
+and a funded standard account. This example generates a recipient for the
+simulation only. No tokens move.
+
 ```python
+import os
+from pathlib import Path
 from xian_py import Wallet, Xian
 
-wallet = Wallet()
-client = Xian("http://127.0.0.1:26657", wallet=wallet)
-
-result = client.simulate(
-    contract="currency",
-    function="transfer",
-    kwargs={"amount": 100, "to": "recipient_public_key"},
-)
-
-print(result["status"])
-print(result["chi_used"])
-print(result["state"])
+sender = Wallet(private_key=Path(os.environ["XIAN_KEY_FILE"]).read_text().strip())
+with Xian(os.environ["XIAN_NODE_URL"], wallet=sender) as client:
+    result = client.simulate(
+        contract="currency",
+        function="transfer",
+        kwargs={"amount": 100, "to": Wallet().public_key},
+    )
+    if result["status"] != 0:
+        raise RuntimeError(result["result"])
+    print(result["chi_used"], result["state"], result["events"])
 ```
 
 ## Important Caveats

@@ -9,7 +9,7 @@ Opening a contract from a node creates a read-only source tab with its
 original chain ID and RPC endpoint. The tab keeps its source when you switch
 networks. The explorer and contract calls require both values to match the
 selected network. Choose **Reopen on selected network** to create a separate
-tab. Older saved tabs without provenance show **Unknown network** until
+tab. Tabs without a recorded network show **Unknown network** until
 you open the contract again.
 
 The editor compiles and simulates for `xian_vm_v2`. Enter decimal arguments as decimal text. Integer, decimal and nested JSON argument fields preserve the digits you enter through simulation and wallet signing.
@@ -24,7 +24,7 @@ injected wallet that supports sender binding.
 
 The editor, language tooling, compiler WebAssembly, and editor worker are bundled
 with the static site. Loading the editor does not require third-party CDN
-scripts; contract execution still uses the selected RPC endpoint.
+scripts; contract execution uses the selected RPC endpoint.
 An operation keeps the RPC endpoint it started with. A network change applies
 to the next operation.
 
@@ -33,6 +33,13 @@ constructor takes arguments. Optional fields use the contract defaults when
 left blank. The form preserves large integers and fixed-point decimals exactly.
 If the file, account, or network changes while the form is open, reopen it to
 review the current deployment.
+
+## Run locally
+
+Install the [SDK workspace](/tools/xian-js#packages). From its sibling
+`xian-ide-web`, run `npm ci` and then `VITE_XIAN_RPC_URL=http://127.0.0.1:37000 npm run dev`.
+The development script builds the client and compiler first. Check Network
+settings if a saved selection points to another node.
 
 ## Hosting the IDE
 

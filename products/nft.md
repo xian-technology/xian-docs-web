@@ -1,20 +1,8 @@
 # Xian NFT
 
-`xian-nft` owns the NFT product: the XSC-0005 checker and reference
-collection contracts, the PixelSnek marketplace web app, and the bootstrap
-tooling for installing the product after a Xian chain exists.
-
-- Owning repo: `xian-nft`
-- Contract bundle: `xian-nft/contract-bundle.json`
-- Bootstrap script: `xian-nft/scripts/bootstrap_nft.py`
-- Web app: PixelSnek marketplace
-
-## Lifecycle
-
-- Install phase: post-genesis
-- Included in genesis: no
-- Shipped with node image: no
-- Installer: `xian-nft/scripts/bootstrap_nft.py`
+The [NFT repository](https://github.com/xian-technology/xian-nft) provides
+an XSC-0005 checker, a reference collection and the PixelSnek marketplace.
+Deploy the checker and collection before testing marketplace discovery.
 
 ```mermaid
 flowchart TD
@@ -89,11 +77,13 @@ use an indexed node for automatic discovery, profiles, and activity.
 
 ## Installing The NFT Product
 
-Validate the hash-pinned bundle with the generic `xian-cli` helper, then run
-the repo-owned bootstrap against a healthy node:
+Run from `xian-nft`. For standard localnet, set `XIAN_NODE_URL` to
+the selected RPC and `XIAN_WALLET_PRIVATE_KEY` to a funded development
+seed in your shell. Keep credentials out of source files.
 
 ```bash
 uv run --project ../xian-cli xian contract bundle validate contract-bundle.json
+uv run --group deploy python scripts/bootstrap_nft.py --dry-run
 uv run --group deploy python scripts/bootstrap_nft.py
 ```
 

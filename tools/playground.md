@@ -13,7 +13,8 @@ The `xian-js` repo ships a runnable browser dapp example that exercises:
 - live subscriptions
 
 Use it when you want to test the TypeScript client and provider contract from a
-real browser app.
+real browser app. After [building the SDK](/tools/xian-js#packages), run
+`npm run dev --workspace example-browser-dapp` from `xian-js`.
 
 ## 2. `xian-playground-web`
 
@@ -77,7 +78,20 @@ not run consensus, real transaction admission, fee settlement or node keepers.
 
 ### Hosting
 
-To build the WebAssembly VM locally, install Rust with the `wasm32-unknown-unknown` target, `wasm-pack`, and Clang with `llvm-ar` for the native payment verifier. On macOS the build detects Homebrew LLVM installed with `brew install llvm`. With the matching `xian-contracting` checkout beside `xian-playground-web`, run `npm run build:wasm` in the playground before building the site.
+To build the WebAssembly VM locally, install Rust with the `wasm32-unknown-unknown` target, `wasm-pack`, and Clang with `llvm-ar` for the native payment verifier. On macOS the build detects Homebrew LLVM installed with `brew install llvm`. With Node.js 24 or newer and matching `xian-contracting` and `xian-js` siblings,
+run these commands from `xian-playground-web`.
+
+```bash
+npm run build:wasm
+npm ci --prefix ../xian-js
+npm run build:sdk
+npm ci
+npm run dev
+```
+
+For the development server, open `http://localhost:3000`. To preview the
+static export, run `npm run build` followed by `npm run serve` and open
+`http://127.0.0.1:3210`.
 
 `npm run build` writes a static site to `out/`. Serve `.wasm` files as
 `application/wasm` (streaming WebAssembly compilation needs it) and cache the

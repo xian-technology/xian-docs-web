@@ -3,7 +3,6 @@
 `xian-py` is the Python SDK for Xian applications, workers, automation, and
 operator scripts. The PyPI package is `xian-tech-py`; imports use `xian_py`.
 
-
 Use `HybridWallet` with the active credential to sign for a registered account.
 The trusted chain policy determines the wire encoding. Retain the exact
 signed transaction for retry and use the RPC hash of its submitted bytes
@@ -11,17 +10,16 @@ to look up its receipt. See [account creation and recovery](/concepts/account-se
 
 ## Install
 
-From the directory containing the [V2 contracting checkout](/getting-started/dev-environment#contract-only-setup), install the Python SDK revision below for the V2 defaults. Its uv configuration resolves runtime-types and accounts from that sibling checkout.
+From the directory containing the [V2 contracting checkout](/getting-started/dev-environment#contract-only-setup), install the Python SDK. Its uv configuration resolves runtime-types and accounts from that sibling checkout.
 
 ```bash
 git clone https://github.com/xian-technology/xian-py.git
 cd xian-py
-git checkout --detach f1b4cbc0ac5efcad400aabf0e62b05cdbf14dc57
 uv sync --frozen
 uv run --no-sync python -c 'from xian_py import XianClientConfig; print(XianClientConfig().vm_profile)'
 ```
 
-Optional extras include `hd` for mnemonic/HD wallets, `eth` for
+Use `uv sync --frozen --extra hybrid` for hybrid signing. Other extras include `hd` for mnemonic/HD wallets, `eth` for
 Ethereum-style key helpers, `app` for application examples, and `compile` for
 offline compiler inspection (it adds the Rust compiler core,
 `xian-tech-compiler-core`; use `xian_compiler_core.compile_contract_artifact`).
@@ -30,6 +28,10 @@ compile submitted source.
 
 ## Read and Submit
 
+Use a funded Ed25519 account on a standard [localnet](/node/malachite-localnet).
+Set `XIAN_PRIVATE_KEY` to its private seed and `XIAN_RECIPIENT` to the
+recipient’s 64-character lowercase public key. Use test funds only.
+
 ```python
 import os
 
@@ -37,10 +39,10 @@ from xian_py import Wallet, Xian
 
 wallet = Wallet(private_key=os.environ["XIAN_PRIVATE_KEY"])
 
-with Xian("http://127.0.0.1:26657", wallet=wallet) as client:
+with Xian("http://127.0.0.1:37000", wallet=wallet) as client:
     balance = client.token().balance_of(wallet.public_key)
     submission = client.token().transfer(
-        "bob",
+        os.environ["XIAN_RECIPIENT"],
         5,
         mode="checktx",
         wait_for_tx=True,
@@ -101,7 +103,7 @@ def increment() -> int:
     return counter.get()
 """
 
-with Xian("http://127.0.0.1:26657", wallet=wallet) as client:
+with Xian("http://127.0.0.1:37000", wallet=wallet) as client:
     result = client.deploy_contract(
         "con_counter",
         source,
@@ -143,7 +145,7 @@ On Malachite, `get_block_by_hash(hash)` requires BDS. Use
 `get_block(height)` with a node retaining that height for a direct RPC lookup.
 
 ```python
-with Xian("http://127.0.0.1:26657") as client:
+with Xian("http://127.0.0.1:37000") as client:
     status = client.get_bds_status()
     events = client.list_events("currency", "Transfer", after_id=0)
     history = client.get_state_history("currency.balances:bob")
@@ -210,17 +212,6 @@ impersonate typed values with reserved codec keys. Use actual runtime values
 when writing contract state; accepting raw transaction tags does not weaken
 those [storage rules](/smart-contracts/storage#persistent-sets).
 
-For V2 source deployment, use the SDK revision in the installation section. Keep application dependency
-constraints aligned with this API even when local development uses sibling
-source overrides.
-
-## Related Pages
-
-- [BDS Indexed Queries](/api/bds)
-- [Estimating Chi](/api/dry-runs)
-- [Private XIAN payments](/concepts/private-xian)
-- [Source repository](https://github.com/xian-technology/xian-py)
-
 ## Recovering uncertain submissions
 
 Automatic sends are coordinated per client, chain, and sender. Local validation
@@ -246,3 +237,11 @@ a positive block height and an execution result. When the index cannot supply
 a complete receipt, recovery can scan recent blocks. It hashes the exact
 submitted bytes and checks the corresponding execution result. Missing or
 pruned block results leave the outcome unknown.
+
+
+## Related Pages
+
+- [BDS Indexed Queries](/api/bds)
+- [Estimating Chi](/api/dry-runs)
+- [Private XIAN payments](/concepts/private-xian)
+- [Source repository](https://github.com/xian-technology/xian-py)

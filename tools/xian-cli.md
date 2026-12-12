@@ -15,7 +15,8 @@ uv sync --frozen
 uv run --no-sync xian --help
 ```
 
-Run the commands below in that environment.
+Activate the environment with `source .venv/bin/activate` or prefix each
+`xian` command with `uv run --no-sync`. Build the [native binary](/node/malachite-localnet#prepare-the-workspace) before starting a node.
 
 Runtime-heavy commands require `xian-stack` and `xian-configs`, either as
 sibling checkouts or through explicit directory flags.
@@ -49,17 +50,21 @@ development account, or select a strict genesis profile.
 export XIAN_NODE_URL=http://127.0.0.1:37000
 
 xian client wallet generate --private-key-out ./wallet.key
-xian client query balance <address>
-xian client query block --height <height>
-xian client call currency balance_of --kwargs-json '{"address":"<address>"}'
-xian client simulate currency transfer \
-  --kwargs-json '{"to":"bob","amount":1}'
+xian client query balance alice
+xian client query block --height 1
+xian client call currency balance_of --kwargs-json '{"address":"alice"}'
+xian client simulate currency balance_of --kwargs-json '{"address":"alice"}'
 ```
+
+Here `alice` is a sample storage key. Use a funded address to see a
+nonzero balance. For a transfer simulation, use the [Python SDK](/api/dry-runs#sdk-example)
+to specify a funded sender.
 
 Use `xian client query block --block-hash <hash>` against a BDS-enabled node.
 The height lookup reads from the node's retained block history.
 
-Submit contract source:
+Submit a contract from a file. The CLI derives `con_counter` from the filename
+`con_counter.s.py`. Use `--name` to override it.
 
 ```bash
 xian client tx submit-source ./contracts/con_counter.s.py \

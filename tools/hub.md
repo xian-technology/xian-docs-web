@@ -1,17 +1,11 @@
 # Contracting Hub
 
-The maintained contract hub is `xian-contracting-hub-web`.
-
-It is a curated contract catalog with browser Playground links for the Xian
-ecosystem.
-
-Catalog source is checked using the V2 compiler and native IR validator. Contracts can use exact decimal parameters and the V2 arithmetic helpers. See [Numbers, division and rounding](/smart-contracts/numbers).
+Use the [Contracting Hub](https://github.com/xian-technology/xian-contracting-hub-web)
+to find a contract, compare published versions and try one in the
+[Playground](/tools/playground). Verify the deployed source on the target
+node before relying on a catalog entry.
 
 ## What It Does
-
-The hub supports contract discovery, inspection, and local experimentation.
-
-Maintained features include:
 
 - browsing and full-text searching curated Xian contracts, including by current author name
 - filtering by category, tag, and sort order
@@ -38,6 +32,8 @@ Contracts that depend on automatic node work need a matching node, or an
 explicit service/checkpoint fixture for an offline test. See
 [Curated Multi-Token Staking](/smart-contracts/staking).
 
+## Hosting
+
 Hub operators can use the supported single-port production server behind an
 HTTPS reverse proxy with WebSocket forwarding:
 
@@ -58,28 +54,6 @@ Opening a contract needs no saved deployment target or Playground account.
 Hub operators configure the Playground address with
 `CONTRACTING_HUB_PLAYGROUND_URL`; the local default is
 `http://127.0.0.1:3210`.
-
-## Why It Exists
-
-The hub fills the space between:
-
-- raw source repositories
-- on-chain contract inspection
-- one-off playground experiments
-
-It gives developers a stable place to find maintained contract packages and
-understand how they fit together before deploying anything.
-
-## What It Is Not
-
-The hub is not part of consensus and it is not the source of truth for chain
-state.
-
-Treat it as a curated developer surface:
-
-- on-chain state is authoritative for deployed contract metadata
-- the contract source repos are authoritative for package maintenance and
-  code review
 
 ## Related Tools
 

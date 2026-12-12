@@ -1,18 +1,8 @@
 # Products
 
-Products are optional Xian application or protocol surfaces installed after a
-chain exists. They are not genesis contracts and are not copied into node
-images.
-
-Each product has exactly one owning repo. The product repo owns active
-development, tests, apps, services, contract bundles, and bootstrap scripts.
-
-::: info Product ownership
-`xian-configs` owns system-level network assets: manifests, genesis, templates,
-and canonical system contracts. Product repos own their deployable app or
-protocol surfaces, while `xian-cli` provides generic contract helpers. Install
-every product from its owning repo as shown below.
-:::
+Install these applications on an existing chain. Each product repository
+provides a contract bundle and a bootstrap script. Start with a
+[standard localnet](/node/malachite-localnet) and test funds.
 
 ## Available Products
 
@@ -24,21 +14,17 @@ every product from its owning repo as shown below.
 
 ## Installing A Product
 
-The pattern is the same for every product: validate the repo-owned
-hash-pinned bundle with the generic `xian-cli` helper, then run the product
-repo's bootstrap script against a healthy network.
+From the workspace root, validate the selected bundle before deployment.
+For example, to check the DEX sources and deployment order, run
 
 ```bash
-uv run --project ../xian-cli xian contract bundle validate ../xian-dex/contract-bundle.json
-cd ../xian-dex
-uv run python scripts/bootstrap_dex.py --recipe local-demo
+uv run --project xian-cli --no-sync xian contract bundle validate xian-dex/contract-bundle.json
 ```
 
-## Relation To Product Bundles
-
-A product is the full repo-owned surface. The repo-owned contract bundle is the
-hash-pinned on-chain payload for that product: it pins source hashes, contract
-roles, deployment order, and default chi budgets.
+Look for `"ok": true`. This check is offline. Then follow the
+[local DEX bootstrap](/node/local-dex-bootstrap), [NFT installation](./nft#installing-the-nft-product)
+or [stable protocol installation](./stable-protocol#installing-the-protocol)
+for the required accounts and configuration.
 
 ```mermaid
 flowchart TD

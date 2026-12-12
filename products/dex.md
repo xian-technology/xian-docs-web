@@ -1,25 +1,9 @@
 # Xian DEX
 
-`xian-dex` owns the DEX product: the canonical AMM contracts, the SnakX web
-frontend, and the hash-pinned contract bundle that downstream consumers
-deploy and verify against.
-
-Contracts and frontend ship together as one tightly-coupled system.
-Operator automation that watches DEX events and reacts to them lives in
-[`xian-dex-automation`](/tools/xian-dex-automation), not in the product repo.
-
-- Owning repo: `xian-dex`
-- Contract bundle: `xian-dex/contract-bundle.json`
-- Bootstrap script: `xian-dex/scripts/bootstrap_dex.py`
-- Web app: SnakX (`xian-dex/web/`)
-- Companion service: [`xian-dex-automation`](/tools/xian-dex-automation)
-
-## Lifecycle
-
-- Install phase: post-genesis
-- Included in genesis: no
-- Shipped with node image: no
-- Installer: `xian-dex/scripts/bootstrap_dex.py`
+Use SnakX to trade tokens and provide liquidity on Xian. The
+[DEX repository](https://github.com/xian-technology/xian-dex) contains the
+automated market maker, its contract bundle and the web app. For automated
+trades see [DEX automation](/tools/xian-dex-automation).
 
 ```mermaid
 flowchart TD
@@ -36,7 +20,7 @@ flowchart TD
 
 ## On-Chain Contracts
 
-The bundle deploys four contracts in a pinned order:
+The bundle defines three named contracts and a template for each pair’s LP token.
 
 | Contract | Role |
 |----------|------|
@@ -145,15 +129,12 @@ changing the frontend RPC does not reconfigure the wallet.
 
 ## Installing The DEX
 
-Products are installed from their owning repo after a chain exists. Validate
-the hash-pinned bundle with the generic `xian-cli` helper, then run the
-repo-owned bootstrap against a healthy node:
+Run from `xian-dex` with `xian-stack` beside it. Set `XIAN_KEY_FILE`
+to the funded key from the [standard localnet](/getting-started/deploying#connect-to-localnet).
 
 ```bash
 uv run --project ../xian-cli xian contract bundle validate contract-bundle.json
-XIAN_NODE_URL=http://127.0.0.1:26657 \
-XIAN_WALLET_PRIVATE_KEY="$XIAN_PRIVATE_KEY" \
-  uv run python scripts/bootstrap_dex.py --recipe local-demo
+uv run python scripts/bootstrap_dex.py --recipe local-demo   --rpc-url "$XIAN_NODE_URL" --deployer-key-file "$XIAN_KEY_FILE"
 ```
 
 The `core` recipe deploys only the DEX contracts; `local-demo` also seeds a
@@ -183,7 +164,7 @@ pair reserves and own RPC reads, simulation, signing, and submission. See
 ```python
 from xian_py import Xian
 
-with Xian("http://127.0.0.1:26657") as client:
+with Xian("http://127.0.0.1:37000") as client:
     pair = client.contract("con_pairs").call(
         "pairFor", tokenA="currency", tokenB="con_dex_demo_token",
     )
@@ -195,7 +176,7 @@ with Xian("http://127.0.0.1:26657") as client:
 ```ts
 import { XianClient } from "@xian-tech/client";
 
-const client = new XianClient({ rpcUrl: "http://127.0.0.1:26657" });
+const client = new XianClient({ rpcUrl: "http://127.0.0.1:37000" });
 const pair = await client.contract("con_pairs").call("pairFor", {
   tokenA: "currency",
   tokenB: "con_dex_demo_token",

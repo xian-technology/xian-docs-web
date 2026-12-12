@@ -4,10 +4,10 @@ The REST API belongs to the optional Xian dashboard service. It proxies selected
 node RPC calls and adds explorer-oriented convenience routes. It is not the
 node's consensus RPC.
 
-The dashboard defaults to:
+With the dashboard running on its default port, check the connected node:
 
-```text
-http://127.0.0.1:8080
+```bash
+curl -fsS http://127.0.0.1:8080/api/status
 ```
 
 ## Endpoints

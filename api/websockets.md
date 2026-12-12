@@ -56,7 +56,7 @@ flowchart TD
 | `new_block` | a committed block; broadcast to every client |
 | `node_status` | dashboard connection status for the node |
 | `state_change_v2` | a matching state write from a committed transaction receipt |
-| `state_change` | a state update from the legacy event subscription |
+| `state_change` | a state update from the event-based state subscription |
 | `contract_event` | a subscribed `LogEvent` was emitted |
 
 Subscriptions are connection-local and must be recreated after reconnecting.
@@ -88,9 +88,9 @@ wrappers and `null`. The subscription includes any committed writes recorded
 in a failed transaction's receipt, such as a fee debit. It reports transaction
 receipt writes. Block-level writes outside those receipts have other read APIs.
 
-## Legacy State Subscriptions
+## Event-Based State Subscriptions
 
-The legacy `state` subscription uses the node's `StateChange` event attributes.
+The `state` subscription uses the node's `StateChange` event attributes.
 The attribute naming convention can collapse distinct keys containing
 underscores and separators. Use `state_v2` when key identity matters.
 
@@ -154,7 +154,7 @@ wildcards. The dashboard preserves event names and attribute text from the node.
 
 Every command returns `{"status":"ok", ...}` or
 `{"status":"error", ...}`.
-`list` includes `state_v2` filters when the connection has any. Legacy and
+`list` includes `state_v2` filters when the connection has any. Event-based and
 receipt-based state filters share the per-client state subscription limit.
 
 ## Minimal Client

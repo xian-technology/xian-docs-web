@@ -11,12 +11,12 @@ Use direct ABCI state queries for authoritative current values.
 ## Endpoints
 
 ```text
-POST http://<rpc>:26657/abci_query?path="/bds_status"
+GET  http://<rpc>/abci_query?path=%22/bds_status%22
 GET  http://<dashboard>:8080/api/abci_query/bds_status
 POST http://<query-host>:5000/graphql
 ```
 
-The stack binds query services to loopback by default. Public query exposure
+Replace `<rpc>` with the RPC host and port of an indexed node. The default development localnet runs without BDS. A disabled index can return `Unknown query path: bds_status`. The stack binds query services to loopback by default. Public query exposure
 requires explicit opt-in and does not publish live RPC.
 
 ## Consistency
@@ -120,8 +120,7 @@ through the market's history. Keep the same pair, interval and optional
 `start`. Omit `offset` or pass `offset=0`. A nonzero offset returns an
 error. Continue until the cursor is null, including after a short page.
 The response also includes `indexed_height`. The Python SDK exposes the page through
-`get_dex_candle_page` and JavaScript through `getDexCandlePage`. Existing
-`list_dex_candles` and `listDexCandles` return the items for one page.
+`get_dex_candle_page` and JavaScript through `getDexCandlePage`. `list_dex_candles` and `listDexCandles` return the items for one page.
 Both SDKs expose prices and volumes as exact decimal strings.
 
 Transaction hashes are named `tx_hash` in raw/Python rows, `txHash` in

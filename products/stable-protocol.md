@@ -1,20 +1,14 @@
 # Stable Protocol
 
-`xian-stable-protocol` owns the overcollateralized stable-vault product: an
-on-chain CDP-style stablecoin with a savings vault, a peg-stability module,
-a governed oracle, and an executable bootstrap path that wires the system
-together.
+The [stable protocol](https://github.com/xian-technology/xian-stable-protocol)
+issues a token against collateral held in vaults. It includes a governed
+price oracle, a savings vault and a peg-stability module.
 
-- Owning repo: `xian-stable-protocol`
-- Contract bundle: `xian-stable-protocol/contract-bundle.json`
-- Bootstrap script: `xian-stable-protocol/scripts/bootstrap_protocol.py`
-
-## Lifecycle
-
-- Install phase: post-genesis
-- Included in genesis: no
-- Shipped with node image: no
-- Installer: `xian-stable-protocol/scripts/bootstrap_protocol.py`
+::: warning Test funds only
+An oracle update can appear recent by block time even when its external
+price is stale. Review [oracle limitations](#deployment-readiness) before
+testing price-dependent actions.
+:::
 
 ## Protocol Shape
 
@@ -60,13 +54,17 @@ before transferring tokens. Existing inactive types remain recapitalizable.
 
 ## Installing The Protocol
 
-Validate the hash-pinned bundle with the generic `xian-cli` helper, then run
-the repo-owned bootstrap against a healthy node:
+Run from `xian-stable-protocol`. For standard localnet, set `XIAN_NODE_URL` to
+the selected RPC and `XIAN_WALLET_PRIVATE_KEY` to a funded development
+seed in your shell. Keep credentials out of source files.
 
 ```bash
 uv run --project ../xian-cli xian contract bundle validate contract-bundle.json
-uv run --group deploy python scripts/bootstrap_protocol.py --skip-sample-tokens
+uv run --group deploy python scripts/bootstrap_protocol.py
 ```
+
+The default run includes sample collateral and reserve tokens. Use
+`--skip-sample-tokens` only with compatible token contracts already deployed.
 
 The vaults require the canonical `time_checkpoints` protocol-1 service and a
 matching node keeper. Bootstrap checks service readiness before

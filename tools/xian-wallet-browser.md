@@ -4,7 +4,6 @@
 browsers. It stores keys locally and exposes the Xian provider contract to
 dapps.
 
-
 On a network with the account registry, the wallet can enroll an existing
 account, rotate its keys, or recover it. Rotation and recovery require the
 current recovery credential or master. Save the replacement master with a
@@ -23,8 +22,8 @@ Confirm the committed account record and keep the encrypted master offline.
 
 Verify release provenance before importing a funded account.
 
-For the V2 chain, build the wallet from current source with the
-[V2 JavaScript SDK](/tools/xian-js#packages). Check the SDK revision when using a release build.
+For local development, [build from source](#build-from-source) with the matching
+[JavaScript SDK](/tools/xian-js#packages).
 
 ## Initial Setup
 
@@ -196,12 +195,6 @@ Python's `Wallet.from_mnemonic(phrase, account_index=n)`, and
 the same address. Record the account index with your recovery material; see
 [mnemonic accounts and recovery](/tools/xian-py#mnemonic-accounts-and-recovery).
 
-## Related Pages
-
-- [xian-js](/tools/xian-js)
-- [Mobile Wallet](/tools/xian-wallet-mobile)
-- [Source repository](https://github.com/xian-technology/xian-wallet-browser)
-
 ## Interrupted approvals
 
 An approval can execute once. Overlapping approve, reject, and dismiss requests
@@ -223,3 +216,10 @@ The official extension store implements this operation.
 Provider requests and result polling are bound to the browser-reported page
 origin. Wallet management and approval controls are accepted only from the
 extension’s packaged popup and approval pages.
+
+
+## Related Pages
+
+- [xian-js](/tools/xian-js)
+- [Mobile Wallet](/tools/xian-wallet-mobile)
+- [Source repository](https://github.com/xian-technology/xian-wallet-browser)

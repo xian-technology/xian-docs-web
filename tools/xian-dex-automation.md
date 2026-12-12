@@ -210,7 +210,7 @@ settings clamp that margin to retain at least one second after observed chain
 time. This avoids treating a lagging block clock as if it were synchronized to
 the service host while preserving the vault's strict on-chain cap.
 
-The first contract version supports one pair, one direction, and plain
+The strategy vault supports one pair, one direction, and plain
 single-pair exact-input swaps. It does not support multi-hop or fee-on-transfer
 routes, owner rotation, or cumulative-budget increases.
 

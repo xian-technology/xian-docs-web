@@ -1,10 +1,8 @@
 # SDKs & Tools
 
-Xian ships tooling for three distinct jobs:
-
-- building and testing contracts
-- integrating applications and wallets
-- operating higher-level services around a Xian network
+Use the [local contract runtime](/getting-started/dev-environment#contract-only-setup)
+for isolated tests. To interact with a chain, use the URL from
+[localnet status](/node/malachite-localnet) and choose a tool below.
 
 ## Core SDKs And Apps
 
@@ -19,9 +17,19 @@ Xian ships tooling for three distinct jobs:
 | [xian-intentkit](/tools/xian-intentkit) | agent-facing automation stack for Xian-native workflows |
 | [xian-dex-automation](/tools/xian-dex-automation) | deterministic DEX event automation service for rule-based trades |
 
+## Developer Productivity Tools
+
+| Tool | Main use |
+|------|----------|
+| [Playgrounds](/tools/playground) | browser dapp example plus the dedicated contract playground |
+| [Contracting Hub](/tools/hub) | curated contract catalog, inspection, ratings, and Playground links |
+| [Linter](/tools/linter) | static validation for contract source before deployment |
+| [MCP Server](/tools/mcp-server) | local AI-assistant bridge for wallets, reads, submissions, and DEX flows |
+| [Browser IDE](/tools/ide) | edit, simulate and deploy through a wallet |
+
 ## Solana bridge
 
-The bridge moves supported tokens between Solana and Xian. Its operator holds the
+The optional bridge service connects a configured Xian network to Solana. It requires a running operator and configured token pairs. Its operator holds the
 origin asset and controls minting and burning on the wrapped side. Each transfer
 locks in a fee and exchange ratio. The service calculates
 `(amount received - fee) * ratio` exactly, then rounds down to the destination
@@ -56,47 +64,3 @@ before rebroadcasting. If pruning removed a block needed to prove that the
 payout was dropped, point the bridge at an archival node that retains it.
 
 [Bridge setup, supported tokens and refund workflow](https://github.com/xian-technology/xian-bridge#readme)
-
-## Developer Productivity Tools
-
-| Tool | Main use |
-|------|----------|
-| [Playgrounds](/tools/playground) | browser dapp example plus the dedicated contract playground |
-| [Contracting Hub](/tools/hub) | curated contract catalog, inspection, ratings, and Playground links |
-| [Linter](/tools/linter) | static validation for contract source before deployment |
-| [MCP Server](/tools/mcp-server) | local AI-assistant bridge for wallets, reads, submissions, and DEX flows |
-
-## Common Install Paths
-
-TypeScript / browser tooling:
-
-See the [TypeScript SDK source installation](/tools/xian-js).
-
-Python application SDK:
-
-See the [Python SDK source installation](/tools/xian-py#install).
-
-For node operations and scriptable chain queries, use [xian-cli](/tools/xian-cli#install).
-For account custody, transaction review, and agent approvals, install the
-[Xian Wallet CLI](/tools/xian-wallet-cli#install).
-
-Local contract runtime and testing:
-
-Use the V2 source checkout and environment described in [Contract-only setup](/getting-started/dev-environment#contract-only-setup). Run the examples with its `uv run` command.
-
-## How To Choose
-
-- use `xian-tech-contracting` when you are writing or testing contracts
-- use `xian-cli` when you want shell-first automation or operator workflows
-- use `xian-py` or `xian-js` when you are building apps, services, wallets, or
-  library-level integrations
-- use the wallet and SDK for experimental [private XIAN payments](/concepts/private-xian)
-- use `xian-dex-automation` when a DEX rule should execute predictably without
-  an AI model deciding the action
-- use the hub, playground, or MCP server when you want a higher-level developer
-  surface instead of starting from raw SDK calls
-
-## Browser IDE
-
-The [Browser IDE](/tools/ide) provides contract editing, compiler checks,
-simulation, and wallet-based deployment.

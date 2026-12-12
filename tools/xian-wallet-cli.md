@@ -62,7 +62,7 @@ then use `uv run --locked xian-wallet`. The wallet guide covers custody and
 recovery files. [Hybrid account workflow](https://github.com/xian-technology/xian-wallet-cli/blob/main/docs/WALLET.md#hybrid-accounts)
 
 The default node RPC is `http://127.0.0.1:26657`. Use the [node CLI](/tools/xian-cli)
-to start a local network. To save a different RPC, obtain the chain ID and
+to start a local network. The first localnet validator uses `http://127.0.0.1:37000` by default. To save a different RPC, obtain the chain ID and
 first-block hash from a trusted source and add a network profile.
 
 ```sh

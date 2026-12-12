@@ -3,7 +3,6 @@
 `xian-js` is the TypeScript SDK workspace for browsers, wallets, dapps, and
 Node.js applications.
 
-
 Use `HybridAccountSigner` with the active credential to sign for a registered account.
 The trusted chain policy determines the wire encoding. Retain the exact
 signed transaction for retry and use the RPC hash of its submitted bytes
@@ -19,18 +18,17 @@ to look up its receipt. See [account creation and recovery](/concepts/account-se
 | `@xian-tech/types` | shared public types |
 | `@xian-tech/web-kit` | wallet, RPC, formatting, toast, and React helpers |
 
-The source revision below defaults to V2 and includes the DEX adapter. From the directory containing the [V2 compiler checkout](/getting-started/dev-environment#contract-only-setup), build the matching SDK. Building the optional WASM compiler also requires `wasm-pack` and the `wasm32-unknown-unknown` Rust target.
+From the directory containing the [V2 compiler checkout](/getting-started/dev-environment#contract-only-setup), build the matching SDK. Building the optional WASM compiler also requires `wasm-pack` and the `wasm32-unknown-unknown` Rust target.
 
 ```bash
 git clone https://github.com/xian-technology/xian-js.git
 cd xian-js
-git checkout --detach 0476680cc8c5e630fa0a81656da23331d3f755d1
 npm ci
 npm run build:compiler
 npm run build
 ```
 
-The examples use the pinned workspace build. Check the release notes of any registry version you install for its default profile.
+Run the examples in a project that resolves the workspace packages. Use the RPC URL from [localnet status](/node/malachite-localnet).
 
 ## DEX Planning
 
@@ -78,20 +76,22 @@ generic execution planner with their own approval and swap-call builders.
 ## Direct Client Use
 
 Use the client directly when your application owns the private key, such as a
-server, test, or local automation process.
+server, test, or local automation process. For this Node.js example, set
+`XIAN_PRIVATE_KEY` to a funded standard localnet seed and `XIAN_RECIPIENT`
+to the recipient’s 64-character lowercase public key.
 
 ```ts
 import { Ed25519Signer, XianClient } from "@xian-tech/client";
 
 const signer = new Ed25519Signer(process.env.XIAN_PRIVATE_KEY!);
 const client = new XianClient({
-  rpcUrl: "http://127.0.0.1:26657",
+  rpcUrl: "http://127.0.0.1:37000",
   dashboardUrl: "http://127.0.0.1:8080",
 });
 
 const submission = await client.token("currency").transfer({
   signer,
-  to: "bob",
+  to: process.env.XIAN_RECIPIENT!,
   amount: 5,
   mode: "checktx",
   waitForTx: true,
@@ -162,7 +162,7 @@ persist canonical IR; the SDK does not submit executable deployment artifacts.
 
 ## Injected Wallets
 
-Discover a browser wallet through the provider package:
+Use the intended recipient’s address as `recipientAddress` and request approval through the injected browser wallet.
 
 ```ts
 import { InjectedXianWallet } from "@xian-tech/provider";
@@ -173,7 +173,7 @@ const accounts = wallet ? await wallet.connect() : [];
 await wallet?.sendCall({
   contract: "currency",
   function: "transfer",
-  kwargs: { to: "bob", amount: 5 },
+  kwargs: { to: recipientAddress, amount: 5 },
 });
 ```
 
@@ -273,13 +273,6 @@ code-point order, including numeric-looking keys. Own keys are preserved as data
 Use `bigint` for integers outside JavaScript's safe integer range; the SDK encodes
 runtime wrappers recursively through nested arrays and objects.
 
-## Related Pages
-
-- [Browser Wallet](/tools/xian-wallet-browser)
-- [WebSocket Subscriptions](/api/websockets)
-- [BDS Indexed Queries](/api/bds)
-- [Source repository](https://github.com/xian-technology/xian-js)
-
 ## Persisting transaction identity before submission
 
 `prepareTransaction(signedTransaction)` returns immutable `json`, `rpcHex`,
@@ -293,3 +286,11 @@ persist these values before broadcast. The client awaits the callback. If
 persistence fails, it does not broadcast and releases an automatic nonce
 reservation. Store signed bytes in application-controlled storage and reconcile
 by hash after a restart before creating another transaction.
+
+
+## Related Pages
+
+- [Browser Wallet](/tools/xian-wallet-browser)
+- [WebSocket Subscriptions](/api/websockets)
+- [BDS Indexed Queries](/api/bds)
+- [Source repository](https://github.com/xian-technology/xian-js)
