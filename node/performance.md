@@ -73,7 +73,9 @@ The native admission cache reuses validation of identical signed transaction
 bytes. Each ABCI process keeps up to 32,768 entries within a 128 MiB accounted
 cache budget. CheckTx and rechecks enforce the current signing authority,
 committed nonce, and chi limits. On paid chains, the sender must also be able to
-cover the full fee budget. Transfer amounts are checked during execution. Track
+cover the full fee budget. Native admission checks a `currency.transfer`
+amount together with its fee reservation. Execution checks the available
+balance again after preceding transactions. Track
 the committed receipt to see whether a transfer succeeded.
 
 With profiling enabled, finalized blocks report cache statistics in

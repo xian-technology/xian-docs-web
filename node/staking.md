@@ -37,14 +37,17 @@ it can be immediately claimable if that window has passed. The displayed
 | `delegate(validator, amount, reward_key=None)` | delegate stake (buys pool shares) |
 | `undelegate(validator, amount)` | burn the shares worth `amount` and create a pending delegation unbond |
 | `claim_rewards(validator)` | pay the pending delegator reward to the reward key |
-| `claim_unbond(id)` | claim an unlocked unbond |
+| `claim_unbond(unbond_id)` | claim an unlocked unbond |
 | `get_delegation(delegator, validator)` | value, shares, pending reward and reward key |
 | `get_pending_rewards(delegator, validator)` | what `claim_rewards` would pay |
 | `announce_leave()` / `leave()` | planned validator exit |
 | `unregister()` | withdraw an inactive candidate |
 
-Bonding is closed for jailed, leaving, or terminal validators. Self-delegation
-through `delegate()` is rejected; validators use `bond_self()`.
+Approve the intended amount on `currency` for the `validators` contract
+before calling `bond_self` or `delegate`. Both pull funds with `transfer_from`.
+Validators use `bond_self` for their own stake. A jailed validator cannot
+accept delegations. A validator jailed for downtime can top up its own bond
+once any pending slash has cleared.
 
 ## Rewards and Commission
 
@@ -122,7 +125,7 @@ no next unlock means records are waiting for a time anchor. A non-null next
 unlock describes the earliest dated record, not every pending record. Check
 each record's own `unlock_at` before claiming.
 
-The checked-in local/dev/test bundles use a 7-day unbonding period. The draft
+The checked-in local bundles use a 7-day unbonding period. The draft
 mainnet rehearsal bundle uses 14 days. The policy active on the target chain is
 authoritative.
 
@@ -140,7 +143,7 @@ Governance can slash a validator. The runtime can also apply verified duplicate-
 evidence included in a committed Malachite block.
 
 Fresh genesis gives evidence a time window of at least the seeded unbonding
-period plus one day. Mainnet's 14-day unbonding therefore starts with at least
+period plus one day. The draft manifest’s 14-day unbonding therefore starts with at least
 15 days of evidence retention. Existing larger evidence settings are preserved.
 
 Increasing the unbonding period raises a committed retention target to cover
@@ -242,7 +245,7 @@ automatic selection skips such accounts. The churn limit counts every
 newcomer a rebalance admits, whether it fills an empty seat or replaces an
 incumbent.
 
-The mainnet bundle starts in `manual` mode with `min_self_bond = 100000` and
+The draft mainnet bundle starts in `manual` mode with `min_self_bond = 100000` and
 `min_total_bond = 500000`. Moving to `hybrid` or `auto_top_n` is one
 `update_policy` vote; its finalization rebalances at once, so validators that
 should stay must meet the minimum bond first (a switch that would leave no

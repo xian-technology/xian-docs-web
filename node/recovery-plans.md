@@ -134,8 +134,3 @@ retire the old key and enroll a new validator key through governance.
 On deployed Linux nodes, use the same signed image for these recovery
 commands. The [deployment guide](https://github.com/xian-technology/xian-deploy/tree/main/roles/xian_malachite#replica-recovery)
 covers running the commands against stopped container homes.
-
-## Previous CometBFT Deployments
-
-For existing CometBFT deployments, follow the
-[recovery procedures for that release](https://github.com/xian-technology/xian-docs-web/blob/58492295be26fe32dafbf8d5d50c4d5f583f9785/node/recovery-plans.md).

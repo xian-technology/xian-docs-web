@@ -1,9 +1,8 @@
 # Local DEX Bootstrap
 
-The base Xian contract bundles do not deploy the DEX automatically. Local DEX
-support is an explicit post-start bootstrap step so local automation, the DEX
-web app, and event-trigger tests can rely on known contract names without
-turning every network into a DEX network by default.
+Deploy the DEX after starting a standard localnet. The `local-demo` recipe
+adds a funded trading pair for the [SnakX interface](/products/dex)
+and local integration tests.
 
 ## What It Deploys
 
@@ -51,10 +50,16 @@ profile and use the RPC URL and `founder_key_file` reported by initialization.
 The DEX repository owns the bootstrap script and bundle.
 
 ```bash
+export XIAN_NODE_URL=http://127.0.0.1:37000
+export XIAN_DEX_DEPLOYER_KEY_FILE="$PWD/malachite-dev/founder.key"
 cd xian-dex
-uv run python scripts/bootstrap_dex.py --recipe local-demo \
-  --rpc-url "$XIAN_NODE_URL" --deployer-key-file "$FOUNDER_KEY_FILE"
+uv run python scripts/bootstrap_dex.py --recipe local-demo
 ```
+
+Run from the workspace root with `xian-stack` and `xian-dex` as siblings.
+Adjust the URL and absolute key path before running the commands if you
+used a different home or port offset. Check `ok`, `chain_id` and `pair` in
+the JSON output. Verify the [pool with an SDK](/products/dex#reading-dex-state-from-sdks).
 
 Use `--recipe core` to deploy only the core DEX contracts. Use a protected
 key file or the deployment key environment variable.
@@ -114,14 +119,6 @@ DEX event automation needs more than the contract code:
 - At least one pair must exist and have liquidity.
 - Event-driven workflows should run against a node with indexed/event read
   surfaces enabled when the workflow needs historical confirmation.
-
-The bootstrap provides the local contracts and a demo liquid pair. It does not
-replace production deployment policy, and it does not make AI agents
-deterministic trade executors by itself.
-
-DEX transactions emitted by the bootstrap use Xian VM datetime deadline
-payloads, so the same local setup is suitable for testing MCP DEX helper flows
-against the supported VM runtime.
 
 After bootstrapping, follow [DEX automation setup](/tools/xian-dex-automation#local-setup).
 Review the rule output before enabling `wallet.execute`.

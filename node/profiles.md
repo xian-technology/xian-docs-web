@@ -11,7 +11,7 @@ Choose a home and service configuration for the job each host performs.
 
 For local development, set `--genesis-profile` during
 [localnet initialization](/node/malachite-localnet). Select `standard` for
-Ed25519 validators and legacy accounts, `strict` for hybrid account
+Ed25519 validators and Ed25519 accounts, `strict` for hybrid account
 authorization with ML-DSA-65 validators, or `matrict` for an isolated
 experimental private-pool chain.
 

@@ -5,6 +5,10 @@ processes and `xian-deploy` for prepared homes on Linux.
 
 ## Lifecycle Commands
 
+Run these commands individually from `xian-deploy`. Set `INVENTORY` to
+the approved inventory path and replace `validator-1` with the target host.
+Use `stop.yml` only when you intend to leave that host offline.
+
 ```bash
 ansible-playbook -i "$INVENTORY" playbooks/status.yml
 ansible-playbook -i "$INVENTORY" playbooks/health.yml

@@ -1,50 +1,33 @@
 # Validator Responsibilities
 
-Validators are responsible for more than uptime. They are part of the
-replicated state machine, so operational discipline directly affects consensus.
+Validators sign consensus decisions and execute the same ordered transactions.
+Before you [join the validator set](/node/validators), identify who can access
+the signer, monitor the node and coordinate recovery with other operators.
 
-## Core Responsibilities
+## Protect the Signer
 
-Validators are expected to:
+Keep one active signer per consensus key. Preserve its signing journal across
+restarts and host changes. A snapshot of application state cannot establish
+what the signer has already signed. If the journal is missing or disputed,
+keep signing disabled and follow the
+[signer recovery procedure](/node/recovery-plans#malachite-validator-signing-and-recovery).
 
-- run the supported software versions for the network they joined
-- protect validator and operator key material
-- keep the node online, healthy, and correctly peered
-- monitor height, sync status, mempool health, and runtime metrics
-- apply approved network upgrades and recovery procedures in a coordinated way
+## Keep Execution Consistent
 
-## Determinism Discipline
+Use the agreed genesis, node release and `xian-contracting` build. Validators
+must agree on the `xian_vm_v2` runtime, gas schedule and compiler used for
+contract submissions. Rehearse [upgrades](/node/upgrading) on a local network
+and coordinate activation with the other validators.
 
-The current supported validator runtime is the fixed `xian_vm_v2` path.
+## Monitor Participation
 
-Validators must stay aligned on:
+- [Synchronize the host clock](/node/malachite-localnet#synchronize-validator-host-clocks)
+  and investigate drift, lost peers and missed signatures.
+- Check readiness, disk space and progress at the [node](/node/managing).
+  Compare block IDs and application roots with trusted peers at the same height.
+- Monitor optional indexers separately. A lagging BDS feed can show stale
+  history while the node continues to finalize blocks.
 
-- `xian-abci` and `xian-contracting`
-- the native VM runtime capability
-- the fixed native VM gas schedule
-- canonical Rust source-to-IR compilation for submitted contracts
-
-Ad hoc local runtime changes are dangerous because validators replay the same
-deterministic VM state machine.
-
-## Operational Safety
-
-Good validator posture includes:
-
-- testing changes in localnet or smoke flows before rollout
-- keeping full node-store snapshots, checkpoint trust material, and patch bundles organized
-- exposing only the ports your deployment model actually needs
-- separating validator duties from optional BDS and sidecar extras when necessary
-- watching for mismatches in execution, metrics, and indexed-service recovery
-
-## What Validators Should Not Do
-
-Validators should not:
-
-- patch consensus-sensitive runtime code independently
-- drift onto uncoordinated runtime versions
-- improvise execution-policy settings on a live network
-- treat optional dashboards, BDS, or relayers as if they were part of
-  consensus-critical state
-
-The safest posture is boring consistency.
+If finality stalls or roots diverge, preserve logs, stores and signing history.
+Use the [operations runbook](/node/validator-operations-runbook) to coordinate
+diagnosis and recovery.

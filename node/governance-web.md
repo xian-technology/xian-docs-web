@@ -19,15 +19,17 @@ and simulations remain available.
 
 ## Run Locally
 
+Build the [TypeScript packages](/tools/xian-js#packages) first. Clone the
+console beside `xian-js` so npm can resolve its local dependencies.
+
 ```bash
 git clone https://github.com/xian-technology/xian-governance-web.git
 cd xian-governance-web
 npm install
 cp .env.example .env
-npm run dev
 ```
 
-For the first validator in a default [localnet](/node/malachite-localnet), configure:
+For the first validator in a default [localnet](/node/malachite-localnet), edit `.env` before starting the server.
 
 ```bash
 PORT=4173
@@ -39,6 +41,8 @@ XIAN_RPC_URL=http://127.0.0.1:37000
 XIAN_GOVERNANCE_CONTRACT=governance
 XIAN_MEMBERSHIP_CONTRACT=validators
 ```
+
+Run `npm run dev` and open `http://127.0.0.1:4173`. Check the displayed network and chain ID before connecting the wallet.
 
 `XIAN_DASHBOARD_URL` is optional and used for navigation and observability.
 The header displays the configured network name. A dropdown appears when the

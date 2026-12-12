@@ -31,6 +31,3 @@ history below it.
 Consensus blocks and receipts, current LMDB state, and PostgreSQL indexed
 rows are separate stores. Use a [certified recovery procedure](/node/recovery-plans)
 to prepare a new replica.
-
-For existing CometBFT deployments, follow the
-[retention procedures for that release](https://github.com/xian-technology/xian-docs-web/blob/58492295be26fe32dafbf8d5d50c4d5f583f9785/node/pruning.md).

@@ -1,7 +1,7 @@
 # Architecture
 
-Xian node operations are intentionally split across multiple repos so the
-deterministic core, operator UX, and runtime backend stay cleanly separated.
+Each node pairs a Rust consensus process with a Xian application. They
+coordinate commits over a private Unix socket.
 
 ## Repo Responsibilities
 
@@ -9,7 +9,7 @@ deterministic core, operator UX, and runtime backend stay cleanly separated.
 |------|----------------|
 | `xian-cli` | operator-facing commands and local manifest/profile artifacts |
 | `xian-stack` | Docker images, Compose topology, backend control surface |
-| `xian-abci` | deterministic node process, query handling, config rendering |
+| `xian-abci` | Malachite consensus binary, application, query handling and storage |
 | `xian-configs` | canonical network bundles and contract bundles |
 | `xian-contracting` | canonical Rust compiler, native VM packages, deterministic storage/host helpers, local test harness |
 | `xian-deploy` | remote Linux deployment of prepared homes and released images |
@@ -51,8 +51,7 @@ also replay from a saved height.
   automatic catch-up from node RPC, and replay/reindex tooling
 - GraphQL: optional PostGraphile v5 layer over the BDS Postgres database for
   convenience queries only
-- Host-backed storage growth comes from chain data, Xian state,
-  and Postgres volumes rather than mutable growth inside a container image
+- Disk usage: account for the consensus store, LMDB and optional PostgreSQL volumes
 
 These are not part of the deterministic execution path. The validator remains
 authoritative for current-state reads through raw ABCI query, while BDS-backed

@@ -12,7 +12,7 @@ package for another platform does not establish node support.
 
 ## Tooling
 
-- Stable Rust (use the versions pinned by the node release)
+- Rust 1.98 or newer for the native workspace crates
 - Docker with Compose v2 for Linux deployment and image validation
 - `uv`
 - Git
@@ -29,9 +29,8 @@ Package version support:
 | `xian-linter` Python binding | `>=3.14,<3.15` |
 | `xian-py` | `>=3.14,<3.15` |
 
-The runtime repos pin a single Python minor version (3.14) rather than an
-open-ended floor, so deterministic execution does not drift across Python
-releases.
+Contract execution runs in the native VM. Python 3.14 is required for the
+application, SDK, bindings and local test client.
 
 ## Runtime Notes by Platform
 
@@ -49,10 +48,9 @@ on macOS.
 
 ## Recommended Validation
 
-Before running a node:
+For integrated validation, install the [harness prerequisites](/node/localnet-e2e#run-the-harness) and run from the Stack checkout.
 
 ```bash
-cd ~/xian/xian-stack
 make validate
 make localnet-e2e
 ```

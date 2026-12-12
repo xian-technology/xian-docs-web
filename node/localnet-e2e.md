@@ -20,12 +20,14 @@ when you need recorded cross-repo evidence.
 
 ## Run the Harness
 
+Start in the sibling workspace root.
+
 ```bash
-cd ../xian-stack
+cd xian-stack
 make localnet-e2e
 ```
 
-Machine-facing equivalent:
+From that checkout, the backend command is
 
 ```bash
 python3 ./scripts/backend.py localnet-e2e
@@ -61,7 +63,7 @@ Successful runs contain `summary.json`, per-phase JSON, and the generated
 network description. Each phase records a `passed`, `skipped`, or `failed`
 status in its report. The summary includes skipped phases and their reasons. A failed phase writes its error to its phase JSON and
 captures bounded RPC, peer, container-state, and container-log diagnostics in
-`<phase>-failure/nodes.json` before release-gate cleanup removes the containers.
+`<phase>-failure/nodes.json` before cleanup.
 Unavailable probes are recorded as errors without replacing the original
 failure. The protocol safety harness captures the same diagnostics in its
 own artifact directory.
@@ -170,9 +172,6 @@ native consensus stores, application state, PostgreSQL, and recovery
 artifacts. Run shielded phases with the wallet SDK and prover dependencies
 from the same release. Keep fixture keys private and separate from any
 long-lived accounts.
-
-For an existing CometBFT release, use its
-[validation notes](https://github.com/xian-technology/xian-docs-web/blob/58492295be26fe32dafbf8d5d50c4d5f583f9785/node/localnet-e2e.md).
 
 ## Review Results
 

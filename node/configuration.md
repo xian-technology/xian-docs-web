@@ -13,10 +13,9 @@ and a separate home when creating a fresh network.
 
 The checked-in draft mainnet assets rehearse a single-validator Malachite
 genesis and record schema-two release provenance. Before a public launch,
-operators must approve and publish the final validator roster and signer keys,
-allocation custody, genesis SHA-256, network peers, and independent snapshot
-trust material. Treat the rehearsal genesis and allocations as configuration
-inputs for that review.
+operators must approve the final validator roster and publish only public keys,
+genesis SHA-256, network peers and independent snapshot trust material.
+Keep signing secrets on the signer. Use the draft allocations for rehearsal only.
 
 ## Rendered Home
 

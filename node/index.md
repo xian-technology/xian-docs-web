@@ -5,12 +5,12 @@ The operator path spans several focused repositories:
 - `xian-cli`: network, profile, node lifecycle, recovery, and diagnostics
 - `xian-stack`: images, Compose topology, localnet, monitoring, and backend
   commands
-- `xian-abci`: deterministic node application, snapshots, BDS, metrics, and
+- `xian-abci`: native consensus node, deterministic application, snapshots, BDS, metrics, and
   optional dashboard
 - `xian-configs`: manifests, templates, genesis bundles, and launch assets
 - `xian-deploy`: remote Linux deployment playbooks
 
-The current codebase has no active public testnet or mainnet. Use a local
+There is no public testnet or mainnet. Use a local
 network or an explicitly accepted operator manifest.
 
 ## Local Workflow

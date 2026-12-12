@@ -9,12 +9,12 @@ unit. Use a single live signer per validator.
 
 ## Prepare the Workspace
 
-Use a POSIX host with Python 3.14, `uv`, and a stable Rust toolchain. Place
+Use a POSIX host with Python 3.14, `uv`, and Rust 1.98 or newer. Place
 matching `xian-cli`, `xian-stack`, and `xian-abci` source checkouts in the same
 workspace alongside `xian-configs`, `xian-contracting`, and `xian-py`. The
 localnet runs native processes.
 
-From the workspace root, install the CLI dependencies and build the node.
+Follow [the workspace setup](/getting-started/dev-environment#recommended-workspace) to clone the repositories. From the workspace root, install the CLI dependencies and build the node.
 
 ```bash
 uv sync --project xian-cli --frozen
@@ -47,7 +47,9 @@ curl --fail "$XIAN_NODE_URL/ready"
 Use the RPC URL with [Xian CLI client commands](/tools/xian-cli#query-and-submit)
 to query the chain and submit transactions. The `init` report includes
 `founder_key_file`, the path to the funded development account's private key.
-Keep the key and the localnet home out of version control.
+Keep the key and the localnet home out of version control. With the standard
+profile you can [deploy and read back a contract](/getting-started/deploying)
+using that key.
 
 ## Open the Dashboard
 
@@ -71,7 +73,7 @@ image and listens on the host's loopback interface.
 Select `strict` for a fresh test chain with paid metering, version-2 accounts,
 and ML-DSA-65 validator keys. Spending requires both the account's Ed25519
 and ML-DSA-65 signatures. The private pool is disabled in this profile.
-The default `standard` profile uses Ed25519 validators and legacy accounts.
+The default `standard` profile uses Ed25519 validators and Ed25519 accounts.
 
 ```bash
 uv run --project xian-cli xian network localnet init \

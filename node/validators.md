@@ -20,12 +20,16 @@ qualification until a public network manifest is approved.
 
 ## On-Chain Lifecycle
 
-1. Sign a direct `validators.register(...)` call with the validator account and
-   supply the operator profile.
-2. Escrow the registration bond.
-3. Add self-bond or accept delegations when required by policy.
-4. Enter `pending` status.
-5. Become `active` according to the selection mode.
+1. Read `validators.registration_fee` and the current `/validators_policy`.
+   Fund the account for the registration bond and transaction fees.
+2. Call `currency.approve` with `to="validators"` and the exact registration
+   amount. Wait for a successful receipt.
+3. Call `validators.register(...)` directly from the validator account.
+   Include the operator profile and required consensus proof. Registration
+   pulls the bond with `currency.transfer_from` and sets status to `pending`.
+4. Check `/validators_validator/<account>` and add self-bond or accept
+   delegations as required by policy.
+5. Confirm activation through `/validators_active` after selection.
 6. For a planned exit, call `announce_leave()` and later `leave()`.
 
 Common statuses are `pending`, `approved`, `active`, `leaving`, `left`,
@@ -134,8 +138,8 @@ reject larger values. Every power change also keeps the active total within
 the application limit of `MaxInt64 / 8`, so no selection produces a
 validator update that consensus would reject.
 
-The checked-in local/dev/test bundles use manual selection and equal power. The
-draft `xian-mainnet-1` rehearsal bundle starts in `manual` selection with at
+The checked-in local bundles use manual selection and equal power. The
+draft mainnet rehearsal bundle starts in `manual` selection with at
 most 13 active validators, equal power, a minimum self bond of 100,000 XIAN
 and a minimum total bond of 500,000 XIAN (required for `add_member`), a
 720-block rebalance interval and a one-epoch activation delay for a later

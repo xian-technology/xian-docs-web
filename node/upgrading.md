@@ -18,11 +18,6 @@ change this protected record. Every field must match the selected runtime.
 Startup checks the compiler revision in both the standalone compiler and the
 compiler linked into the VM.
 
-Failed source deployments report diagnostic ranges in the submitted text.
-An unexpected end of input marks a point at the end of the source. These
-ranges are included in execution receipts. Redeploy local networks from fresh
-genesis when changing to this revision.
-
 Use the native `xian-tech-vm-core` build required by the ABCI package in the
 accepted release. At startup the node verifies the native interfaces it needs
 for transaction admission and finalized receipts. A missing required
@@ -34,7 +29,7 @@ imports, using the transaction's shared budget. The first load of each module
 pays the same charge on cold and warm nodes. Preparation includes dynamic
 imports and deployment constructors. See [Module preparation](/reference/chi-costs#accounting).
 
-The current runtime uses structured VM exception types and arguments for failure
+The runtime uses structured VM exception types and arguments for failure
 categories, never parsed message text. Only exported functions are external
 entrypoints; constructors run through deployment. State roots commit exact
 stored value bytes (`xian-state-root-v3`). These rules, numeric semantics and
@@ -51,9 +46,8 @@ Use the schema-two Stack `release-manifest.json` for the
 `xian-node-malachite` image. It pins the native node source and dependencies.
 Keep the Rust node and Xian application from the same release.
 
-Existing CometBFT networks require their own pinned tooling and recovery
-procedures. Start Malachite from a fresh agreed genesis. Compatibility of the
-HTTP RPC describes supported client requests and responses.
+Start each network from its agreed genesis. Confirm that every host uses the
+same genesis digest and execution policy before the first vote.
 
 ## Independently Approve a Deployment
 

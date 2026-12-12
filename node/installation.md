@@ -7,7 +7,7 @@ node from the agreed genesis and install a verified node image on Linux.
 ## Prepare the Workspace
 
 Install Git, Python 3.14, `uv`, and the Rust toolchain from
-[System Requirements](/node/requirements). Use sibling checkouts of
+[System Requirements](/node/requirements). Use [sibling checkouts](/getting-started/dev-environment#recommended-workspace) of
 `xian-cli`, `xian-stack`, `xian-abci`, `xian-configs`, `xian-contracting`,
 and `xian-py`. Build the Rust node and install the Xian application from the
 same node revision.
@@ -29,6 +29,8 @@ cargo build --locked --release --manifest-path xian-abci/malachite-node/Cargo.to
 4. Configure the private [deployment inventory](/node/configuration#remote-inventory)
    and [approve the signed release](/node/upgrading#independently-approve-a-deployment).
 5. Deploy the initial validator group together so it can reach quorum.
+
+Run from the `xian-deploy` checkout with `INVENTORY` set to your private inventory path.
 
 ```bash
 ansible-playbook -i "$INVENTORY" playbooks/deploy.yml

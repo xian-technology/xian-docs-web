@@ -11,7 +11,7 @@ is no supported operator switch to a second engine or gas schedule.
 
 ## Chain Runtime Features
 
-Ordinary genesis files leave the native XIAN payment pool disabled. The experimental network binds its single pool, unique ID, executable and native `currency` contract at genesis. It requires strict hybrid account authorization, ML-DSA validator keys and paid metering. Every validator executes the same verifier. The legacy verifier cannot be enabled through a runtime option or governed state patch. [Private XIAN payments](/concepts/private-xian)
+Ordinary genesis files leave the native XIAN payment pool disabled. The experimental network binds its single pool, unique ID, executable and native `currency` contract at genesis. It requires strict hybrid account authorization, ML-DSA validator keys and paid metering. Every validator executes the same verifier. [Private XIAN payments](/concepts/private-xian)
 
 ## Logging
 

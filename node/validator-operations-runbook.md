@@ -40,6 +40,3 @@ and follow the [signer recovery procedure](/node/recovery-plans#malachite-valida
 before rejoining as a validator. Lost authoritative signing history requires
 a governed key replacement. Keep any disputed recovery action under review by
 the network operators.
-
-For existing CometBFT deployments, use the
-[runbook for that release](https://github.com/xian-technology/xian-docs-web/blob/58492295be26fe32dafbf8d5d50c4d5f583f9785/node/validator-operations-runbook.md).

@@ -14,7 +14,7 @@ Governance imports the configured membership contract, normally `validators`,
 and snapshots members and voting weights when a proposal is created. Later
 membership or power changes do not alter that proposal.
 
-Checked-in local/dev/test bundles use:
+Checked-in local bundles use:
 
 | Setting | Value |
 | --- | ---: |
@@ -107,7 +107,7 @@ The node also guards the chain settings it reads at startup:
   `validators.config:unbonding_period_days` must use an integer from 0 through
   106750 and participates in the same automatic retention growth as a policy
   vote; it cannot reduce a previously required retention target.
-- Native XIAN pool capabilities and identity are committed at genesis. The legacy verifier cannot be restored with a state patch. [Runtime features](/node/runtime-features)
+- Native XIAN pool capabilities and identity are committed at genesis. [Runtime features](/node/runtime-features)
 
 - `__fee_policy` can be patched to change the fee mode or the chi caps, but
   only to a policy node startup accepts: the canonical three-field object
