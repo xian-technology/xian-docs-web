@@ -227,7 +227,9 @@ Automatic sends are coordinated per client, chain, and sender. Local validation
 or signing failures release their nonce reservation. Concurrent sends wait for
 the preceding submission to finish its admission/finality path.
 
-A lost broadcast response or finality timeout leaves the nonce unresolved.
+The SDK compares any hash in a broadcast response with the hash of the exact
+bytes it sent. A mismatch raises `RpcError` and leaves the nonce unresolved,
+as does a lost broadcast response or a finality timeout.
 Structured errors include `details["tx_hash"]` and `details["nonce"]` when the
 transaction was prepared. Query that hash before creating another transfer.
 The SDK raises `NonceReservationError` if a subsequent automatic send sees the

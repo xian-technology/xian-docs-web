@@ -167,6 +167,12 @@ the `dex_plan_*` tools are read-only. `buy_on_dex`, `sell_on_dex`, and the
 `dex_submit_*` tools submit transactions and therefore require
 `XIAN_MCP_ENABLE_UNSAFE_WALLET_TOOLS=1`.
 
+For swap quotes and plans, omit `path` to search up to 500 pools. On larger
+markets, pass a non-empty list of positive integer pair IDs in trade order,
+such as `"path": [4, 17]`. The server reads a reserve snapshot for each
+distinct pair in the path. Exact-input quotes exclude routes where the input
+or any hop's output rounds to zero at the token's precision.
+
 For the agent-oriented flow, call a `dex_plan_*` tool and show its complete
 audit JSON before asking for authorization. It includes `plan_version: 2`, the exact typed calls,
 amounts, recipient, deadline, warnings, an opaque `plan_id`, canonical SHA-256
@@ -180,9 +186,9 @@ process. A submission attempt consumes the plan before wallet checks,
 simulation, or transaction submission, including when an approval succeeds but
 a later router call fails. Concurrent submission and replay therefore fail.
 An error response includes any transaction results already returned by the
-SDK in `transactions`. Check their receipts or look up their transaction
-hashes to reconcile the approvals and the router call before creating a new
-plan.
+SDK in `transactions`. A timeout, transport failure, or RPC error can also
+return `pending_tx_hash` for the unresolved call. Check that hash and the
+returned receipts before creating another plan.
 Plans also become invalid after expiry, oldest-first capacity eviction, or a
 server restart; create and confirm a fresh plan rather than retrying an old ID.
 Simulation is enabled by default.

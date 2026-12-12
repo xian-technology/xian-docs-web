@@ -60,8 +60,12 @@ The service persists event cursors and run records. Dry-run evaluations record
 the planned action without broadcasting it.
 
 Swap quotes round the input down to the source token's declared precision, as
-the router does. An input that rounds to zero fails the quote. The worker reads
-both reserves in one `getReserves` call and uses that pair for price evaluation
+the router does. If the input or quoted output rounds to zero, the quote fails
+without updating the rule's baseline or starting its cooldown. The minimum
+output rounds up to 30 decimal places to enforce `max_slippage_bps`. For
+example, a quote of 101 smallest units with a 1% limit requires at least 100.
+
+The worker reads both reserves in one `getReserves` call and uses that pair for price evaluation
 and quoting. After a confirmed swap, it refreshes the reserves before evaluating
 another rule for the same pair.
 
