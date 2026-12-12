@@ -71,6 +71,13 @@ and activity need indexed events; direct token reads use contract state. The
 marketplace combines indexed event identifiers with the remaining event data
 and displays contract timestamps consistently across browser timezones.
 
+For a browser preview on another device, set `XIAN_NFT_PREVIEW_RPC_URL` to the
+RPC URL reachable by the Vite server. This lets the preview read NFT data
+through its own origin. Set the variable before starting `npm run dev`, or
+set it for both `npm run build` and `npm run preview` to test a built copy.
+Connect a browser wallet on the same chain to buy, list, or mint. If a token
+detail page cannot reach the node, select **Retry**.
+
 Collection verification uses the native VM's read-only dynamic `ForeignHash`
 support. Deploy the standard `con_xsc005` checker as well as a collection, and
 use an indexed node for automatic discovery, profiles, and activity.
