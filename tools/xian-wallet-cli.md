@@ -102,6 +102,9 @@ the selected node. `incoming ACCOUNT --token CONTRACT` reads a page of
 BDS-indexed transfers with amounts represented as exact decimal strings. Use
 the returned `next_offset` to continue scanning.
 
+A duplicate mempool response means the node has already seen these bytes.
+The wallet reports `pending` until a receipt confirms the outcome.
+
 If submission is interrupted or reports `pending`, use `receipt TX_HASH`
 with the hash in the approval file. Retrying with the same proposal and
 approval uses the same signed transaction. Resolve the original outcome
