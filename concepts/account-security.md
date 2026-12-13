@@ -10,6 +10,13 @@ current active and recovery public keys and a key epoch.
 | Migration policy (v1) | Enroll an existing address while enrollment is open. Its balance and address carry over. Unenrolled addresses still depend on Ed25519. |
 | Strict policy (v2) | Use an account provisioned at genesis, or create a new address from the initial active and recovery public keys. The chain requires hybrid authorization for outgoing transactions. |
 
+At a fresh strict genesis, every account address with a nonzero XIAN
+allocation must have a valid active and recovery key record in genesis.
+This includes balances assigned through genesis rewards. Operators should
+verify each record with its holder before approving the genesis hash.
+After launch, holders can receive XIAN at a newly derived address before
+registering its keys.
+
 ## Create, enroll and recover
 
 Each role has an independent Ed25519 key and ML-DSA-65 key. An ordinary spend
