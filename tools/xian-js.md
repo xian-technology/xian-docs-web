@@ -263,8 +263,10 @@ using the local hash in `error.details.txHash` before sending again.
 
 `client.getTx(hash)` queries the node's transaction index. A receipt must match
 the requested hash and include a positive block height and an execution result.
-If the index cannot supply a complete receipt, `client.waitForTx(hash)` can find
-a recently submitted transaction in committed blocks. The scan starts within
+If the index includes the submitted transaction, the SDK checks its bytes
+against the requested hash. If the index cannot supply a complete receipt,
+`client.waitForTx(hash)` can find a recently submitted transaction in
+committed blocks. The scan starts within
 the latest eight heights the node retains and follows new blocks until the
 deadline. For older receipts, use a node with a transaction index covering
 that history. A timeout alone does not establish the transaction's outcome.

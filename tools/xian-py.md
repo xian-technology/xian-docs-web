@@ -233,10 +233,11 @@ responsibility. Client instances do not share reservations. Persist signed
 transactions and their hashes if recovery must survive application restarts.
 
 A receipt from the transaction index must match the requested hash and include
-a positive block height and an execution result. When the index cannot supply
-a complete receipt, recovery can scan recent blocks. It hashes the exact
-submitted bytes and checks the corresponding execution result. Missing or
-pruned block results leave the outcome unknown.
+a positive block height and an execution result. If the index includes the
+submitted transaction, the SDK checks its bytes against the requested hash.
+When the index cannot supply a complete receipt, recovery can scan recent
+blocks. It hashes the exact submitted bytes and checks the corresponding
+execution result. Missing or pruned block results leave the outcome unknown.
 
 
 ## Related Pages
