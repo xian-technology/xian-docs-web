@@ -23,7 +23,9 @@ requires explicit opt-in and does not publish live RPC.
 
 After each commit, BDS fetches missing blocks and execution receipts from
 the node RPC in height order. Each block and its indexed rows commit together
-in Postgres. On restart, BDS resumes after the highest contiguous height.
+in Postgres. On restart, BDS verifies the genesis digest and resumes after
+the highest contiguous height. Indexed ABCI queries return an error until
+these checks pass. Use `/bds_status` to diagnose indexing errors during startup.
 A transaction may be finalized before its indexed rows are visible.
 
 High-signal `/bds_status` fields include:
@@ -183,7 +185,15 @@ Choose a source that retains the missing block range before starting a
 rebuild. Pruned local history cannot reconstruct older indexed rows.
 
 The database, snapshot, and RPC source must match the node's execution
-policy. BDS records the policy in database metadata and checks the RPC
+policy. BDS stores the genesis SHA-256 alongside the initial balances
+and verifies it on restart, reindex and snapshot export or import.
+Changing allocations requires a separate index even if the chain ID
+stays the same. Use a fresh database for a fresh chain. If the schema
+is incompatible or the genesis digest is absent, restore a matching
+snapshot or rebuild from retained history. Check the target database
+and back it up before using `--reset`.
+
+BDS records the policy in database metadata and checks the RPC
 source's protected committed `__execution_policy` before backfill or a
 reset. Initialize the index from the target chain or restore a matching
 snapshot.
