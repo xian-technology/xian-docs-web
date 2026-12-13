@@ -45,8 +45,8 @@ Behavior worth knowing before integrating:
   `addLiquidity` use the registered token; an optional `lpToken` argument is
   accepted only when it matches that registration.
 - LP transfers, approvals, and mint recipients require lowercase hexadecimal
-  public keys or exact named accounts. Mixed-case public-key spellings are
-  rejected before updating the LP ledger.
+  public keys or exact named accounts. Public keys with uppercase letters
+  or surrounding whitespace are rejected before updating the LP ledger.
 - `con_pairs.getPoolSnapshot(pair)` returns one committed view of a pool's
   token IDs, reserves, and total LP supply. SnakX uses that view to refresh
   quotes before submitting a swap or liquidity transaction.

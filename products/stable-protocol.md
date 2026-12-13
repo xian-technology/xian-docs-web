@@ -95,6 +95,9 @@ collateral to arrive before crediting the position. Fee-on-transfer and no-op
 incoming assets revert atomically; quotes and collateral accounting remain
 based on exact amounts.
 
+Stable token and savings share recipients must use lowercase hexadecimal
+public keys without surrounding whitespace or exact named accounts.
+
 Savings deposits and redemptions use the vault’s virtual share and asset
 offsets. The contract rounds down once at 30 decimal places. When the vault
 has no shares or assets, the first deposit mints one share per asset, even
