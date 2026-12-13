@@ -58,6 +58,11 @@ originally ran, using the saved constructor arguments, signer, block environment
 and metering settings. It applies the workspace's final public state after replay.
 History can include source and earlier state for contracts later removed.
 
+If a factory call creates another contract, the local VM snapshot keeps it.
+The portable format has no deployment record for that contract, so the
+playground blocks export and sharing while it is present. Save the contract's
+source and state separately before replacing your workspace.
+
 Version 1 files replay from the state and deployment settings they contain.
 Future deployments begin collecting history once the file opens. Use Export /
 Import when a workspace exceeds the share-link size limit.
