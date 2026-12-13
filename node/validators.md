@@ -89,7 +89,7 @@ transaction chi limit.
 In `manual` mode an `add_member` proposal records the candidate's requested
 power when the proposal is created; activation uses that power even if the
 candidate edits its registration while the vote is open. Change it later with
-`set_member_power`.
+`set_member_power`. Check the proposal's `member_power` before voting.
 
 The active set is never empty. The last active validator cannot leave, and
 governance cannot remove or jail it; a governance-requested rebalance that
@@ -119,10 +119,10 @@ Long outages that take the available voting power below quorum halt block
 production and prevent governance transactions from executing. Follow the
 [validator recovery runbook](/node/validator-operations-runbook#halt-recovery).
 
-`add_member`, `remove_member` and `jail_member` proposals are re-checked when
-they finalize. A proposal whose target is no longer eligible (a jailed
-candidate, an already removed or jailed member, or the last active validator)
-is finalized as `rejected` without side effects.
+`add_member`, `remove_member`, `jail_member` and `set_member_power` proposals
+are re-checked when they finalize. An ineligible target causes the proposal
+to finish as `rejected`. A pending power change cannot restore power to an
+inactive validator.
 
 ## Voting Power
 
@@ -138,12 +138,11 @@ reject larger values. Every power change also keeps the active total within
 the application limit of `MaxInt64 / 8`, so no selection produces a
 validator update that consensus would reject.
 
-The checked-in local bundles use manual selection and equal power. The
-draft mainnet rehearsal bundle starts in `manual` selection with at
-most 13 active validators, equal power, a minimum self bond of 100,000 XIAN
-and a minimum total bond of 500,000 XIAN (required for `add_member`), a
-720-block rebalance interval and a one-epoch activation delay for a later
-switch to automatic selection, and a churn limit of one newcomer per
+The local and draft mainnet bundles start in `manual` selection. The draft
+requires a minimum self bond of 100,000 XIAN and a minimum total bond of
+500,000 XIAN for `add_member`. For a later switch to automatic selection,
+it configures at most 13 active validators, equal power, a 720-block rebalance
+interval, a one-epoch activation delay and a churn limit of one newcomer per
 rebalance. Newcomers add at most 20% of the power per rebalance
 (`max_new_power_bps` 2000). These values are rehearsal inputs for the final
 operator launch decision.
@@ -151,8 +150,8 @@ operator launch decision.
 ## Governance and Overrides
 
 The `validators` contract governs membership, jailing, slashing, power, fees,
-reward parameters, and validator policy. Only active validators vote, using
-snapshotted voting power.
+reward parameters, and validator policy. The active set and voting power at
+proposal creation determine who can vote on that proposal and with what weight.
 
 In non-manual modes, selected membership overrides depend on
 `manual_override_enabled`; evidence slashing remains available regardless.

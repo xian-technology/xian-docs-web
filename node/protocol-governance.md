@@ -59,13 +59,15 @@ Pass JSON booleans for `vote.support` and `propose_state_patch.emergency`.
 
 A patch proposal identifies:
 
-- unique `patch_id`
-- exact `bundle_hash`
+- unique `patch_id` matching `[a-z0-9][a-z0-9_-]{2,127}`
+- exact `bundle_hash` as 64 lowercase hexadecimal SHA-256 digits
 - future `activation_height`
 - summary and optional URI
 - whether emergency threshold/delay applies
 
-Approval schedules the patch; it does not apply it immediately.
+Governance rejects malformed IDs and hashes before opening a vote. Check
+that the digest matches the local inventory on each validator before voting.
+Approval schedules the patch.
 Votes are rejected after the activation height has passed. Approval within the
 activation block can schedule its application at that block's commit boundary.
 If the height is missed, submit a new proposal and patch bundle with a future
@@ -97,7 +99,12 @@ Minimal shape:
 Bundle validation rejects unsafe IDs, non-positive heights, empty changes,
 duplicate keys, and direct writes to derived VM artifacts. To replace contract
 code, patch `contract_name.__source__`; the runtime derives canonical
-`__xian_ir_v1__`.
+`__xian_ir_v1__`. The source key must end exactly at `.__source__`. Additional
+segments are rejected. Nodes compile replacement source when loading the
+bundle so operators can catch compilation errors before voting.
+Validators recursively sort JSON object keys in patch
+values before applying them. Object key order leaves the bundle hash and state
+root unchanged. Arrays retain their order.
 
 The node also guards the chain settings it reads at startup:
 

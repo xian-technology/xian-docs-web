@@ -11,11 +11,23 @@ chain ID, initial validator keys and power, signature suite, execution policy,
 and contract bundles. Each participant uses the same bytes. Use fresh keys
 and a separate home when creating a fresh network.
 
+`check-config` requires `abci_genesis.hash` to encode 32 bytes as hexadecimal
+text. The application starts at height zero. When present, `abci_genesis.number`
+must be zero.
+
 The checked-in draft mainnet assets rehearse a single-validator Malachite
 genesis and record schema-two release provenance. Before a public launch,
 operators must approve the final validator roster and publish only public keys,
 genesis SHA-256, network peers and independent snapshot trust material.
 Keep signing secrets on the signer. Use the draft allocations for rehearsal only.
+
+The version 1 allocation file in `xian-configs` accepts XIAN balances only.
+The sync and validation commands reject additional asset fields. For a final
+mainnet manifest, validation checks that every funded named account has
+compiled contract code in the pinned genesis. The draft funds an undeployed
+`team_lock`. Resolve its custody before finalizing. Reconcile each allocation
+with the source ledger and rehearse a spend under the chosen account or
+contract policy.
 
 ## Rendered Home
 
