@@ -71,7 +71,9 @@ validators can change the split through a `reward_change` governance vote, so a
 network may later enable burn or foundation funding without a runtime upgrade.
 
 Developer rewards are attributed across the contracts used by a transaction,
-weighted by their execution cost. If a contract has no claimable developer or
+weighted by their own execution cost. For example, when A calls B and B calls C,
+the work done by C counts only toward C’s share.
+If a contract has no claimable developer or
 uses the system developer identity, that contract's developer amount returns to
 the validator reward bucket rather than going to the foundation.
 

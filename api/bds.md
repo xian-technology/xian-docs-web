@@ -24,11 +24,17 @@ requires explicit opt-in and does not publish live RPC.
 After each commit, BDS fetches missing blocks and execution receipts from
 the node RPC in height order. Each block and its indexed rows commit together
 in Postgres. On restart, BDS verifies the genesis digest and resumes after
-the highest contiguous height. Indexed ABCI queries return an error until
-these checks pass. Use `/bds_status` to diagnose indexing errors during startup.
+the highest contiguous height. A native node also compares the indexed tip
+with its finalized block and application hashes. If that block is just below
+the retention floor, the first retained block supplies both predecessor hashes.
+Indexed ABCI queries return an error until these checks pass. Use
+`/bds_status` to diagnose indexing errors during startup.
 After the first native block, each RPC block must name the previous
 indexed block hash and its finalized application hash. A mismatch stops
-the append. Check the RPC source and index before retrying.
+the append and closes indexed ABCI reads until verification succeeds.
+Check the RPC source and index before retrying. PostGraphile reads PostgreSQL
+directly. Keep it private until the node reports a verified index and the
+expected height, and withdraw it if verification fails.
 A transaction may be finalized before its indexed rows are visible.
 
 High-signal `/bds_status` fields include:
@@ -36,6 +42,7 @@ High-signal `/bds_status` fields include:
 | Field | Meaning |
 | --- | --- |
 | `worker_running` | index worker state |
+| `index_ready` | whether indexed ABCI reads have passed the history checks, independent of lag |
 | `current_block_height` | node height observed by BDS |
 | `indexed.indexed_height` | highest contiguous indexed height |
 | `height_lag` | difference between node and indexed height |

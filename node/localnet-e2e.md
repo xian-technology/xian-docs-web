@@ -44,7 +44,12 @@ Selecting a port offset reserves a native RPC and peer port triplet per
 validator, one triplet for the observer, and a separate five-triplet range
 for the private-transfer network. Use distinct ranges for concurrent runs.
 
-Core and full suites require the five-validator MatRiCT+ scenario. Build the wallet SDK, runtime and node from the same release inputs. A missing prover or skipped privacy phase leaves qualification incomplete.
+Core and full suites require the five-validator MatRiCT+ scenario. The runner
+checks that the ordinary chain has the pool disabled, stops its validators,
+then runs the private network. Once that network stops, the original five
+validators restart and must advance before the next phase. Build the wallet
+SDK, runtime and node from the same release inputs. A missing prover or
+skipped privacy phase leaves qualification incomplete.
 
 ```bash
 .venv/bin/python scripts/localnet_malachite_matrict.py --home .artifacts/malachite-matrict

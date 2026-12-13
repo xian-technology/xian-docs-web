@@ -12,7 +12,9 @@ current active and recovery public keys and a key epoch.
 
 At a fresh strict genesis, every account address with a nonzero XIAN
 allocation must have a valid active and recovery key record in genesis.
-This includes balances assigned through genesis rewards. Operators should
+This includes balances assigned through genesis rewards. Write each funded
+key as exactly 64 lowercase hex characters. Genesis rejects uppercase and
+whitespace-padded keys even if the canonical address has a record. Operators should
 verify each record with its holder before approving the genesis hash.
 After launch, holders can receive XIAN at a newly derived address before
 registering its keys.

@@ -85,7 +85,10 @@ network must use a consistent compiler and VM version when replaying blocks.
 
 ## Source and executable IR
 
-Under `xian_vm_v2`, deployment is source-driven.
+Under `xian_vm_v2`, deployment is source-driven. When a contract deploys
+another contract, the constructor sees the caller’s pending writes. The
+caller sees the constructor’s changes when it resumes. A failed transaction
+rolls back both sets of contract writes.
 
 The important stored artifacts are:
 
