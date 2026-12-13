@@ -16,6 +16,12 @@ For offline compilation in Python, use `compile_contract_artifact` or
 delegates to it. The compiler's WebAssembly build returns byte-identical
 artifacts.
 
+To check an offline artifact against the contract you reviewed, pass that
+exact source text as `input_source` to
+`xian_compiler_core.validate_contract_artifact`. The compiler checks the input
+hash and verifies that the text normalizes to the artifact's source. Without
+`input_source`, validation checks the artifact's internal consistency only.
+
 The IR envelope is `xian_ir_v1`; its `vm_profile` field is `xian_vm_v2`.
 
 V2 uses bounded integers and exact fixed-point decimals. Source literals preserve their digits, division produces a decimal and the rounding helpers take explicit inputs. See [Numbers, division and rounding](/smart-contracts/numbers).
