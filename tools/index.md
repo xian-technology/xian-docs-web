@@ -52,6 +52,10 @@ Set `XIAN_CHAIN_ID` explicitly for the bridge's signing context, or let the
 service discover it from `/status` at the configured Xian RPC. Discovery uses
 `result.node_info.network` and does not require downloading the genesis file.
 
+On networks with account policy 2, the bridge refuses Xian-origin deposits
+with HTTP 503 because it generates Ed25519 deposit accounts. Provisioning a
+hybrid bridge wallet alone does not enable withdrawals to Solana.
+
 A Xian payout counts as dropped only when its nonce was consumed by a committed
 block that does not contain it. The bridge proves this by reading the blocks
 between the last height where the nonce was still open and the first where it
@@ -61,7 +65,10 @@ dropped.
 
 On Malachite, a full transaction pool or an ambiguous admission response
 leaves the exact signed payout pending. The bridge checks for its receipt
-before rebroadcasting. If pruning removed a block needed to prove that the
-payout was dropped, point the bridge at an archival node that retains it.
+before rebroadcasting. Only a definitive CheckTx refusal on the first send
+can retire a payout without a receipt or drop proof. After a crash mid-send or
+a refused rebroadcast, the bridge waits for that evidence before allowing a
+replacement. If pruning removed a block needed to prove that the payout was
+dropped, point the bridge at an archival node that retains it.
 
 [Bridge setup, supported tokens and refund workflow](https://github.com/xian-technology/xian-bridge#readme)
