@@ -257,6 +257,10 @@ confirm inclusion while admission remains unknown.
 `submitted: false` indicates a refusal before CheckTx. `finalized` indicates
 inclusion in a committed block. Check `receipt.success` for the execution outcome.
 
+If a broadcast reply names a different transaction, the SDK raises
+`RpcError` and leaves the outcome unresolved. Check the original transaction
+using the local hash in `error.details.txHash` before sending again.
+
 `client.getTx(hash)` queries the node's transaction index. A receipt must match
 the requested hash and include a positive block height and an execution result.
 If the index cannot supply a complete receipt, `client.waitForTx(hash)` can find
