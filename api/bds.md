@@ -26,6 +26,9 @@ the node RPC in height order. Each block and its indexed rows commit together
 in Postgres. On restart, BDS verifies the genesis digest and resumes after
 the highest contiguous height. Indexed ABCI queries return an error until
 these checks pass. Use `/bds_status` to diagnose indexing errors during startup.
+After the first native block, each RPC block must name the previous
+indexed block hash and its finalized application hash. A mismatch stops
+the append. Check the RPC source and index before retrying.
 A transaction may be finalized before its indexed rows are visible.
 
 High-signal `/bds_status` fields include:
