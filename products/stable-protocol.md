@@ -95,6 +95,11 @@ collateral to arrive before crediting the position. Fee-on-transfer and no-op
 incoming assets revert atomically; quotes and collateral accounting remain
 based on exact amounts.
 
+Savings deposits and redemptions use the vault’s virtual share and asset
+offsets. The contract rounds down once at 30 decimal places. When the vault
+has no shares or assets, the first deposit mints one share per asset, even
+for the smallest unit. A deposit that would mint zero shares reverts.
+
 ### Financial Clock Views
 
 New debt and fee changes use immutable successor anchors from
