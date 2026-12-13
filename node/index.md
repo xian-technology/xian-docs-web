@@ -31,6 +31,11 @@ signing, stage the key on the signing host and follow the
 [signer enrollment guide](/node/recovery-plans#malachite-validator-signing-and-recovery).
 Collect only the public key and consensus address for the genesis roster.
 
+Check [custody for every funded account](/concepts/account-security) on a
+strict network. Before committing genesis, the application checks the final
+state including reward entries. It requires a valid chi rate, the supported
+execution policy and the same evidence policy agreed with consensus.
+
 Prepare a new home on each host using the released native binary. Pass one
 `--peer` per consensus multiaddress and one `--relay-peer` per transaction
 relay address.
