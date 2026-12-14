@@ -194,6 +194,13 @@ request interface should check that capability themselves.
 
 ## Reads, Simulation, and Events
 
+For native XIAN, `client.getBalance(address)` and `client.token().balanceOf(address)`
+read committed `currency.balances` state and return zero for an absent entry.
+Budget separately for the network fee when sending. Simulating
+`currency.balance_of` with the same address as sender can show a lower balance
+because the simulation reserves the fee before execution. Other tokens can
+compute their own balances through `balance_of`.
+
 Public-key account identifiers use 64 lowercase hexadecimal characters.
 `normalizeXianRecipient` from `@xian-tech/client` normalizes the case of a valid
 64-hex recipient while preserving named identifiers. Generic transaction

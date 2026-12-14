@@ -53,6 +53,13 @@ with Xian("http://127.0.0.1:37000", wallet=wallet) as client:
 Use `XianAsync` in asynchronous applications. The sync and async clients expose
 the same core concepts.
 
+For native XIAN, `client.get_balance(address)` and `client.token().balance_of(address)`
+read the committed `currency.balances` entry. An address with no entry has a
+zero balance. When preparing a send, budget separately for the network fee.
+Simulating `currency.balance_of` with that address as the sender can show a
+lower value because the simulation reserves the sender's fee before execution.
+Other tokens can compute their own balances through `balance_of`.
+
 Close clients with their context manager or `close()`. `XianAsync` leaves a
 caller-supplied HTTP session open; any replacement session the client creates
 after that session closes is owned and closed by the client.
