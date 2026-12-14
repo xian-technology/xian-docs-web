@@ -10,12 +10,42 @@ Use IntentKit when a model should interpret a goal or choose a workflow. Use a
 deterministic service such as [xian-dex-automation](/tools/xian-dex-automation)
 when explicit rules fully define the action.
 
-## Connect to a Node
+## Start with a native localnet
 
-Run IntentKit using its [deployment instructions](https://github.com/xian-technology/xian-intentkit#readme).
-Point it to a reachable [Xian localnet](/node/malachite-localnet) or an approved
-replica, and verify the RPC URL and chain identity before funding an agent
-wallet. Use BDS when the agent needs indexed triggers.
+Prepare a [Malachite localnet](/node/malachite-localnet) through the init step.
+Keep `xian-intentkit` alongside the stack and SDK checkouts. Start Docker with
+a Compose version that supports `!override`. Set a model provider key in the shell, for example
+`OPENROUTER_API_KEY`. From the workspace root, run the following commands
+with the same home you initialized.
+
+```bash
+uv run --project xian-cli xian network localnet start --home ./malachite-dev --intentkit
+uv run --project xian-cli xian network localnet status --home ./malachite-dev
+```
+
+Open [the local UI](http://127.0.0.1:38000). The API listens on loopback at
+port `38080`. Check [readiness](http://127.0.0.1:38080/ready). Override the
+ports with `--intentkit-port` and `--intentkit-api-port` at startup. Set
+`XIAN_INTENTKIT_S3_PORT` to change the static file port from `39000`.
+The stack checks the first validator's identity from the API container.
+Use the `xian-localnet` wallet network. Indexed events require a BDS-enabled
+node. The default development network supports direct RPC reads.
+
+```bash
+uv run --project xian-cli xian network localnet stop --home ./malachite-dev
+```
+
+Stopping retains Docker volumes and the private `intentkit/stack.env` under
+the localnet home. Back up this file securely with the database. Its
+`ENCRYPTION_KEYS` value is needed to unlock stored wallets. Keep the local
+API on loopback because it has no login.
+
+## Stack-managed Docker node
+
+The stack backend accepts `--intentkit` on start, status and stop. It uses
+the node's private Docker network, separate v4 volumes and settings in
+`xian-intentkit/deployment-v4/stack.env`. Verify the chain identity before
+funding a wallet.
 
 The [IntentKit localnet payment test](/node/localnet-e2e#intentkit-payment-integration)
 exercises the native Xian integration with a local seller and funded test wallets.
@@ -30,15 +60,15 @@ An operational agent needs:
 - only the skills required by its task
 - a clear purpose and one or more triggers
 
-BDS is recommended for indexed event triggers and resumable reads.
+BDS is required for indexed event triggers and resumable event reads.
 
 Typical workflow:
 
 1. Start the frontend and API.
-2. Create an agent and choose its model.
-3. Define a narrow purpose and prohibited actions.
-4. Enable only required Xian and notification skills.
-5. Assign a dedicated wallet.
+2. Create a dedicated Xian wallet on the team's Wallets page.
+3. Create an agent and choose its model.
+4. Define a narrow purpose and prohibited actions.
+5. Enable only the required Xian and notification tools.
 6. Add scheduled or Xian-event tasks.
 7. Review autonomous chats and tool calls.
 
@@ -46,6 +76,17 @@ Typical workflow:
 
 - Scheduled tasks run at configured intervals.
 - Xian-event tasks react to matching indexed contract events.
+
+When a transaction arrives, the listener checks BDS and briefly retries if
+indexing is still in progress. It saves the matching event in PostgreSQL and
+wakes the scheduler through Redis. The agent can start as soon as a run slot
+is free. Each task runs one event at a time.
+
+The listener resumes from its saved Redis cursor after a restart. The
+scheduler also checks PostgreSQL on startup and once a minute to recover
+pending events if a notification was missed. Repeated notifications do not
+replay a claimed event. Check execution history for model errors since a
+failed model response does not automatically retry the event.
 
 Event-triggered tasks should confirm the indexed event and relevant current
 state before submitting a transaction. If a workflow depends on DEX events,

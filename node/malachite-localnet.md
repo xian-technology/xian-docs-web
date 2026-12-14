@@ -38,6 +38,11 @@ are `37000`, `37003`, `37006`, and `37009`, all bound to `127.0.0.1`. If those
 ports are in use, pass `--port-offset` during `init`. Pass `--nodes 1` for
 a single-validator development chain.
 
+To run [IntentKit v4](/tools/xian-intentkit) alongside the validators, add
+`--intentkit` to the start command. This requires Docker Compose and the
+`xian-intentkit` sibling checkout. The normal status and stop commands
+include the optional services automatically.
+
 ```bash
 export XIAN_NODE_URL=http://127.0.0.1:37000
 curl --fail "$XIAN_NODE_URL/status"
