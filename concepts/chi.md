@@ -23,11 +23,13 @@ Execution reserves the full supplied budget at the entry chi rate; contracts
 can spend only the remaining native balance. Unused chi is refunded except
 for the [unused-chi charge](#unused-chi-charge): half of the supplied chi
 the transaction did not use. The receipt's `chi_used` is the chi the sender is
-charged for, that charge included. For a native `currency.transfer`, CheckTx
-also requires the transferred amount plus that reservation
-(`chi_supplied / chi_rate`) to fit the sender's balance, so a transfer that
-would fail for its fee after reservation is not admitted. In `free_metered` mode, the transaction remains metered but the
-runtime creates no execution-fee debit or fee-derived rewards.
+charged for, including that charge. CheckTx checks the sender's ability to
+cover `chi_supplied / chi_rate`. Execution checks the transfer amount after
+reserving the fee. For example, with 5 XIAN, 100 supplied chi and a rate of
+20 chi per XIAN, CheckTx can accept a transfer of 1 XIAN. Execution reserves
+all 5 XIAN and the transfer fails, consuming the nonce and incurring a fee.
+In `free_metered` mode, the transaction remains metered but the runtime creates
+no execution-fee debit or fee-derived rewards.
 
 A failed execution in paid mode still debits its consumed chi. Every failed
 metered transaction is charged at least the 5-chi base cost (never more than its

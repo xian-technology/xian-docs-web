@@ -1,7 +1,7 @@
 # Chi Cost Table
 
 These costs describe the native `xian_vm_v2` runtime with execution revision
-`xvm-execution-18` and gas schedule `xvm-gas-8`. Use readonly simulation
+`xvm-execution-19` and gas schedule `xvm-gas-8`. Use readonly simulation
 against the target node for a complete operation estimate.
 
 ## Accounting
@@ -143,7 +143,7 @@ charge and creates no execution-fee debit or fee-derived reward.
 
 | Limit | Value |
 | --- | ---: |
-| metered storage-write byte budget | less than 128 KiB, including encoded keys and values |
+| metered storage-write byte budget | less than 128 KiB per transaction across all calls and constructors, including encoded keys, values and event fields. Deployment metadata is billed separately. |
 | returned value of the entry function | less than 128 KiB, encoded |
 | submitted contract source | 128 KiB |
 | modules prepared by one transaction, including imports | 512 |

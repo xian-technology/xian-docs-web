@@ -42,6 +42,10 @@ anything outside a trusted local or private environment.
 
 ## Main Workflows
 
+Check the chain ID saved in your network profile, including when using a
+local proxy. Receive and account operations check that the RPC reports
+the expected chain ID.
+
 - create, restore, lock, and unlock wallets
 - derive multiple accounts from a mnemonic
 - send tokens and review indexed activity

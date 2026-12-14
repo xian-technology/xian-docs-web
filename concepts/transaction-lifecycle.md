@@ -52,8 +52,9 @@ result.
 Before mempool admission, the application checks payload shape, signature,
 chain ID, nonce, and fee policy. Every fee mode rejects a `chi_supplied` above
 the chain's `max_tx_chi`. Paid mode also requires enough native-token balance to
-cover the submitted chi limit at the chi rate, and for a native
-`currency.transfer` the amount plus that fee reservation must fit the balance.
+cover the submitted chi limit at the chi rate. CheckTx checks the fee reservation
+alone. During execution, a native `currency.transfer` can spend only the
+balance left after that reservation.
 
 Admission leaves the sender's committed nonce unchanged. Two pending
 transactions from the same sender can use the same nonce. If one commits,

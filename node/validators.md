@@ -153,8 +153,12 @@ The `validators` contract governs membership, jailing, slashing, power, fees,
 reward parameters, and validator policy. The active set and voting power at
 proposal creation determine who can vote on that proposal and with what weight.
 
-In non-manual modes, selected membership overrides depend on
-`manual_override_enabled`; evidence slashing remains available regardless.
+In automatic selection modes, `remove_member`, `jail_member`, `unjail_member`
+and `set_member_power` require `manual_override_enabled`. Only manual and hybrid
+selection allow `add_member`. The contract checks these rules when the
+proposal opens and again when it reaches the approval threshold. If current
+policy forbids the action, the proposal finishes as `rejected`. Evidence
+slashing remains available regardless.
 See [Protocol Governance](/node/protocol-governance) for the proposal model.
 
 ## Planned Exit

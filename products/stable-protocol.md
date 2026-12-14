@@ -95,6 +95,10 @@ collateral to arrive before crediting the position. Fee-on-transfer and no-op
 incoming assets revert atomically; quotes and collateral accounting remain
 based on exact amounts.
 
+Reserve payouts and collateral releases require the exact balance decrease
+at the contract and the exact increase at the recipient. Closing a repaid
+vault with no collateral skips the token transfer.
+
 Stable token and savings share recipients must use lowercase hexadecimal
 public keys without surrounding whitespace or exact named accounts.
 

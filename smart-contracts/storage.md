@@ -68,6 +68,9 @@ Raw queries return tagged JSON with `info="dict"`, for example:
 {"__set__":{"codec":"xian-set-1","items":[["int","3"],["str","alice"]]}}
 ```
 
+When a typed argument promotes integers to decimals, the VM restores the
+canonical order of set and frozen set members before storing them.
+
 Each set envelope is bounded to depth 64, 131,072 typed member nodes, and
 8 MiB of ASCII-escaped JSON. Across a whole stored payload, the sum of the
 squares of all set cardinalities must not exceed 8,388,608. This bounds the
@@ -82,6 +85,9 @@ zero, with at most 1,048,576 visited values. Dictionary keys and values count
 separately; repeated references count each time. Set members have the separate
 envelope limits above. Cycles and non-finite numbers are rejected. SDK
 transaction kwargs using this serializer receive these checks before signing.
+
+The storage encoder checks the expanded wire representation, including
+type tags. Leave room for these wrappers when storing deeply nested values.
 
 Serializer limits do not replace node or VM limits. The node checks depth 128
 on the complete transaction JSON, including its outer envelope. The VM checks

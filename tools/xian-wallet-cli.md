@@ -30,6 +30,12 @@ xian-wallet receive primary --qr
 xian-wallet ui
 ```
 
+Use `account list` for an offline address inventory. The `receive` command
+and Accounts tab check the selected network through a synced node. On strict
+networks, create a hybrid account, fund its registration fee, complete
+registration and add the address with `account watch NAME ADDRESS`. Confirm
+you control the registered keys before accepting funds.
+
 The vault asks for a password when an operation needs the signing key.
 Keep encrypted backups in a separate location. Use `account restore-backup
 FILE` to verify and restore a backup. Use `account restore NAME

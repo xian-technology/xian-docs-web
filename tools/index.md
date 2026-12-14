@@ -52,16 +52,26 @@ Set `XIAN_CHAIN_ID` explicitly for the bridge's signing context, or let the
 service discover it from `/status` at the configured Xian RPC. Discovery uses
 `result.node_info.network` and does not require downloading the genesis file.
 
-On networks with account policy 2, the bridge refuses Xian-origin deposits
-with HTTP 503 because it generates Ed25519 deposit accounts. Provisioning a
-hybrid bridge wallet alone does not enable withdrawals to Solana.
+On a policy 2 network, Xian-origin deposits are disabled by default.
+Operators must pin the chain ID and policy, register the bridge account,
+[provision and verify one-time hybrid deposit accounts](https://github.com/xian-technology/xian-bridge#provisioning-one-time-policy-2-deposit-addresses)
+and opt in with `BRIDGE_XIAN_HYBRID_DEPOSITS=1`. The API returns HTTP 503
+if the pool is empty or custody cannot be verified. Use the same idempotency
+key when retrying a request. Send funds only to the address returned for that
+transfer. The worker funds registration and checks the committed account
+before sweeping, burning or refunding a deposit.
 
 A Xian payout counts as dropped only when its nonce was consumed by a committed
 block that does not contain it. The bridge proves this by reading the blocks
 between the last height where the nonce was still open and the first where it
 was consumed, never from the node's transaction index, and requires two such
 observations at least 30 seconds apart before the payout is treated as
-dropped.
+dropped. Incomplete Xian nonce or block replies and malformed Solana
+signature history cannot establish a drop.
+
+Use a supported `BRIDGE_SOLANA_CONFIRMATION_COMMITMENT` and distinct RPC
+URLs. Set the required observer count between zero and the number of
+configured independent observers, inclusive.
 
 On Malachite, a full transaction pool or an ambiguous admission response
 leaves the exact signed payout pending. The bridge checks for its receipt

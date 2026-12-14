@@ -1,5 +1,10 @@
 # Recovery Plans
 
+After height zero the application’s LMDB must contain its last committed
+block ID. At startup the node checks the height, application root and block
+ID against consensus history or a pending commit. On a mismatch, restore
+matching stores or use certified recovery. Never edit the marker by hand.
+
 ## Malachite Replica Bootstrap
 
 ### Install a Certified State Snapshot

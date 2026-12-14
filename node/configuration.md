@@ -11,6 +11,10 @@ chain ID, initial validator keys and power, signature suite, execution policy,
 and contract bundles. Each participant uses the same bytes. Use fresh keys
 and a separate home when creating a fresh network.
 
+For a Malachite genesis file, `xian network package-operator-bundle` checks
+the chain ID and pins the exact bytes, including whitespace. It resolves
+relative paths beside the manifest first, then in the workspace.
+
 `check-config` requires `abci_genesis.hash` to encode 32 bytes as hexadecimal
 text. The application starts at height zero. When present, `abci_genesis.number`
 must be zero.
@@ -24,7 +28,8 @@ Keep signing secrets on the signer. Use the draft allocations for rehearsal only
 The version 1 allocation file in `xian-configs` accepts XIAN balances only.
 The sync and validation commands reject additional asset fields. For a final
 mainnet manifest, validation checks that every funded named account has
-compiled contract code in the pinned genesis. The draft funds an undeployed
+compiled contract code in the pinned genesis. A final mainnet bundle also
+requires strict account policy v2 and custody records for funded public keys. The draft funds an undeployed
 `team_lock`. Resolve its custody before finalizing. Reconcile each allocation
 with the source ledger and rehearse a spend under the chosen account or
 contract policy.
@@ -54,6 +59,10 @@ The native `xian-deploy` role checks the agreed chain ID, genesis digest, image
 digest, signed release-manifest digest, and public node identity before it
 starts the prepared home. Set the private peer interface for each host and
 pin the exact release signing identity and issuer.
+
+When signing locally, keep the journal inside the prepared home so it
+survives container replacement. The default is `validator.key.signing.redb`.
+The deployment role rejects symlinks and `..` path components.
 
 See [deployment variables](https://github.com/xian-technology/xian-deploy/tree/main/roles/xian_malachite),
 [deployment approval](/node/upgrading#independently-approve-a-deployment), and

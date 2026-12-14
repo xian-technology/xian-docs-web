@@ -33,11 +33,8 @@ These happen before execution, during mempool admission:
 - on paid-fee networks, a balance that cannot cover the supplied chi limit:
   "Transaction sender's balance cannot cover the chi_supplied fee reservation"
   (log reason `insufficient_chi`)
-- on paid-fee networks, a `currency.transfer` whose amount plus the fee
-  reservation exceeds the balance: "currency.transfer amount plus the
-  chi_supplied fee reservation exceeds the sender's balance"
 
-These transactions do not enter the block execution path.
+A node rejects these transactions from its mempool.
 
 Block proposals pack transactions only while their total `chi_supplied` fits
 the chain's `max_block_chi`; a transaction that would overflow it is left out
@@ -48,7 +45,8 @@ cap.
 
 These happen during contract execution:
 
-- failed `assert`
+- failed `assert`, including a native transfer exceeding the balance left
+  after the [fee reservation](/concepts/chi#accounting)
 - out-of-chi
 - runtime exceptions
 

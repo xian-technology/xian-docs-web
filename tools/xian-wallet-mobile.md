@@ -59,7 +59,9 @@ encrypted and re-encrypted for local storage on import.
 **Activity** can show wallet submissions before they appear in indexed history.
 **Pending** marks a submission with a hash whose admission or execution is
 still unconfirmed. A refusal before execution or a failed committed receipt
-appears as **Failed** in Activity.
+appears as **Failed** in Activity. If a public transfer, swap or advanced call
+loses its broadcast reply, the wallet checks its locally computed hash. Check Activity for a
+final receipt before retrying a pending transfer.
 The wallet saves a pending private payment in Activity after signing and
 before broadcast. If you resume it and recover its final receipt, Activity
 updates the original account and network entry.
@@ -69,6 +71,10 @@ estimate. For boolean arguments in the advanced transaction screen, enter
 `true` or `false`.
 
 ## Connect to a Local Node
+
+Check the chain ID saved in your network profile, including when using a
+local proxy. Receive and account operations check that the RPC reports
+the expected chain ID.
 
 `127.0.0.1` on a physical phone refers to the phone. Use an address reachable
 from the device:

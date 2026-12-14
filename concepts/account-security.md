@@ -38,10 +38,17 @@ the chain ID, nonce, call arguments and chi limit.
   enrollment leaves the unenrolled accounts under Ed25519.
 - **Rotate or recover.** Use the current recovery credential or its offline
   master to approve replacement of both roles. Each incoming role must prove
-  possession. If only the spending credential is stolen, it can spend until
-  the replacement commits, but the owner retains recovery authority. After commit, transactions
-  signed at the prior epoch fail. Keep the verified replacement backup before
-  discarding any earlier one.
+  possession. The active credential can spend until the replacement commits.
+  After commit, transactions signed at the prior epoch fail. Verify the
+  replacement backup before discarding any earlier one.
+
+::: warning Recovery requires an unused nonce
+Spending, rotation and recovery share one [nonce sequence](/concepts/transaction-lifecycle).
+Never sign a transaction at the maximum nonce (9,007,199,254,740,991).
+If that transaction commits, even if execution fails, the account cannot
+spend, rotate or recover. A stolen active credential can exhaust the nonce
+sequence even when the owner has a separate recovery credential.
+:::
 
 An encrypted master backup can recreate both roles. Store it offline and
 keep its password separately. If you lose both the recovery credential and
@@ -60,11 +67,12 @@ external bridge, or custom proof have their own trust assumptions. Native
 Ed25519-only permits cannot substitute for hybrid spending authority in the
 strict execution profile. The experimental [private XIAN pool](/concepts/private-xian) requires a separate genesis selection.
 
-The bridge and Telegram deposit services generate Ed25519
-deposit keys. On a strict network they decline to issue those addresses.
-The bridge returns HTTP 503 before allocating a Xian deposit address.
-Assets and custody
-on an external chain also depend on that chain's signing rules.
+The [Solana bridge](/tools/#solana-bridge) can issue one-time hybrid
+deposit addresses on a strict network after an operator provisions them
+offline. The worker receives an encrypted spending credential and a signed
+account creation transaction. The operator keeps recovery material offline.
+Telegram declines to issue Ed25519 deposit addresses on a strict network.
+Assets and custody on an external chain depend on that chain's signing rules.
 
 Validator votes use separately provisioned consensus keys. Peer connections,
 RPC credentials and the operator's software distribution channel have their own

@@ -53,7 +53,7 @@ console offers multiple networks.
 The connected wallet account is the signer. Running a node or publishing an
 RPC endpoint does not create voting authority.
 
-- Only active validators can create or vote on supported proposals.
+- Only active validators can open proposals.
 - Eligible voters, voting weights, and the threshold are snapshotted when a
   proposal opens.
 - A validator added later cannot vote on that proposal.
@@ -82,6 +82,13 @@ When a confirmed vote fails because it ran out of chi, the console offers
 simulates the call again, and requests a fresh wallet approval. Review the
 updated estimate before signing. A failed paid transaction still incurs a fee;
 retrying is a separate transaction.
+
+### Chi and Validator Limits
+
+For a `chi_cost_change` vote, enter a positive integer in chi per XIAN, such
+as `20`. The maximum is `10^61 - 1`. The contract rejects decimal literals,
+including `20.0`. The console also checks the maximum validator power
+(`10^12`) and maximum unbonding period (106,750 days) before signing.
 
 ### Reward Split Votes
 
