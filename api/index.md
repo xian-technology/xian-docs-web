@@ -71,6 +71,15 @@ at the tip. An empty page leaves the cursor unchanged. Each entry contains
 `block_id`, `block`, and `block_results` for the same durably published block.
 Receipts follow transaction order within that block.
 
+The native `/block`, `/committed_blocks` and WebSocket `NewBlock` responses
+list included duplicate-vote proofs in `block.evidence.evidence`. Each
+`xian/MalachiteDuplicateVoteEvidence` entry contains `value.vote_a` and
+`value.vote_b`. Each vote gives the infraction `height` as a decimal string,
+the `validator_address` as uppercase hexadecimal and the canonical signed
+Malachite vote in base64 as `malachite.signed_vote`. The two votes appear in
+canonical byte order. Inclusion alone does not establish that the application
+applied a [penalty](/node/staking#slashing-and-evidence).
+
 The response includes `earliest_height` and `latest_height`. A replica that
 has [pruned history](/node/pruning#malachite-replica-retention) rejects a cursor
 that would request blocks below its earliest retained height. Resume at the
