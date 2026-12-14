@@ -29,9 +29,12 @@ with its finalized block and application hashes. If that block is just below
 the retention floor, the first retained block supplies both predecessor hashes.
 Indexed ABCI queries return an error until these checks pass. Use
 `/bds_status` to diagnose indexing errors during startup.
-After the first native block, each RPC block must name the previous
-indexed block hash and its finalized application hash. A mismatch stops
-the append and closes indexed ABCI reads until verification succeeds.
+On a fresh chain, the first native block must have an empty previous block ID
+and name the configured genesis application hash as its parent. BDS checks
+this before appending block 1 and before resetting an index to replay it.
+Later RPC blocks must name the previous indexed block hash and its finalized
+application hash. A mismatch stops the append and closes indexed ABCI reads
+until verification succeeds.
 Check the RPC source and index before retrying. PostGraphile reads PostgreSQL
 directly. Keep it private until the node reports a verified index and the
 expected height, and withdraw it if verification fails.
@@ -67,8 +70,9 @@ using block timestamps, so an idle chain does not accumulate time lag.
 For read-after-write behavior, wait for the indexed height to reach the
 transaction's block or poll the indexed transaction path.
 
-The state projection is built from transaction receipts and configured state
-patches. System-only keeper, penalty and liveness writes are outside that
+At height zero BDS indexes the genesis entries followed by any final reward
+writes. Subsequent state changes come from transaction receipts and configured
+state patches. System-only keeper, penalty and liveness writes are outside that
 projection. An indexed height equal to the node height, zero reported lag, or a
 completed reindex therefore does not make those system-derived fields current.
 This is the indexing boundary even when BDS is healthy.
@@ -76,6 +80,16 @@ This is the indexing boundary even when BDS is healthy.
 Use direct ABCI contract/state reads for checkpoint readiness, resolved position
 start times, pending-unbond anchors and claim maturity. Use BDS for the supported
 indexed history; reindexing does not add transitions absent from its inputs.
+
+## Control characters in PostgreSQL
+
+The ABCI query endpoints return the original strings. PostgreSQL cannot store
+U+0000 in text or JSONB. Direct SQL and GraphQL clients see a reversible
+encoding in projected strings, including state keys, event names, and JSON
+object keys. U+0000 becomes U+0001 followed by the digit `0`. U+0001 becomes
+U+0001 followed by the digit `1`. Encode filters the same way. To read JSON,
+parse it first, then decode each string and key once. Literal backslashes
+retain their usual meaning.
 
 ## Query Families
 
