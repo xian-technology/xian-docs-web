@@ -64,6 +64,12 @@ release and checkpoint paths to independent three-of-five quorums. The release
 approval covers the exact manifest, image digest, sequence and Unix expiry.
 Separate snapshot and timestamp signatures bind the metadata and its freshness.
 
+Keep each release key in its own private, mode-0600 PKCS#8 PEM file.
+Use the regular file directly. The signer rejects symlinks and checks each
+signature before export. Review the manifest digest, byte length, immutable
+image reference, sequence and expiry independently before signing. The
+approval and the delegated metadata must expire at the same time.
+
 Rotate a root one version at a time with signatures from both old and new
 root quorums. Rotate a delegated key through its parent, then refresh child,
 snapshot and timestamp metadata. An expired or inconsistent chain blocks
