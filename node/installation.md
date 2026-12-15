@@ -24,8 +24,12 @@ cargo build --locked --release --manifest-path xian-abci/malachite-node/Cargo.to
    digest with the other operators.
 2. Generate separate networking and validator identities. Prepare each home
    with the native [network preparation workflow](/node/#fresh-malachite-network).
+   Supply the original private seed files (mode 0600) directly. Preparation
+   rejects symlinks and key files accessible to the group or other users.
 3. Install each prepared home privately. On a standard rootful Docker host,
    the directory uses mode 0700 and private key files use mode 0600.
+   Keep the node configuration, genesis, application storage directory,
+   consensus database and WAL inside the mounted home without symlinks.
 4. Configure the private [deployment inventory](/node/configuration#remote-inventory)
    and [approve the signed release](/node/upgrading#independently-approve-a-deployment).
 5. Deploy the initial validator group together so it can reach quorum.
