@@ -73,6 +73,11 @@ share, the truncation dust and the unused-chi charge) is burned: paid out plus
 burned equals the fee exactly. A split whose validator, foundation and developer ratios are negative
 or sum to more than one pays no rewards (the fee is burned).
 
+When several contracts pay the same developer, the VM adds their chi shares
+in contract-name order. Each contract's receipt records the increase in the
+developer's cumulative XIAN credit. Fractional remainders carry forward so
+the records add up to the exact amount credited.
+
 ## VM Costs
 
 | Constant | Value |

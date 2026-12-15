@@ -46,6 +46,10 @@ flowchart TD
 
 ## Payload Shape
 
+The simulator sorts dictionary keys recursively before execution, matching
+the signed transaction. For contract calls it estimates the signature size
+using the sender's registration and the active account policy.
+
 The payload is JSON, encoded to hex. An optional `nonce` (the nonce the
 transaction will be signed with) sizes the estimated envelope exactly; without
 it the simulator uses the sender's next committed nonce, which can differ when

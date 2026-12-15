@@ -1,7 +1,7 @@
 # Chi Cost Table
 
 These costs describe the native `xian_vm_v2` runtime with execution revision
-`xvm-execution-19` and gas schedule `xvm-gas-8`. Use readonly simulation
+`xvm-execution-20` and gas schedule `xvm-gas-8`. Use readonly simulation
 against the target node for a complete operation estimate.
 
 ## Accounting

@@ -61,8 +61,9 @@ the planned action without broadcasting it.
 
 Swap quotes round the input down to the source token's declared precision, as
 the router does. If the input or quoted output rounds to zero, the quote fails
-without updating the rule's baseline or starting its cooldown. The minimum
-output rounds up to 30 decimal places to enforce `max_slippage_bps`. For
+without updating the rule's baseline or starting its cooldown. Both the keeper
+and the vault round the minimum output up to 30 decimal places to enforce
+`max_slippage_bps`. For
 example, a quote of 101 smallest units with a 1% limit requires at least 100.
 
 The worker reads both reserves in one `getReserves` call and uses that pair for price evaluation

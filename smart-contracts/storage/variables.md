@@ -46,6 +46,9 @@ Supported top-level helpers include:
 
 If nothing has been written yet, `.get()` returns the declared
 `default_value`, or `None` if no default was supplied.
+Calling `.set(None)` removes the stored value. A local `.get()` returns the
+default immediately, even in the same transaction. A `ForeignVariable`
+reading the cleared entry sees `None`.
 
 For mutable values like `list` and `dict`, `.get()` returns a defensive copy.
 That means in-place edits to the object returned by `.get()` are not persisted

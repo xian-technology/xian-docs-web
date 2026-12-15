@@ -26,6 +26,8 @@ genesis SHA-256, network peers and independent snapshot trust material.
 Keep signing secrets on the signer. Use the draft allocations for rehearsal only.
 
 The version 1 allocation file in `xian-configs` accepts XIAN balances only.
+Manifest validation renders the draft or final mainnet genesis and checks
+each XIAN balance and total supply against `mainnet_allocations.json`.
 The sync and validation commands reject additional asset fields. For a final
 mainnet manifest, validation checks that every funded named account has
 compiled contract code in the pinned genesis. A final mainnet bundle also

@@ -36,6 +36,9 @@ default localnet. A missing key can return `null`.
 ## Current-state queries
 
 Pass the path as a quoted string to `abci_query` as in the example above.
+For HTTP GET, serialize the path once as a JSON string before URL encoding
+it. Everything after `/get/` belongs to the storage key, including any slashes.
+Contract information and listings report `submitted_at` in UTC to the second.
 Use the [latest committed height](/concepts/state-model#queries).
 
 | Path | Result |

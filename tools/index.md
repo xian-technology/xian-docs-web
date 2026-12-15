@@ -45,6 +45,9 @@ open. A changed request or a finished transfer returns `409`. An omitted or
 Deposit the quoted amount. Before moving or burning source tokens, the bridge
 enforces the quote and per-transfer limits, reserves rolling daily capacity,
 and reserves liquidity for transfers paid from a destination wallet.
+A resumed native XIAN transfer excludes fee top-ups from the original deposit.
+For SOL payouts the worker checks the actual amount against the recipient's
+account status, including the minimum needed to open a new account.
 A deposit that requires a refund stays at its deposit address for operator
 review.
 

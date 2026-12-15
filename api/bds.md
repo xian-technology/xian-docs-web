@@ -154,6 +154,10 @@ Transaction hashes are named `tx_hash` in raw/Python rows, `txHash` in
 
 ## State Patches
 
+When a governed patch changes contract source, BDS refreshes the source
+and XSC001 token classification. It preserves the original submission
+transaction and time. Reindex to refresh these fields for past patches.
+
 Local inventory and scheduled-chain reads do not require BDS:
 
 ```text

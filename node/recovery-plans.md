@@ -1,8 +1,12 @@
 # Recovery Plans
 
+At startup and before offline pruning, the node checks the application's
+chain ID against the consensus genesis. If the ID is missing or differs,
+verify that both processes use the same release and the same genesis.
+
 After height zero the application’s LMDB must contain its last committed
-block ID. At startup the node checks the height, application root and block
-ID against consensus history or a pending commit. On a mismatch, restore
+block ID. At startup the node checks the height, timestamp, application root
+and block ID against consensus history or a pending commit. On a mismatch, restore
 matching stores or use certified recovery. Never edit the marker by hand.
 
 ## Malachite Replica Bootstrap

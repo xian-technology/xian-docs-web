@@ -26,7 +26,9 @@ allowances["alice", "dex"] = 500
 amount = allowances["alice", "dex"]
 ```
 
-The runtime allows up to 16 key dimensions.
+The runtime allows up to 16 key dimensions. If a key or prefix exceeds the
+rendering limit, the transaction fails. This applies to reads, writes and
+collection helpers.
 
 ## Collection Helpers
 
