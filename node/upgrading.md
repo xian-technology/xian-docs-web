@@ -56,12 +56,22 @@ through an independently trusted channel. Pin the Stack release workflow's
 exact signing certificate identity and issuer in the inventory. Verify the
 signed manifest, image, and prepared home's public identity before startup.
 
-For native deployments, independently provision the controller with five
-SLH-DSA-SHA2-192s release public keys. Three custodians must sign the exact
-manifest and image, sequence and Unix expiry. Keep the controller's release
-history database across upgrades. A lower sequence, a conflicting statement,
-or an expired approval blocks deploy, upgrade and restart. Renew approvals
-with a higher sequence before expiry. Coordinate the initial peer transport
+Native deployment uses [The Update Framework](https://theupdateframework.github.io/specification/latest/)
+with an Xian SLH-DSA-SHA2-192s adapter. Provision the verifier, initial root
+and its SHA-256 independently. Keep the controller database across releases.
+Root and targets each have a separate three-of-five quorum. Targets delegates
+release and checkpoint paths to independent three-of-five quorums. The release
+approval covers the exact manifest, image digest, sequence and Unix expiry.
+Separate snapshot and timestamp signatures bind the metadata and its freshness.
+
+Rotate a root one version at a time with signatures from both old and new
+root quorums. Rotate a delegated key through its parent, then refresh child,
+snapshot and timestamp metadata. An expired or inconsistent chain blocks
+deploy, upgrade and restart. Renew approvals before expiry. Migrating from
+flat signatures requires TUF approval of the release and the same persistent
+sequence database.
+
+Coordinate the initial peer transport
 upgrade across the quorum because the new profile rejects legacy peers.
 See the [deployment role](https://github.com/xian-technology/xian-deploy/tree/main/roles/xian_malachite).
 
