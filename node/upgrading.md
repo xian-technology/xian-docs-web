@@ -65,9 +65,12 @@ approval covers the exact manifest, image digest, sequence and Unix expiry.
 Separate snapshot and timestamp signatures bind the metadata and its freshness.
 
 Keep each release key in its own private, mode-0600 PKCS#8 PEM file.
-Use the regular file directly. Update the hash-pinned requirements on signing systems and the deployment
-controller. Both OpenSSL and the independent Python SLH-DSA verifier must
-accept each counted signature. The signer rejects symlinks and checks each
+Use the regular file directly. On signing systems and the deployment
+controller, update the hash-pinned requirements and install the trusted
+`verify_slh.py` alongside `release_keys.py`. Keep OpenSSL installed. Each
+counted signature must pass both OpenSSL and a separate CPython verifier
+using built-in SHA-2. The node image needs no additional packages.
+The signer rejects symlinks and checks each
 signature before export. Review the manifest digest, byte length, immutable
 image reference, sequence and expiry independently before signing. The
 approval and the delegated metadata must expire at the same time.
