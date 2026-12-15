@@ -36,6 +36,14 @@ strict network. Before committing genesis, the application checks the final
 state including reward entries. It requires a valid chi rate, the supported
 execution policy and the same evidence policy agreed with consensus.
 
+Generate a separate transport identity on each host with
+`xian-malachite peer-keygen --output peer-tls.key`. Exchange the printed
+`peer_tls_pin` and public peer ID over an independently authenticated channel.
+For each host, prepare a JSON array containing only its trusted remote peers.
+Use one object per peer with `peer_id`, `pin` (64 hex digits) and, for
+transaction relay access, `relay` such as `10.0.5.1:26658`. The consensus
+multiaddress must end in `/p2p/<peer_id>`. Keep each seed private at mode 0600.
+
 Prepare a new home on each host using the released native binary. Pass one
 `--peer` per consensus multiaddress and one `--relay-peer` per transaction
 relay address.
@@ -44,6 +52,7 @@ relay address.
 xian node malachite prepare --home "$NODE_HOME" --moniker "$MONIKER" \
   --genesis "$GENESIS" --genesis-sha256 "$GENESIS_SHA256" \
   --private-ip "$PRIVATE_IP" --network-key "$NETWORK_KEY" \
+  --peer-tls-key "$PEER_TLS_KEY" --peer-roster "$PEER_ROSTER" \
   --peer "$CONSENSUS_PEER" --relay-peer "$RELAY_PEER"
 ```
 
@@ -64,11 +73,13 @@ independent hosts. Keep an archival replica for
 [Native deployment guide](https://github.com/xian-technology/xian-deploy/tree/main/roles/xian_malachite)
 
 In a strict genesis, ML-DSA-65 protects validator signatures and version-2
-accounts require hybrid authorization. The separate libp2p network identity
-uses Ed25519, and the TCP transport uses X25519 Noise. Use an operator-managed,
-authenticated private network for validator traffic. Operators who want the
-protection of a preshared-key WireGuard mesh must provision their own overlay
-and keys for the native deployment. [libp2p Noise specification](https://github.com/libp2p/specs/blob/master/noise/README.md)
+accounts require hybrid authorization. The deployment role pins the
+prepared `config_sha256` and local `peer_tls_pin`. Both peer services
+require fresh mutual ML-DSA-65 authentication over TLS 1.3 with
+[X25519MLKEM768](https://www.rfc-editor.org/rfc/rfc10024.html) and AES-256-GCM.
+The inner Noise identity must match the peer roster. Keep the private network
+and firewall controls. To revoke access, isolate the peer, update every
+affected roster and inventory digest, then restart those nodes.
 
 ## Runtime Shape
 

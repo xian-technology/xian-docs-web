@@ -78,7 +78,10 @@ image and listens on the host's loopback interface.
 Select `strict` for a fresh test chain with paid metering, version-2 accounts,
 and ML-DSA-65 validator keys. Spending requires both the account's Ed25519
 and ML-DSA-65 signatures. The private pool is disabled in this profile.
-The default `standard` profile uses Ed25519 validators and Ed25519 accounts.
+Fresh `strict` and `matrict` homes include separate ML-DSA-65 transport keys
+and a shared public peer roster. Older strict homes need provisioning before
+startup. The default `standard` profile uses Ed25519 validators and Ed25519
+accounts with development-only loopback Noise and plaintext relay.
 
 ```bash
 uv run --project xian-cli xian network localnet init \

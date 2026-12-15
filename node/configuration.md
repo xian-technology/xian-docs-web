@@ -60,7 +60,9 @@ Set `[bds].rpc_url` to a trusted native RPC that serves the required
 The native `xian-deploy` role checks the agreed chain ID, genesis digest, image
 digest, signed release-manifest digest, and public node identity before it
 starts the prepared home. Set the private peer interface for each host and
-pin the exact release signing identity and issuer.
+pin the exact release signing identity and issuer, five offline release keys,
+the prepared `config_sha256` and the local `peer_tls_pin`. The `peer_tls`
+object in `node.json` holds the transport key path and remote peer roster.
 
 When signing locally, keep the journal inside the prepared home so it
 survives container replacement. The default is `validator.key.signing.redb`.

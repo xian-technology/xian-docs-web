@@ -23,7 +23,11 @@ Validator-set updates apply two heights after the block that committed them.
 The genesis selects the consensus key suite. On an ML-DSA-65 network,
 validators sign proposals and votes with dedicated FIPS 204 consensus keys.
 The validator account, consensus key, and networking identity have separate
-roles. The libp2p peer identity uses Ed25519 and TCP transport uses X25519 Noise.
+roles. Native deployments also require a separate ML-DSA-65 peer key.
+Consensus, sync and transaction relay connections use mutual TLS 1.3 with
+X25519MLKEM768 and pinned peer keys. Consensus checks the Ed25519 libp2p
+identity inside TLS against the same roster. A roster entry gives a node
+network access without granting any voting power.
 Use an operator-managed authenticated private network for validator traffic.
 [Prepare a fresh network](/node/#fresh-malachite-network)
 

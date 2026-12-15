@@ -129,12 +129,14 @@ The node exits when a signer exchange fails. Restore the forward before
 restarting the node. [OpenSSH socket forwarding](https://man.openbsd.org/ssh#L)
 
 For a planned move, stop the old node and its forward. Move its matching
-application and Rust stores, WAL, and network key together, then start the
+application and Rust stores, WAL, network key and peer TLS key together, then start the
 replacement against the same signer. The signer keeps the consensus key and
 durable journal throughout. Keep one authoritative signing home.
 
 If the node stores or WAL are lost, restore a certified snapshot into a
-fresh replica home using the original network key. Before its first start,
+fresh replica home using the original network key and peer TLS key. If the
+peer seed may have been exposed, rotate its pin on all peers and restart them
+before reconnecting. Before its first start,
 configure the same remote signer. The certified height must cover every
 height already signed. The signer records this boundary before it grants the
 replacement session. If the signer key or authoritative journal is lost,
