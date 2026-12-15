@@ -65,7 +65,9 @@ approval covers the exact manifest, image digest, sequence and Unix expiry.
 Separate snapshot and timestamp signatures bind the metadata and its freshness.
 
 Keep each release key in its own private, mode-0600 PKCS#8 PEM file.
-Use the regular file directly. The signer rejects symlinks and checks each
+Use the regular file directly. Update the hash-pinned requirements on signing systems and the deployment
+controller. Both OpenSSL and the independent Python SLH-DSA verifier must
+accept each counted signature. The signer rejects symlinks and checks each
 signature before export. Review the manifest digest, byte length, immutable
 image reference, sequence and expiry independently before signing. The
 approval and the delegated metadata must expire at the same time.

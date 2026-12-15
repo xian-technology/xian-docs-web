@@ -43,10 +43,8 @@ For each host, prepare a JSON array containing only its trusted remote peers.
 Use one object per peer with `peer_id`, `pin` (64 hex digits) and, for
 transaction relay access, `relay` such as `10.0.5.1:26658`. The consensus
 multiaddress must end in `/p2p/<peer_id>`. Keep each seed private at mode 0600.
-Use separate regular files without symlinks. Check every new validator key
-against the peer roster before activation. At startup, nodes reject peer TLS
-pins matching ML-DSA-65 signing keys in genesis or the local signer configuration.
-Each authenticated relay peer can hold one inbound connection at a time.
+Use separate regular files without symlinks. Each authenticated relay peer
+can hold one inbound connection at a time.
 
 Prepare a new home on each host using the released native binary. Pass one
 `--peer` per consensus multiaddress and one `--relay-peer` per transaction
@@ -64,6 +62,21 @@ This prepares a replica. For a validator, add `--validator-key` for local
 signing or `--remote-signer-public-key` for remote signing. Keep
 [validator clocks synchronized](/node/malachite-localnet#synchronize-validator-host-clocks)
 for live proposal validation.
+
+When joining an existing network, get its original genesis and trusted
+digest from the operators. Arrange reciprocal peer enrollment, then use
+the same preparation command with a new home. Follow the
+[replica bootstrap procedure](/node/recovery-plans#malachite-replica-bootstrap)
+to catch up. Voting requires admission to the network's validator set.
+For an existing signer, follow the signing recovery procedure above to
+preserve the signing history.
+
+Key separation checks run automatically during preparation, startup and
+certified validator changes. A node blocks a conflicting remote peer on
+both services, including open connections. A conflict with its own network
+or TLS seed stops that node. Coordinate a fresh peer identity, update
+affected rosters and inventory digests, and follow the recovery procedure
+if the signer is bound to the old peer ID. Preserve the signing journal.
 
 Use the native deployment playbook with an independently accepted signed
 release manifest and pinned image digest. Start the initial validator group
