@@ -12,6 +12,8 @@ The operator path spans several focused repositories:
 
 There is no public testnet or mainnet. Use a local
 network or an explicitly accepted operator manifest.
+For [post-quantum security](/concepts/post-quantum-security), use the
+strict profile and verify the peer and release settings separately.
 
 ## Local Workflow
 
@@ -38,7 +40,8 @@ execution policy and the same evidence policy agreed with consensus.
 
 Generate a separate transport identity on each host with
 `xian-malachite peer-keygen --output peer-tls.key`. Exchange the printed
-`peer_tls_pin` and public peer ID over an independently authenticated channel.
+`peer_tls_pin` (SHA-256 of the DER-encoded SubjectPublicKeyInfo) and public
+peer ID over an independently authenticated channel.
 For each host, prepare a JSON array containing only its trusted remote peers.
 Use one object per peer with `peer_id`, `pin` (64 hex digits) and, for
 transaction relay access, `relay` such as `10.0.5.1:26658`. The consensus
@@ -73,7 +76,8 @@ preserve the signing history.
 
 Key separation checks run automatically during preparation, startup and
 certified validator changes. A node blocks a conflicting remote peer on
-both services, including open connections. A conflict with its own network
+both services, including open connections, for the rest of the process.
+A conflict with its own network
 or TLS seed stops that node. Coordinate a fresh peer identity, update
 affected rosters and inventory digests, and follow the recovery procedure
 if the signer is bound to the old peer ID. Preserve the signing journal.

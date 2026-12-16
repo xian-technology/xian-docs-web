@@ -3,6 +3,9 @@
 A Xian address is 64 lowercase hexadecimal characters. Contracts use this address for balances, allowances and `ctx.signer`. On a network with
 the account registry, a registered address identifies a record containing the
 current active and recovery public keys and a key epoch.
+The address stays the same when those keys rotate. A wallet can
+[check the network policy](/concepts/post-quantum-security#check-your-network)
+and read `/get/_accounts.records:<address>` on a trusted node.
 
 | Network policy | What a holder can do |
 | --- | --- |
@@ -18,6 +21,11 @@ whitespace-padded keys even if the canonical address has a record. Operators sho
 verify each record with its holder before approving the genesis hash.
 After launch, holders can receive XIAN at a newly derived address before
 registering its keys.
+
+Closing v1 enrollment does not activate v2. Moving an existing network to
+strict authorization requires a coordinated upgrade. Operators must account
+for every unregistered balance, confirm active and recovery keys with
+holders, and review contracts that accept separate signatures.
 
 ## Create, enroll and recover
 

@@ -44,6 +44,8 @@ Use the [latest committed height](/concepts/state-model#queries).
 | Path | Result |
 | --- | --- |
 | `/get/<state-key>` | One stored value |
+| `/get/_accounts.policy` | [Account authorization policy](/concepts/post-quantum-security#check-your-network), when configured |
+| `/get/_accounts.records:<address>` | Registered active and recovery public keys and current epoch, when present |
 | `/keys/<prefix>/limit=25` | Matching keys with a [continuation cursor](/api/rest#abci-query-pass-through) |
 | `/get_next_nonce/<address>` | Next nonce based on committed transactions |
 | `/contract_info/<name>` | Deployment and ownership metadata |

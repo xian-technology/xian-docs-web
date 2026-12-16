@@ -13,8 +13,18 @@ crypto.key_is_valid(key)
 
 ## `crypto.verify(...)`
 
+::: warning Account policy applies
+Under strict account policy v2, the VM returns `False` for Ed25519
+verification even with a valid signature. On migration policy v1 it also
+returns `False` for a registered owner. Input limits and metering apply
+before this policy check. For actions by the transaction signer, use
+[account authorization](/concepts/account-security) and check the
+[calling context](/smart-contracts/context).
+:::
+
 `crypto.verify(vk, msg, signature)` returns `True` when:
 
+- the committed policy permits Ed25519 verification for this key
 - `vk` is a valid 32-byte Ed25519 public key encoded as hex
 - `signature` is a valid Ed25519 signature in hex
 - the signature matches the UTF-8 encoded `msg` string
@@ -37,7 +47,7 @@ to the message and encoded key/signature bytes. The runtime charges before
 decoding or verification, including for malformed inputs within the limits.
 See the [hash and crypto cost table](/reference/chi-costs#hashing-and-signatures).
 
-Typical uses include:
+Where the account policy allows it, uses include:
 
 - permit-style approvals
 - signed off-chain authorizations

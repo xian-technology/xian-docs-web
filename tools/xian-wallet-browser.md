@@ -4,8 +4,10 @@
 browsers. It stores keys locally and exposes the Xian provider contract to
 dapps.
 
-On a network with the account registry, the wallet can enroll an existing
-account, rotate its keys, or recover it. Rotation and recovery require the
+In Account security, create a hybrid account for a strict network. Fund the
+displayed address for registration, check the committed record and activate
+the account before accepting payments. Enrollment of an existing address
+requires an open v1 enrollment window. Rotation and recovery require the
 current recovery credential or master. Save the replacement master with a
 password of at least 12 characters and reopen it before submitting the transition.
 Confirm the committed account record and keep the encrypted master offline.

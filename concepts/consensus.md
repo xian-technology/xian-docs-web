@@ -26,10 +26,13 @@ The validator account, consensus key, and networking identity have separate
 roles. Native deployments also require a separate ML-DSA-65 peer key.
 Consensus, sync and transaction relay connections use mutual TLS 1.3 with
 X25519MLKEM768 and pinned peer keys. Consensus checks the Ed25519 libp2p
-identity inside TLS against the same roster. A roster entry gives a node
+identity inside TLS against the same roster. The handshake binds the service
+and genesis domain. This profile disables session resumption, early data and
+classical fallback. A roster entry gives a node
 network access without granting any voting power.
 Use an operator-managed authenticated private network for validator traffic.
-[Prepare a fresh network](/node/#fresh-malachite-network)
+[Prepare a fresh network](/node/#fresh-malachite-network) or
+[check the network's post-quantum protections](/concepts/post-quantum-security).
 
 ## Block Time
 

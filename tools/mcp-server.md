@@ -261,8 +261,10 @@ Token and DEX tools accept amount text (such as `"1.0000000000000000000000000000
 
 The local `sign_message` and `verify_signature` tools use the exact supplied
 message text, including leading/trailing spaces, newlines, and Unicode. Keep that
-text unchanged when verifying. These tools expose raw Ed25519 signing; injected
-wallet message signatures use the separate versioned Xian message envelope.
+text unchanged when verifying. These tools expose raw Ed25519 signing.
+Injected wallet message signatures use the separate versioned Xian message
+envelope. A raw Ed25519 signature alone cannot authorize a
+[registered account](/concepts/account-security) transaction.
 
 ## HD Derivation
 

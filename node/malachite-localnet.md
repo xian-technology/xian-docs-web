@@ -79,19 +79,25 @@ Select `strict` for a fresh test chain with paid metering, version-2 accounts,
 and ML-DSA-65 validator keys. Spending requires both the account's Ed25519
 and ML-DSA-65 signatures. The private pool is disabled in this profile.
 Fresh `strict` and `matrict` homes include separate ML-DSA-65 transport keys
-and a shared public peer roster. Older strict homes need provisioning before
-startup. The default `standard` profile uses Ed25519 validators and Ed25519
+and a public peer roster. The default `standard` profile uses Ed25519 validators and Ed25519
 accounts with development-only loopback Noise and plaintext relay.
 
 ```bash
 uv run --project xian-cli xian network localnet init \
   --home ./strict-dev --genesis-profile strict
 uv run --project xian-cli xian network localnet start --home ./strict-dev
+uv run --project xian-cli xian network localnet status --home ./strict-dev
 ```
 
 The initialization report gives the path to `founder_account_file`, the
 funded development account's private account material. Keep it private and use
-test funds only.
+test funds only. Check that `genesis_profile` is `strict` and `ready` is
+`true`. Set `XIAN_NODE_URL` to a reported `rpc_url` and
+[check the committed account policy](/concepts/post-quantum-security#check-your-network).
+If another localnet is running, choose an unused `--port-offset` and a
+distinct `--chain-id` at initialization.
+
+Stop this network with `uv run --project xian-cli xian network localnet stop --home ./strict-dev`.
 
 ## Start With the Experimental Private Pool
 

@@ -6,6 +6,8 @@ Use this list before shipping a contract to a real network.
 
 - every privileged function checks `ctx.caller`
 - any use of `ctx.signer` is intentional and justified
+- [signature checks](/smart-contracts/stdlib/crypto) respect the target
+  account policy, key rotation and replay limits
 - no privileged path can be reached through an unexpected contract-to-contract
   call
 

@@ -4,8 +4,10 @@
 and iOS. It signs transactions on-device using the authority selected by the
 network and the account. It uses the Xian TypeScript client for node access.
 
-On a network with the account registry, the wallet can enroll an existing
-account, rotate its keys, or recover it. Rotation and recovery require the
+On a strict network, create or restore a hybrid account. For a fresh address,
+fund its registration fee and check the committed record. Activate the account
+before accepting payments. Enrollment of an existing address requires an
+open v1 enrollment window. Rotation and recovery require the
 current recovery credential or master. Save the replacement master with a
 password of at least 12 characters and reopen it before submitting the transition.
 Confirm the committed account record and keep the encrypted master offline.

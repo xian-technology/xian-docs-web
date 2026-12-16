@@ -65,6 +65,11 @@ The `@export` decorator marks a function as publicly callable -- by user transac
 ### Hash
 A key-value mapping that persists on-chain. Supports up to 16 key dimensions. Declared with `Hash()` or `Hash(default_value=0)`.
 
+### Hybrid account
+An [account](/concepts/account-security) with separate active and recovery
+roles. Each role requires both an Ed25519 signature and an ML-DSA-65
+signature. Its address remains stable across key changes.
+
 ## I
 
 ### IR
@@ -80,6 +85,10 @@ The Byzantine fault-tolerant consensus engine used by the native Xian node. It c
 The system that charges contract execution work. Xian uses the native
 `xian_vm_v2` gas schedule to prevent infinite loops and ensure deterministic
 chi accounting.
+
+### ML-DSA and ML-KEM
+ML-DSA verifies signatures on transactions, votes and peer handshakes.
+ML-KEM helps establish a shared secret for [encrypted peer connections](/concepts/post-quantum-security).
 
 ## N
 
@@ -122,6 +131,9 @@ The node’s remote procedure call interface. Use the [node RPC](/api/) to submi
 ### Signer
 The original signer of a transaction, available as `ctx.signer`. This value never changes in a call chain -- even when contract A calls contract B, `ctx.signer` remains the address of the user who submitted the transaction.
 
+### SLH-DSA
+A hash-based signature scheme used for [release and checkpoint approvals](/node/upgrading#establish-trust).
+
 ## T
 
 ### Template
@@ -130,7 +142,8 @@ profiles. Templates live in `xian-configs/templates/`; they are defaults, not
 live network state. See [Config Taxonomy](/node/config-taxonomy).
 
 ### Transaction
-A signed message that instructs the network to execute a contract function with specific arguments. Contains the contract name, function name, keyword arguments, chi limit, chain ID, nonce, and signature.
+A signed request to execute a contract call or change account authority.
+The [account policy](/concepts/account-security) determines which signatures are required.
 
 ## V
 

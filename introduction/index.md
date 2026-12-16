@@ -23,6 +23,8 @@ network, incurs an [execution fee](/concepts/chi).
 
 ## Where to start
 
+- **Check network security.** See which [post-quantum protections](/concepts/post-quantum-security)
+  apply to accounts, validators, peer connections and node software.
 - **Write a contract.** [Test a counter](/getting-started/first-contract)
   without a node, then [build a token](/tutorials/creating-a-token).
 - **Build an application.** Use the [Python](/tools/xian-py) or
