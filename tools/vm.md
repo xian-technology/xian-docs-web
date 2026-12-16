@@ -6,15 +6,24 @@ against its own in-memory store. No RPC, wallet or signing key is needed.
 
 ## Build the package
 
-Use Node.js 24.5 or newer. Match the VM tag to the native
-`xian-tech-vm-core` version on the node you target. Building from source
+Use Node.js 24.5 or newer. Build the browser VM from the same
+`xian-contracting` commit as your node. Compare the execution revision
+and admission rules before relying on simulation results.
+
+The source example below targets `xvm-execution-20`. Both this build and
+the published `vm-wasm-v0.3.1` tag report version `0.3.1`, but that tag
+implements `xvm-execution-17`. The package number alone cannot establish
+compatibility. For an existing chain, use its approved source revision.
+
+Building from source
 requires Rust with the `wasm32-unknown-unknown` target, wasm-pack, Clang
 and llvm-ar. On macOS, install LLVM with `brew install llvm`.
 
 In an empty directory, build the package and install it into a new project.
 
 ```bash
-git clone --depth 1 --branch vm-wasm-v0.3.1 https://github.com/xian-technology/xian-contracting.git
+git clone https://github.com/xian-technology/xian-contracting.git
+git -C xian-contracting checkout --detach d69425f803bc11e30ed6d5ce75c02b12cff92bd4
 mkdir demo
 cd demo
 npm init -y
@@ -30,6 +39,12 @@ Save the following as `demo.mjs` and run `node demo.mjs`. The output is
 ```js
 import { VmChain, runtimeInfo } from "@xian-tech/vm";
 
+const info = JSON.parse(runtimeInfo());
+if (info.execution_revision !== "xvm-execution-20" ||
+    info.compiler_admission_revision !== "xian-admission-9") {
+  throw new Error("Incompatible VM or compiler");
+}
+
 const environment = { now: { __time__: [2026, 1, 1, 0, 0, 0, 0] }, chain_id: "local" };
 const request = { sender: "alice", environment, chi_budget: 100_000 };
 const chain = new VmChain(JSON.stringify({ environment }));
@@ -43,7 +58,7 @@ try {
     ...request, contract: "con_demo", function: "double", kwargs: { value: 21 },
   })));
   if (outcome.status !== 0) throw new Error(outcome.error);
-  console.log(JSON.parse(runtimeInfo()).version, outcome.result); // VM version and "42"
+  console.log(info.version, outcome.result); // VM version and "42"
 } finally {
   chain.free();
 }

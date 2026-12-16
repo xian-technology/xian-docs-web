@@ -15,6 +15,34 @@ network or an explicitly accepted operator manifest.
 For [post-quantum security](/concepts/post-quantum-security), use the
 strict profile and verify the peer and release settings separately.
 
+## Check compatibility first
+
+The peer enrollment commands below require matching **source builds**
+until an approved release includes them. CLI v0.4.0 and ABCI v0.12.0
+lack the full workflow. For a local rehearsal, use this tested set of
+source revisions with the [localnet build instructions](/node/malachite-localnet#prepare-the-workspace).
+
+| Component | Source commit |
+| --- | --- |
+| CLI | [9d511dc7](https://github.com/xian-technology/xian-cli/commit/9d511dc7bf6b1b41e1350cb2dcb78297351833c8) |
+| ABCI and Malachite | [8b9d27db](https://github.com/xian-technology/xian-abci/commit/8b9d27dbb9ed3d835b880269430fb0361491a63f) |
+| Compiler and VM | [d69425f8](https://github.com/xian-technology/xian-contracting/commit/d69425f803bc11e30ed6d5ce75c02b12cff92bd4) |
+
+From the workspace root, check the installed VM and available commands.
+
+```bash
+uv run --project xian-cli python -c 'import xian_vm_core as vm; print(vm.runtime_info("xian_vm_v2")["execution_revision"])'
+uv run --project xian-cli xian node malachite prepare --help
+xian-abci/malachite-node/target/release/xian-malachite peer-keygen --help
+```
+
+Expect `xvm-execution-20`, both peer options below and a working
+`peer-keygen` command. The published VM 0.3.1 implements revision 17.
+Use fresh genesis for revision 20. Preserve older data and replay it
+with its pinned image. To join an existing network, follow its approved
+release manifest and execution policy. A local build does not authorize
+a validator deployment.
+
 ## Local Workflow
 
 [Start a native localnet](/node/malachite-localnet) with `xian network localnet`.
@@ -49,7 +77,8 @@ multiaddress must end in `/p2p/<peer_id>`. Keep each seed private at mode 0600.
 Use separate regular files without symlinks. Each authenticated relay peer
 can hold one inbound connection at a time.
 
-Prepare a new home on each host using the released native binary. Pass one
+Put the matching CLI and native binary on your PATH. For deployment,
+verify the signed release first. Prepare a new home on each host. Pass one
 `--peer` per consensus multiaddress and one `--relay-peer` per transaction
 relay address.
 
