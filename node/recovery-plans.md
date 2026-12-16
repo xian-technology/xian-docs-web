@@ -11,12 +11,32 @@ matching stores or use certified recovery. Never edit the marker by hand.
 
 ## Malachite Replica Bootstrap
 
+Prepare a [replica home](/node/#fresh-malachite-network) with the agreed
+genesis, independent network and peer TLS keys, and a verified peer roster.
+Keep validator keys and signing history out of the archive.
+
+### Authenticate a checkpoint
+
+Obtain the chain ID, height, block hash, application root and archive
+SHA-256 through an independent operator trust channel. When the operators
+publish a delegated checkpoint, use the [trusted deployment controller](/node/upgrading#independently-approve-a-deployment)
+to verify its descriptor. From the trusted `xian-deploy` checkout, use the
+channel's pinned bootstrap root, metadata directory and persistent state.
+
+```bash
+python3 roles/xian_malachite/files/release_auth.py verify-checkpoint \
+  --root "$ROOT" --root-sha256 "$ROOT_SHA256" \
+  --repository "$REPOSITORY" --state "$STATE" --checkpoint "$CHECKPOINT"
+```
+
+This authenticates the exact descriptor bytes. Match its contents against
+the expected chain and checkpoint before using the values below. The node
+checks the archive and consensus certificates during restore. Stop on any
+disagreement. A peer TLS pin alone cannot authenticate a checkpoint.
+
 ### Install a Certified State Snapshot
 
-Prepare a replica with the agreed genesis and an independent networking key.
-Keep its application and consensus processes stopped during installation.
-Obtain the archive SHA-256, height, block hash, and application root through
-your operator trust channel.
+Keep the replica's application and consensus processes stopped during installation.
 
 ```bash
 xian-malachite --config ./replica/node.json snapshot-restore \
@@ -71,8 +91,7 @@ archive.
 xian-malachite --config ./node.json checkpoint-export --output ./checkpoint.bin
 ```
 
-Prepare a replica with the agreed genesis and an independent networking key.
-Start its Xian application on the configured private Unix socket, then replay
+Start the prepared replica's Xian application on the configured private Unix socket, then replay
 the verified archive before starting the consensus process.
 
 ```bash
@@ -89,8 +108,8 @@ Start both processes under the normal node supervisor after restore.
 
 ## Malachite Validator Signing and Recovery
 
-To restart a locally signed validator, keep its original network and validator
-keys, application and Rust stores, consensus WAL, and signing journal
+To restart a locally signed validator, keep its original network, peer TLS and
+validator keys, application and Rust stores, consensus WAL, and signing journal
 together. Fresh same-key recovery from a certified snapshot requires the
 original remote signer and its authoritative journal.
 
@@ -98,8 +117,9 @@ For a remote validator signer, generate the consensus key on the signing
 host with `signer-keygen --home "$SIGNER_HOME" --suite ml_dsa_65`. Use its
 public key in the agreed genesis or a governed validator enrollment. Generate
 the node's independent networking key with `keygen` and use its reported
-peer ID to enroll the signer. Use `--network-key` and
-`--remote-signer-public-key` when preparing the node.
+peer ID to enroll the signer. Follow the [peer enrollment steps](/node/#fresh-malachite-network)
+and supply `--network-key` and `--remote-signer-public-key` when preparing the node.
+Peer TLS covers node traffic. Secure the signer connection separately.
 
 On the signing host, bind the key and journal to the genesis and peer. Run
 the signer under the site's service supervisor.

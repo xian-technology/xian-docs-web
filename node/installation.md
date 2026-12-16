@@ -22,7 +22,8 @@ cargo build --locked --release --manifest-path xian-abci/malachite-node/Cargo.to
 
 1. Approve the chain ID, genesis digest, validator roster, and exact image
    digest with the other operators.
-2. Generate separate networking and validator identities. Prepare each home
+2. Generate independent networking and peer TLS keys for every node.
+   Validators also need a dedicated consensus key or remote signer. Prepare each home
    with the native [network preparation workflow](/node/#fresh-malachite-network).
    Supply the original private seed files (mode 0600) directly. Preparation
    rejects symlinks and key files accessible to the group or other users.

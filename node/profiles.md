@@ -1,11 +1,13 @@
 # Node Roles and Profiles
 
 Choose a home and service configuration for the job each host performs.
+Every native Linux deployment needs independent networking and peer TLS
+keys plus an [authenticated peer roster](/node/#fresh-malachite-network).
 
 | Role | Configuration |
 | --- | --- |
-| Validator | Networking identity and the approved local validator key or remote signer. Run on a private peer network. |
-| Verifier-only replica | Networking identity and the agreed genesis. Follow the validator network and serve verified reads. |
+| Validator | Use the approved local validator key or remote signer. Run on a private peer network. |
+| Verifier-only replica | Follow the agreed genesis and serve verified reads without a validator signing key. |
 | Archive | Verifier-only replica that retains certified blocks and receipts from the start of the chain. |
 | Indexed replica | Replica with BDS enabled. Provide a trusted archival source for index rebuilds and recovery. |
 

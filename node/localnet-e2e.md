@@ -170,6 +170,16 @@ XIAN_MALACHITE_E2E_NODE_BIN="$PWD/../xian-abci/malachite-node/target/release/xia
 make localnet-e2e LOCALNET_E2E_SUITE=full LOCALNET_E2E_BUILD=0
 ```
 
+Keep the pinned node source, Cargo lockfile and Linux build context
+together. Cargo's lockfile omits checksums for local path dependencies.
+Review the authenticated Noise transport and the compatibility patches
+for duration parsing, Linux interface discovery and Hax diagnostics with
+the source revision. From the matching `xian-abci` checkout,
+`python3 scripts/check_malachite_patches.py` tries fresh resolutions in
+temporary copies using Cargo and cargo-audit. A clean audit identifies a
+candidate for review. Validate the node and Linux image before removing a
+patch. Separately verify [deployment approval](/node/upgrading#independently-approve-a-deployment).
+
 ## Operational Notes
 
 Use fresh homes and disposable validator keys. Allow enough disk space for

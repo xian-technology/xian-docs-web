@@ -17,6 +17,10 @@ package for another platform does not establish node support.
 - `uv`
 - Git
 
+The Linux deployment controller also needs Cosign. The controller and
+offline signing systems need the [release verification environment](/node/upgrading#verify-a-release).
+These tools run outside the validator image.
+
 ## Python Versions
 
 Package version support:

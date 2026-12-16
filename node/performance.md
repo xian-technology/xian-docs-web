@@ -26,6 +26,37 @@ committed rates over the hold and check that backlog stays bounded and
 confirmation latency meets the deployment target. After a burst, measure how
 long the backlog takes to drain.
 
+## Strict Network Workloads
+
+Use the [strict localnet](/node/malachite-localnet#start-with-strict-account-authorization)
+to include hybrid transaction signatures, ML-DSA-65 votes and authenticated
+peer traffic. Comparing `standard` with `strict` changes several costs at
+once. To measure a software change, keep both runs on the same profile.
+
+1. Reuse an identical **unstarted test network** and the same signed
+   transfers in isolated runs. Use disposable keys. Never clone a live
+   validator's signing state. Alternate build order and warm up each run.
+2. Measure CPU seconds for the Rust nodes and Xian applications separately.
+   Record the offered rate, actual admission rate, committed throughput,
+   median and 95th-percentile confirmation times, and number of blocks.
+   Include the wait for the final receipt. An extra block can dominate a
+   short test, so repeat with a longer workload.
+3. Match each submitted hash to a successful receipt and compare balances
+   and certified application roots on every node. Repeat on independent
+   hosts with realistic bandwidth, mixed calls and signer latency before
+   sizing a deployment.
+
+The relay combines headers and payloads in a 16 KiB buffer and drains up
+to 16 ready entries per live batch without waiting for more. It skips the
+authenticated sender during live forwarding. Reconnecting peers receive
+the full pending queue. Include reconnects when estimating bandwidth.
+
+The validator checks its ML-DSA-65 signing output. Repeated precommit
+verification can reuse a successful result only for the same signed bytes,
+key and signature. Validator membership, signer uniqueness and quorum
+remain mandatory. Measure first and repeated checks separately. A reduction
+in node CPU time does not change the [chi schedule](/reference/chi-costs).
+
 ## Block Chi Capacity
 
 The genesis fee policy caps each block at `max_block_chi` (500,000 by default),

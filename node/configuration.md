@@ -39,7 +39,8 @@ contract policy.
 ## Rendered Home
 
 [Prepare the node home](/node/#fresh-malachite-network) with the private
-networking key, genesis and its SHA-256, peer multiaddresses, and validator
+networking key, separate TLS key, trusted peer roster, genesis and its
+SHA-256, peer multiaddresses, and validator
 signer details where needed. Keep the node's `node.json`, genesis, keys, stores,
 and application home together. Use the same binary as the deployment to check
 the configuration before starting it.
@@ -61,8 +62,11 @@ The native `xian-deploy` role checks the agreed chain ID, genesis digest, image
 digest, signed release-manifest digest, and public node identity before it
 starts the prepared home. Set the private peer interface for each host and
 pin the exact release signing identity and issuer, the TUF bootstrap root and
-its independently confirmed digest, the prepared `config_sha256` and the local `peer_tls_pin`. The `peer_tls`
-object in `node.json` holds the transport key path and remote peer roster.
+its independently confirmed digest, the prepared `config_sha256` and the
+local `peer_tls_pin`. The `peer_tls` object in `node.json` holds the
+transport key path and remote peer roster. After a roster change, compare
+the pin from `check-config` and the SHA-256 of the exact `node.json` bytes
+with the approved inventory. The preparation command reports both values.
 
 When signing locally, keep the journal inside the prepared home so it
 survives container replacement. The default is `validator.key.signing.redb`.

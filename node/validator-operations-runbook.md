@@ -4,8 +4,12 @@
 
 - Verify chain ID, genesis SHA-256, approved validator roster, and signed image
   digest through independent trusted channels.
-- Verify peer IDs and permissions for the private consensus and relay
-  interfaces. Keep the validator RPC loopback-bound.
+- Check the [release approval](/node/upgrading#independently-approve-a-deployment)
+  and expiry, including before a restart. Confirm the controller clock and
+  persistent rollback database.
+- Match peer IDs, TLS pins and the configuration digest to the
+  [approved inventory](/node/configuration#remote-inventory). Check access
+  to the private consensus and relay interfaces. Keep RPC loopback-bound.
 - Check time synchronization, free disk space, durable signing state, and the
   network's recovery and communication procedures.
 - Verify the archival replica serves the heights needed for replay,

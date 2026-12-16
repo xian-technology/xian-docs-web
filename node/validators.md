@@ -15,7 +15,11 @@ validators are enrolled in the agreed genesis. Later validators use the
 on-chain lifecycle below.
 
 Verify the agreed genesis, image digest, private peers, and independent
-recovery source before starting. Use the rehearsal manifests for local
+recovery source before starting. Exchange the peer ID and TLS pin with
+operators before connecting. Use a separate key for consensus. On a
+certified validator change, each node checks the scheduled set against
+its own keys and peer pins. [Resolve key conflicts](/node/#fresh-malachite-network)
+without resetting signing history. Use the rehearsal manifests for local
 qualification until a public network manifest is approved.
 
 ## On-Chain Lifecycle
