@@ -4,33 +4,22 @@ Use `@xian-tech/vm` to test Xian contracts in Node.js or a browser without
 starting a node. Each `VmChain` compiles source and executes transactions
 against its own in-memory store. No RPC, wallet or signing key is needed.
 
-## Build the package
+## Install the package
 
-Use Node.js 24.5 or newer. Build the browser VM from the same
-`xian-contracting` commit as your node. Compare the execution revision
-and admission rules before relying on simulation results.
-
-The example builds the browser VM from the `vm-core-v0.3.2` source release
-and uses `xvm-execution-20`.
-VM 0.3.1 implements `xvm-execution-17`. For an existing chain, use its
-approved source revision and check the runtime information before running
-contracts.
-
-Building from source
-requires Rust with the `wasm32-unknown-unknown` target, wasm-pack, Clang
-and llvm-ar. On macOS, install LLVM with `brew install llvm`.
-
-In an empty directory, build the package and install it into a new project.
+Use Node.js 24.5 or newer. The [npm package](https://www.npmjs.com/package/@xian-tech/vm)
+includes the WebAssembly binary and its JavaScript bindings.
 
 ```bash
-git clone https://github.com/xian-technology/xian-contracting.git
-git -C xian-contracting checkout --detach 2de5ad8e76eeba06526b7cdc9c60eb30d76ac3ad
 mkdir demo
 cd demo
 npm init -y
-npm pack ../xian-contracting/packages/xian-vm-core/npm
-npm install ./xian-tech-vm-0.3.2.tgz
+npm install --save-exact @xian-tech/vm@0.3.2
 ```
+
+Commit `package.json` and `package-lock.json` to install the same release
+with `npm ci`. Version 0.3.2 uses `xvm-execution-20` and `xian-admission-9`.
+For an existing chain, match both revisions to the target node before
+relying on a simulation.
 
 ## Run a contract locally
 

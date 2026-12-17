@@ -83,13 +83,11 @@ not run consensus, real transaction admission, fee settlement or node keepers.
 
 ### Hosting
 
-Use Node.js 24.5 or newer and the [WebAssembly VM build tools](/tools/vm#build-the-package).
-Check out `xian-contracting` alongside `xian-playground-web` at the
-[revision used by CI](https://github.com/xian-technology/xian-playground-web/blob/main/.github/workflows/validate.yml).
-The compiler and shared SDK types come from npm. From `xian-playground-web`, run
+Use Node.js 24.5 or newer. The playground lockfile pins the published
+[WebAssembly VM](/tools/vm#install-the-package), compiler and shared SDK
+types. Run these commands in `xian-playground-web`.
 
 ```bash
-npm run build:wasm
 npm ci
 npm run dev
 ```
