@@ -17,16 +17,15 @@ strict profile and verify the peer and release settings separately.
 
 ## Check compatibility first
 
-The peer enrollment commands below require matching **source builds**
-until an approved release includes them. CLI v0.4.0 and ABCI v0.12.0
-lack the full workflow. For a local rehearsal, use this tested set of
-source revisions with the [localnet build instructions](/node/malachite-localnet#prepare-the-workspace).
+For a fresh local rehearsal, use these matching releases with the
+[localnet build instructions](/node/malachite-localnet#prepare-the-workspace).
+Earlier CLI and ABCI releases lack the full peer enrollment workflow.
 
-| Component | Source commit |
-| --- | --- |
-| CLI | [9d511dc7](https://github.com/xian-technology/xian-cli/commit/9d511dc7bf6b1b41e1350cb2dcb78297351833c8) |
-| ABCI and Malachite | [8b9d27db](https://github.com/xian-technology/xian-abci/commit/8b9d27dbb9ed3d835b880269430fb0361491a63f) |
-| Compiler and VM | [d69425f8](https://github.com/xian-technology/xian-contracting/commit/d69425f803bc11e30ed6d5ce75c02b12cff92bd4) |
+| Component | Release | Source commit |
+| --- | --- | --- |
+| CLI | v0.4.1 | [1e132d91](https://github.com/xian-technology/xian-cli/commit/1e132d918a681d32f5cffe9ed8f6e7e6deaad9f4) |
+| ABCI and Malachite | v0.12.1 | [3dfe09f8](https://github.com/xian-technology/xian-abci/commit/3dfe09f838d0e0f2f7db4ab6373349efa3bebdd6) |
+| Compiler and VM | compiler-core-v0.3.1 and vm-core-v0.3.2 | [2de5ad8e](https://github.com/xian-technology/xian-contracting/commit/2de5ad8e76eeba06526b7cdc9c60eb30d76ac3ad) |
 
 From the workspace root, check the installed VM and available commands.
 
@@ -37,7 +36,7 @@ xian-abci/malachite-node/target/release/xian-malachite peer-keygen --help
 ```
 
 Expect `xvm-execution-20`, both peer options below and a working
-`peer-keygen` command. The published VM 0.3.1 implements revision 17.
+`peer-keygen` command. VM 0.3.1 implements revision 17.
 Use fresh genesis for revision 20. Preserve older data and replay it
 with its pinned image. To join an existing network, follow its approved
 release manifest and execution policy. A local build does not authorize

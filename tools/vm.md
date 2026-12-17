@@ -10,10 +10,11 @@ Use Node.js 24.5 or newer. Build the browser VM from the same
 `xian-contracting` commit as your node. Compare the execution revision
 and admission rules before relying on simulation results.
 
-The source example below targets `xvm-execution-20`. Both this build and
-the published `vm-wasm-v0.3.1` tag report version `0.3.1`, but that tag
-implements `xvm-execution-17`. The package number alone cannot establish
-compatibility. For an existing chain, use its approved source revision.
+The example builds the browser VM from the `vm-core-v0.3.2` source release
+and uses `xvm-execution-20`.
+VM 0.3.1 implements `xvm-execution-17`. For an existing chain, use its
+approved source revision and check the runtime information before running
+contracts.
 
 Building from source
 requires Rust with the `wasm32-unknown-unknown` target, wasm-pack, Clang
@@ -23,18 +24,18 @@ In an empty directory, build the package and install it into a new project.
 
 ```bash
 git clone https://github.com/xian-technology/xian-contracting.git
-git -C xian-contracting checkout --detach d69425f803bc11e30ed6d5ce75c02b12cff92bd4
+git -C xian-contracting checkout --detach 2de5ad8e76eeba06526b7cdc9c60eb30d76ac3ad
 mkdir demo
 cd demo
 npm init -y
 npm pack ../xian-contracting/packages/xian-vm-core/npm
-npm install ./xian-tech-vm-0.3.1.tgz
+npm install ./xian-tech-vm-0.3.2.tgz
 ```
 
 ## Run a contract locally
 
 Save the following as `demo.mjs` and run `node demo.mjs`. The output is
-`0.3.1 42`. Node may also print a WebAssembly import warning.
+`0.3.2 42`. Node may also print a WebAssembly import warning.
 
 ```js
 import { VmChain, runtimeInfo } from "@xian-tech/vm";
