@@ -18,17 +18,35 @@ to look up its receipt. See [account creation and recovery](/concepts/account-se
 | `@xian-tech/types` | shared public types |
 | `@xian-tech/web-kit` | wallet, RPC, formatting, toast, and React helpers |
 
-From the directory containing the [V2 compiler checkout](/getting-started/dev-environment#contract-only-setup), build the matching SDK. Building the optional WASM compiler also requires `wasm-pack` and the `wasm32-unknown-unknown` Rust target.
+Install the client in your application and add the other SDK packages you
+import. Use the RPC URL from [localnet status](/node/malachite-localnet).
+
+```bash
+npm install @xian-tech/client
+```
+
+For local compilation with `compileContractArtifacts`, install the optional
+prebuilt WASM package unless you inject your own compiler.
+
+```bash
+npm install --save-exact @xian-tech/compiler@0.3.1
+```
+
+### SDK development
+
+To build the SDK and test the published compiler, run these commands with
+Node.js and npm.
 
 ```bash
 git clone https://github.com/xian-technology/xian-js.git
 cd xian-js
 npm ci
-npm run build:compiler
 npm run build
+npm run test:compiler
 ```
 
-Run the examples in a project that resolves the workspace packages. Use the RPC URL from [localnet status](/node/malachite-localnet).
+The full `npm run validate` suite also needs `../xian-contracting` at the
+revision in `release-manifest.json` for wire fixtures and MatRiCT assets.
 
 ## DEX Planning
 

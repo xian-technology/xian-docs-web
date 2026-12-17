@@ -55,11 +55,12 @@ HTTPS and allow the site's origin if hosted separately. Build-time settings
 are public and must never contain credentials. Users must select the same
 network in their wallet before signing transactions.
 
-Build from the `xian-ide-web` checkout with compatible sibling `xian-js` and
-`xian-contracting` checkouts installed. Put Rust 1.98 or newer and `wasm-pack`
-on `PATH` and install the `wasm32-unknown-unknown` target for that toolchain.
+Build from `xian-ide-web` with a sibling `xian-js` checkout. npm installs the
+published `@xian-tech/compiler` package and Vite bundles its WebAssembly
+with the IDE. No local compiler build or Rust toolchain is required.
 
 ```bash
+npm ci --prefix ../xian-js
 npm ci
 npm run test
 npm run lint
