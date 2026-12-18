@@ -127,6 +127,17 @@ backups, exported incident evidence and E2E artifacts have separate retention.
 Dashboard, GraphQL, and BDS are outside consensus. BDS can lag the finalized
 head while it catches up.
 
+Initialize a new chain with a fresh BDS database using the selected node
+release. Check the schema, genesis and native history before serving
+queries. Keep PostGraphile private behind a proxy. Backend health checks
+that RPC, application and indexed heights agree, both sync flags are clear,
+the worker and database are healthy, the index is verified and no alerts
+are present. A block committed between reads can briefly degrade health.
+
+Configure the proxy to return HTTP 503 on a stale or failed check and to
+resume only after a fresh successful check against the same node and
+database. Backend health alone does not filter GraphQL requests.
+
 Alert on validator participation, peer count, stalled blocks, disk pressure,
 and BDS lag. Check the [clock requirements](/node/malachite-localnet#synchronize-validator-host-clocks)
 when peers reject proposals or finality slows.

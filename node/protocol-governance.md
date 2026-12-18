@@ -67,7 +67,9 @@ A patch proposal identifies:
 
 Governance rejects malformed IDs and hashes before opening a vote. Check
 that the digest matches the local inventory on each validator before voting.
-Approval schedules the patch.
+Approval schedules the patch. A rejected vote sets the proposal and patch
+to `rejected`. Once the voting window closes, calling `expire_proposal`
+sets both to `expired`. Neither outcome schedules execution.
 Votes are rejected after the activation height has passed. Approval within the
 activation block can schedule its application at that block's commit boundary.
 If the height is missed, submit a new proposal and patch bundle with a future

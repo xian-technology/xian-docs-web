@@ -241,11 +241,22 @@ Governance can update:
 - manual override posture
 - slash destination and evidence penalties
 
-The minimum self/total bond applies in every mode: an `add_member` proposal
-is refused (and an open one rejected) while the candidate is below it, and
-automatic selection skips such accounts. The churn limit counts every
-newcomer a rebalance admits, whether it fills an empty seat or replaces an
-incumbent.
+In manual mode the contract checks seat availability, pending penalties
+and both bond floors when an admission vote opens and again at approval.
+A policy change must accommodate the current roster. Equal power gives
+each validator weight 10. Only `requested` mode permits a power vote.
+Stake-weighted power changes with the live bond.
+
+Until exit, even after announcing departure, a manual member can withdraw
+only self stake above both floors. Delegators remain free to withdraw.
+A withdrawal or penalty that leaves a member short moves it to the
+approved candidate list. Restore the bond and obtain a new admission vote.
+The last member stays active to preserve governance. If `get_validator`
+reports `meets_min_bonds` as false, top it up or admit a funded replacement
+in one vote, even when the cap is one.
+
+Automatic selection skips underfunded candidates. Its churn limit counts
+newcomers filling empty seats and those replacing incumbents.
 
 The draft mainnet bundle starts in `manual` mode with `min_self_bond = 100000` and
 `min_total_bond = 500000`. Moving to `hybrid` or `auto_top_n` is one
