@@ -86,8 +86,9 @@ retrying is a separate transaction.
 ### Chi and Validator Limits
 
 For a `chi_cost_change` vote, enter a positive integer in chi per XIAN, such
-as `20`. The maximum is `10^61 - 1`. The contract rejects decimal literals,
-including `20.0`. The console also checks the maximum validator power
+as `500`. A higher rate lowers the XIAN fee for the same amount of chi.
+The maximum is `10^61 - 1`. The contract rejects decimal literals,
+including `500.0`. The console also checks the maximum validator power
 (`10^12`) and maximum unbonding period (106,750 days) before signing.
 
 ### Reward Split Votes

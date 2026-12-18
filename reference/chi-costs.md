@@ -127,7 +127,7 @@ These additional raw units apply on top of ordinary VM evaluation and dispatch. 
 | --- | ---: |
 | base transaction cost | 5 chi |
 | unused-chi charge (paid mode) | 50% of `chi_supplied - used`, rounded down |
-| initial paid-mode conversion in canonical bundles | 20 chi per XIAN |
+| initial paid-mode conversion in canonical bundles | 500 chi per XIAN (0.002 XIAN per chi) |
 
 The effective conversion rate is on-chain at `chi_cost.S:value` and can be
 changed by validator governance. Genesis and governance updates require a

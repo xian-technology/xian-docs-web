@@ -17,8 +17,8 @@ curl --fail "$XIAN_NODE_URL/committed_blocks?after_height=0&limit=1"
 Check `result.node_info.network` against your chain ID. For `abci_query`,
 inspect `result.response.code` even after HTTP success. Zero means the query
 succeeded. Otherwise inspect `log`. The value is base64-encoded. In the
-example, `info` is `int` and `MjA=` decodes to `20` chi per XIAN on a
-default localnet. A missing key can return `null`.
+example, a fresh default localnet returns `info` of `int` and `value` of
+`NTAw`, which decodes to `500` chi per XIAN. A missing key can return `null`.
 
 ## Which Surface To Use
 

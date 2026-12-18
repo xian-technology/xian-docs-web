@@ -25,9 +25,10 @@ for the [unused-chi charge](#unused-chi-charge): half of the supplied chi
 the transaction did not use. The receipt's `chi_used` is the chi the sender is
 charged for, including that charge. CheckTx checks the sender's ability to
 cover `chi_supplied / chi_rate`. Execution checks the transfer amount after
-reserving the fee. For example, with 5 XIAN, 100 supplied chi and a rate of
-20 chi per XIAN, CheckTx can accept a transfer of 1 XIAN. Execution reserves
-all 5 XIAN and the transfer fails, consuming the nonce and incurring a fee.
+reserving the fee. For example, at 500 chi per XIAN, a limit of 1,000 chi
+reserves 2 XIAN. CheckTx can accept a transfer of 1 XIAN from a sender with
+2 XIAN. The reservation leaves nothing to transfer, so execution fails,
+consumes the nonce and charges a fee.
 In `free_metered` mode, the transaction remains metered but the runtime creates
 no execution-fee debit or fee-derived rewards.
 
@@ -88,7 +89,7 @@ the records add up to the exact amount credited.
 | returned value bytes | 25 raw units per encoded byte (less than 128 KiB) |
 | base transaction cost | 5 chi |
 | contract deployment, charged before compiling | 15,000,000 raw units plus 100 per submitted source byte |
-| initial paid-mode conversion in the canonical bundles | 20 chi per native-token unit |
+| initial paid-mode conversion in the canonical bundles | 500 chi per XIAN |
 
 The VM has a fixed compute and host-operation gas schedule. Cross-contract calls
 pay a fixed dispatch cost plus the complete work of the called contract.
@@ -122,9 +123,10 @@ Paid mode converts execution to native-token cost:
 token_cost = chi_used / chi_rate
 ```
 
-Read `chi_rate` from `chi_cost.S:value`. The canonical bundles initialize it
-to `20`, but validator governance can change it. Applications should query the
-target network instead of hard-coding that initial rate.
+The canonical bundles start at **500 chi per XIAN**, so each charged chi
+costs 0.002 XIAN. Validator governance can change the rate. Applications
+should [query `chi_cost.S:value`](/api/#examples) on the target network
+before quoting a fee. Changing a bundle affects fresh genesis builds only.
 
 The fee mode is a chain setting chosen at genesis, not node configuration.
 Genesis stores it as the consensus state value `__fee_policy`, which is part
@@ -205,9 +207,10 @@ estimate, capped at 200,000. The helpers `chi_to_supply` and `chiToSupply`
 reject larger estimates. A chain can set a different `max_tx_chi`. Check
 its policy when choosing an explicit limit.
 
-For example, if execution uses 400 chi and you supply 402, the unused
-charge is one chi. A paid receipt reports 401 chi. At 20 chi per XIAN,
-the fee is 20.05 XIAN. The reward split applies to the 400 execution chi.
+For example, if a transfer uses 481 chi and you supply 483, the unused
+charge is one chi. The paid receipt reports 482 chi. At 500 chi per XIAN,
+the sender reserves 0.966 XIAN and pays **0.964 XIAN**. The reward split
+applies to the 481 execution chi. Actual costs depend on the input and state.
 
 State can change before inclusion. If execution runs out of chi, the
 contract’s changes roll back, the nonce is consumed and paid mode charges
