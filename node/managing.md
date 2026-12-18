@@ -127,16 +127,25 @@ backups, exported incident evidence and E2E artifacts have separate retention.
 Dashboard, GraphQL, and BDS are outside consensus. BDS can lag the finalized
 head while it catches up.
 
-Initialize a new chain with a fresh BDS database using the selected node
-release. Check the schema, genesis and native history before serving
-queries. Keep PostGraphile private behind a proxy. Backend health checks
-that RPC, application and indexed heights agree, both sync flags are clear,
-the worker and database are healthy, the index is verified and no alerts
-are present. A block committed between reads can briefly degrade health.
+### Public GraphQL
 
-Configure the proxy to return HTTP 503 on a stale or failed check and to
-resume only after a fresh successful check against the same node and
-database. Backend health alone does not filter GraphQL requests.
+Initialize a new chain with a fresh BDS database using the selected node
+release. Verify schema 10, genesis, execution policy and native block
+history. In the stack BDS overlay, set `XIAN_PUBLIC_QUERY_ENABLED=1` even
+when your TLS proxy connects over loopback. The private development CLI
+has no readiness gate. Never forward public traffic to that CLI.
+
+Use the gated listener for both `/graphql` and `/readyz`. Keep the node RPC
+private and use a direct read-only connection to the same PostgreSQL
+database as BDS. The proxy confirms the reader session with the node,
+compares synced RPC, committed and indexed heights, and checks the block
+hash. Pin the accepted genesis digest with `XIAN_POSTGRAPHILE_GENESIS_SHA256`
+for a specific launch. Disable HTTP caching and stale responses.
+
+Probe failures, alerts and lag close access with HTTP 503. Fresh checks
+reopen it automatically. Simulate an RPC interruption and a database
+outage before enabling public routing. Continue monitoring consensus
+progress separately. Local agreement cannot prove the wider network is live.
 
 Alert on validator participation, peer count, stalled blocks, disk pressure,
 and BDS lag. Check the [clock requirements](/node/malachite-localnet#synchronize-validator-host-clocks)

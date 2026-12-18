@@ -83,11 +83,26 @@ When using the `xian-stack` PostGraphile configuration:
   pagination
 - the PostGraphile request body size is capped, and the dedicated database role
   has a statement timeout
-- startup waits for the core BDS read-model tables before GraphQL begins
-  serving the generated schema
+- public query mode places a readiness proxy on the only listening port.
+  It checks read access to required tables and verifies the index against
+  the node before forwarding a request
 - public query mode requires `first` or `last` on connections and bounds page
   sizes, offsets, depth and operation cost. Grouped aggregates are available
   on private endpoints.
+
+## Availability
+
+Use `GET /readyz` on the public GraphQL service for routing. HTTP 200 means
+the schema is available and the last check for that request succeeded.
+The proxy also checks each GraphQL request independently. During startup,
+block publication, indexing lag, or loss of the database or RPC, clients
+may receive HTTP 503 with `Retry-After: 1`. Retry reads after the indicated
+delay with backoff. Never serve a cached result in place of a 503.
+
+A verified index can still be behind the node. The public gate requires
+the same committed height and block hash, a synced node, a healthy worker,
+and matching database identity and metadata. See
+[operating the service](/node/managing#public-graphql) for deployment details.
 
 ## What It Is Good For
 

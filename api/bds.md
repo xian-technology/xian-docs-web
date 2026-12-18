@@ -35,9 +35,10 @@ this before appending block 1 and before resetting an index to replay it.
 Later RPC blocks must name the previous indexed block hash and its finalized
 application hash. A mismatch stops the append and closes indexed ABCI reads
 until verification succeeds.
-Check the RPC source and index before retrying. PostGraphile reads PostgreSQL
-directly. Keep it private until the node reports a verified index and the
-expected height, and withdraw it if verification fails.
+Check the RPC source and index before retrying. Keep direct PostGraphile access
+private. Use the [public GraphQL proxy](/api/graphql#availability) to
+enforce readiness. Its `/bds_readiness/<probe>` ABCI check binds a fresh
+reader session to the verified database and uses an indexed tip lookup.
 A transaction may be finalized before its indexed rows are visible.
 
 High-signal `/bds_status` fields include:
