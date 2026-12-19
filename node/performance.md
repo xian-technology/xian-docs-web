@@ -48,8 +48,11 @@ once. To measure a software change, keep both runs on the same profile.
 
 The relay combines headers and payloads in a 16 KiB buffer and drains up
 to 16 ready entries per live batch without waiting for more. It skips the
-authenticated sender during live forwarding. Reconnecting peers receive
-the full pending queue. Include reconnects when estimating bandwidth.
+authenticated sender during live forwarding. The receiving node coalesces
+concurrent copies of a relayed transaction and filters delayed copies from
+the last two committed blocks. Direct RPC submissions still receive live
+admission checks. Reconnecting peers receive the full pending queue.
+Include reconnects when estimating bandwidth.
 
 The validator checks its ML-DSA-65 signing output. Repeated precommit
 verification can reuse a successful result only for the same signed bytes,
@@ -105,10 +108,15 @@ The native admission cache reuses validation of identical signed transaction
 bytes. Each ABCI process keeps up to 32,768 entries within a 128 MiB accounted
 cache budget. CheckTx and rechecks enforce the current signing authority,
 committed nonce, and chi limits. On paid chains, the sender must also be able to
-cover the full fee budget. Native admission checks a `currency.transfer`
-amount together with its fee reservation. Execution checks the available
-balance again after preceding transactions. Track
-the committed receipt to see whether a transfer succeeded.
+cover the full fee budget. Execution checks the transfer amount against
+the balance left after preceding transactions and fee reservation.
+Track the committed receipt to see whether a transfer succeeded.
+
+After a compact spend passes signature verification, the native path checks
+the committed account record, policy, nonce and fee inputs in one snapshot.
+Proposals can reuse the decoded document for identical bytes. Each proposal
+still checks the sender’s current authority and any earlier account change
+in the same block.
 
 With profiling enabled, finalized blocks report cache statistics in
 `recent_blocks[].metadata.admission_cache` in the performance snapshot.
