@@ -104,6 +104,14 @@ between commits. If that interval grows while execution stays steady, inspect
 the pending transaction queue, proposal preparation, and consensus rounds.
 Measure queue depth alongside the application's admission and recheck timings.
 
+Malachite can check new compact spends against the last committed state
+while the VM executes a block. One dedicated CheckTx connection handles
+these submissions and peer relays in order. Requests that need the live
+driver wait for execution. Admission pauses during commit, publication and
+queue rechecks. Enabling the application profiler also serializes admission
+with execution. Use unprofiled runs to measure throughput and separate
+profiled runs to investigate individual stages.
+
 The native admission cache reuses validation of identical signed transaction
 bytes. Each ABCI process keeps up to 32,768 entries within a 128 MiB accounted
 cache budget. CheckTx and rechecks enforce the current signing authority,
