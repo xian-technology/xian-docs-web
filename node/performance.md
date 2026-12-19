@@ -62,19 +62,46 @@ in node CPU time does not change the [chi schedule](/reference/chi-costs).
 
 ## Block Chi Capacity
 
-The genesis fee policy sets `max_block_chi` to 1,500,000 by default. For
+The genesis fee policy sets `max_block_chi` to 3,000,000 by default. For
 transactions with the same budget, divide the block cap by the chi each
 transaction **supplies** and round down. For example, a block can fit up to
-311 swaps at 4,818 chi each, 300 at 5,000 each, or 15 at 100,000 each.
+622 swaps at 4,818 chi each, 600 at 5,000 each, or 30 at 100,000 each.
 
-These counts are upper bounds per block. The block byte limit can bind first,
-and throughput per second depends on the interval between committed blocks.
+Malachite also limits a block to 8 MiB (8,388,608 bytes). A lower genesis
+byte limit still applies. For example, at 44,000 supplied chi and 133,286
+signed bytes per private payment, the chi budget allows 68 payments but
+the byte limit allows only 62. Payment sizes vary. Raising the chi cap
+alone cannot fit another payment of this size.
+
+The node targets one second between blocks. Measure actual publication
+intervals under load. Proposal preparation, voting and storage all take time
+in addition to `FinalizeBlock`.
 When clients omit the chi limit, xian-py and xian-js use a simulated estimate
 plus a small margin. See [Chain Chi Caps](/concepts/chi#chain-chi-caps).
 
 The Rust VM applies transactions in block order, stages their effects in a
 block overlay, and reuses parsed contract IR for byte-identical stored text.
 See [Block Execution](/concepts/block-execution).
+
+## Private Payment Verification
+
+On Unix, the application verifies adjacent native private payments in
+parallel by default. It runs one verification locally while an isolated
+helper verifies the next payment using the same native VM. The helper
+starts only when needed. The application checks that the inputs still
+match, verifies locally if the result is unavailable, and applies spends,
+fees and state changes in block order.
+
+Set `XIAN_MATRICT_VERIFY_PROCESSES=1` in the ABCI process environment
+before startup to verify serially. Unset the variable or set it to `2`
+to use the helper. Other values select serial verification. Platforms
+without Unix helper support always verify locally. This setting is local
+to each node and leaves fees, block limits and consensus rules unchanged.
+
+When validators share CPU, compare both settings under the same load.
+Check the time from the block timestamp to local publication and the
+interval between published heights. A faster proof check can leave more
+time for consensus without increasing transactions per block.
 
 ## Find the Expensive Stage
 

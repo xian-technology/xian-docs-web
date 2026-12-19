@@ -115,6 +115,18 @@ The initialization report gives the path to `founder_account_file`, the
 funded development account's private account material. Keep it private and use
 test funds only. [Private XIAN payments](/concepts/private-xian)
 
+### Private payment verifier
+
+Unix nodes use one additional verifier process on demand by default.
+For a localnet sharing a CPU, set `XIAN_MATRICT_VERIFY_PROCESSES=1`
+in the environment before starting the network to run serially.
+Unset it or set it to `2` to restore parallel verification.
+
+For the Linux deployment role, set `xian_malachite_parallel_verification: false`
+in the host inventory and redeploy to render the new environment.
+See [Private Payment Verification](/node/performance#private-payment-verification)
+for guidance on comparing the settings.
+
 ## Check Readiness
 
 `/health` reports whether the RPC responds. `/ready` checks for a recent

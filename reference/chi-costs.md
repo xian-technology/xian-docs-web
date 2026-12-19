@@ -157,7 +157,7 @@ charge and creates no execution-fee debit or fee-derived reward.
 | `range(...)` and bounded sequence repetition | 131,072 entries |
 | bounded binary allocation and string repetition | 128 KiB |
 | chain per-transaction chi cap (`max_tx_chi`, default) | 200,000 |
-| chain per-block chi cap (`max_block_chi`, default) | 1,500,000 |
+| chain per-block chi cap (`max_block_chi`, default) | 3,000,000 |
 | VM ceiling for one V2 transaction (`max_tx_chi` in `runtime_info()`) | 1,000,000 |
 | node simulation chi budget | the chain's `max_tx_chi`, lowered by the optional `simulation_max_chi` |
 
