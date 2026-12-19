@@ -105,7 +105,9 @@ the pending transaction queue, proposal preparation, and consensus rounds.
 Measure queue depth alongside the application's admission and recheck timings.
 
 Malachite can check new compact spends against the last committed state
-while the VM executes a block. One dedicated CheckTx connection handles
+while the VM executes a block of XIAN transfers. For mixed blocks and other
+contract calls, the application gives execution priority to avoid CPU
+contention with signature checks. One dedicated CheckTx connection handles
 these submissions and peer relays in order. Requests that need the live
 driver wait for execution. Admission pauses during commit, publication and
 queue rechecks. Enabling the application profiler also serializes admission
