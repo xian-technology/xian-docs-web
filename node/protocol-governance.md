@@ -128,7 +128,26 @@ The node also guards the chain settings it reads at startup:
   node, running or restarted, admits, proposes, executes and simulates under
   the new one.
 
-Example fee-policy change:
+- `__chi_minimums` sets both [transaction minimums](/concepts/chi#transaction-minimums).
+  Submit both positive integers together, preserving the current value of any
+  field you want to keep. A smaller `bytes_per_chi` raises the size minimum.
+  The node rejects deletion, unknown fields and values above the VM chi
+  ceiling or 8,388,608 bytes respectively. At activation, `min_tx_chi` must
+  fit the effective `max_tx_chi`. Include related cap changes in the same bundle.
+  The new minimums govern transactions from the next block.
+
+This entry restores the genesis minimums.
+
+```json
+{"key": "__chi_minimums", "value": {"min_tx_chi": 250, "bytes_per_chi": 16}}
+```
+
+Check signed account creation, rotation and recovery sizes before raising
+either minimum. The strict localnet starts with `_accounts.policy.transition_chi`
+of 4,096 chi. Wallets using that budget must still cover the largest signed
+transition under the proposed settings.
+
+This separate entry changes the fee caps.
 
 ```json
 {"key": "__fee_policy", "value": {"tx_fee_mode": "paid_metered", "max_tx_chi": 300000, "max_block_chi": 1000000}}

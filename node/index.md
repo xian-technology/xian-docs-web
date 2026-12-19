@@ -35,9 +35,9 @@ uv run --project xian-cli xian node malachite prepare --help
 xian-abci/malachite-node/target/release/xian-malachite peer-keygen --help
 ```
 
-Expect `xvm-execution-20`, both peer options below and a working
+Expect `xvm-execution-21`, both peer options below and a working
 `peer-keygen` command. VM 0.3.1 implements revision 17.
-Use fresh genesis for revision 20. Preserve older data and replay it
+Use fresh genesis for revision 21. Preserve older data and replay it
 with its pinned image. To join an existing network, follow its approved
 release manifest and execution policy. A local build does not authorize
 a validator deployment.

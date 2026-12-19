@@ -86,7 +86,9 @@ and state.
 Key fields:
 
 - `status`: `0` for success, `1` for failure
-- `chi_used`: estimated chi consumed
+- `chi_used` estimates the supply needed for execution, including the
+  [transaction minimums](/concepts/chi#transaction-minimums) for the sender's
+  signed envelope. Extra budget added by a wallet can incur an unused-chi charge.
 - `state`: preview of writes during simulation. Discard the preview on failure
 - `events`: simulated contract events
 - `result` contains the return value or a failure description. The raw ABCI response uses `{"__fixed__":"1.25"}` for a decimal and `{"__big_int__":"9007199254740993"}` for a wide integer, `{"__delta__":[1,0]}` for a timedelta and `{"__bytearray__":"00ff"}` for a bytearray, including inside write previews and nested objects. Tuples become arrays. Persistable sets retain their `__set__` or `__frozenset__` envelope. If a returned dictionary has a non-string key at any nesting depth, V2 reports a failed call and discards its writes and events.

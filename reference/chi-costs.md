@@ -1,16 +1,20 @@
 # Chi Cost Table
 
 These costs describe the native `xian_vm_v2` runtime with execution revision
-`xvm-execution-20` and gas schedule `xvm-gas-8`. Use readonly simulation
+`xvm-execution-21` and gas schedule `xvm-gas-8`. Use readonly simulation
 against the target node for a complete operation estimate.
 
 ## Accounting
 
 ```text
 execution_chi = (raw_meter_cost // 1000) + 5
+minimum = max(min_tx_chi, ceil(signed_wire_bytes / bytes_per_chi))
+used = max(execution_chi, minimum)
 ```
 
-Execution stops at the supplied limit. Paid receipts include the
+The [transaction minimums](/concepts/chi#transaction-minimums) apply to
+successful and failed metered transactions. A budget below the minimum fails
+admission. Execution stops at the supplied limit. Paid receipts include the
 [unused-chi charge](/concepts/chi#unused-chi-charge) in `chi_used`. The chain's fee
 policy caps that limit at `max_tx_chi` (200,000 chi by default), and the VM
 never runs one V2 transaction past 1,000,000 chi; see
@@ -125,7 +129,9 @@ These additional raw units apply on top of ordinary VM evaluation and dispatch. 
 
 | Setting | Value |
 | --- | ---: |
-| base transaction cost | 5 chi |
+| VM base cost | 5 chi |
+| transaction minimum (genesis) | 250 chi |
+| signed wire size minimum (genesis) | 1 chi per started 16 bytes |
 | unused-chi charge (paid mode) | 50% of `chi_supplied - used`, rounded down |
 | initial paid-mode conversion in canonical bundles | 500 chi per XIAN (0.002 XIAN per chi) |
 

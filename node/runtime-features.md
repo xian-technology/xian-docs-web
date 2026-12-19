@@ -62,7 +62,8 @@ one transaction's `chi_supplied` and `max_block_chi` (default 500,000) bounds
 the block's total. `free_metered` does not make execution unlimited.
 
 The genesis commits the mode and caps in the protected consensus state value
-`__fee_policy`. Changes require an approved network policy transition. See
+`__fee_policy`. Both modes enforce [transaction minimums](/concepts/chi#transaction-minimums)
+stored in `__chi_minimums`. Changes require an approved network policy transition. See
 [Chain Chi Caps](/concepts/chi#chain-chi-caps) for the rules and enforcement.
 
 ## Block Execution

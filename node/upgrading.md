@@ -7,9 +7,9 @@ recovery with the same release and genesis.
 ## Execution Policy
 
 Genesis commits `__execution_policy` with execution revision
-`xvm-execution-20`, gas schedule `xvm-gas-8`, bytecode `xvm-2`, set codec
+`xvm-execution-21`, gas schedule `xvm-gas-8`, bytecode `xvm-2`, set codec
 `xian-set-1`, compiler admission `xian-admission-9`, transaction admission
-`xian-fastpath-admission-4` and account authorization
+`xian-fastpath-admission-5` and account authorization
 `xian-account-authorization-2`. The node enforces the account authorization
 revision and checks the native runtime against its corresponding fields.
 Missing or mismatched policy in genesis or persisted state fails before contract
@@ -17,6 +17,10 @@ bootstrap or state replacement. Contracts and governed state patches cannot
 change this protected record. Every field must match the selected runtime.
 Startup checks the compiler revision in both the standalone compiler and the
 compiler linked into the VM.
+
+Revision 21 requires fresh genesis with [transaction minimums](/concepts/chi#transaction-minimums).
+Preserve older state with its matching runtime. A governance patch can tune
+the minimums once the new rules are active. It cannot upgrade a revision 20 node.
 
 Use the native `xian-tech-vm-core` build required by the ABCI package in the
 accepted release. At startup the node verifies the native interfaces it needs
