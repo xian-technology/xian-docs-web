@@ -106,15 +106,23 @@ See [Block Execution](/concepts/block-execution).
 On Unix, the application verifies adjacent native private payments in
 parallel by default. It runs one verification locally while an isolated
 helper verifies the next payment using the same native VM. The helper
-starts only when needed. The application checks that the inputs still
-match, verifies locally if the result is unavailable, and applies spends,
-fees and state changes in block order.
+starts only when needed and returns a fixed-size binary result over a
+local socket. The application checks that the payment and its ledger
+notes still match. If the reply is missing, malformed or no longer
+applicable, the application verifies the payment locally. It applies
+spends, fees and state changes in block order.
 
 Set `XIAN_MATRICT_VERIFY_PROCESSES=1` in the ABCI process environment
 before startup to verify serially. Unset the variable or set it to `2`
 to use the helper. Other values select serial verification. Platforms
 without Unix helper support always verify locally. This setting is local
 to each node and leaves fees, block limits and consensus rules unchanged.
+
+When profiling private payments, use `tx_native_prepare` to measure
+argument preparation and transaction hashing. The VM passes a single
+string `record` argument directly from the decoded payload. Proof
+verification and time waiting for the helper fall under `tx_native_execute`.
+The helper's reply stays on the validator and contributes no peer traffic.
 
 When validators share CPU, compare both settings under the same load.
 Check the time from the block timestamp to local publication and the
