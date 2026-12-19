@@ -312,10 +312,11 @@ runtime wrappers recursively through nested arrays and objects.
 ## Persisting transaction identity before submission
 
 `prepareTransaction(signedTransaction)` returns immutable `json`, `rpcHex`,
-`rpcBase64`, and `txHash` strings. The SDK sends `rpcBase64` as the `tx`
-parameter in the JSON-RPC POST body. Its decoded value is the exact transaction
-bytes the node stores and hashes, including the ASCII-hex envelope for Ed25519
-transactions and the binary frame for compact account transactions.
+`rpcBase64`, and `txHash` strings. Decoding `rpcBase64` yields the exact bytes
+the node stores and hashes. The SDK sends those bytes directly for strict
+private payments using [binary broadcast](/api/#binary-broadcast). Other
+transactions use `rpcBase64` in the JSON-RPC `tx` parameter. Use `txHash`
+for lookup regardless of transport.
 
 Pass an asynchronous `onPreparedTransaction` callback to `client.sendTx()` to
 persist these values before broadcast. The client awaits the callback. If

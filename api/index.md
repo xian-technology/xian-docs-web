@@ -33,6 +33,25 @@ example, a fresh default localnet returns `info` of `int` and `value` of
 | Build an explorer | Optional [dashboard REST API](/api/rest) on port `8080` |
 | Search indexed history | [BDS](/api/bds) or [GraphQL](/api/graphql). Check the indexed height before relying on a recent result. |
 
+## Binary broadcast
+
+Send the exact signed transaction bytes in the POST body to
+`/broadcast_tx_sync`, `/broadcast_tx_async` or `/broadcast_tx_commit`.
+Use `Content-Type: application/octet-stream` and omit query parameters.
+An empty body or a query string is invalid. The response has the usual
+JSON-RPC result or error and a null ID. The admission checks and waiting
+behavior match the corresponding [broadcast mode](/concepts/transaction-lifecycle).
+
+```bash
+curl -H 'Content-Type: application/octet-stream' --data-binary @signed.tx \
+  http://127.0.0.1:26657/broadcast_tx_sync
+```
+
+The Python and JavaScript SDKs use this path for strict private payments.
+JSON-RPC clients can send the same bytes as padded Base64 in `params.tx`
+to `POST /`. Both paths yield the same transaction hash. If a submission
+times out, check the hash before authorizing a replacement.
+
 ## Current-state queries
 
 Pass the path as a quoted string to `abci_query` as in the example above.

@@ -9,7 +9,7 @@ recovery with the same release and genesis.
 Genesis commits `__execution_policy` with execution revision
 `xvm-execution-21`, gas schedule `xvm-gas-8`, bytecode `xvm-2`, set codec
 `xian-set-1`, compiler admission `xian-admission-9`, transaction admission
-`xian-fastpath-admission-5` and account authorization
+`xian-fastpath-admission-6` and account authorization
 `xian-account-authorization-2`. The node enforces the account authorization
 revision and checks the native runtime against its corresponding fields.
 Missing or mismatched policy in genesis or persisted state fails before contract
@@ -17,6 +17,12 @@ bootstrap or state replacement. Contracts and governed state patches cannot
 change this protected record. Every field must match the selected runtime.
 Startup checks the compiler revision in both the standalone compiler and the
 compiler linked into the VM.
+
+Transaction admission revision 6 requires a binary record for
+[strict private payments](/concepts/private-xian). Use matching node and SDK
+builds on a fresh chain. A prior local chain remains tied to its original
+runtime and genesis. Reframing a signed payment changes its transaction ID.
+Check the original hash before resubmitting a pending payment.
 
 Revision 21 requires fresh genesis with [transaction minimums](/concepts/chi#transaction-minimums).
 Preserve older state with its matching runtime. A governance patch can tune

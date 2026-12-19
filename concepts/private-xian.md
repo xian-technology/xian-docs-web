@@ -28,10 +28,12 @@ The wallet spends two private notes. For an exact payment it can deliver both ou
 
 | Operation | Binary record | Complete signed transaction on the five-validator localnet |
 | --- | ---: | ---: |
-| Private payment | 97,241 bytes | 133,299 bytes |
+| Private payment | 97,241 bytes | 100,884 bytes |
 | Withdrawal | 97,742 bytes | 133,972 bytes |
 
-The 131,072-byte account limit applies to the payload that the fee payer signs. The base64 record and transaction fields count toward that limit. The signature is carried in the outer frame. Both operations fit the existing limits. The chain ID and nonce can change the complete size slightly.
+A strict private payment carries the 97,241-byte binary record once, between the account signature frame and the JSON header. The header has an empty `kwargs.record`. The node restores the padded Base64 string before checking the fee payer’s signature and executing the call. A text-only payment frame is invalid. Deposits and withdrawals carry their record in the JSON payload.
+
+The 131,072-byte account limit applies to the complete message the fee payer signs, including the Base64 record. The chain ID and nonce can change the submitted size slightly. The block byte limit and transaction hash use the exact submitted bytes. [Binary broadcast](/api/#binary-broadcast) sends these bytes directly.
 
 Every validator checks the lattice proof, both per-note ML-DSA-65 authorizations and the two unspent serials. The canonical pool enforces unique note keys, accounts for deposits and withdrawals in units of 0.00000001 XIAN, and commits accepted outputs and deliveries. The ledger, spent-serial set, and a full wallet recovery scan grow over time. New spends require at least 100 distinct enrolled notes.
 

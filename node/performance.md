@@ -55,10 +55,10 @@ the pending queue. Live forwarding skips the authenticated sender.
 Nodes still run admission checks on received transactions and filter
 delayed copies from the last two committed blocks.
 
-For a private payment, peers can transmit the binary payment record in
-place of its Base64 text. The receiver restores the signed bytes before
-checking the ID. Wallets and RPC clients continue to submit the same
-transactions. The signed size determines byte limits and fees.
+A [private payment](/concepts/private-xian) travels between peers in its
+canonical binary transaction frame. The receiving peer checks the ID
+against these bytes. The node uses the same bytes for block limits and
+fee metering. Wallets can use [binary broadcast](/api/#binary-broadcast).
 
 In round zero the proposer can send block fields and an ordered list of
 transaction IDs for blocks of at least 16 KiB when the list saves space. Validators use a bounded local cache and request
@@ -67,7 +67,7 @@ signed ID and run normal proposal validation before voting. A cache miss
 can delay a vote. A validator can wait up to 900 ms for missing data.
 Re-streams, later rounds, history and certified sync use the full block.
 
-For a block of 62 private payments, the IDs alone take 1,984 bytes.
+For a block of 68 private payments, the IDs alone take 2,176 bytes.
 Include proposal metadata, signatures, initial transaction distribution,
 missing bodies and retries when measuring bandwidth. Compare publication
 intervals on every validator with warm and cold caches.
@@ -86,10 +86,11 @@ transaction **supplies** and round down. For example, a block can fit up to
 622 swaps at 4,818 chi each, 600 at 5,000 each, or 30 at 100,000 each.
 
 Malachite also limits a block to 8 MiB (8,388,608 bytes). A lower genesis
-byte limit still applies. For example, at 44,000 supplied chi and 133,286
-signed bytes per private payment, the chi budget allows 68 payments but
-the byte limit allows only 62. Payment sizes vary. Raising the chi cap
-alone cannot fit another payment of this size.
+byte limit still applies. For example, at 44,000 supplied chi and 100,871
+signed bytes per private payment, the byte limit allows 83 payments and
+the chi budget allows 68. The lower limit sets the capacity at 68 payments.
+This is a per-block ceiling. Execution and consensus determine the rate
+at which validators can publish full blocks.
 
 The node targets one second between blocks. Measure actual publication
 intervals under load. Proposal preparation, voting and storage all take time

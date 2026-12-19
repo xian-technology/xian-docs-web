@@ -176,6 +176,11 @@ case-sensitive prefix.
 Use `async` to return after broadcast, `checktx` to wait for mempool validation,
 or `commit` to wait for block inclusion and receive the execution receipt.
 Prefer `checktx` with `wait_for_tx=True` for most application flows.
+
+For strict private payments the SDK sends `PreparedTransaction.submitted_bytes`
+directly via [binary broadcast](/api/#binary-broadcast). Keep the prepared
+hash for receipt lookup. Other transactions use JSON-RPC.
+
 `admission` reports the observed CheckTx response as `"accepted"`,
 `"rejected"`, or `"unknown"`. An acknowledgement, an RPC refusal before
 CheckTx, or a duplicate report can leave admission unknown. A receipt can
