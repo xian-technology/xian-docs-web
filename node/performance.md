@@ -112,6 +112,13 @@ cover the full fee budget. Execution checks the transfer amount against
 the balance left after preceding transactions and fee reservation.
 Track the committed receipt to see whether a transfer succeeded.
 
+Different relay paths can deliver transactions out of order. When preparing
+a proposal, the node orders adjacent compact spends from one sender by
+nonce. It keeps the first eligible spend for a duplicate nonce and never
+moves spends across another sender or a key change. A later nonce can
+still commit before an earlier one if they land in different blocks.
+Check receipts before assuming a submitted batch has settled.
+
 After a compact spend passes signature verification, the native path checks
 the committed account record, policy, nonce and fee inputs in one snapshot.
 Proposals can reuse the decoded document for identical bytes. Each proposal
