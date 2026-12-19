@@ -46,13 +46,31 @@ once. To measure a software change, keep both runs on the same profile.
    hosts with realistic bandwidth, mixed calls and signer latency before
    sizing a deployment.
 
-The relay combines headers and payloads in a 16 KiB buffer and drains up
-to 16 ready entries per live batch without waiting for more. It skips the
-authenticated sender during live forwarding. The receiving node coalesces
-concurrent copies of a relayed transaction and filters delayed copies from
-the last two committed blocks. Direct RPC submissions still receive live
-admission checks. Reconnecting peers receive the full pending queue.
-Include reconnects when estimating bandwidth.
+## Transaction Relay and Compact Proposals
+
+The relay announces transactions of at least 256 bytes by their 32-byte
+transaction ID. A peer requests missing bodies over the same connection.
+Smaller transactions travel inline. Reconnecting peers receive offers for
+the pending queue. Live forwarding skips the authenticated sender.
+Nodes still run admission checks on received transactions and filter
+delayed copies from the last two committed blocks.
+
+For a private payment, peers can transmit the binary payment record in
+place of its Base64 text. The receiver restores the signed bytes before
+checking the ID. Wallets and RPC clients continue to submit the same
+transactions. The signed size determines byte limits and fees.
+
+In round zero the proposer can send block fields and an ordered list of
+transaction IDs for blocks of at least 16 KiB when the list saves space. Validators use a bounded local cache and request
+missing transactions. They reconstruct the canonical block, check its
+signed ID and run normal proposal validation before voting. A cache miss
+can delay a vote. A validator can wait up to 900 ms for missing data.
+Re-streams, later rounds, history and certified sync use the full block.
+
+For a block of 62 private payments, the IDs alone take 1,984 bytes.
+Include proposal metadata, signatures, initial transaction distribution,
+missing bodies and retries when measuring bandwidth. Compare publication
+intervals on every validator with warm and cold caches.
 
 The validator checks its ML-DSA-65 signing output. Repeated precommit
 verification can reuse a successful result only for the same signed bytes,

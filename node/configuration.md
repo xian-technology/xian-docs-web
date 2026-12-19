@@ -56,6 +56,13 @@ simulation limits, logging, and the optional `[bds]` database connection.
 Set `[bds].rpc_url` to a trusted native RPC that serves the required
 [committed history](/api/#malachite-committed-history).
 
+Use the same node release across the validator set. The transaction relay
+negotiates `XIANTX02` and rejects incompatible peers. Coordinate upgrades
+across nodes. Configure both consensus and transaction relay peers so that
+validators can [reconstruct compact proposals](/node/performance#transaction-relay-and-compact-proposals).
+Transaction requests use the established relay connection and require no
+additional listener.
+
 ## Remote Inventory
 
 The native `xian-deploy` role checks the agreed chain ID, genesis digest, image
