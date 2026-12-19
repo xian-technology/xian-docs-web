@@ -20,11 +20,15 @@ Dashboard form:
 GET /api/abci_query/simulate_tx/<hex_encoded_payload>
 ```
 
-The SDK usually talks to the node RPC `abci_query` endpoint
-directly. When a transaction omits its chi limit, the Python and JavaScript
-SDKs simulate the call with the nonce they will sign. A successful estimate
-supplies the estimated chi plus the SDK's 2-chi margin. A failed simulation
+For ordinary calls without an explicit budget, the Python and JavaScript
+SDKs simulate using the intended nonce and add a two-chi margin to a
+successful estimate, subject to the transaction cap. A failed simulation
 stops automatic submission.
+
+Pass `chi` in Python or `chiSupplied` in JavaScript for native private pool
+calls. The JavaScript client rejects simulation of these records. In Python,
+an explicit limit prevents the automatic estimate from sending the record
+to the node before broadcast.
 
 ```mermaid
 flowchart TD

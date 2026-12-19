@@ -23,32 +23,16 @@ These tools run outside the validator image.
 
 ## Python Versions
 
-Package version support:
+Use Python 3.14 for the CLI, node application, SDK, contract test client
+and linter bindings. The workspace packages require `>=3.14,<3.15`.
 
-| Repo | Python |
-|------|--------|
-| `xian-cli` | `>=3.14,<3.15` |
-| `xian-abci` | `>=3.14,<3.15` |
-| `xian-contracting` | `>=3.14,<3.15` |
-| `xian-linter` Python binding | `>=3.14,<3.15` |
-| `xian-py` | `>=3.14,<3.15` |
+## Local builds and images
 
-Contract execution runs in the native VM. Python 3.14 is required for the
-application, SDK, bindings and local test client.
-
-## Runtime Notes by Platform
-
-### Linux
-
-Linux gives the cleanest runtime controls for memory and process limits,
-especially with Docker or Podman plus system-level supervision.
-
-### macOS
-
-On Apple Silicon macOS, use the ARM64 node image through Docker Desktop.
-Hard memory limits are enforced inside Docker's Linux VM rather than through
-host-native process limits. This is the documented path for operator testing
-on macOS.
+On Linux or Apple Silicon macOS, run [native development validators](/node/malachite-localnet)
+directly on the host. Docker is needed for container builds and the indexed
+integration harness. For [Linux deployments](/node/installation#deploy-on-linux),
+use the approved image for the host architecture and apply resource limits
+to the containers.
 
 ## Recommended Validation
 

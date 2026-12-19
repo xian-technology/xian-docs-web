@@ -173,7 +173,25 @@ A `completed` submission reports a successful finalized transaction.
 
 ## Private XIAN
 
-Select a trusted validating node on a network that enables the experimental native XIAN pool. Install the pinned local `xian-matrict-wallet` executable. The dashboard’s **Private XIAN** tab and the `private` command group cover setup, funding, sending, receiving and recovery. [Wallet installation instructions](https://github.com/xian-technology/xian-wallet-cli/blob/main/README.md#install)
+Use a trusted node on a [`matrict` network](/node/malachite-localnet#start-with-the-experimental-private-pool).
+The terminal wallet uses the Python SDK for [transaction encoding](/concepts/private-xian#transaction-size)
+and the local `xian-matrict-wallet` executable for private records. Use
+compatible builds of both.
+
+For a source-built localnet, place [xian-wallet-cli](https://github.com/xian-technology/xian-wallet-cli)
+beside the matching `xian-py` and `xian-contracting` checkouts. Run from
+the workspace root with Python 3.14 and Node.js 24. Choose unused directories.
+
+```sh
+uv venv --python 3.14 .wallet-env
+uv pip install --python .wallet-env/bin/python ./xian-wallet-cli ./xian-py \
+  ./xian-contracting/packages/xian-accounts ./xian-contracting/packages/xian-runtime-types
+.wallet-env/bin/xian-wallet private --help
+sh xian-wallet-cli/scripts/install-matrict-engine.sh "$HOME/xian-matrict-sdk"
+export PATH="$PWD/.wallet-env/bin:$HOME/xian-matrict-sdk/node_modules/.bin:$PATH"
+```
+
+Use the **Private XIAN** tab or the commands below.
 
 ### Receive
 

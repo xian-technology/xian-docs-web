@@ -1,7 +1,8 @@
 # Error Reference
 
-Xian surfaces errors from a few distinct layers. Knowing which layer produced
-the error makes debugging much faster.
+Start by checking whether the node rejected the submission, committed a
+failed call or has yet to confirm the outcome. Use the [RPC transaction
+hash](/concepts/transaction-lifecycle#results) to look up a receipt.
 
 ## Linter Errors
 
@@ -22,24 +23,21 @@ See:
 
 ## Transaction Validation Errors
 
-These happen before execution, during mempool admission:
+A CheckTx rejection leaves the committed nonce and balance unchanged.
 
-- invalid signature
-- wrong `chain_id`
-- nonce at or below the sender’s last committed nonce
-- `chi_supplied` above the chain's per-transaction cap (`max_tx_chi`, in every
-  fee mode): "Transaction chi_supplied ... exceeds the chain's per-transaction
-  limit of ... chi"
-- on paid-fee networks, a balance that cannot cover the supplied chi limit:
-  "Transaction sender's balance cannot cover the chi_supplied fee reservation"
-  (log reason `insufficient_chi`)
+| Cause | What to check |
+| --- | --- |
+| Invalid signature or chain ID | Confirm the network, account policy and active signing keys. |
+| Invalid private payment frame | Use a compatible SDK to prepare the [binary record](/concepts/private-xian#transaction-size). Preserve the exact submitted bytes for lookup. |
+| Nonce at or below the committed nonce | Look up the original transaction before reserving another nonce. |
+| `chi_supplied` below the minimum | Check [both minimums](/concepts/chi#transaction-minimums) against the full signed size. |
+| `chi_supplied` above `max_tx_chi` | Read [the current caps](/api/#current-state-queries). Reduce the budget or split the work if necessary. |
+| `insufficient_chi` | The fee payer must cover the entire reservation at the active rate. |
 
-A node rejects these transactions from its mempool.
-
-Block proposals pack transactions only while their total `chi_supplied` fits
-the chain's `max_block_chi`; a transaction that would overflow it is left out
-of that proposal, and validators reject a proposed block that exceeds either
-cap.
+A valid transaction may wait for a later block when the current proposal
+has insufficient chi or bytes remaining. A timeout alone leaves submission
+uncertain. [Check the receipt](/concepts/transaction-lifecycle#results)
+before signing a replacement.
 
 ## Runtime Execution Errors
 
@@ -57,26 +55,14 @@ Local `ContractingClient` full outputs classify failures under `error_class`:
 - `chi_exceeded`: execution ran out of chi budget
 - `call_limit_exceeded`: the deterministic instruction/call cap was hit
 
-Network execution receipts expose `status` and `result`, not this local
-`error_class` field. Check the SDK receipt's success/error helpers before
-using its result.
-
-Effects:
-
-- contract writes roll back, but the included transaction consumes its nonce
-- consumed chi are recorded; paid mode also charges half of unused supplied
-  chi, rounded down, under the [fee policy](/concepts/chi#unused-chi-charge)
-- emitted events from that transaction are discarded
+Network receipts expose `status` and `result`. Check the SDK's success
+indicator before using the result. A committed failure consumes its nonce,
+discards contract writes and events, and incurs the applicable
+[fee](/concepts/chi#reservation-and-failure).
 
 ## Query/Service Errors
 
-Optional services can also fail independently:
-
-- dashboard unavailable
-- BDS disabled, catching up, or unavailable for indexed/history reads
-- GraphQL unavailable because BDS is not running
-- RPC or WebSocket connection failures
-
-Those are operational errors, not consensus errors. Raw current-state ABCI
-queries can be healthy even when BDS-backed indexed reads are degraded or
-catching up.
+Check node readiness and a [direct state query](/api/#examples) first.
+For indexed reads, check [BDS status](/api/bds) and compare its indexed
+height with the chain tip. The dashboard, GraphQL and WebSocket services
+can fail independently of consensus.

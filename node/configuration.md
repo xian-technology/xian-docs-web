@@ -19,22 +19,14 @@ relative paths beside the manifest first, then in the workspace.
 text. The application starts at height zero. When present, `abci_genesis.number`
 must be zero.
 
-The checked-in draft mainnet assets rehearse a single-validator Malachite
-genesis and record schema-two release provenance. Before a public launch,
-operators must approve the final validator roster and publish only public keys,
-genesis SHA-256, network peers and independent snapshot trust material.
-Keep signing secrets on the signer. Use the draft allocations for rehearsal only.
-
-The version 1 allocation file in `xian-configs` accepts XIAN balances only.
-Manifest validation renders the draft or final mainnet genesis and checks
-each XIAN balance and total supply against `mainnet_allocations.json`.
-The sync and validation commands reject additional asset fields. For a final
-mainnet manifest, validation checks that every funded named account has
-compiled contract code in the pinned genesis. A final mainnet bundle also
-requires strict account policy v2 and custody records for funded public keys. The draft funds an undeployed
-`team_lock`. Resolve its custody before finalizing. Reconcile each allocation
-with the source ledger and rehearse a spend under the chosen account or
-contract policy.
+The `mainnet` manifest in `xian-configs` is a rehearsal draft.
+Manifest validation renders genesis and checks each XIAN balance and total
+supply against `mainnet_allocations.json`. The allocation file accepts XIAN
+only. A final manifest requires strict account policy v2, custody records for
+funded public keys and deployed code for funded contract names. Reconcile
+every allocation and test spending under the intended policy. Keep signing
+keys on the signer. Share only public identities and independently verify
+the genesis digest and snapshot trust material.
 
 ## Rendered Home
 

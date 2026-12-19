@@ -1,6 +1,11 @@
 # Private XIAN payments
 
-MatRiCT+ payments are an experimental, opt-in feature for isolated networks. Ordinary local and launch configurations leave the pool disabled. The experimental genesis binds the suite to one chain and one pool of native XIAN. Only test funds should enter this pool while the optimized prover’s anonymity for linked receipts and spends awaits independent review. The [independent review brief](https://github.com/xian-technology/xian-contracting/blob/0cb374556284c67b53940cba7fdfb9e3882d74dc/packages/xian-matrict/INDEPENDENT_REVIEW.md) identifies the exact software, security claims and reproducible checks.
+Use the [`matrict` localnet profile](/node/malachite-localnet#start-with-the-experimental-private-pool)
+for experimental private XIAN payments. Its genesis binds one pool to one
+chain. The `standard` and `strict` profiles leave the pool disabled.
+
+**Use test funds only.** Anonymity for linked receipts and spends with the
+optimized prover awaits [independent review](https://github.com/xian-technology/xian-contracting/blob/main/packages/xian-matrict/INDEPENDENT_REVIEW.md).
 
 ## Send and receive private XIAN
 
@@ -26,14 +31,31 @@ Each spend references 100 distinct, previously enrolled notes arranged as 50 pos
 
 The wallet spends two private notes. For an exact payment it can deliver both outputs to the recipient, who can then spend the received pair.
 
+## Transaction size
+
 | Operation | Binary record | Signed transaction on the five-validator Malachite localnet |
 | --- | ---: | ---: |
+| Deposit | 20,281 bytes | 30,677–30,678 bytes |
 | Private payment | 97,241 bytes | 100,871 bytes |
 | Withdrawal | 97,742 bytes | 133,959 bytes |
 
-A strict private payment carries the 97,241-byte binary record once, between the account signature frame and the JSON header. The header has an empty `kwargs.record`. The node restores the padded Base64 string before checking the fee payer’s signature and executing the call. A text-only payment frame is invalid. Deposits and withdrawals carry their record in the JSON payload.
+For `con_native_shielded_pool.pay`, sign the canonical payload with the
+record as padded Base64 in `kwargs.record`. The SDK submits one binary
+record in the following frame.
 
-The 131,072-byte account limit applies to the complete message the fee payer signs, including the Base64 record. The chain ID and nonce can change the submitted size slightly. The block byte limit and transaction hash use the exact submitted bytes. [Binary broadcast](/api/#binary-broadcast) sends these bytes directly.
+```text
+58 49 41 4e 01 | 3,401-byte authorization | 97,241-byte record | JSON header
+```
+
+The header is the canonical payload with `kwargs` set to `{"record":""}`.
+The node restores the signed payload before checking both signatures.
+Deposits and withdrawals keep the Base64 record in the JSON payload.
+
+The signed payload must fit 131,072 bytes after reconstruction. The chain ID,
+nonce and budget can change the submitted size. The node uses the exact
+submitted bytes for the transaction hash, [size minimum](/concepts/chi#transaction-minimums)
+and [block capacity](/node/performance#block-chi-capacity).
+[Binary broadcast](/api/#binary-broadcast) sends them directly.
 
 Every validator checks the lattice proof, both per-note ML-DSA-65 authorizations and the two unspent serials. The canonical pool enforces unique note keys, accounts for deposits and withdrawals in units of 0.00000001 XIAN, and commits accepted outputs and deliveries. The ledger, spent-serial set, and a full wallet recovery scan grow over time. New spends require at least 100 distinct enrolled notes.
 

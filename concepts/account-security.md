@@ -19,13 +19,11 @@ This includes balances assigned through genesis rewards. Write each funded
 key as exactly 64 lowercase hex characters. Genesis rejects uppercase and
 whitespace-padded keys even if the canonical address has a record. Operators should
 verify each record with its holder before approving the genesis hash.
-After launch, holders can receive XIAN at a newly derived address before
-registering its keys.
+Once the chain is running, a newly derived address can receive XIAN before
+registration. Register both roles before spending.
 
-Closing v1 enrollment does not activate v2. Moving an existing network to
-strict authorization requires a coordinated upgrade. Operators must account
-for every unregistered balance, confirm active and recovery keys with
-holders, and review contracts that accept separate signatures.
+On a v1 network, closing enrollment leaves the account policy at v1.
+Verify the committed policy before choosing a signing method.
 
 ## Create, enroll and recover
 

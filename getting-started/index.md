@@ -11,4 +11,4 @@ ready to submit transactions, estimate fees or query chain state.
 | Connect an app | Configure [Python](/tools/xian-py) or [TypeScript](/tools/xian-js) with your node URL | Read the balance of a funded local account. |
 | Explore history | [Enable BDS](/api/bds) | The indexed height catches up with the node. |
 
-The examples use test funds. There is no public testnet or mainnet.
+Use test funds and the RPC URL reported by your local node.

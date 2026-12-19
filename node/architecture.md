@@ -8,7 +8,7 @@ coordinate commits over a private Unix socket.
 | Repo | Responsibility |
 |------|----------------|
 | `xian-cli` | operator-facing commands and local manifest/profile artifacts |
-| `xian-stack` | Docker images, Compose topology, backend control surface |
+| `xian-stack` | Native localnets, release images, Docker Compose and integration tests |
 | `xian-abci` | Malachite consensus binary, application, query handling and storage |
 | `xian-configs` | canonical network bundles and contract bundles |
 | `xian-contracting` | canonical Rust compiler, native VM packages, deterministic storage/host helpers, local test harness |

@@ -8,7 +8,7 @@ description: Write and test Xian smart contracts in Python, run a local blockcha
   <div>
     <p class="network-note">Local development</p>
     <h1>Smart contracts<br/>in <span>Python</span></h1>
-    <p class="intro-text">Write a contract, test it in the Xian VM and deploy it to a local blockchain. There’s no public testnet or mainnet.</p>
+    <p class="intro-text">Write a contract, test it in the Xian VM and deploy it to a local blockchain.</p>
     <div class="start-links">
       <a href="/getting-started/">Get started</a>
       <a href="/introduction/">What is Xian?</a>

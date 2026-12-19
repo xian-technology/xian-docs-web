@@ -22,7 +22,7 @@ Observe:
 The [localnet harness](/node/localnet-e2e) records integration evidence.
 For deployment sizing, run a sustained workload across the intended validator
 topology with representative state and indexing. Compare offered and
-committed rates over the hold and check that backlog stays bounded and
+committed rates under sustained load and check that backlog stays bounded and
 confirmation latency meets the deployment target. After a burst, measure how
 long the backlog takes to drain.
 
@@ -52,7 +52,7 @@ The relay announces transactions of at least 256 bytes by their 32-byte
 transaction ID. A peer requests missing bodies over the same connection.
 Smaller transactions travel inline. Reconnecting peers receive offers for
 the pending queue. Live forwarding skips the authenticated sender.
-Nodes still run admission checks on received transactions and filter
+Nodes run admission checks on received transactions and filter
 delayed copies from the last two committed blocks.
 
 A [private payment](/concepts/private-xian) travels between peers in its
@@ -61,7 +61,8 @@ against these bytes. The node uses the same bytes for block limits and
 fee metering. Wallets can use [binary broadcast](/api/#binary-broadcast).
 
 In round zero the proposer can send block fields and an ordered list of
-transaction IDs for blocks of at least 16 KiB when the list saves space. Validators use a bounded local cache and request
+transaction IDs for blocks of at least 16 KiB when the list saves space.
+Validators use a bounded local cache and request
 missing transactions. They reconstruct the canonical block, check its
 signed ID and run normal proposal validation before voting. A cache miss
 can delay a vote. A validator can wait up to 900 ms for missing data.
@@ -80,23 +81,33 @@ in node CPU time does not change the [chi schedule](/reference/chi-costs).
 
 ## Block Chi Capacity
 
-The genesis fee policy sets `max_block_chi` to 3,000,000 by default. For
-transactions with the same budget, divide the block cap by the chi each
-transaction **supplies** and round down. For example, a block can fit up to
-622 swaps at 4,818 chi each, 600 at 5,000 each, or 30 at 100,000 each.
+Two limits apply to the same block. For identical transactions, take the
+smaller of `floor(max_block_chi / chi_supplied)` and
+`floor(block_byte_limit / submitted_bytes)`. Use the active limits and
+include the authorization bytes. RPC headers and transport encoding do
+not count.
 
-Malachite also limits a block to 8 MiB (8,388,608 bytes). A lower genesis
-byte limit still applies. For example, at 44,000 supplied chi and 100,871
-signed bytes per private payment, the byte limit allows 83 payments and
-the chi budget allows 68. The lower limit sets the capacity at 68 payments.
-This is a per-block ceiling. Execution and consensus determine the rate
-at which validators can publish full blocks.
+| Example | Supplied chi per call | Capacity at 3,000,000 chi, before byte limits |
+| --- | ---: | ---: |
+| Transfer | 483 | 6,211 |
+| DEX swap | 4,818 | 622 |
+| Private payment | 44,000 | 68 |
 
-The node targets one second between blocks. Measure actual publication
-intervals under load. Proposal preparation, voting and storage all take time
-in addition to `FinalizeBlock`.
-When clients omit the chi limit, xian-py and xian-js use a simulated estimate
-plus a small margin. See [Chain Chi Caps](/concepts/chi#chain-chi-caps).
+At 100,871 submitted bytes per [private payment](/concepts/private-xian#transaction-size),
+the 8 MiB limit allows 83. The chi cap binds first. A full block of 68
+reserves 2,992,000 chi and carries 6,859,228 transaction bytes. A smaller
+genesis byte limit can reduce capacity.
+
+The block target is one second. To check whether validators keep up, compare
+publication times on **each validator** between consecutive full blocks.
+Report partial blocks separately. A short final block can lower the average.
+Measure end-to-end throughput from first submission through final receipt,
+including the first block wait. A remote sender can limit the offered rate.
+Compare with a sender on the RPC host and check whether the queue stays full.
+
+For ordinary calls, a [simulated estimate](/concepts/chi#estimate-before-submission)
+plus a small margin avoids reserving unnecessary capacity. Use a
+[local budget](/reference/chi-costs#native-private-payments) for private records.
 
 The Rust VM applies transactions in block order, stages their effects in a
 block overlay, and reuses parsed contract IR for byte-identical stored text.

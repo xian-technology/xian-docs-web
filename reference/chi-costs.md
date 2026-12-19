@@ -225,11 +225,12 @@ separately. An allowance estimate shares the fee payer, pool and public
 allowance amount with the validating node. The exact allowance and deposit
 are two paid transactions.
 
-The [terminal wallet examples](/tools/xian-wallet-cli) use a 5,600 chi cap
-for deposits and 44,000 for payments and withdrawals. Check your network’s
-fee policy before signing. Admission rejects caps above the chain's
-`max_tx_chi`. In paid mode the chain charges for execution plus half of unused
-chi, rounded down. [Chain chi caps](/concepts/chi#chain-chi-caps) · [Private XIAN payments](/concepts/private-xian)
+The [terminal wallet examples](/tools/xian-wallet-cli#private-xian) supply
+5,600 chi for a deposit and 44,000 for a payment or withdrawal. These
+are example limits. At 500 chi per XIAN they reserve 11.2 and 88 XIAN,
+respectively. A 100,871-byte payment has a 6,305-chi size minimum.
+Execution can cost more. See the [fee calculation](/concepts/chi#accounting)
+and check the [network caps](/concepts/chi#chain-chi-caps) before signing.
 
 ## Optimization
 

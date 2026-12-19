@@ -20,26 +20,22 @@ when you need recorded cross-repo evidence.
 
 ## Run the Harness
 
-Start in the sibling workspace root.
+Start with the [sibling workspace](/getting-started/dev-environment#recommended-workspace).
+For the core and full suites, clone [xian-js](https://github.com/xian-technology/xian-js)
+beside `xian-stack` and install Node.js 24 and npm for the private wallet.
+Use matching source revisions for the node, VM and SDK.
 
 ```bash
 cd xian-stack
+uv sync --locked --group dev
 make localnet-e2e
-```
-
-From that checkout, the backend command is
-
-```bash
-python3 ./scripts/backend.py localnet-e2e
 ```
 
 Malachite E2E starts five fresh validator processes with one-second periodic
 blocks and a disposable PostgreSQL container. The runner builds the release
 binary from the sibling `xian-abci` checkout. Set `LOCALNET_E2E_BUILD=0` to
-reuse that binary. Install the Rust toolchain, Docker, the Python workspace
-dependencies, and the wallet SDK prerequisites for core and full runs. If a
-native phase fails, start a fresh run. The runner stops the validator and
-database processes and keeps the artifacts for inspection.
+reuse that binary. If a native phase fails, start a fresh run. The runner
+stops the validators and database and keeps the artifacts for inspection.
 Selecting a port offset reserves a native RPC and peer port triplet per
 validator, one triplet for the observer, and a separate five-triplet range
 for the private-transfer network. Use distinct ranges for concurrent runs.
@@ -47,18 +43,22 @@ for the private-transfer network. Use distinct ranges for concurrent runs.
 Core and full suites require the five-validator MatRiCT+ scenario. The runner
 checks that the ordinary chain has the pool disabled, stops its validators,
 then runs the private network. Once that network stops, the original five
-validators restart and must advance before the next phase. Build the wallet
-SDK, runtime and node from the same release inputs. A missing prover or
+validators restart and must advance before the next phase. A missing prover or
 skipped privacy phase leaves qualification incomplete.
 
+To run the private scenario separately, choose an unused home. The runner
+checks a payment, withdrawal and restart on five validators.
+
 ```bash
+make localnet-build
+./scripts/prepare-matrict-localnet.sh --native
 .venv/bin/python scripts/localnet_malachite_matrict.py --home .artifacts/malachite-matrict
 ```
 
-The standalone runner saves its qualification report from an isolated,
-explicitly enabled genesis. Ordinary network defaults leave the pool off.
+Add `--wallet-cli-python /path/to/venv/bin/python` to check recovery with
+the [terminal wallet](/tools/xian-wallet-cli#private-xian) after restart.
 
-Artifacts are written under:
+The full harness writes artifacts under the following path.
 
 ```text
 .artifacts/localnet-e2e/<run-id>/

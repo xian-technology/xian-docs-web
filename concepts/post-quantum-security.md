@@ -7,7 +7,7 @@ description: Check Xian's strict account policy, validator signatures, peer auth
 **Choose `strict` to test Xian's post-quantum protections.** It requires
 two signatures for each spend, uses ML-DSA-65 for validator votes and
 authenticates peer connections. The default development network uses
-classical keys. There is no public mainnet or testnet.
+classical keys.
 
 ## What the network protects
 

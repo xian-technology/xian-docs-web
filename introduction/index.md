@@ -5,8 +5,8 @@ subset of Python. Validators agree on the order of transactions with
 Malachite and run the same compiled contract code in the Xian VM.
 
 ::: info Network availability
-There is no public testnet or mainnet. You can test contracts on your
-computer or start a [local network](/node/malachite-localnet).
+This stack runs on local and operator-managed networks. Test contracts
+[offline](/getting-started/first-contract) or start a [local network](/node/malachite-localnet).
 :::
 
 ## How a contract works

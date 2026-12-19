@@ -1,6 +1,6 @@
 # Node Operations
 
-The operator path spans several focused repositories:
+Use the following repositories to run a node.
 
 - `xian-cli`: network, profile, node lifecycle, recovery, and diagnostics
 - `xian-stack`: images, Compose topology, localnet, monitoring, and backend
@@ -10,37 +10,30 @@ The operator path spans several focused repositories:
 - `xian-configs`: manifests, templates, genesis bundles, and launch assets
 - `xian-deploy`: remote Linux deployment playbooks
 
-There is no public testnet or mainnet. Use a local
-network or an explicitly accepted operator manifest.
-For [post-quantum security](/concepts/post-quantum-security), use the
-strict profile and verify the peer and release settings separately.
+Use a [localnet](/node/malachite-localnet) for development. For an operator
+network, verify its approved genesis, software and peer roster. The
+[strict profile](/concepts/post-quantum-security) requires hybrid account
+signatures and authenticated peers.
 
 ## Check compatibility first
 
-For a fresh local rehearsal, use these matching releases with the
-[localnet build instructions](/node/malachite-localnet#prepare-the-workspace).
-Earlier CLI and ABCI releases lack the full peer enrollment workflow.
+For a release deployment, use the component commits in the selected
+[stack manifest](https://github.com/xian-technology/xian-stack/blob/main/release-manifest.json)
+at the approved tag. Build the consensus node and application from the same
+`xian-abci` checkout.
 
-| Component | Release | Source commit |
-| --- | --- | --- |
-| CLI | v0.4.1 | [1e132d91](https://github.com/xian-technology/xian-cli/commit/1e132d918a681d32f5cffe9ed8f6e7e6deaad9f4) |
-| ABCI and Malachite | v0.12.1 | [3dfe09f8](https://github.com/xian-technology/xian-abci/commit/3dfe09f838d0e0f2f7db4ab6373349efa3bebdd6) |
-| Compiler and VM | compiler-core-v0.3.1 and vm-core-v0.3.2 | [2de5ad8e](https://github.com/xian-technology/xian-contracting/commit/2de5ad8e76eeba06526b7cdc9c60eb30d76ac3ad) |
-
-From the workspace root, check the installed VM and available commands.
+After [building a localnet](/node/malachite-localnet#prepare-the-workspace),
+check the runtime from the workspace root.
 
 ```bash
-uv run --project xian-cli python -c 'import xian_vm_core as vm; print(vm.runtime_info("xian_vm_v2")["execution_revision"])'
-uv run --project xian-cli xian node malachite prepare --help
+uv run --project xian-abci --no-sync python -c 'import xian_vm_core as vm; print(vm.runtime_info("xian_vm_v2"))'
+uv run --project xian-cli --no-sync xian node malachite prepare --help
 xian-abci/malachite-node/target/release/xian-malachite peer-keygen --help
 ```
 
-Expect `xvm-execution-21`, both peer options below and a working
-`peer-keygen` command. VM 0.3.1 implements revision 17.
-Use fresh genesis for revision 21. Preserve older data and replay it
-with its pinned image. To join an existing network, follow its approved
-release manifest and execution policy. A local build does not authorize
-a validator deployment.
+Compare the VM revisions with the [execution policy](/node/upgrading#execution-policy).
+For strict networking, check that `prepare` accepts `--peer-tls-key` and
+`--peer-roster` and that the node provides `peer-keygen`.
 
 ## Local Workflow
 

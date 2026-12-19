@@ -5,13 +5,15 @@ committed policy govern transaction validity, fees, and deterministic execution.
 
 ## Execution Runtime
 
-`xian_vm_v2` is the only supported execution runtime. Validators derive
-canonical IR from submitted source and execute it through the native VM. There
-is no supported operator switch to a second engine or gas schedule.
+Validators compile submitted source to canonical IR and execute it through
+`xian_vm_v2`. Genesis fixes the [execution policy](/node/upgrading#execution-policy).
 
 ## Chain Runtime Features
 
-Ordinary genesis files leave the native XIAN payment pool disabled. The experimental network binds its single pool, unique ID, executable and native `currency` contract at genesis. It requires strict hybrid account authorization, ML-DSA validator keys and paid metering. Every validator executes the same verifier. [Private XIAN payments](/concepts/private-xian)
+The [`matrict` profile](/node/malachite-localnet#choose-a-genesis-profile)
+binds the private pool, its unique ID, its executable and the native
+`currency` contract at genesis. Every validator verifies the same
+[private payment rules](/concepts/private-xian).
 
 ## Logging
 
@@ -52,25 +54,17 @@ Bound and rate-limit it on any exposed endpoint.
 
 ## Transaction Fee Mode
 
-| Mode | Behavior |
-| --- | --- |
-| `paid_metered` | reserves the supplied budget; charges execution plus half of unused chi (rounded down); rewards use execution chi only |
-| `free_metered` | execution remains metered, but no native-token execution fee or fee-derived reward is created |
-
-Both modes carry the same hard chi caps: `max_tx_chi` (default 200,000) bounds
-one transaction's `chi_supplied` and `max_block_chi` (default 3,000,000) bounds
-the block's total. `free_metered` does not make execution unlimited.
-
-The genesis commits the mode and caps in the protected consensus state value
-`__fee_policy`. Both modes enforce [transaction minimums](/concepts/chi#transaction-minimums)
-stored in `__chi_minimums`. Changes require an approved network policy transition. See
-[Chain Chi Caps](/concepts/chi#chain-chi-caps) for the rules and enforcement.
+Genesis sets `__fee_policy` and `__chi_minimums`. Both fee modes
+enforce the [minimums](/concepts/chi#transaction-minimums) and
+[chain caps](/concepts/chi#chain-chi-caps). Only `paid_metered` debits
+execution fees and distributes rewards. Validators can change these
+settings through [governance](/node/protocol-governance#local-bundle).
 
 ## Block Execution
 
-Blocks always execute serially, in canonical order, in the Rust block
-executor. See
-[Block Execution](/concepts/block-execution).
+Validators apply [block transactions](/concepts/block-execution) in canonical
+order. On Unix, each node can run one additional verifier for adjacent
+private payments. See [parallel and serial verification](/node/performance#private-payment-verification).
 
 ## Metrics and Health
 

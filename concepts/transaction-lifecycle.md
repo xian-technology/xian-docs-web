@@ -34,6 +34,13 @@ The account policy determines which signatures authorize the call. Registered
 accounts require Ed25519 and ML-DSA-65 signatures from the active key epoch.
 See [Account security](/concepts/account-security).
 
+Sign the canonical payload with the SDK. The **RPC transaction hash** is
+SHA-256 of the submitted transaction, including its authorization. For
+standard Ed25519 calls the node receives lowercase hexadecimal text as
+ASCII bytes. For strict account spends it receives a binary frame.
+[Private payments](/concepts/private-xian#transaction-size) place the record
+in that frame. RPC headers and transport Base64 are outside the hash.
+
 Use a distinct chain ID for each network to prevent cross-network replay.
 The nonce protects each sender
 against replay on the same chain. A transaction can use any nonce greater
@@ -50,8 +57,9 @@ result.
 ## CheckTx
 
 Before mempool admission, the application checks payload shape, signature,
-chain ID, nonce, and fee policy. Every fee mode rejects a `chi_supplied` above
-the chain's `max_tx_chi`. Paid mode also requires enough native-token balance to
+chain ID, nonce and fee policy. Both modes enforce the [transaction
+minimums](/concepts/chi#transaction-minimums) and `max_tx_chi`.
+Paid mode also requires enough native-token balance to
 cover the submitted chi limit at the chi rate. CheckTx checks the fee reservation
 alone. During execution, a native `currency.transfer` can spend only the
 balance left after that reservation.

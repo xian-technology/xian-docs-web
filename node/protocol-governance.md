@@ -108,7 +108,11 @@ Validators recursively sort JSON object keys in patch
 values before applying them. Object key order leaves the bundle hash and state
 root unchanged. Arrays retain their order.
 
-The node also guards the chain settings it reads at startup:
+### Fee and execution settings
+
+Use a [`chi_cost_change` vote](/node/governance-web#chi-and-validator-limits)
+to set the conversion rate and a [`reward_change` vote](/node/governance-web#reward-split-votes)
+to set the fee split. The following rules apply to state patches.
 
 - `__execution_policy` cannot be patched.
 - `__evidence_policy` cannot be patched or deleted. The node maintains its
@@ -118,16 +122,11 @@ The node also guards the chain settings it reads at startup:
   vote; it cannot reduce a previously required retention target.
 - Native XIAN pool capabilities and identity are committed at genesis. [Runtime features](/node/runtime-features)
 
-- `__fee_policy` can be patched to change the fee mode or the chi caps, but
-  only to a policy node startup accepts: the canonical three-field object
-  described in [Chain Chi Caps](/concepts/chi#chain-chi-caps). A bundle with an
-  invalid, non-canonical or deleted fee policy is refused when the node loads
-  it, so it never appears in the bundle inventory and is never applied. The
-  new policy takes effect at the Commit of the activation block: transactions
-  in that block still run under the old caps, and from the next block every
-  node, running or restarted, admits, proposes, executes and simulates under
-  the new one.
-
+- `__fee_policy` sets the [fee mode and chi caps](/concepts/chi#chain-chi-caps).
+  Submit all three fields together. Nodes reject bundles that delete the
+  policy, omit a field, add an unknown field or violate the caps. The
+  activation block uses the policy in force at its start. The updated
+  policy governs admission, proposals, execution and simulation from the next block.
 - `__chi_minimums` sets both [transaction minimums](/concepts/chi#transaction-minimums).
   Submit both positive integers together, preserving the current value of any
   field you want to keep. A smaller `bytes_per_chi` raises the size minimum.
@@ -147,17 +146,15 @@ either minimum. The strict localnet starts with `_accounts.policy.transition_chi
 of 4,096 chi. Wallets using that budget must still cover the largest signed
 transition under the proposed settings.
 
-The default of 3,000,000 chi per block applies to new networks. To adopt it
-on a running chain, submit the full `__fee_policy` object with the chain's
-current fee mode and per-transaction cap. For example, a paid chain with a
-200,000 chi transaction cap can change just its block cap with this entry.
+To change only the block cap, preserve the current fee mode and transaction
+cap. This example sets the block cap to 3,000,000 chi on a paid chain with a
+200,000-chi transaction cap.
 
 ```json
 {"key": "__fee_policy", "value": {"tx_fee_mode": "paid_metered", "max_tx_chi": 200000, "max_block_chi": 3000000}}
 ```
 
-The new cap applies from the block after the activation block commits.
-This change leaves `__chi_minimums` and the chi price unchanged.
+Changing a cap leaves `__chi_minimums` and the chi price unchanged.
 
 ## Activation
 

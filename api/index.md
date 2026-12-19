@@ -10,15 +10,21 @@ defaults to `26657`. Use the address reported by your node.
 ```bash
 export XIAN_NODE_URL=http://127.0.0.1:37000
 curl --fail "$XIAN_NODE_URL/status"
-curl --fail --get "$XIAN_NODE_URL/abci_query"   --data-urlencode 'path="/get/chi_cost.S:value"'
+for key in chi_cost.S:value __fee_policy __chi_minimums; do
+  curl --fail --get "$XIAN_NODE_URL/abci_query" \
+    --data-urlencode "path=\"/get/$key\""
+  echo
+done
 curl --fail "$XIAN_NODE_URL/committed_blocks?after_height=0&limit=1"
 ```
 
 Check `result.node_info.network` against your chain ID. For `abci_query`,
 inspect `result.response.code` even after HTTP success. Zero means the query
 succeeded. Otherwise inspect `log`. The value is base64-encoded. In the
-example, a fresh default localnet returns `info` of `int` and `value` of
-`NTAw`, which decodes to `500` chi per XIAN. A missing key can return `null`.
+first query, a default localnet returns `info` of `int` and `value` of
+`NTAw`, which decodes to `500` chi per XIAN. The two policy queries
+return Base64-encoded JSON objects. Check `info` before decoding a
+value because a key can be absent.
 
 ## Which Surface To Use
 
@@ -35,22 +41,28 @@ example, a fresh default localnet returns `info` of `int` and `value` of
 
 ## Binary broadcast
 
-Send the exact signed transaction bytes in the POST body to
-`/broadcast_tx_sync`, `/broadcast_tx_async` or `/broadcast_tx_commit`.
-Use `Content-Type: application/octet-stream` and omit query parameters.
-An empty body or a query string is invalid. The response has the usual
-JSON-RPC result or error and a null ID. The admission checks and waiting
-behavior match the corresponding [broadcast mode](/concepts/transaction-lifecycle).
+Send the submitted bytes as the entire HTTP POST body. Set
+`Content-Type: application/octet-stream` and omit query parameters.
+An empty body or a query string is invalid. The response is a JSON-RPC
+result or error with a null ID.
+
+| Path | SDK mode | What a successful response confirms |
+| --- | --- | --- |
+| `/broadcast_tx_async` | `async` | The node received the submission. Admission is pending. |
+| `/broadcast_tx_sync` | `checktx` | CheckTx completed. Check `result.code` for acceptance. |
+| `/broadcast_tx_commit` | `commit` | Check `result.check_tx.code`. After acceptance, check `result.tx_result.code` and `result.height`. |
+
+This example reads the prepared bytes from `signed.tx`.
 
 ```bash
 curl -H 'Content-Type: application/octet-stream' --data-binary @signed.tx \
-  http://127.0.0.1:26657/broadcast_tx_sync
+  "$XIAN_NODE_URL/broadcast_tx_sync"
 ```
 
-The Python and JavaScript SDKs use this path for strict private payments.
-JSON-RPC clients can send the same bytes as padded Base64 in `params.tx`
-to `POST /`. Both paths yield the same transaction hash. If a submission
-times out, check the hash before authorizing a replacement.
+The SDKs use this transport for [strict private payments](/concepts/private-xian#transaction-size).
+For JSON-RPC, send the same bytes as padded Base64 in `params.tx` to
+`POST /`. Both transports produce the same [RPC transaction hash](/concepts/transaction-lifecycle#payload-and-signature).
+After a timeout, look up that hash before signing a replacement.
 
 ## Current-state queries
 
@@ -63,6 +75,10 @@ Use the [latest committed height](/concepts/state-model#queries).
 | Path | Result |
 | --- | --- |
 | `/get/<state-key>` | One stored value |
+| `/get/chi_cost.S:value` | Chi per XIAN |
+| `/get/__fee_policy` | Fee mode, maximum chi per transaction and maximum supplied chi per block |
+| `/get/__chi_minimums` | [Minimum chi and bytes per chi](/concepts/chi#transaction-minimums) |
+| `/get/__execution_policy` | [Runtime, admission and account authorization revisions](/node/upgrading#execution-policy) |
 | `/get/_accounts.policy` | [Account authorization policy](/concepts/post-quantum-security#check-your-network), when configured |
 | `/get/_accounts.records:<address>` | Registered active and recovery public keys and current epoch, when present |
 | `/keys/<prefix>/limit=25` | Matching keys with a [continuation cursor](/api/rest#abci-query-pass-through) |
@@ -73,6 +89,10 @@ Use the [latest committed height](/concepts/state-model#queries).
 | `/contracts_page/limit=25` | [Paginated contract catalog](/api/rest#bounded-archive-pages) |
 | `/validators_policy`, `/validators_active`, `/validators_candidates` | Validator policy, active set and candidates |
 | `/validators_validator/<account>` | Individual validator record |
+| `/validators_pending_unbonds_page/<owner>/limit=10` | [Pending unbonds for one owner](/api/rest#bounded-archive-pages) |
+| `/validators_open_votes_page/limit=10` | Page of active governance votes |
+| `/validators_vote/<id>`, `/validators_vote_records/<id>` | Proposal and votes for a numeric ID |
+| `/state_patch_bundles`, `/scheduled_state_patches/<height>` | Local patch inventory and [scheduled changes](/node/protocol-governance) |
 | `/perf_status` | [Application profiling](/node/performance) |
 
 The current-state ABCI path `/evidence_policy` reports schema version 1, the

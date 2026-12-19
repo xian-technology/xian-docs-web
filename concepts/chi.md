@@ -1,140 +1,98 @@
 # Chi and Metering
 
-Chi is Xian's deterministic execution budget and fee unit. It is not a separate
-token.
-
-Every user transaction must supply enough chi to meet both
-[transaction minimums](#transaction-minimums) in `paid_metered` and
-`free_metered` mode. Internal unmetered system work is exempt. The runtime meters VM work, host calls,
-storage, transaction bytes, return data, and native bridges against that limit.
-If execution runs out of chi, its state and events roll back.
+Chi measures execution work. On a paid network, the sender pays in XIAN.
+At the default **500 chi per XIAN**, a charge of 250 chi costs 0.5 XIAN.
+The actual fee depends on execution, signed size and the budget you supply.
 
 ## Accounting
 
+The transaction specifies a limit (`chi_supplied`). The node rejects a
+budget below either [minimum](#transaction-minimums) or above the
+[transaction cap](#chain-chi-caps). For a call within budget, the higher
+of the execution cost and the minimum sets the metered amount.
+
 ```text
-execution_chi = (raw_meter_cost // 1000) + 5
+execution_chi = raw_meter_cost // 1000 + 5
 minimum = max(min_tx_chi, ceil(signed_wire_bytes / bytes_per_chi))
 used = max(execution_chi, minimum)
 ```
 
-The 5-chi VM base counts against the supplied budget. Execution stops at
-that limit. The largest of the three amounts sets the charge before the
-[unused-chi charge](#unused-chi-charge). In `paid_metered` mode, the
-sender must be able to cover that limit during admission and at execution.
-Execution reserves the full supplied budget at the entry chi rate; contracts
-can spend only the remaining native balance. Unused chi is refunded except
-for the [unused-chi charge](#unused-chi-charge): half of the supplied chi
-the transaction did not use. The receipt's `chi_used` is the chi the sender is
-charged for, including that charge. CheckTx checks the sender's ability to
-cover `chi_supplied / chi_rate`. Execution checks the transfer amount after
-reserving the fee. For example, at 500 chi per XIAN, a limit of 1,000 chi
-reserves 2 XIAN. CheckTx can accept a transfer of 1 XIAN from a sender with
-2 XIAN. The reservation leaves nothing to transfer, so execution fails,
-consumes the nonce and charges a fee.
-In `free_metered` mode, the transaction remains metered but the runtime creates
-no execution-fee debit or fee-derived rewards.
+The VM base of 5 chi counts toward the limit. In paid mode the receipt
+includes a [charge for unused chi](#unused-chi-charge).
 
-A failed execution in paid mode still debits its consumed chi. Every failed
-metered transaction is subject to the same minimums and the unused-chi
-charge on the rest of its limit, including one
-that fails before execution starts, for example
-because the target contract does not exist or cannot be prepared. Such a
-transaction still gets a failed receipt and consumes its nonce.
-Machine-dependent host faults (out of memory, operating system or storage
-errors) halt the node instead of producing a receipt.
+| Call | Supplied | Used after minimums | Receipt `chi_used` | Fee at 500 chi/XIAN |
+| --- | ---: | ---: | ---: | ---: |
+| Small call at the minimum | 250 | 250 | 250 | 0.5 XIAN |
+| Transfer | 483 | 481 | 482 | 0.964 XIAN |
+| Private payment | 44,000 | 43,458 | 43,729 | 87.458 XIAN |
+
+Actual costs vary with state and transaction size. [Simulate ordinary calls](/api/dry-runs) against the
+target state. Choose a [private payment budget](/reference/chi-costs#native-private-payments)
+locally to keep the record on your device.
+
+### Reservation and failure
+
+In paid mode, CheckTx checks whether the sender can cover
+`chi_supplied / chi_rate`. Execution reserves that amount at the entry rate
+before the contract can spend the remaining balance. For example, a sender
+with 2 XIAN can cover a 1,000-chi limit at 500 chi/XIAN. A transfer of
+1 XIAN then fails because the reservation leaves no spendable balance.
+
+An admission rejection consumes no nonce or fee. A committed failure
+consumes its nonce and rolls back contract writes and events. Minimums and
+the unused-chi charge apply even if a contract cannot be loaded. Running out
+of chi consumes the whole budget. A host failure such as a storage error
+halts the node.
+
+If the balance can no longer cover the failure fee at execution, the node
+debits up to the remaining balance. A negative or nonnumeric balance pays
+nothing and remains unchanged. A nonnumeric balance produces
+`Sender balance is not a number.`
+
+### Rewards and rounding
 
 The [governed reward split](/node/staking#rewards-and-commission) applies to
-the fee of every paid execution, successful or failed. A failed call earns no
-developer reward: the developer share goes to the validators, as it does for a
-contract without a developer. A sender whose balance cannot cover the failure
-fee is charged the whole balance, and exactly that amount is paid out; a
-negative balance is left as it is and pays nothing. A sender whose balance is
-not a number cannot pay: the transaction fails with `Sender balance is not a
-number.`, is charged nothing and leaves the balance untouched. The failed
-receipt lists the payouts in `rewards` and `reward_records`.
+paid work up to `used`, including the minimum. The unused-chi charge is
+burned separately. On failure, validators receive the developer share.
+Receipts report payouts in `rewards` and `reward_records`.
 
-Rewards are paid in full or not at all. If a reward input has a type it may
-not hold (a split that is not four numbers, a foundation owner, validator,
-reward key or developer that is not a string, a validator term that is not a
-number), an amount cannot be represented, or a recipient's balance is not a
-number, the transaction pays no rewards and its fee is burned. The
-transaction itself is unaffected, so the governance transaction that repairs
-the configuration still runs. The native-token supply only shrinks by the
-governed burn share (with its rounding dust), by the unused-chi charge and by
-fees burned this way.
+The runtime uses 30 fractional digits and truncates toward zero.
+Proportional splits use `amount × weight ÷ total weight` with one truncation.
+The last participant receives the remainder. The foundation share rounds
+down to eight places. For a developer shared by several contracts, the VM
+accumulates shares in contract-name order and records each increase in
+the cumulative credit.
 
-Fee and reward arithmetic uses the contract decimal type (30 fractional
-digits; products and quotients truncated toward zero). The fee is
-`chi_used / chi_rate`. Each share of it is computed from the paid chi, which
-stops at the chi the execution used: the unused-chi charge earns no reward and
-is burned
-(proportional shares as `amount × weight ÷ total weight` with one truncation,
-the last participant of a split taking what is left, the foundation share
-rounded down to 8 places) and divided by the chi rate. So the payouts never
-exceed the fee, none is negative, and what is not paid out (the governed burn
-share, the truncation dust and the unused-chi charge) is burned: paid out plus
-burned equals the fee exactly. A split whose validator, foundation and developer ratios are negative
-or sum to more than one pays no rewards (the fee is burned).
-
-When several contracts pay the same developer, the VM adds their chi shares
-in contract-name order. Each contract's receipt records the increase in the
-developer's cumulative XIAN credit. Fractional remainders carry forward so
-the records add up to the exact amount credited.
+The governed burn share, rounding dust and unused-chi charge account for
+the difference between the fee and payouts. If the reward inputs are
+invalid, a payout is unrepresentable or a recipient balance is nonnumeric,
+the entire fee is burned. The contract outcome is preserved.
 
 ## VM Costs
 
-| Constant | Value |
-| --- | ---: |
-| storage read | 2 raw units per encoded byte |
-| storage write | 25 raw units per encoded byte |
-| submitted transaction bytes | 1 raw unit per byte |
-| returned value bytes | 25 raw units per encoded byte (less than 128 KiB) |
-| VM base cost | 5 chi |
-| transaction minimum (genesis) | 250 chi |
-| signed wire size minimum (genesis) | 1 chi per started 16 bytes |
-| contract deployment, charged before compiling | 15,000,000 raw units plus 100 per submitted source byte |
-| initial paid-mode conversion in the canonical bundles | 500 chi per XIAN |
-
-The VM has a fixed compute and host-operation gas schedule. Cross-contract calls
-pay a fixed dispatch cost plus the complete work of the called contract.
-Hashing, signature verification, native payment verification, and other native bridges have
-explicit costs.
-
-One budget covers the entire execution: the entry function, nested calls, host
-operations, and every deployed contract's module and constructor work. A factory
-that deploys several children cannot obtain a fresh budget for each child.
-Failed calls retain their measured cost even though their writes and events
-roll back. Execution also has hard ceilings: the chain's per-transaction cap
-(`max_tx_chi`, see below) and the VM's own limit of 1,000,000 chi for one V2
-transaction. Increasing the submitted limit cannot remove either.
+One budget covers the entry function, nested calls, host operations,
+storage, submitted bytes, returned data and any deployments. A factory shares
+its budget with each child constructor. See the [Chi Cost Table](/reference/chi-costs)
+for the raw schedule and resource limits.
 
 ## Sizing Transactions
 
-Keep writes and returned collections small, and supply an explicit positive
-chi budget. The VM charges encoded storage and return bytes as well as
-computation. The [Chi Cost Table](/reference/chi-costs) lists the VM's byte costs
-and operation-specific limits.
-
-With `metering=True`, `ContractingClient` tests use native V2 metering, but their state, call
-context and supplied transaction bytes can differ from a submitted transaction.
-Use a node simulation to estimate the intended transaction.
+Use `ContractingClient` with `metering=True` to check for regressions.
+A [node estimate](#estimate-before-submission) accounts for the intended
+sender, nonce, state and wire size.
 
 ## Paid and Free-Metered Modes
 
-Paid mode converts execution to native-token cost:
+| Fee mode | Effect |
+| --- | --- |
+| `paid_metered` | Reserve the supplied budget and charge `chi_used / chi_rate` XIAN. |
+| `free_metered` | Enforce metering and limits without an execution fee or fee-derived rewards. |
 
-```text
-token_cost = chi_used / chi_rate
-```
-
-The canonical bundles start at **500 chi per XIAN**, so each charged chi
-costs 0.002 XIAN. Validator governance can change the rate. Applications
-should [query `chi_cost.S:value`](/api/#examples) on the target network
-before quoting a fee. Changing a bundle affects fresh genesis builds only.
-
-The fee mode is a chain setting chosen at genesis, not node configuration.
-Genesis stores it as the consensus state value `__fee_policy`, which is part
-of the state hash, so every validator applies the same policy.
+Genesis sets the initial fee policy. A [`chi_cost_change` vote](/node/governance-web#chi-and-validator-limits)
+sets the number of chi per XIAN. A higher rate lowers the price of the same
+work. Read the [current rate and policy](/api/#current-state-queries) before
+quoting a fee. Contracts can require deposits or payments in either mode.
+Internal unmetered system work is exempt from transaction minimums.
 
 ## Transaction Minimums
 
@@ -151,10 +109,9 @@ transactions count both hex characters per encoded byte. RPC framing and
 base64 wrapping are excluded. The VM's existing byte charge still applies
 inside the measured execution cost.
 
-At the defaults, the minimum is 250 chi through 4,000 bytes and 251 chi at
-4,001 bytes. A small call measuring 36 chi uses 250 chi. A transfer measuring
-481 chi with a 3,674-byte envelope still uses 481 chi. The minimum participates
-in the normal reward split with no extra burn rule.
+The default minimum is 250 chi through 4,000 bytes and 251 chi at 4,001
+bytes. A 100,871-byte private payment has a 6,305-chi minimum. If execution
+costs more, the higher amount applies. The minimum adds no separate burn.
 
 A budget below either minimum fails admission before execution. The same
 rules apply to proposals, execution and dry runs. Validators can change both
@@ -170,54 +127,31 @@ fields through a [governed state patch](/node/protocol-governance#local-bundle).
 | `max_tx_chi` | largest `chi_supplied` one transaction may submit | 200,000 |
 | `max_block_chi` | largest sum of `chi_supplied` over one block's transactions | 3,000,000 |
 
-Blocks execute serially. These caps bound the metered work in each block.
-Elapsed time also depends on the validator’s hardware and storage. A valid policy keeps
-`0 < max_tx_chi <= max_block_chi <= 10,000,000`, and `max_tx_chi` must not
-exceed the VM's per-transaction ceiling (`runtime_info()["max_tx_chi"]`,
-1,000,000 chi). Genesis building and node startup both refuse a policy that
-breaks these rules. A running chain changes the policy only through a
-[governed state patch](/node/protocol-governance#local-bundle), and nodes
-refuse a patch bundle whose policy breaks them.
+Validators apply transactions in block order. The limits bound work per block.
+A valid policy satisfies `0 < max_tx_chi <= max_block_chi <= 10,000,000`.
+The native VM also limits one transaction to 1,000,000 chi. Genesis and
+node startup enforce both constraints. To change the mode or caps, submit a
+[governed state patch](/node/protocol-governance#local-bundle).
 
-The caps are enforced at every stage. CheckTx rejects a transaction whose
-`chi_supplied` exceeds `max_tx_chi`. PrepareProposal packs transactions only
-while the block's `chi_supplied` sum fits `max_block_chi`, and
-ProcessProposal and FinalizeBlock reject a block or transaction that breaks
-either cap. The rejection message names the cap.
-
-The block cap counts the chi each transaction **supplies**. With the default
-3,000,000 chi per block, 30 transactions supplying 100,000 chi each exhaust
-the budget even if they use very little. At 5,000 chi each, 600 fit within
-the same budget. Use the simulated estimate plus the SDKs' 2-chi margin.
-Changing the block cap alone leaves the price of a transaction unchanged.
+CheckTx enforces the transaction cap. Proposal construction, proposal
+validation and execution also enforce the block cap. The block counts
+**supplied chi** even if execution uses less. At 3,000,000 chi per block,
+30 transactions supplying 100,000 chi each exhaust the budget. The
+[byte limit](/node/performance#block-chi-capacity) can reduce capacity further.
+Changing the block cap leaves the price of a transaction unchanged.
 
 ### Unused-chi charge
 
-Because capacity is counted by supplied chi, supplied chi that goes unused
-still kept other transactions out of the block. In paid mode a transaction is
-therefore charged half of the chi it supplied but did not use, rounded
-down, on top of the chi it used:
+A transaction reserves block capacity based on its supplied budget.
+In paid mode the sender pays for half the unused portion, rounded down.
 
 ```text
 chi_used (receipt) = used + (chi_supplied - used) // 2
 ```
 
-`used` includes the transaction minimums. A transaction that runs out of
-chi uses its whole limit and leaves nothing unused. The charge is burned: fee rewards are computed on `used` alone, so
-no validator, delegator or contract developer earns from wasted capacity.
 For a call at the 250-chi minimum, supplying 251 costs 250 chi.
-Supplying 252 costs 251 chi, or 0.502 XIAN at 500 chi per XIAN. Actual execution can differ from a simulation
-if the state changes before inclusion.
-`free_metered` chains charge no fees, so they charge no unused chi either. A
-sender whose balance cannot cover its reservation when the transaction
-executes pays the failure charge from what is left, as any failure does.
-
-Choose the policy in the network genesis. For local development, select a
-[localnet genesis profile](/node/malachite-localnet) with the fee mode and
-account authorization required for the test. Joining nodes use the committed
-policy from the agreed genesis.
-
-On a `free_metered` network, contracts can still require payments or deposits.
+Supplying 252 costs 251 chi. This surcharge is burned and earns no rewards.
+In `free_metered` mode it does not apply.
 
 ## Estimate Before Submission
 
@@ -228,21 +162,14 @@ reservation can change the number of digits in a balance write, so the
 smallest sufficient supply can slightly exceed measured work. An estimate
 alone does not establish that the account can pay.
 
-When you omit the limit, `xian-py` and `xian-js` add two chi to a successful
-estimate, capped at 200,000. The helpers `chi_to_supply` and `chiToSupply`
-reject larger estimates. A chain can set a different `max_tx_chi`. Check
-its policy when choosing an explicit limit.
+For ordinary calls, `xian-py` and `xian-js` add two chi to a successful
+estimate by default. The helpers `chi_to_supply` and `chiToSupply` cap
+the result at 200,000 and reject estimates above that default. The JavaScript
+helper accepts a custom cap. Check the chain's `max_tx_chi` before setting
+an explicit limit.
 
-For example, if a transfer uses 481 chi and you supply 483, the unused
-charge is one chi. The paid receipt reports 482 chi. At 500 chi per XIAN,
-the sender reserves 0.966 XIAN and pays **0.964 XIAN**. The reward split
-applies to the 481 execution chi. Actual costs depend on the input and state.
-
-State can change before inclusion. If execution runs out of chi, the
-contract’s changes roll back, the nonce is consumed and paid mode charges
-the supplied budget. Confirm failure in the receipt before estimating a
-replacement. Use a [local budget](/reference/chi-costs#native-private-payments)
-for experimental private payments.
+State can change before inclusion. If a submission times out, check its
+[receipt](/concepts/transaction-lifecycle#results) before signing a replacement.
 
 ## Contract Design
 

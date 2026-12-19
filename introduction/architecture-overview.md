@@ -42,7 +42,7 @@ language, compiler, storage model, metering, and standard-library bridges.
 | `xian-stack` | Docker images, Compose topology, localnet, monitoring, optional services |
 | `xian-deploy` | remote Linux deployment playbooks |
 
-Use the `local` manifest for development. The draft `mainnet` manifest is for launch rehearsals. There is no public testnet or mainnet.
+Use the `local` manifest for development. The `mainnet` manifest is a rehearsal draft.
 
 Operators pin the compiler, VM and node release for each network. See
 [Upgrading](/node/upgrading) for release validation and coordinated updates.

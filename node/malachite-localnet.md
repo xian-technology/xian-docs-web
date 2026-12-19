@@ -21,6 +21,42 @@ uv sync --project xian-cli --frozen
 cargo build --locked --release --manifest-path xian-abci/malachite-node/Cargo.toml
 ```
 
+## Choose a genesis profile
+
+Choose the profile at `init`. Each example below assumes a separate home and
+available ports. Stop a running localnet before reusing its ports. To run
+several at once, give each a distinct `--chain-id` and `--port-offset`.
+
+| `--genesis-profile` | Account authorization | Validator signatures | Private XIAN |
+| --- | --- | --- | --- |
+| `standard` (default) | Ed25519 | Ed25519 | Disabled |
+| [`strict`](#start-with-strict-account-authorization) | Ed25519 and ML-DSA-65 | ML-DSA-65 | Disabled |
+| [`matrict`](#start-with-the-experimental-private-pool) | Ed25519 and ML-DSA-65 | ML-DSA-65 | Enabled for testing |
+
+`standard` uses loopback Noise and plaintext transaction relay for local
+development. Both hybrid profiles require paid metering and include separate
+ML-DSA-65 transport keys and a public peer roster. Their `founder_account_file`
+contains the funded account's private credentials. Keep this file private and
+use test funds only.
+
+### Set fees at initialization
+
+The initializer reads `XIAN_TX_FEE_MODE`, `XIAN_MAX_TX_CHI` and
+`XIAN_MAX_BLOCK_CHI` when it builds genesis. Defaults are `paid_metered`,
+200,000 and 3,000,000. For example, to test metering without charging XIAN
+on a separate standard chain, run the following command.
+
+```bash
+XIAN_TX_FEE_MODE=free_metered \
+  uv run --project xian-cli xian network localnet init \
+  --home ./free-dev --chain-id test-free-1 --nodes 1
+```
+
+Start that home with `uv run --project xian-cli xian network localnet start --home ./free-dev` and
+check [`/get/__fee_policy`](/api/#current-state-queries). Environment
+variables have no effect on a running chain's fees. See [governance](/node/protocol-governance#fee-and-execution-settings)
+to change the committed policy.
+
 ## Start Four Validators
 
 Run these commands from the workspace root. Initialization prepares the Xian
@@ -75,12 +111,8 @@ image and listens on the host's loopback interface.
 
 ## Start With Strict Account Authorization
 
-Select `strict` for a fresh test chain with paid metering, version-2 accounts,
-and ML-DSA-65 validator keys. Spending requires both the account's Ed25519
-and ML-DSA-65 signatures. The private pool is disabled in this profile.
-Fresh `strict` and `matrict` homes include separate ML-DSA-65 transport keys
-and a public peer roster. The default `standard` profile uses Ed25519 validators and Ed25519
-accounts with development-only loopback Noise and plaintext relay.
+Use this profile to test [registered accounts](/concepts/account-security),
+authenticated peers and validator signatures.
 
 ```bash
 uv run --project xian-cli xian network localnet init \
@@ -89,31 +121,28 @@ uv run --project xian-cli xian network localnet start --home ./strict-dev
 uv run --project xian-cli xian network localnet status --home ./strict-dev
 ```
 
-The initialization report gives the path to `founder_account_file`, the
-funded development account's private account material. Keep it private and use
-test funds only. Check that `genesis_profile` is `strict` and `ready` is
+Check that `genesis_profile` is `strict` and `ready` is
 `true`. Set `XIAN_NODE_URL` to a reported `rpc_url` and
 [check the committed account policy](/concepts/post-quantum-security#check-your-network).
-If another localnet is running, choose an unused `--port-offset` and a
-distinct `--chain-id` at initialization.
 
 Stop this network with `uv run --project xian-cli xian network localnet stop --home ./strict-dev`.
 
 ## Start With the Experimental Private Pool
 
-Select the MatRiCT profile when creating an isolated test chain. Its genesis
-commits the private pool, the strict account policy, and ML-DSA-65 validator
-keys. The `strict` and `standard` profiles leave the pool disabled.
+Use `matrict` to test deposits, payments, withdrawals and wallet recovery
+on an isolated chain.
 
 ```bash
 uv run --project xian-cli xian network localnet init \
   --home ./private-dev --genesis-profile matrict
 uv run --project xian-cli xian network localnet start --home ./private-dev
+uv run --project xian-cli xian network localnet status --home ./private-dev
 ```
 
-The initialization report gives the path to `founder_account_file`, the
-funded development account's private account material. Keep it private and use
-test funds only. [Private XIAN payments](/concepts/private-xian)
+Check `genesis_profile` and `ready`, then read [`/matrict/status`](/api/#native-xian-private-pool-queries)
+on the reported RPC. Confirm the chain and pool IDs before setting up a
+[private wallet](/concepts/private-xian). Stop the network with
+`uv run --project xian-cli xian network localnet stop --home ./private-dev`.
 
 ### Private payment verifier
 

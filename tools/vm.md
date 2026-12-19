@@ -6,31 +6,37 @@ against its own in-memory store. No RPC, wallet or signing key is needed.
 
 ## Install the package
 
-Use Node.js 24.5 or newer. The [npm package](https://www.npmjs.com/package/@xian-tech/vm)
-includes the WebAssembly binary and its JavaScript bindings.
+Use Node.js 24.5 or newer. To match a source-built node, use its
+`xian-contracting` checkout. Install Rust with `rustup`, Clang, LLVM and
+`wasm-pack`, then run these commands from the workspace root.
 
 ```bash
+rustup target add wasm32-unknown-unknown
+npm --prefix xian-contracting/packages/xian-vm-core/npm ci
+npm --prefix xian-contracting/packages/xian-vm-core/npm run build
 mkdir demo
 cd demo
 npm init -y
-npm install --save-exact @xian-tech/vm@0.3.2
+npm install ../xian-contracting/packages/xian-vm-core/npm
 ```
 
-Commit `package.json` and `package-lock.json` to install the same release
-with `npm ci`. Version 0.3.2 uses `xvm-execution-20` and `xian-admission-9`.
-For an existing chain, match both revisions to the target node before
-relying on a simulation.
+You can also install a compatible [prebuilt package](https://www.npmjs.com/package/@xian-tech/vm)
+with `npm install --save-exact @xian-tech/vm`. Check the runtime metadata
+against the target [execution policy](/node/upgrading#execution-policy)
+before relying on its results.
 
 ## Run a contract locally
 
-Save the following as `demo.mjs` and run `node demo.mjs`. The output is
-`0.3.2 42`. Node may also print a WebAssembly import warning.
+Save the following as `demo.mjs` and run `node demo.mjs`. It prints the
+VM package version followed by `42`.
 
 ```js
 import { VmChain, runtimeInfo } from "@xian-tech/vm";
 
 const info = JSON.parse(runtimeInfo());
-if (info.execution_revision !== "xvm-execution-20" ||
+if (info.vm_profile !== "xian_vm_v2" ||
+    info.execution_revision !== "xvm-execution-21" ||
+    info.gas_schedule !== "xvm-gas-8" ||
     info.compiler_admission_revision !== "xian-admission-9") {
   throw new Error("Incompatible VM or compiler");
 }
@@ -83,11 +89,9 @@ enable `experiments.asyncWebAssembly` and serve the binary as
 
 ## Compare with a node
 
-The JavaScript API is experimental before 1.0. Use
-`JSON.parse(runtimeInfo())` to check the engine version, VM profile,
-execution revision, gas schedule and compiler admission revision.
-Pin the VM separately from the editor compiler and JavaScript SDK.
-Run your contract tests and replay saved workspaces before upgrading.
+Pin the VM separately from the editor compiler and SDK. Check
+`JSON.parse(runtimeInfo())` against the target runtime, then rerun your
+tests and replay saved workspaces before upgrading.
 
 Local calls trust the sender, time and other environment values you provide.
 They do not prove that a node would admit, sign or commit a transaction.

@@ -24,11 +24,10 @@ tracks consensus time and can lag the external clock. See
 
 ## Block Cadence
 
-A finalized timestamp follows the proposed block and its certified parent.
-The localnet test harness uses periodic empty blocks to exercise chain time
-and recovery. Consensus delays, lost quorum, and host-clock drift still affect
-observed cadence. Measure the target network when planning time-sensitive
-operations.
+The node targets one second between blocks. The localnet uses periodic empty
+blocks to exercise chain time and recovery. Execution cost, consensus delays,
+lost quorum and clock drift affect [observed cadence](/node/performance#block-chi-capacity).
+Use the finalized timestamp for time-sensitive operations.
 
 See the [validator clock requirements](/node/malachite-localnet#synchronize-validator-host-clocks)
 and the [localnet cadence](/node/localnet-e2e#run-the-harness).

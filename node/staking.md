@@ -51,8 +51,9 @@ once any pending slash has cleared.
 
 ## Rewards and Commission
 
-The checked-in genesis bundles configure the fee split for paid transactions
-as:
+The default split applies to paid execution, including the transaction
+minimum. The [unused-chi charge](/concepts/chi#unused-chi-charge) is burned
+separately.
 
 | Recipient bucket | Default share |
 | --- | ---: |
@@ -62,13 +63,9 @@ as:
 | contract developers | 30% |
 
 The on-chain value is ordered as `[validators, burn, foundation, developers]`.
-Each ratio must be non-negative and the four ratios must sum to one. The
-runtime pays no rewards (and burns the fee) for a split whose paid ratios are
-negative or exceed one in total, and never pays out more than the fee: shares
-are truncated and the dust is burned with the burn share
-([Chi](/concepts/chi)). Active
-validators can change the split through a `reward_change` governance vote, so a
-network may later enable burn or foundation funding without a runtime upgrade.
+The ratios must be non-negative and sum to one. Active validators can
+change them through a `reward_change` vote. See [Rewards and rounding](/concepts/chi#rewards-and-rounding)
+for payout validation and rounding.
 
 Developer rewards are attributed across the contracts used by a transaction,
 weighted by their own execution cost. For example, when A calls B and B calls C,

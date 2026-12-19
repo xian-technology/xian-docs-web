@@ -3,10 +3,9 @@
 `xian-py` is the Python SDK for Xian applications, workers, automation, and
 operator scripts. The PyPI package is `xian-tech-py`; imports use `xian_py`.
 
-Use `HybridWallet` with the active credential to sign for a registered account.
-The trusted chain policy determines the wire encoding. Retain the exact
-signed transaction for retry and use the RPC hash of its submitted bytes
-to look up its receipt. See [account creation and recovery](/concepts/account-security).
+On a [registered account](/concepts/account-security), use `HybridWallet`
+with the active credential. Retain the prepared bytes and RPC hash for
+[receipt lookup and recovery](#recovering-uncertain-submissions).
 
 ## Install
 
@@ -176,6 +175,11 @@ case-sensitive prefix.
 Use `async` to return after broadcast, `checktx` to wait for mempool validation,
 or `commit` to wait for block inclusion and receive the execution receipt.
 Prefer `checktx` with `wait_for_tx=True` for most application flows.
+
+For pool deposits, payments and withdrawals, pass an explicit
+[`chi` budget](/reference/chi-costs#native-private-payments) to `send_tx`.
+Omitting it triggers automatic estimation, which sends the arguments to
+the RPC node. Keep the record local until broadcast.
 
 For strict private payments the SDK sends `PreparedTransaction.submitted_bytes`
 directly via [binary broadcast](/api/#binary-broadcast). Keep the prepared

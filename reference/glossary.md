@@ -26,10 +26,9 @@ operator handoff bundles, and governed state-patch bundles. See [Config Taxonomy
 The immediate caller of a contract function, available as `ctx.caller`. When a user calls a contract directly, `ctx.caller` is the user's address. When contract A calls contract B, `ctx.caller` inside B is the name of contract A.
 
 ### Chi
-The unit Xian uses to meter transaction execution. In paid mode, users pay
-for chi at the on-chain `chi_cost.S:value` rate. The canonical bundles start
-at 500 chi per XIAN. In `free_metered` mode, the runtime meters execution
-without charging a fee.
+The unit used to meter execution and reserve block capacity. The default
+paid rate is 500 chi per XIAN. [Chi and metering](/concepts/chi) explains
+the minimum charge, fee reservation and cost of unused chi.
 
 ### Construct
 The `@construct` decorator marks a function that runs once when a contract is deployed. It initializes state and is never callable again after deployment.

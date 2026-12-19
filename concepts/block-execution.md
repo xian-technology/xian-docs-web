@@ -1,7 +1,8 @@
 # Block Execution
 
-Every validator executes a block's transactions one after another in the
-canonical block order. Given the same parent state, block data and execution
+Every validator applies transactions in the agreed order. [Private payment
+verification](/node/performance#private-payment-verification) can overlap
+across adjacent payments. State changes and fee settlement remain ordered. Given the same parent state, block data and execution
 policy, validators produce the same receipts, events and `app_hash`.
 
 ## Execution Model

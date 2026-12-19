@@ -6,33 +6,29 @@ recovery with the same release and genesis.
 
 ## Execution Policy
 
-Genesis commits `__execution_policy` with execution revision
-`xvm-execution-21`, gas schedule `xvm-gas-8`, bytecode `xvm-2`, set codec
-`xian-set-1`, compiler admission `xian-admission-9`, transaction admission
-`xian-fastpath-admission-6` and account authorization
-`xian-account-authorization-2`. The node enforces the account authorization
-revision and checks the native runtime against its corresponding fields.
-Missing or mismatched policy in genesis or persisted state fails before contract
-bootstrap or state replacement. Contracts and governed state patches cannot
-change this protected record. Every field must match the selected runtime.
-Startup checks the compiler revision in both the standalone compiler and the
-compiler linked into the VM.
+Genesis binds each chain to one `__execution_policy`. These are the values
+for a fresh chain built from the current source.
 
-Transaction admission revision 6 requires a binary record for
-[strict private payments](/concepts/private-xian). Use matching node and SDK
-builds on a fresh chain. A prior local chain remains tied to its original
-runtime and genesis. Reframing a signed payment changes its transaction ID.
-Check the original hash before resubmitting a pending payment.
+| Field | Required value |
+| --- | --- |
+| `execution_revision` | `xvm-execution-21` |
+| `gas_schedule` | `xvm-gas-8` |
+| `bytecode_version` | `xvm-2` |
+| `set_codec` | `xian-set-1` |
+| `compiler_admission_revision` | `xian-admission-9` |
+| `tx_admission_revision` | `xian-fastpath-admission-6` |
+| `account_authorization_revision` | `xian-account-authorization-2` |
 
-Revision 21 requires fresh genesis with [transaction minimums](/concepts/chi#transaction-minimums).
-Preserve older state with its matching runtime. A governance patch can tune
-the minimums once the new rules are active. It cannot upgrade a revision 20 node.
+Read the committed policy with [`/get/__execution_policy`](/api/#current-state-queries).
+The node checks genesis, stored state, account authorization, the native VM
+and both the standalone and embedded compilers. A missing field, incompatible
+revision or missing native interface stops startup. Use the matching node,
+VM and genesis for replay and recovery. Keep existing data intact and use a
+separate home for a fresh chain.
 
-Use the native `xian-tech-vm-core` build required by the ABCI package in the
-accepted release. At startup the node verifies the native interfaces it needs
-for transaction admission and finalized receipts. A missing required
-interface stops startup. Install the matching VM package and restart the
-application if that check fails.
+Contracts and governance patches cannot change the execution policy.
+Validators can adjust [fee limits and minimums](/node/protocol-governance#local-bundle).
+Use compatible SDKs for [binary private payments](/concepts/private-xian).
 
 The VM charges canonical module IR reads before parsing or traversing
 imports, using the transaction's shared budget. The first load of each module

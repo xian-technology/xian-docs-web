@@ -211,9 +211,8 @@ events. The wallet remains responsible for approval policy and secret custody.
 When preparing or sending a call after simulation, set the intent's
 `expectedSender` to the account used in simulation. The wallet requires that
 account to match its active signer. `InjectedXianWallet` checks
-`capabilities.expectedSender` before forwarding a bound intent, so older
-wallets cannot silently ignore the binding. Callers using the raw provider
-request interface should check that capability themselves.
+`capabilities.expectedSender` before forwarding a bound intent. If you use
+the raw provider interface, verify that capability before sending.
 
 ## Reads, Simulation, and Events
 
@@ -303,8 +302,9 @@ that history. A timeout alone does not establish the transaction's outcome.
 
 ## Transaction encoding
 
-Use the SDK's transaction builder and signer together so signing and broadcast
-use identical canonical bytes. Nested object keys are serialized in Unicode
+Use the SDK's builder and signer together. The signer authorizes the canonical
+payload. The SDK then encodes the [submitted transaction](/concepts/transaction-lifecycle#payload-and-signature).
+Nested object keys are serialized in Unicode
 code-point order, including numeric-looking keys. Own keys are preserved as data.
 Use `bigint` for integers outside JavaScript's safe integer range; the SDK encodes
 runtime wrappers recursively through nested arrays and objects.
