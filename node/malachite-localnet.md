@@ -115,6 +115,18 @@ The initialization report gives the path to `founder_account_file`, the
 funded development account's private account material. Keep it private and use
 test funds only. [Private XIAN payments](/concepts/private-xian)
 
+On Unix validators with spare CPU, set `XIAN_MATRICT_VERIFY_PROCESSES=2`
+in the application environment before starting the node to overlap verification
+of adjacent private payments. The application and one isolated helper run
+the same native verifier. The application still resolves the current notes,
+checks the inputs and applies spends, fees and writes in order. A missing
+helper or an unusable result falls back to local verification.
+
+Leave the variable unset or set it to `1` for serial verification. Only
+`2` enables the helper. Compare block publication times under sustained
+load before enabling it across validators that share a host. This local
+setting leaves consensus rules, fees and block capacity unchanged.
+
 ## Check Readiness
 
 `/health` reports whether the RPC responds. `/ready` checks for a recent

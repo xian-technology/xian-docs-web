@@ -87,6 +87,11 @@ minimum output, adds an approval only when allowance is insufficient, selects
 the supporting fee-on-transfer entrypoint for flagged source/destination
 tokens, and rejects flagged intermediate tokens.
 
+For a standard single-hop swap on `con_dex`, the V2 planner calls
+`swapExactTokenForToken` with `pair`. Multi-hop swaps and custom routers use
+`swapExactTokensForTokens` with `path`. Fee-on-transfer swaps use the supporting
+path call. Estimate chi for the planned call with its exact arguments.
+
 Supply reserve balances, allowance and input amounts as exact strings. Fill each pair's `precision0` and `precision1` from token metadata where declared. The V2 adapter applies the router's settlement precision. Other DEXes
 can use `selectBestExactInRoute` with their own pool/quote adapter and the
 generic execution planner with their own approval and swap-call builders.
