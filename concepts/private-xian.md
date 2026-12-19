@@ -26,10 +26,10 @@ Each spend references 100 distinct, previously enrolled notes arranged as 50 pos
 
 The wallet spends two private notes. For an exact payment it can deliver both outputs to the recipient, who can then spend the received pair.
 
-| Operation | Binary record | Complete signed transaction on the five-validator localnet |
+| Operation | Binary record | Signed transaction on the five-validator Malachite localnet |
 | --- | ---: | ---: |
-| Private payment | 97,241 bytes | 100,884 bytes |
-| Withdrawal | 97,742 bytes | 133,972 bytes |
+| Private payment | 97,241 bytes | 100,871 bytes |
+| Withdrawal | 97,742 bytes | 133,959 bytes |
 
 A strict private payment carries the 97,241-byte binary record once, between the account signature frame and the JSON header. The header has an empty `kwargs.record`. The node restores the padded Base64 string before checking the fee payer’s signature and executing the call. A text-only payment frame is invalid. Deposits and withdrawals carry their record in the JSON payload.
 
