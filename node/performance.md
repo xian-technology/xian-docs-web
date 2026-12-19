@@ -59,14 +59,15 @@ in node CPU time does not change the [chi schedule](/reference/chi-costs).
 
 ## Block Chi Capacity
 
-The genesis fee policy caps each block at `max_block_chi` (500,000 by default),
-counted as the sum of the chi each transaction **supplies**, not the chi it
-uses. Block capacity therefore depends on how much chi clients supply: five
-transactions that each supply 100,000 chi fill a default block even if each
-uses a few thousand. Clients should supply a simulated estimate plus a small
-margin, which xian-py and xian-js do by default when a transaction omits its
-chi limit. See
-[Chain Chi Caps](/concepts/chi#chain-chi-caps).
+The genesis fee policy sets `max_block_chi` to 1,500,000 by default. For
+transactions with the same budget, divide the block cap by the chi each
+transaction **supplies** and round down. For example, a block can fit up to
+311 swaps at 4,818 chi each, 300 at 5,000 each, or 15 at 100,000 each.
+
+These counts are upper bounds per block. The block byte limit can bind first,
+and throughput per second depends on the interval between committed blocks.
+When clients omit the chi limit, xian-py and xian-js use a simulated estimate
+plus a small margin. See [Chain Chi Caps](/concepts/chi#chain-chi-caps).
 
 The Rust VM applies transactions in block order, stages their effects in a
 block overlay, and reuses parsed contract IR for byte-identical stored text.

@@ -168,7 +168,7 @@ fields through a [governed state patch](/node/protocol-governance#local-bundle).
 | --- | --- | ---: |
 | `tx_fee_mode` | `paid_metered` or `free_metered` | `paid_metered` |
 | `max_tx_chi` | largest `chi_supplied` one transaction may submit | 200,000 |
-| `max_block_chi` | largest sum of `chi_supplied` over one block's transactions | 500,000 |
+| `max_block_chi` | largest sum of `chi_supplied` over one block's transactions | 1,500,000 |
 
 Blocks execute serially. These caps bound the metered work in each block.
 Elapsed time also depends on the validator’s hardware and storage. A valid policy keeps
@@ -185,12 +185,11 @@ while the block's `chi_supplied` sum fits `max_block_chi`, and
 ProcessProposal and FinalizeBlock reject a block or transaction that breaks
 either cap. The rejection message names the cap.
 
-The block cap counts the chi each transaction **supplies**, the only amount
-known before execution, not the chi it uses. Oversupplying therefore shrinks
-how many transactions fit in a block: with the default 500,000 block cap,
-transactions that each supply 100,000 chi fill a block after five. Supply the
-simulated estimate (plus the SDKs' 2-chi margin) rather than a large fixed
-budget.
+The block cap counts the chi each transaction **supplies**. With the default
+1,500,000 chi per block, 15 transactions supplying 100,000 chi each exhaust
+the budget even if they use very little. At 5,000 chi each, 300 fit within
+the same budget. Use the simulated estimate plus the SDKs' 2-chi margin.
+Changing the block cap alone leaves the price of a transaction unchanged.
 
 ### Unused-chi charge
 

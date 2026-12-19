@@ -147,11 +147,17 @@ either minimum. The strict localnet starts with `_accounts.policy.transition_chi
 of 4,096 chi. Wallets using that budget must still cover the largest signed
 transition under the proposed settings.
 
-This separate entry changes the fee caps.
+The default of 1,500,000 chi per block applies to new networks. To adopt it
+on a running chain, submit the full `__fee_policy` object with the chain's
+current fee mode and per-transaction cap. For example, a paid chain with a
+200,000 chi transaction cap can change just its block cap with this entry.
 
 ```json
-{"key": "__fee_policy", "value": {"tx_fee_mode": "paid_metered", "max_tx_chi": 300000, "max_block_chi": 1000000}}
+{"key": "__fee_policy", "value": {"tx_fee_mode": "paid_metered", "max_tx_chi": 200000, "max_block_chi": 1500000}}
 ```
+
+The new cap applies from the block after the activation block commits.
+This change leaves `__chi_minimums` and the chi price unchanged.
 
 ## Activation
 

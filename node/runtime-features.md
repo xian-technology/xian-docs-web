@@ -58,7 +58,7 @@ Bound and rate-limit it on any exposed endpoint.
 | `free_metered` | execution remains metered, but no native-token execution fee or fee-derived reward is created |
 
 Both modes carry the same hard chi caps: `max_tx_chi` (default 200,000) bounds
-one transaction's `chi_supplied` and `max_block_chi` (default 500,000) bounds
+one transaction's `chi_supplied` and `max_block_chi` (default 1,500,000) bounds
 the block's total. `free_metered` does not make execution unlimited.
 
 The genesis commits the mode and caps in the protected consensus state value
