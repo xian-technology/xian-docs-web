@@ -21,6 +21,12 @@ when you need recorded cross-repo evidence.
 
 ### Packaged validator rehearsal
 
+Run `make validator-operator` in `xian-stack` with current `xian-cli` and
+`xian-deploy` sibling checkouts to test the handoff first. This compares
+CLI identities and file digests with deployment checks and the built image.
+It initializes disposable validator and archive homes for both profiles
+without starting a network.
+
 Run `make validator-e2e` from `xian-stack` to build the unsigned
 `xian-validator:local` image and test standard and MatRiCT networks in
 sequence. This uses the current sibling checkouts. Each network has five
@@ -40,8 +46,9 @@ containers, networks and volumes.
 
 Use `make validator-build` to build only the image. See the
 [package guide](https://github.com/xian-technology/xian-stack/blob/main/docs/VALIDATOR_IMAGE.md)
-for the separate home layout, checkpoint replay and full-store snapshot recovery. The signed
-[deployment workflow](/node/installation) continues to use the integrated image.
+for the separate home layout, checkpoint replay and full-store snapshot recovery.
+The [native deployment path](/node/installation#python-free-validator)
+requires separate release approval. The integrated image remains the default.
 
 ### When each suite runs
 

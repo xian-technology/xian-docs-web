@@ -87,7 +87,10 @@ xian node malachite prepare --home "$NODE_HOME" --moniker "$MONIKER" \
   --peer "$CONSENSUS_PEER" --relay-peer "$RELAY_PEER"
 ```
 
-This prepares a replica. For a validator, add `--validator-key` for local
+This prepares a replica for the default integrated image. For the Python-free
+image, add `--runtime native --metrics` and follow the
+[native installation steps](/node/installation#python-free-validator).
+For a validator, add `--validator-key` for local
 signing or `--remote-signer-public-key` for remote signing. Keep
 [validator clocks synchronized](/node/malachite-localnet#synchronize-validator-host-clocks)
 for live proposal validation.

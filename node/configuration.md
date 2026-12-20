@@ -80,6 +80,13 @@ additional listener.
 
 ## Remote Inventory
 
+The default runtime is `integrated`. For a fresh
+[Python-free validator](/node/installation#python-free-validator), set
+`xian_malachite_runtime: native` and prepare its home with `--runtime native`.
+The runtime selection is independent of the standard or MatRiCT genesis.
+Explicit validator, RPC and archive roles require `--metrics`. Run indexing
+and dashboards separately. Keep the integrated runtime for existing homes.
+
 The native `xian-deploy` role checks the agreed chain ID, genesis digest, image
 digest, signed release-manifest digest, and public node identity before it
 starts the prepared home. Set the private peer interface for each host and
