@@ -22,6 +22,15 @@ its own keys and peer pins. [Resolve key conflicts](/node/#fresh-malachite-netwo
 without resetting signing history. Use the rehearsal manifests for local
 qualification until a public network manifest is approved.
 
+If genesis contains a `validators.__consensus__` baseline, its member
+powers must match the initial roster. Strict bundles map member accounts
+to ML-DSA-65 public keys in `genesis_consensus_keys`. Confirm that all
+operators derive the same roster, voting powers and genesis digest.
+
+If the governance console reports conflicting membership data during a
+roster change, refresh after the next block. Check active and pending
+sets against a common committed height before submitting another vote.
+
 ## On-Chain Lifecycle
 
 1. Read `validators.registration_fee` and the current `/validators_policy`.

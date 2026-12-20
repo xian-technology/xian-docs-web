@@ -57,6 +57,12 @@ strict network. Before committing genesis, the application checks the final
 state including reward entries. It requires a valid chi rate, the supported
 execution policy and the same evidence policy agreed with consensus.
 
+Use the [strict account bundle format](/node/configuration#genesis).
+Reconcile each token separately against the approved balances. Check
+control of accounts that hold only a non-native token and arrange XIAN
+for their first fee. The native balance scan does not establish custody
+of those accounts.
+
 Generate a separate transport identity on each host with
 `xian-malachite peer-keygen --output peer-tls.key`. Exchange the printed
 `peer_tls_pin` (SHA-256 of the DER-encoded SubjectPublicKeyInfo) and public

@@ -33,8 +33,10 @@ def read() -> int:
         assert client.get_contract_proxy("con_example").read() == 42
 ```
 
-Use a distinct `storage_home` for each test. Calling `flush()` clears the
-entire selected store, including contracts unrelated to the test.
+Use a distinct `storage_home` for each test. Without an explicit store,
+the client refuses to open a database marked with a node execution policy.
+Keep explicit test paths separate from node data. Calling `flush()`
+clears the entire selected store, including contracts unrelated to the test.
 
 ## Related Guides
 

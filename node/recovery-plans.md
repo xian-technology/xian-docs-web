@@ -164,6 +164,13 @@ validator keys, application and Rust stores, consensus WAL, and signing journal
 together. Fresh same-key recovery from a certified snapshot requires the
 original remote signer and its authoritative journal.
 
+An initialized node refuses to restart with a missing or empty consensus
+WAL. A local signer also requires its bound journal and watermark table.
+Do not initialize a local signer on a restored chain snapshot or recreate
+an empty journal. Use the remote recovery procedure below if you retain
+the original remote signer. Otherwise replace the lost signing identity
+through governance.
+
 For a remote validator signer, generate the consensus key on the signing
 host with `signer-keygen --home "$SIGNER_HOME" --suite ml_dsa_65`. Use its
 public key in the agreed genesis or a governed validator enrollment. Generate

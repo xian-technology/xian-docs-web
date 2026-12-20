@@ -51,7 +51,8 @@ High-signal `/bds_status` fields include:
 | `index_ready` | whether indexed ABCI reads have passed the history checks, independent of lag |
 | `current_block_height` | node height observed by BDS |
 | `indexed.indexed_height` | highest contiguous indexed height |
-| `height_lag` | difference between node and indexed height |
+| `height_lag` | number of blocks behind the node, floored at zero |
+| `index_height_delta` | committed height minus indexed height, negative if the index is ahead |
 | `alerts` | operator warnings and errors |
 
 If the database has missing heights, BDS reports `db_status: "error"` and
@@ -170,6 +171,12 @@ During forward replay, process every item successfully before saving
 `scanned_id` as the next cursor. Continue while `full` is true even if
 `items` is empty. This lets a sparse subscription pass long stretches of
 unrelated activity. Keep a separate cursor for each subscription.
+
+A fresh index assigns event IDs in committed order. A rolled-back indexing
+attempt consumes no IDs, so replaying the same blocks preserves cursors.
+When replacing an index that used nontransactional event sequences, rebuild
+from complete history and reset saved cursors. Reconcile previously handled
+events by transaction hash and event index before repeating any side effects.
 
 ### Candle pages
 

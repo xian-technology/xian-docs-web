@@ -32,7 +32,8 @@ for isolated tests. To interact with a chain, use the URL from
 
 The optional bridge service connects a configured Xian network to Solana. It requires a running operator and configured token pairs. Its operator holds the
 origin asset and controls minting and burning on the wrapped side. Each transfer
-locks in a fee and exchange ratio. The service calculates
+locks in the fee, exchange ratio, destination token, origin and mint
+precision. The service calculates
 `(amount received - fee) * ratio` exactly, then rounds down to the destination
 token’s smallest unit. A request must pay out at least one unit. Send the
 amount as a plain decimal string when constructing JSON with JavaScript.
@@ -43,13 +44,18 @@ open. A changed request or a finished transfer returns `409`. An omitted or
 `null` refund address means no address was supplied.
 
 Deposit the quoted amount. Before moving or burning source tokens, the bridge
-enforces the quote and per-transfer limits, reserves rolling daily capacity,
+rechecks the minimum payout, enforces the quote and per-transfer limits, reserves rolling daily capacity,
 and reserves liquidity for transfers paid from a destination wallet.
 A resumed native XIAN transfer excludes fee top-ups from the original deposit.
 For SOL payouts the worker checks the actual amount against the recipient's
 account status, including the minimum needed to open a new account.
 A deposit that requires a refund stays at its deposit address for operator
 review.
+
+If a token pairing changes, settlement stops for operator review. Before
+changing mappings, pause workers and reconcile older open transfers against
+their original pairs. Apply `alembic upgrade head` before restarting
+workers that use PostgreSQL.
 
 Set `XIAN_CHAIN_ID` explicitly for the bridge's signing context, or let the
 service discover it from `/status` at the configured Xian RPC. Discovery uses

@@ -62,8 +62,10 @@ encrypted and re-encrypted for local storage on import.
 **Pending** marks a submission with a hash whose admission or execution is
 still unconfirmed. A refusal before execution or a failed committed receipt
 appears as **Failed** in Activity. If a public transfer, swap or advanced call
-loses its broadcast reply, the wallet checks its locally computed hash. Check Activity for a
-final receipt before retrying a pending transfer.
+loses its broadcast reply, the wallet checks its locally computed hash.
+If the receipt is unavailable, the review stays pending with submission
+disabled. Check Activity for the outcome. If another transaction is
+needed, start a fresh review.
 The wallet saves a pending private payment in Activity after signing and
 before broadcast. If you resume it and recover its final receipt, Activity
 updates the original account and network entry.

@@ -100,8 +100,9 @@ may receive HTTP 503 with `Retry-After: 1`. Retry reads after the indicated
 delay with backoff. Never serve a cached result in place of a 503.
 
 A verified index can still be behind the node. The public gate requires
-the same committed height and block hash, a synced node, a healthy worker,
-and matching database identity and metadata. See
+a synced node, a healthy follower and matching database identity and metadata.
+The index and committed history must agree on height, block ID and
+application hash. See
 [operating the service](/node/managing#public-graphql) for deployment details.
 
 ## What It Is Good For

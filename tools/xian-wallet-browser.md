@@ -67,7 +67,9 @@ Each submission stays with the account and network it used, even if you
 switch accounts or networks while the result is pending.
 For a direct wallet send, the wallet records the submitted hash before it
 waits for execution. If receipt lookup times out, Activity keeps the hash
-and shows the send as pending. Check that hash before creating another send.
+and shows the send as pending. The wallet closes the unresolved review
+to prevent a second submission. Check the original hash in Activity
+before starting a fresh review.
 
 Approval requests are bound to the displayed account, chain ID, network
 preset, and RPC endpoint. If that context changes before approval, the wallet

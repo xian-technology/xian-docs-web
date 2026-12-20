@@ -54,6 +54,17 @@ The probes run sequentially. A busy indexer can briefly lag by a block.
 Check whether the gap closes. A valid peer report with zero connections
 can pass on an isolated node. Verify the expected peers separately.
 
+For `--require-bds`, verify that the alert list is empty and
+`index_height_delta` is zero. A negative delta means the index is ahead
+of the node even when `height_lag` is zero.
+
+Scrape the private application exporter as `xian_abci`.
+`xian_current_block_height` tracks the durable commit marker, including
+between blocks. It starts at zero on an empty store. The shared rules
+raise `XianNodeInfoMissing` if a reachable target omits this gauge or
+`xian_node_info` for two minutes. Check the exporter before relying on
+block progress alerts for that target.
+
 ### Signing alerts
 
 Read `result.signing` on `/status`. Check `mode` (local, remote or replica),
@@ -92,6 +103,12 @@ is absent, check the BDS database and block source before assuming recovery
 is possible.
 
 ## Measure Storage Growth
+
+Include contracts that return large values and emit events in capacity
+tests. A metered block can generate more than 96 MiB of finalized results.
+Measure peak memory, consensus storage, checkpoint size and indexing time
+with the intended application and consensus builds. Input block size alone
+cannot predict these costs.
 
 ```bash
 xian node storage --home "$NODE_HOME" > first.json
@@ -208,8 +225,10 @@ Expose only the proxy port through your TLS gateway.
 Use the gated listener for both `/graphql` and `/readyz`. Keep the node RPC
 private and use a direct read-only connection to the same PostgreSQL
 database as BDS. The proxy confirms the reader session with the node,
-compares synced RPC, committed and indexed heights, and checks the block
-hash. Pin the accepted genesis digest with `POSTGRAPHILE_GENESIS_SHA256`
+compares synced RPC, committed and indexed heights, and checks both
+the block ID and application hash at the indexed tip. Require a zero
+signed height difference and no active BDS alerts before routing traffic.
+An index ahead of the node also fails this check. Pin the accepted genesis digest with `POSTGRAPHILE_GENESIS_SHA256`
 for a specific launch. Disable HTTP caching and stale responses.
 
 Probe failures, alerts and lag close access with HTTP 503. Fresh checks

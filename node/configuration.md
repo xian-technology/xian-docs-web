@@ -28,6 +28,24 @@ every allocation and test spending under the intended policy. Keep signing
 keys on the signer. Share only public identities and independently verify
 the genesis digest and snapshot trust material.
 
+When preparing a strict contract bundle, include a top-level
+`account_registry` with exactly two fields. Set `policy` to the approved
+version 2 policy and map account handles to **public** hybrid records in
+`records`. Include validator and reward accounts. The builder rejects
+duplicate JSON keys and conflicting registry inputs. Keep signing keys
+and recovery secrets out of the bundle.
+
+Use fresh epoch-zero records and set the validators contract's
+`genesis_consensus_keys` map to the founding operators' consensus keys.
+Final mainnet validation requires a public record or deployed contract
+for the foundation owner even if the owner holds no XIAN.
+
+Before choosing `transition_chi`, sign and measure creation, rotation
+and recovery transactions with the intended wallets. Their budgets must
+cover both the policy charge and the minimum for the signed wire size.
+The strict localnet uses 4,096 chi. Recheck the largest transaction when
+changing the fee policy or wire format.
+
 ## Rendered Home
 
 [Prepare the node home](/node/#fresh-malachite-network) with the private
