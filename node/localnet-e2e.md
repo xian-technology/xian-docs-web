@@ -32,11 +32,15 @@ uses Python and the JavaScript wallet on the development host. It checks
 paid transactions, simulation, voting, proposals, a full restart and catch-up
 after a forced stop. The MatRiCT test also recovers a wallet, spends and
 withdraws private funds, and checks rejection of an already spent note.
-The driver removes the disposable containers, networks and volumes.
+For both profiles the driver stops one validator, obtains a signed successor
+from another peer and exports a certified snapshot. It restores the snapshot
+on a fresh volume without a validator key and checks that the replica catches
+up to a payment committed while offline. The driver removes the disposable
+containers, networks and volumes.
 
 Use `make validator-build` to build only the image. See the
 [package guide](https://github.com/xian-technology/xian-stack/blob/main/docs/VALIDATOR_IMAGE.md)
-for the separate home layout and checkpoint recovery. The signed
+for the separate home layout, checkpoint replay and full-store snapshot recovery. The signed
 [deployment workflow](/node/installation) continues to use the integrated image.
 
 ### When each suite runs
