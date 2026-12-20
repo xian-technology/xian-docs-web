@@ -26,6 +26,13 @@ These tools run outside the validator image.
 Use Python 3.14 for the CLI, node application, SDK, contract test client
 and linter bindings. The workspace packages require `>=3.14,<3.15`.
 
+The Python-hosted node also requires the matching native
+`xian-tech-vm-core` build. Startup checks the available operations as well
+as the policy revisions. If a required operation is missing, install the
+matching build or redeploy the complete approved image. For local
+development, rebuild the VM from the matching sibling checkout by running
+`uv sync --locked --reinstall-package xian-tech-vm-core` in `xian-abci`.
+
 ## Local builds and images
 
 On Linux or Apple Silicon macOS, run [native development validators](/node/malachite-localnet)
