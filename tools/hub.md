@@ -1,6 +1,6 @@
 # Xian Hub
 
-Use [Xian Hub](https://github.com/xian-technology/xian-contracting-hub-web)
+Use [Xian Hub](https://github.com/xian-technology/xian-hub-web)
 to find a reusable contract or a complete set of contracts for a [product](/products/).
 A package groups the source files that ship together. Each release records
 the exact version of each file.
@@ -50,7 +50,7 @@ explicit service/checkpoint fixture for an offline test. See
 
 ## Hosting
 
-For a local sibling workspace, run the following in `xian-contracting-hub-web`
+For a local sibling workspace, run the following in `xian-hub-web`
 after installing the Hub dependencies. Review the checked-out sources first.
 The second command publishes the local DEX, NFT, Stable Protocol, Nameservice,
 Staking and XSC-0001 bundles to the configured catalog database.
