@@ -1,22 +1,38 @@
-# Contracting Hub
+# Xian Hub
 
-Use the [Contracting Hub](https://github.com/xian-technology/xian-contracting-hub-web)
-to find a contract, compare published versions and try one in the
-[Playground](/tools/playground). Verify the deployed source on the target
-node before relying on a catalog entry.
+Use [Xian Hub](https://github.com/xian-technology/xian-contracting-hub-web)
+to find a reusable contract or a complete set of contracts for a [product](/products/).
+A package groups the source files that ship together. Each release records
+the exact version of each file.
 
-## What It Does
+## Find a release
 
-- browsing and full-text searching curated Xian contracts, including by current author name
-- filtering by category, tag, and sort order
-- viewing syntax-highlighted source and version diffs
-- showing lint reports and related-contract navigation
-- developer interactions such as stars and ratings
-- opening a catalog version in the browser Playground through a workspace share link
-- admin workflows for creating, editing, publishing, and curating catalog items
+1. Open **Packages**. Search by package name, purpose or contract name.
+   Choose **Product**, **Standalone**, **Standard** or **Example** to narrow the results.
+2. Select a package and a version. Share the resulting URL to share that
+   specific release. For example, searching for `con_pairs` finds the
+   [DEX](/products/dex), including its router, helper and optional LP token template.
+3. Review the roles and deployment order. Select a contract to see its source,
+   lint results and version history. **View package release** returns to the
+   package containing that version.
 
-Apply your catalog or developer leaderboard filters to save the selection in
-the page URL. Share that URL to open the same filtered view.
+Use **Contracts** for individual contracts, author searches, categories, tags,
+stars and ratings. A package can contain just one contract. For example,
+[Staking](/smart-contracts/staking) ships one contract and requires a platform service.
+
+## Download and validate
+
+Choose **Download package**, extract the ZIP and use the [CLI](/tools/xian-cli)
+from the extracted directory.
+
+```bash
+xian contract bundle validate contract-bundle.json
+```
+
+The archive contains the original manifest and the contract sources it lists.
+The owner repository provides application code, tests and bootstrap instructions.
+Older releases without a stored manifest offer individual source downloads.
+Verify deployed code on the target chain separately.
 
 ## Open in Playground
 
@@ -34,6 +50,16 @@ explicit service/checkpoint fixture for an offline test. See
 
 ## Hosting
 
+For a local sibling workspace, run the following in `xian-contracting-hub-web`
+after installing the Hub dependencies. Review the checked-out sources first.
+The second command publishes the local DEX, NFT, Stable Protocol, Nameservice,
+Staking and XSC-0001 bundles to the configured catalog database.
+
+```bash
+uv run alembic upgrade head
+uv run python -m contracting_hub.services.showcase ..
+```
+
 Hub operators can use the supported single-port production server behind an
 HTTPS reverse proxy with WebSocket forwarding:
 
@@ -43,7 +69,7 @@ uv run reflex run --env prod --single-port --frontend-port 8001 --backend-port 8
 
 Its app adapter preserves successful document status for declared dynamic page
 links and error status for unknown routes or missing assets.
-The successful shell status does not attest that a contract or developer exists;
+The successful shell status does not attest that a package, contract or developer exists;
 an unknown identifier on a declared page route renders the client not-found view.
 A raw static export needs equivalent route-aware HTML fallback and
 backend/WebSocket configuration; Reflex's plain static-file server can render a

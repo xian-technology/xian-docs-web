@@ -1,5 +1,6 @@
 # Products
 
+Inspect and download the contract releases in [Xian Hub](/tools/hub).
 Install these applications on an existing chain. Each product repository
 provides a contract bundle and a bootstrap script. Start with a
 [standard localnet](/node/malachite-localnet) and test funds.

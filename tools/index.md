@@ -23,7 +23,7 @@ for isolated tests. To interact with a chain, use the URL from
 | Tool | Main use |
 |------|----------|
 | [Playgrounds](/tools/playground) | browser dapp example plus the dedicated contract playground |
-| [Contracting Hub](/tools/hub) | curated contract catalog, inspection, ratings, and Playground links |
+| [Xian Hub](/tools/hub) | product releases, reusable contracts, source downloads and Playground links |
 | [Linter](/tools/linter) | static validation for contract source before deployment |
 | [MCP Server](/tools/mcp-server) | local AI-assistant bridge for wallets, reads, submissions, and DEX flows |
 | [Browser IDE](/tools/ide) | edit, simulate and deploy through a wallet |

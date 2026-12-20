@@ -250,7 +250,7 @@ export default defineConfig({
             { text: 'xian-py', link: '/tools/xian-py' },
             { text: 'xian-intentkit', link: '/tools/xian-intentkit' },
             { text: 'xian-dex-automation', link: '/tools/xian-dex-automation' },
-            { text: 'Contracting Hub', link: '/tools/hub' },
+            { text: 'Xian Hub', link: '/tools/hub' },
             { text: 'Linter', link: '/tools/linter' },
             { text: 'MCP Server', link: '/tools/mcp-server' }
           ]

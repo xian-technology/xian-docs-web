@@ -67,7 +67,7 @@ Version 1 files replay from the state and deployment settings they contain.
 Future deployments begin collecting history once the file opens. Use Export /
 Import when a workspace exceeds the share-link size limit.
 
-The [Contracting Hub](/tools/hub) uses this format for **Open in Playground**.
+[Xian Hub](/tools/hub) uses this format for **Open in Playground**.
 Its link opens the selected catalog version's source in the editor. Review it
 and deploy it locally with the contract name and constructor arguments you
 choose.
@@ -111,5 +111,5 @@ must allow `'wasm-unsafe-eval'` in `script-src`.
 ## Related Tools
 
 - [xian-js](/tools/xian-js)
-- [Contracting Hub](/tools/hub)
+- [Xian Hub](/tools/hub)
 - [Linter](/tools/linter)

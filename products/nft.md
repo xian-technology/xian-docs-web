@@ -2,6 +2,8 @@
 
 The [NFT repository](https://github.com/xian-technology/xian-nft) provides
 an XSC-0005 checker, a reference collection and the PixelSnek marketplace.
+Use its [release manifest](https://github.com/xian-technology/xian-nft/blob/main/contract-bundle.json)
+as the source for both contracts. The checker can be installed independently.
 Deploy the checker and collection before testing marketplace discovery.
 
 ```mermaid
