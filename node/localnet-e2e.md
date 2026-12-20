@@ -58,7 +58,13 @@ blocks and a disposable PostgreSQL container. The runner builds the release
 binary from the sibling `xian-abci` checkout. Set `LOCALNET_E2E_BUILD=0` to
 reuse that binary. If a native phase fails, start a fresh run. The runner
 stops the validators and database and keeps the artifacts for inspection.
-Selecting a port offset reserves a native RPC and peer port triplet per
+
+The default E2E range is 27000–27032. Set `LOCALNET_E2E_PORT_OFFSET` to
+change the starting port relative to 37000. For example, `-9000` starts
+at 28000. Choose a range outside the host's dynamic TCP ports so outbound
+connections cannot take a validator's port while it is offline.
+
+The runner reserves a native RPC and peer port triplet per
 validator, one triplet for the observer, and a separate five-triplet range
 for the private-transfer network. The full suite reuses that range for the
 pruning chain after the private network stops. Use distinct ranges for
