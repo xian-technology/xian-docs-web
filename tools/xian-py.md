@@ -147,8 +147,15 @@ BDS-backed methods cover blocks, transactions, events, state history, token
 portfolios, DEX candles and developer rewards. These
 reads are eventually consistent with finalized chain state.
 
-On Malachite, `get_block_by_hash(hash)` requires BDS. Use
-`get_block(height)` with a node retaining that height for a direct RPC lookup.
+On Malachite, `get_block_by_hash(hash)` requires BDS. When BDS is disabled,
+`get_block(height)` reads retained [committed history](/api/#malachite-committed-history).
+Both `get_block()` and `watch_blocks()` return the finalized application hash
+for that height as uppercase hexadecimal in `block.app_hash`.
+
+Use `get_node_status().signing` for signing mode and vote progress.
+`validator_info` can be absent on replicas and inactive validators.
+Check `get_bds_status().index_ready` and `height_lag` separately to determine
+whether indexed reads are available and how far behind they are.
 
 ```python
 with Xian("http://127.0.0.1:37000") as client:

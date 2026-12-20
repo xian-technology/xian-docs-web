@@ -45,7 +45,9 @@ High-signal `/bds_status` fields include:
 
 | Field | Meaning |
 | --- | --- |
-| `worker_running` | index worker state |
+| `worker_running` | whether the committed block follower is running |
+| `db_status` | database and history check result, `ok` or `error` |
+| `spool_pending_count`, `spool_total_bytes` | pending files on disk and their combined size |
 | `index_ready` | whether indexed ABCI reads have passed the history checks, independent of lag |
 | `current_block_height` | node height observed by BDS |
 | `indexed.indexed_height` | highest contiguous indexed height |
@@ -56,10 +58,19 @@ If the database has missing heights, BDS reports `db_status: "error"` and
 an `index_history_gap` alert. Indexed height and lag are unavailable until
 the index is rebuilt or restored from a contiguous snapshot.
 
-For frequent monitoring, scrape the node's Prometheus metrics. BDS checks
-continuity when the follower starts and reads the indexed tip on each metrics
-refresh. Use `/bds_status` when you need exact row counts or a fresh continuity
-check. Periodic metrics omit the exact transaction count.
+For frequent monitoring, scrape the node's Prometheus metrics. Check
+`xian_bds_metric{field="index_ready"}` alongside `db_ok`, `worker_running`
+and `height_lag`. History verification can remain valid during a database
+outage. Check database connectivity before relying on indexed reads.
+
+The [MCP server](/tools/mcp-server) reports `available: false` when it cannot
+read BDS status. In that case the indexer's health fields are unknown and
+`node_catching_up` describes only the node. MCP can still list retained
+blocks and look them up by height. Lookup by hash requires BDS.
+
+BDS checks continuity when the follower starts and reads the indexed tip on
+each metrics refresh. Use `/bds_status` for exact row counts or a fresh
+continuity check. Periodic metrics omit the exact transaction count.
 
 The `retained_history_margin_blocks` metric is the next required BDS height
 minus the node's earliest retained height. Zero means the next block to index

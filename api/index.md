@@ -131,6 +131,11 @@ at the tip. An empty page leaves the cursor unchanged. Each entry contains
 `block_id`, `block`, and `block_results` for the same durably published block.
 Receipts follow transaction order within that block.
 
+For the state after executing height `H`, decode `block_results.app_hash`
+from base64. Its 32 bytes match the hexadecimal `app_hash` in the BDS row
+for `H`. The hexadecimal `block.header.app_hash` describes the state entering
+that block. The two hashes can differ even at height 1.
+
 The native `/block`, `/committed_blocks` and WebSocket `NewBlock` responses
 list included duplicate-vote proofs in `block.evidence.evidence`. Each
 `xian/MalachiteDuplicateVoteEvidence` entry contains `value.vote_a` and
