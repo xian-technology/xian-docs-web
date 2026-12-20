@@ -58,6 +58,7 @@ Configure the target network explicitly. Local development defaults are:
 
 | Variable | Purpose | Local default |
 |----------|---------|-------------------------------|
+| `XIAN_HUB_URL` | Xian Hub backend origin | `http://127.0.0.1:8000` |
 | `XIAN_NODE_URL` | Node RPC URL | `http://127.0.0.1:26657` |
 | `XIAN_GRAPHQL` | GraphQL endpoint | `http://127.0.0.1:5000/graphql` |
 | `XIAN_CHAIN_ID` | Chain ID used for transaction payloads | `xian-local-1` |
@@ -150,6 +151,26 @@ With `XIAN_MCP_ENABLE_UNSAFE_WALLET_TOOLS=1`, it can also:
 
 The implementation sits on top of the maintained Xian SDKs rather than inventing
 its own chain protocol.
+
+## Xian Hub tools
+
+Set `XIAN_HUB_URL` to the [Hub](/tools/hub) backend origin without a path.
+For the single-port example use `http://127.0.0.1:8001`. Both stdio and
+the HTTP bridge support package discovery without a node or signing key.
+
+| Tool | Inputs and result |
+| --- | --- |
+| `hub_search_packages` | Search by `query`, optionally filter by `kind` and page with `limit` and `offset`. |
+| `hub_get_release` | Pass `slug` and optionally `version` for release history, provenance, dependencies and hashes. |
+| `hub_get_source` | Pass `slug`, package `version`, member `name` and its hash as `expected_sha256` for verified source. |
+| `hub_download_package` | Pass `slug`, package `version` and the manifest hash as `expected_manifest_sha256` for a verified base64 ZIP. |
+
+The server checks archive membership and hashes before returning
+`archive_base64`. Responses and expanded archives are each limited to
+8 MiB. Matching hashes show consistency with the pin. Review the code
+and confirm any target deployment independently.
+The [Xian Hub skill](https://github.com/xian-technology/xian-ai-skills/tree/main/xian-hub-skill)
+guides an agent through selection and verification.
 
 ## DEX Tools
 

@@ -34,6 +34,36 @@ The owner repository provides application code, tests and bootstrap instructions
 Older releases without a stored manifest offer individual source downloads.
 Verify deployed code on the target chain separately.
 
+## Read a release from the API
+
+The Hub backend serves a read-only FastAPI catalog. Open `/api/v1/docs`
+for the interactive reference or `/api/v1/openapi.json` for the schema.
+For the local single-port example below, find a package by contract name
+and inspect its latest release with these requests.
+
+```bash
+hub=http://127.0.0.1:8001
+curl -fsSG "$hub/api/v1/packages" --data-urlencode 'query=con_pairs'
+curl -fsS "$hub/api/v1/packages/xian-dex"
+```
+
+Search returns the latest complete public release of each match. Filter by
+`kind` (`product`, `standalone`, `standard` or `example`) and page with `limit`
+and `offset`. Release details include `versions`, source provenance, hashes,
+deployment order, optional members and declared platform dependencies.
+Check deprecation statuses before choosing a release.
+
+Use `GET /api/v1/packages/{slug}/releases/{version}` to pin a package.
+Append `/contracts/{name}` for JSON including the UTF-8 source, or
+`/archive` for the ZIP when `archive_available` is true. Keep the **package
+version** in both URLs even when the member has a different version.
+HTTP 404 means the requested resource is unavailable. Stop on HTTP 409,
+which signals an integrity failure. Compare the original manifest and source
+bytes with previously trusted hashes when available.
+
+The [MCP Hub tools](/tools/mcp-server#xian-hub-tools) support the same
+workflow from an agent.
+
 ## Open in Playground
 
 Choose **Open in Playground** on a contract version to open its source in the
