@@ -39,6 +39,17 @@ ML-DSA-65 transport keys and a public peer roster. Their `founder_account_file`
 contains the funded account's private credentials. Keep this file private and
 use test funds only.
 
+### Customize validators in the Python builder
+
+When calling `build_local_network_genesis` with the standard local bundle,
+set each validator's `power` and optional `reward_key` in the `validators`
+list. Use `validator_constructor_overrides={"power_mode": "requested"}`
+for unequal powers. The default equal-power mode rejects conflicting inputs.
+
+Rewards default to the validator account. A different reward destination
+changes the genesis application hash. In strict mode, include its public
+account record. Distribute the same generated genesis file to every node.
+
 ### Set fees at initialization
 
 The initializer reads `XIAN_TX_FEE_MODE`, `XIAN_MAX_TX_CHI` and
