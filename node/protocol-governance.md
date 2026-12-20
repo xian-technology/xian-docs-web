@@ -108,10 +108,11 @@ Validators recursively sort JSON object keys in patch
 values before applying them. Object key order leaves the bundle hash and state
 root unchanged for those values. Arrays retain their order.
 
-For source changes, omit `comment` or use a plain text string. Distribute
-the same file to every validator. An object inside a source comment can
-produce different execution hashes if a tool reorders its fields. The
-approval hash alone cannot detect that difference.
+For each source change, omit `comment` or supply plain text as a JSON string.
+Omission and an empty string are equivalent. The node includes the text in
+the generated IR comment and rejects other types, including `null`, when
+loading the bundle. Distribute the same file to every validator and retain
+it for checkpoint restore.
 
 ### Fee and execution settings
 

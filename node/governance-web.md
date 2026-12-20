@@ -136,12 +136,15 @@ serializes strings with the node's ASCII escaping rules. Numeric-looking object
 keys retain lexicographic ordering. Both bundle paste flows preserve original
 numeric tokens for verifying the patch bundle's exact content. Contract amounts in V2 transaction arguments use canonical numeric wrappers. Explicit null fields are preserved.
 The verifier rejects duplicate change keys and direct generated-artifact patches.
-It accepts standard JSON with finite numbers, up to 1 MiB of text and 128 nesting
-levels; use the original bundle file when verifying numeric values.
+For each `contract_name.__source__` change, omit `comment` or supply a plain
+text string. The verifier accepts standard JSON with finite numbers, up to
+1 MiB of text and 128 nesting levels. Use the original bundle file when
+verifying numeric values.
 
 In the state-patch proposal form, **Compute & use bundle hash** fills in the
-patch ID, activation height, and hash from the same bundle. To change the ID or
-height, update the bundle and compute its hash again before submitting.
+patch ID, activation height, and hash from the same bundle. After any edit to
+the pasted JSON, compute the hash again before submitting. To enter a hash
+manually, clear the bundle JSON first.
 The form estimates the earliest activation height from the next possible
 block and the configured delay. If the proposal is included in a later block,
 the on-chain minimum rises with that block height.
