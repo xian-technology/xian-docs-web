@@ -161,6 +161,11 @@ account and fee policy, BDS outage recovery, DEX operations, and independent
 chain checks. Use its per-phase reports to determine which scenarios executed
 and compare results across revisions.
 
+The mixed workload submits transactions from independent wallets concurrently.
+Each wallet waits for its receipt before sending the next nonce because a
+higher committed nonce cancels lower pending calls. The reported rate includes
+these waits. Use the [performance guide](/node/performance) for load testing.
+
 ## Release Safety
 
 ### Malachite Release Checks
