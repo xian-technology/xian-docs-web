@@ -18,6 +18,19 @@ machine with five validators, the fixed Xian VM, and optional indexed services.
 Use the clean localnet for interactive debugging. Use the E2E or release gate
 when you need recorded cross-repo evidence.
 
+### When each suite runs
+
+| Check | Trigger in `xian-stack` | Coverage |
+| --- | --- | --- |
+| Smoke | The Validate workflow on matching branch pushes and pull requests, or manual dispatch | A payment, relay and validator restart |
+| Core | Run `make localnet-e2e` locally. No scheduled or pull-request workflow selects core. | The 12-phase chain lifecycle, including payments, BDS recovery, fees, quorum and catch-up |
+| Full | Localnet Safety at 02:17 UTC daily or on manual dispatch, and the release gate for `v*` tags | Broader contract, governance, workload, replay, snapshot and live pruning checks |
+
+`make release-safety` runs the full suite after local repository validation.
+The two suites share several phases. Some core checks have broader counterparts
+in full, such as the contract workload and BDS catch-up phases. The separate
+performance and IntentKit workflows select their own suites.
+
 ## Run the Harness
 
 Start with the [sibling workspace](/getting-started/dev-environment#recommended-workspace).
@@ -38,7 +51,9 @@ reuse that binary. If a native phase fails, start a fresh run. The runner
 stops the validators and database and keeps the artifacts for inspection.
 Selecting a port offset reserves a native RPC and peer port triplet per
 validator, one triplet for the observer, and a separate five-triplet range
-for the private-transfer network. Use distinct ranges for concurrent runs.
+for the private-transfer network. The full suite reuses that range for the
+pruning chain after the private network stops. Use distinct ranges for
+concurrent runs.
 
 Core and full suites require the five-validator MatRiCT+ scenario. The runner
 checks that the ordinary chain has the pool disabled, stops its validators,
@@ -171,6 +186,29 @@ The mixed workload submits transactions from independent wallets concurrently.
 Each wallet waits for its receipt before sending the next nonce because a
 higher committed nonce cancels lower pending calls. The reported rate includes
 these waits. Use the [performance guide](/node/performance) for load testing.
+
+#### Live pruning
+
+The full-only `27-live-pruning` phase starts a separate five-validator
+chain. Only one validator prunes automatically. It keeps at least 12
+blocks. The transfer-only fixture has no unbonding setting and uses short
+evidence limits of three blocks and two seconds. Its genesis has a separate
+chain ID, state root and signature. Keep the standard evidence policy on
+networks with staking.
+
+The harness first confirms a payment on both the pruning validator and
+an archive. It waits until the validator reports that the original block
+and receipt are unavailable. A failed RPC or an unrelated error fails the
+check. After another payment, the validator restarts. Its earliest retained
+height must hold or advance, and the newer block and receipt must survive.
+The test submits a third payment, checks that pruning advances again,
+reads every archived block and its results through that payment, and
+compares application roots and block results across all five validators.
+
+Inspect `27-live-pruning.json` for the payment heights, the retention floor
+before and after restart, the last archived height checked and consensus
+agreement. The phase measures history availability. Freed pages can remain
+inside the database file for reuse.
 
 ## Release Safety
 
