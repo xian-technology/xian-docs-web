@@ -8,6 +8,7 @@ machine with five validators, the fixed Xian VM, and optional indexed services.
 | Goal | Command |
 | --- | --- |
 | disposable development network | [Localnet](/node/malachite-localnet) |
+| Python-free validator containers | [Packaged validator rehearsal](#packaged-validator-rehearsal) |
 | core Malachite chain E2E | `make localnet-e2e` |
 | full Malachite integration | `make localnet-e2e LOCALNET_E2E_SUITE=full` |
 | DEX and automation recovery | `make localnet-e2e LOCALNET_E2E_SUITE=dex` |
@@ -17,6 +18,26 @@ machine with five validators, the fixed Xian VM, and optional indexed services.
 
 Use the clean localnet for interactive debugging. Use the E2E or release gate
 when you need recorded cross-repo evidence.
+
+### Packaged validator rehearsal
+
+Run `make validator-e2e` from `xian-stack` to build the unsigned
+`xian-validator:local` image and test standard and MatRiCT networks in
+sequence. This uses the current sibling checkouts. Each network has five
+validators with separate volumes, read-only container roots and RPC ports
+published on loopback. Keep ports 45200, 45203, 45206, 45209 and 45212 free.
+
+The image runs Rust consensus and the native application. The test driver
+uses Python and the JavaScript wallet on the development host. It checks
+paid transactions, simulation, voting, proposals, a full restart and catch-up
+after a forced stop. The MatRiCT test also recovers a wallet, spends and
+withdraws private funds, and checks rejection of an already spent note.
+The driver removes the disposable containers, networks and volumes.
+
+Use `make validator-build` to build only the image. See the
+[package guide](https://github.com/xian-technology/xian-stack/blob/main/docs/VALIDATOR_IMAGE.md)
+for the separate home layout and checkpoint recovery. The signed
+[deployment workflow](/node/installation) continues to use the integrated image.
 
 ### When each suite runs
 
