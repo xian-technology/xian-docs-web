@@ -126,7 +126,7 @@ console.log(submission.txHash, submission.finalized);
 Do not put private keys in browser application code. Browser dapps should use
 an injected wallet provider.
 
-WebSocket subscriptions append `/ws` to the `dashboardUrl` path and preserve
+Dashboard WebSocket subscriptions append `/ws` to the `dashboardUrl` path and preserve
 its query parameters. For example, `https://dashboard.example/xian/?route=node`
 connects to `wss://dashboard.example/xian/ws?route=node`.
 
@@ -242,7 +242,7 @@ The client provides:
 Set `chiSupplied` explicitly for [native XIAN pool calls](/reference/chi-costs#native-private-payments).
 The client rejects RPC simulation for these calls.
 
-RPC calls work without a WebSocket. Dashboard watchers use the global
+RPC calls work without a WebSocket. Both watcher transports use the global
 `WebSocket` or the client's `webSocketFactory` option. Unsubscribing also
 stops callbacks queued for that subscription.
 
@@ -271,6 +271,41 @@ An `async` acknowledgment without CheckTx or finalization evidence also leaves
 the nonce unresolved. Automatic sends resume once the committed nonce reaches
 or passes the unresolved nonce. Use the transaction hash to check whether
 the original call executed.
+
+## Live event filters
+
+Use `client.watch.events` with a `filters` object to subscribe directly to
+the node. Replace `bob` with the exact recipient identifier.
+
+```ts
+import { XianClient } from "@xian-tech/client";
+
+const client = new XianClient({ rpcUrl: "http://127.0.0.1:37000" });
+const incoming = client.watch.events(
+  { contract: "currency", event: "Transfer", filters: { to: "bob" } },
+  (message) => console.log(message.data?.from, message.data?.amount),
+  { onError: console.error }
+);
+
+// Call this when the view closes.
+async function stop() {
+  await incoming.unsubscribe();
+}
+```
+
+Pass up to three indexed fields. For example, `filters: { from: "alice", to: "bob" }`
+requires both values on the same transfer. Values may be strings, booleans,
+safe integer numbers or `bigint`. Use canonical text for decimals such as
+`"12.5"`. Fractional and unsafe numbers are rejected. The callback runs
+once per matching event. Its `data` combines indexed and ordinary fields
+as attribute strings. Handle node refusals with `onError`.
+
+With `filters`, even `{}`, the SDK appends `/websocket` to `rpcUrl` and
+requires exact contract and event names. Without a dashboard it also uses
+that endpoint for exact events when `filters` is omitted. When `dashboardUrl`
+is set, omit `filters` to use dashboard wildcard subscriptions. A reconnect
+reuses the original query and does not replay missed events. See the
+[node matching rules](/api/websockets#indexed-event-filters).
 
 ## Broadcast Modes
 

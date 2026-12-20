@@ -28,8 +28,24 @@ def transfer(amount: decimal, to: str):
     TransferEvent({"from": ctx.caller, "to": to, "amount": amount})
 ```
 
-BDS stores indexed fields for filtered queries. Keep indexing limited
-to fields applications actually query.
+## Choosing indexed fields
+
+Declare up to three fields with `indexed(...)`. Choose the fields a subscriber
+needs to identify an event. In this example a wallet can subscribe to incoming
+transfers by `to`, outgoing transfers by `from`, or transfers between two
+accounts by both fields. The wallet can still read `amount` after delivery.
+
+| Field in this example | Can filter live delivery? | Receipt field |
+| --- | --- | --- |
+| `from` | Yes | `data_indexed.from` |
+| `to` | Yes | `data_indexed.to` |
+| `amount` | No | `data.amount` |
+
+This mechanism works for any contract-defined event. For example, an order
+book might index `account`, `id` and `open` on an `Order` event. A listener
+can select just open orders for one account. The same indexed values are
+available for [historical GraphQL filtering](/api/graphql) when BDS and
+PostGraphile are enabled.
 
 `indexed` requires at least one positional argument. `indexed(int, str)` and
 `indexed((int, str))` describe the same type choice: a single tuple argument is
@@ -115,6 +131,7 @@ flowchart TD
   Outcome -->|"yes"| Receipt --> Node
   Receipt --> BDS
   Node --> Dashboard
+  Node -->|indexed field filters| Subscribers["Live SDK listeners"]
 ```
 
 ## Read Events
@@ -122,7 +139,17 @@ flowchart TD
 Use [committed block receipts](/api/#malachite-committed-history) to replay
 events. Use [BDS indexed events](/api/bds) for bounded historical queries.
 
-The dashboard WebSocket provides live, non-durable delivery:
+To receive only transfers to `bob` on the native node, use this
+[WebSocket query](/api/websockets#indexed-event-filters).
+
+```text
+xian.event='Tx' AND Transfer.contract='currency' AND Transfer.to='bob'
+```
+
+See the [Python](/tools/xian-py#live-event-filters) and
+[JavaScript](/tools/xian-js#live-event-filters) subscriptions. Live delivery
+does not require a database. The optional dashboard can subscribe by contract
+and event name.
 
 ```json
 {"action":"subscribe","type":"event","contract":"currency","event":"Transfer"}

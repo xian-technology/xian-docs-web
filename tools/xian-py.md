@@ -170,6 +170,44 @@ floor. Resume at that height against an archival node to preserve continuity.
 connection. Its `list_ints(prefix=...)` filter matches a literal,
 case-sensitive prefix.
 
+## Live event filters
+
+Use `filters` to receive only events addressed to your application. Replace
+`bob` with the recipient's account identifier.
+
+```python
+import asyncio
+from xian_py import XianAsync
+
+
+async def main():
+    async with XianAsync("http://127.0.0.1:37000") as client:
+        async for event in client.watch_live_events(
+            "currency", "Transfer", filters={"to": "bob"}
+        ):
+            print(event.tx_hash, event.event_index, event.data_indexed, event.data)
+
+
+asyncio.run(main())
+```
+
+The same keyword works on `Xian` with a regular `for` loop, on
+`client.events("currency", "Transfer").watch_live(filters={"to": "bob"})`
+and on `client.token().transfers().watch_live(filters={"to": "bob"})`.
+Omit `filters` for every event of the specified name from that contract.
+
+The node checks up to three indexed parameters on one event. Pass exact text,
+integers, booleans or `Decimal` values. Use decimal text or `Decimal("12.5")`
+for fractional values. Floats are rejected. Indexed fields appear in
+`event.data_indexed`, other fields in `event.data`. The iterator preserves
+the event's original position in its transaction. A refused subscription or
+missing match positions on a filtered receipt raises `RpcError`.
+
+Live subscriptions reconnect without replay. The BDS-backed `watch_events`
+and `watch` APIs use cursors and have separate semantics. See
+[indexed event filters](/api/websockets#indexed-event-filters) for the wire
+format and matching rules.
+
 ## Submission Modes and Errors
 
 Use `async` to return after broadcast, `checktx` to wait for mempool validation,

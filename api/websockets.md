@@ -17,10 +17,87 @@ was refused. Transaction notifications reuse the request ID, carry hashes in
 `result.data.value.TxResult.result`. The notification's `result.data.type`
 is `xian/event/Tx` for transactions and `xian/event/NewBlock` for blocks.
 
-The node accepts `xian.event='Tx'`, `xian.event='NewBlock'`, and exact contract
-event filters such as `xian.event='Tx' AND Transfer.contract='currency'`.
-To remove one filter, send `unsubscribe` with that same query. Use
-`unsubscribe_all` to remove every filter on the connection.
+## Indexed event filters
+
+To receive incoming transfers for one account, send this JSON-RPC message to the
+node's `/websocket`. Replace `bob` with the exact account identifier the contract
+emits. No dashboard or BDS service is required.
+
+```json
+{
+  "jsonrpc": "2.0",
+  "id": 2,
+  "method": "subscribe",
+  "params": {
+    "query": "xian.event='Tx' AND Transfer.contract='currency' AND Transfer.to='bob'"
+  }
+}
+```
+
+| Select | Query |
+| --- | --- |
+| All committed blocks | `xian.event='NewBlock'` |
+| All committed transactions | `xian.event='Tx'` |
+| Every currency transfer | `xian.event='Tx' AND Transfer.contract='currency'` |
+| Transfers from Alice to Bob | `xian.event='Tx' AND Transfer.contract='currency' AND Transfer.from='alice' AND Transfer.to='bob'` |
+| Open orders for one account and ID | `xian.event='Tx' AND Order.contract='con_orders' AND Order.account='bob' AND Order.id='42' AND Order.open='True'` |
+
+### Matching rules
+
+Start with `xian.event='Tx'`, then the exact event name and `.contract`,
+then zero to three distinct field equalities. Use the same event name on every
+term and the literal separator ` AND `. Matching is case-sensitive. There are
+no ranges, wildcards or `OR` operators. To watch two recipients, make two
+subscriptions with different request IDs.
+
+The node checks **one emitted event at a time**. If a transaction transfers
+from Alice to Carol and from Dan to Bob, the Alice-to-Bob filter matches
+neither transfer. Only fields declared with [`indexed(...)`](/smart-contracts/events)
+can satisfy parameter predicates. A missing or unindexed field never matches.
+For example, `currency.Transfer` indexes `from` and `to`. Adding
+`Transfer.amount='10'` yields no matches, even if the amount is 10.
+The node accepts a well-formed query without looking up a contract schema.
+
+- Values compare as exact node attribute text. Strings preserve case and
+  whitespace. Use `'42'` for an integer, `'True'` or `'False'` for a boolean,
+  and canonical decimal text such as `'12.5'`. There is no type coercion or
+  numeric comparison. Text `'42'` also matches an integer rendered as `42`.
+  For binary or collection values use the exact published attribute text.
+- Enclose values in single quotes. Inside quotes, escape an apostrophe as
+  `\'` and a backslash as `\\`. Separators inside quotes are literal.
+  Apply JSON escaping when sending the request. The SDKs handle both layers.
+- Bare names contain ASCII letters, digits or underscores. Quote other
+  names, for example `'New Order'.'token.id'='42'`. The first `.contract`
+  selects the emitting contract. Use `.'contract'` for an indexed parameter
+  also named `contract`. The signer and caller metadata never satisfy
+  parameter filters.
+- Malformed queries, repeated fields and excess predicates return JSON-RPC
+  error `-32602`. No broader subscription is created. Each connection supports
+  32 distinct subscriptions. Keep the entire request within 32 KiB.
+
+### Reading a match
+
+The node sends one notification per matching transaction per subscription.
+The raw notification contains the **full transaction receipt**, including
+other events. Treat filtering as a delivery optimization, never as access
+control. Under `result.data.value.TxResult`, `matchedEventIndexes` lists
+zero-based positions in the decoded receipt's `events` array, in emission
+order. For example, `[0, 2]` selects the first and third events. The optional
+synthetic `StateChange` in the raw attribute list does not count. Block and
+unrestricted transaction subscriptions omit the list.
+
+The [Python](/tools/xian-py#live-event-filters) and
+[JavaScript](/tools/xian-js#live-event-filters) SDKs emit one result per matching
+event. A listener receives no events from before the subscription started.
+After a disconnect, use [BDS cursors](/api/bds) or retained committed receipts
+to recover missed events. The [GraphQL API](/api/graphql) can filter historical
+`dataIndexed` fields.
+
+Send `unsubscribe` with the **same query string**, including term order and
+quoting. Use `unsubscribe_all` to clear the connection. Reusing the same
+query replaces its request ID and starts again at the current tip. A slow
+consumer can be disconnected if it falls more than 64 blocks behind or a send
+times out.
 
 ## Dashboard Subscriptions
 
@@ -128,6 +205,9 @@ precision-preserving client.
   "event": "Transfer"
 }
 ```
+
+For indexed parameters, use the [node endpoint](#indexed-event-filters).
+Dashboard event subscriptions match contract and event names only.
 
 Omit `event` for every event from the matching contract. Both fields support
 wildcards. The dashboard preserves event names and attribute text from the node.
