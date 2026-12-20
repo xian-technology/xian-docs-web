@@ -97,6 +97,12 @@ when `LOCALNET_E2E_INTENTKIT_X402=1` is set.
   a successful prune with an expired-history fixture and remote signer
   replacement on a five-validator ML-DSA-65 network.
 
+The block-limit check submits a transaction at the largest size the fee
+policy and node both allow. With the default 200,000-chi cap and 16 bytes
+per chi, that is 3,200,000 signed bytes. It checks rejection above this
+boundary and above the 4 MiB node limit, then verifies that a batch spanning
+multiple blocks respects the 8 MiB block limit.
+
 See the [recovery guide](/node/recovery-plans) for operator recovery procedures.
 
 ### Core Suite
