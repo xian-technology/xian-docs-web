@@ -123,6 +123,13 @@ Committing a block requires strictly more than two thirds of voting power.
 Malachite verifies duplicate-vote evidence included in a proposal. Monitor
 prolonged downtime and use governance for removals while quorum is available.
 
+Downtime does not trigger automatic jailing or slashing. With five equal
+validators, all five can sign and any four of those votes can form a valid
+commit. The omitted signer can be healthy. Investigate
+[local signing alerts](/node/managing#signing-alerts) alongside independent
+peer observations before proposing a membership change. A missing signature
+alone cannot establish fault.
+
 **Newcomer power cap.** In `auto_top_n` and `hybrid` mode a rebalance admits
 newcomers (into empty seats and as replacements, within
 `max_active_set_churn`) only while their combined power stays within

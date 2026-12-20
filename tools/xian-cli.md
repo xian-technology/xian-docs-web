@@ -30,6 +30,10 @@ sibling checkouts or through explicit directory flags.
 | `xian doctor` | check workspace directories and application imports |
 | `xian keys validator` | generate a local validator seed or prove [ML-DSA-65 enrollment](/node/validators) |
 | `xian node malachite prepare` | prepare a private validator or replica home for [native deployment](/node/#fresh-malachite-network) |
+| `xian node status`, `health`, `peers` | check [live readiness, signing and connections](/node/managing#live-checks) |
+| `xian node storage`, `inspect`, `prune` | measure growth, inspect a stopped store or [prune a replica](/node/pruning) |
+| `xian snapshot witness`, `export`, `publish` | produce [certified replica snapshots](/node/recovery-plans#publish-and-rehearse-a-snapshot) |
+| `xian snapshot verify`, `restore`, `xian recovery validate` | rehearse or install an authenticated checkpoint |
 | `xian contract` | build offline artifacts and validate hash-pinned bundles |
 | `xian client` | wallet, query, call, simulation, and transaction automation |
 

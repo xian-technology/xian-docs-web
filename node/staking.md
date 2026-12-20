@@ -46,8 +46,8 @@ it can be immediately claimable if that window has passed. The displayed
 Approve the intended amount on `currency` for the `validators` contract
 before calling `bond_self` or `delegate`. Both pull funds with `transfer_from`.
 Validators use `bond_self` for their own stake. A jailed validator cannot
-accept delegations. A validator jailed for downtime can top up its own bond
-once any pending slash has cleared.
+accept delegations. [Downtime alerts](/node/managing#signing-alerts) have no
+automatic effect on stake or validator status.
 
 ## Rewards and Commission
 

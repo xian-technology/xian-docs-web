@@ -20,7 +20,10 @@
 [Deploy the initial validator group](/node/installation#deploy-on-linux) together.
 Check `/ready` and compare the latest published block and application root
 with trusted peers. Monitor [process and chain health](/node/managing), including
-dropped peers, signing participation, and prolonged loss of finality.
+dropped peers, [signing activity](/node/managing#signing-alerts) and prolonged
+loss of finality. Use `xian node health --expect-chain-id "$CHAIN_ID"` as a
+local check. Compare progress with other operators before and after each
+[peer change](/node/profiles#change-peer-bindings).
 For maintenance, restart one validator at a time and verify it has caught up
 before continuing. Keep the only live signer and its journal together.
 

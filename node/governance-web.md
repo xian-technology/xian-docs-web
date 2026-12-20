@@ -108,8 +108,9 @@ fee-paying transaction's actual reward recipients and amounts.
 ### Validator Policy Proposals
 
 In **Create → Validator Governance → Update policy**, you can set the maximum
-new voting power. Monitor validator downtime in the operators' node health
-and participation data. If preflight simulation
+new voting power. Stored downtime settings are marked inactive and
+omitted from the policy editor. Investigate [signing alerts](/node/managing#signing-alerts)
+before considering a separate membership proposal. If preflight simulation
 rejects a proposal or vote, the console displays the contract error.
 
 In the proposal form, review the target and arguments under **Exact call to

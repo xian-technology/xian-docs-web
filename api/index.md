@@ -39,6 +39,22 @@ value because a key can be absent.
 | Build an explorer | Optional [dashboard REST API](/api/rest) on port `8080` |
 | Search indexed history | [BDS](/api/bds) or [GraphQL](/api/graphql). Check the indexed height before relying on a recent result. |
 
+## Node Observations
+
+`GET /status` returns `result.signing` alongside the node and sync information.
+The object has `mode` (`local`, `remote` or `replica`), booleans `expected` and
+`session_up`, and integer fields `expected_since_height`, `last_prevote_height`,
+`last_precommit_height` and `failures_total`. Vote heights start at zero each
+process start. These are [local diagnostics](/node/managing#signing-alerts).
+Use `net_info` to check the node's current connections.
+
+The application query path `/retention_policy` returns the committed
+`height`, `last_block_nanos`, `app_hash`, `block_hash`, `evidence` limits,
+`schema_version` and local `indexed_height`. The latter can differ across
+nodes at the same height. A null value means indexing is disabled. A zero
+watermark blocks pruning. Never assume a missing response permits
+[history removal](/node/pruning).
+
 ## Binary broadcast
 
 Send the submitted bytes as the entire HTTP POST body. Set

@@ -48,6 +48,11 @@ simulation limits, logging, and the optional `[bds]` database connection.
 Set `[bds].rpc_url` to a trusted native RPC that serves the required
 [committed history](/api/#malachite-committed-history).
 
+The optional `retention` object in `node.json` defaults to full history.
+Review [pruning safeguards](/node/pruning) before changing it. The
+[deployment profile](/node/profiles) also governs which services run on
+the host. Pin the final configuration bytes after review.
+
 Use the same node release across the validator set. The transaction relay
 negotiates `XIANTX02` and rejects incompatible peers. Coordinate upgrades
 across nodes. Configure both consensus and transaction relay peers so that

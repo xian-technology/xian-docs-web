@@ -28,13 +28,73 @@ At minimum, alert on:
 - latest height and block age
 - `catching_up` and peer count
 - Malachite and Xian application process availability
-- validator signing and missed-block behavior
+- validator signing activity, signer connectivity and sync transitions
 - disk space and retained history
 - application errors and transaction rejection rate
 - BDS indexed height, lag, pool use, and alerts when enabled
 
 An RPC endpoint that answers can still be unhealthy if height or block age is
 stale. Compare against trusted peers.
+
+## Live Checks
+
+Use the private RPC of one node. The CLI defaults to loopback port 26657.
+
+```bash
+xian node status --expect-chain-id "$CHAIN_ID"
+xian node peers --node-url http://127.0.0.1:26657
+xian node health --expect-chain-id "$CHAIN_ID"
+# On an indexer, also require a healthy, verified index at its observed tip.
+xian node health --expect-chain-id "$CHAIN_ID" --require-bds
+```
+
+`status` emits JSON even during an outage. Use `health` in automation for
+a nonzero exit on failure. Inspect `issues`, `ready`, `peer_count` and `bds`.
+The probes run sequentially. A busy indexer can briefly lag by a block.
+Check whether the gap closes. A valid peer report with zero connections
+can pass on an isolated node. Verify the expected peers separately.
+
+### Signing alerts
+
+Read `result.signing` on `/status`. Check `mode` (local, remote or replica),
+`session_up` and `expected`. After startup or activation, use the later of
+`expected_since_height` and `last_precommit_height` as the baseline. The
+CLI flags an active validator without a session or more than ten heights
+behind that baseline. Compare `last_prevote_height` and `failures_total`
+with logs. The observations reset on process restart.
+
+Scrape the private native `/metrics` endpoint as `xian_malachite` with
+consistent target labels for all nine `xian_validator_` series. The
+shared stack dashboard and rules cover these conditions.
+
+| Signal | Trigger |
+| --- | --- |
+| Missing precommits | More than ten heights behind for a minute while the local head advances |
+| Unavailable signer | A minute without a signer session during active duty |
+| Signing errors | An observed failure increase over five minutes during active duty |
+| Incomplete scrape | A live target lacks a signing metric for two minutes |
+| Persistent sync | Fifteen minutes in catch-up |
+| Repeated sync changes | At least six transitions in fifteen minutes with head movement and an active validator during that window |
+
+Compare the head with independent peers. Check clock synchronization,
+connectivity, signer logs and the signing journal. Preserve the journal
+during diagnosis. A local signature cannot establish delivery. See
+[validator liveness](/node/validators#liveness-and-activation-limits).
+
+## Measure Storage Growth
+
+```bash
+xian node storage --home "$NODE_HOME" > first.json
+# After a representative traffic interval, sample the same paths.
+xian node storage --home "$NODE_HOME" --previous first.json
+```
+
+The report separates consensus data, application LMDB and the BDS spool.
+Supply `--postgres-dir` for local PostgreSQL or `--spool-dir` for a custom
+spool on both runs. Logical bytes show store growth. `seconds_to_full`
+uses the loss of free space across the entire device, including other
+workloads. A null estimate means there is no comparable decline to project.
+Allow space for [retention backlogs](/node/pruning) and restore drills.
 
 ## Logs
 

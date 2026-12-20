@@ -1,5 +1,38 @@
 # Pruning and History Retention
 
+## Automatic Retention
+
+Every node keeps its available history by default. First verify that an
+independent archive serves older blocks and receipts. To limit history,
+add the following options to `xian node malachite prepare` for a replica.
+Choose a minimum window of at least two blocks and size it for your workload.
+
+```bash
+--retention-profile replica --keep-blocks "$WINDOW" --archive-confirmed
+```
+
+Use `validator` instead of `replica` for a local or remote signer. The
+equivalent field in `node.json` for an unsigned replica is shown below.
+The window is an example, not a disk usage limit.
+
+```json
+{"retention":{"profile":"replica","keep_blocks":250000,"archive_confirmed":true}}
+```
+
+Both pruning paths require the application's committed checkpoint to match
+the node. A block must be older than both evidence limits. The local
+application's `/retention_policy` query reports `indexed_height`. A null
+value means BDS is disabled. Zero blocks pruning when the index cannot be
+verified. A positive value protects that indexed block and all successors.
+Provide independent archive access for external indexers.
+
+Online pruning defers when a commit is pending or the head changes. Each
+batch handles at most 64 blocks and 8,192 transactions with a 16 MiB target
+and room for one larger decision. Freed pages can be reused while the file
+stays large. Track [disk growth](/node/managing#measure-storage-growth)
+and the actual floor. Returning to archive mode preserves the remaining
+history. To recover missing blocks, replay from a complete source.
+
 ## Malachite Replica Retention
 
 Malachite keeps the full block and receipt history by default. Keep a separate
@@ -8,9 +41,16 @@ verifier-only replica, run its local Xian application on the private socket
 and confirm the archival source still serves the range you will remove.
 
 ```bash
-xian-malachite --config ./replica/node.json prune-history \
-  --retain-from "$FIRST_RETAINED_HEIGHT" --archive-confirmed
+xian node inspect --home ./replica
+xian node prune --home ./replica --retain-from "$FIRST_RETAINED_HEIGHT" --dry-run
+# After reviewing the preview and independently checking archive coverage
+xian node prune --home ./replica --retain-from "$FIRST_RETAINED_HEIGHT" --archive-confirmed
 ```
+
+Inspection alone requires only the stopped consensus store. It takes the
+database lock, refuses repairs and reports the retained endpoints, hashes
+and pending decision status. It cannot certify application state or approve
+a validator restart. Both prune commands need the local application.
 
 The command checks the exact committed application checkpoint and its evidence
 policy before advancing the history floor. A block must exceed both the

@@ -34,6 +34,57 @@ the expected chain and checkpoint before using the values below. The node
 checks the archive and consensus certificates during restore. Stop on any
 disagreement. A peer TLS pin alone cannot authenticate a checkpoint.
 
+### Publish and Rehearse a Snapshot
+
+Use two dedicated non-signing replicas with the same genesis. Stop the
+source at height H. Check H with `xian node inspect --home "$SOURCE"`.
+Wait until the independent witness has committed H+1 and stop it too.
+Keep validators online. To produce one archive across two machines, run
+the first command on the witness and transfer the resulting file to the
+source before running the second.
+
+```bash
+xian snapshot witness --home "$WITNESS" --snapshot-height "$H" \
+  --output "$OUTPUT/successor.bin"
+xian snapshot export --home "$SOURCE" --witness "$OUTPUT/successor.bin" \
+  --output "$OUTPUT/state.bin"
+```
+
+For scheduled publication, stage both stopped homes on one host or supply
+the witness file with `--witness`. Have a supervisor run one job per fresh
+pair. Keep catalog and scratch space outside both homes.
+
+```bash
+xian snapshot publish --home "$SOURCE" --witness-home "$WITNESS" \
+  --directory "$CATALOG" --keep 3 --scratch-dir "$SCRATCH"
+```
+
+The job rehearses installation in a disposable replica before replacing
+`index.json` atomically. Use a private local filesystem with directory
+locking, hard links and atomic rename. Serve only listed archives. A
+missing or corrupt prior generation stops rotation. Recover its original
+bytes or preserve that directory and start a fresh catalog. Monitor job
+failures and the latest published height. The job leaves services stopped.
+
+Authenticate the checkpoint independently of the catalog as described
+above. Use a new prepared replica home with both processes stopped.
+
+```bash
+set -- --home "$REPLICA" --archive "$ARCHIVE" --chain-id "$CHAIN_ID" \
+  --height "$HEIGHT" --block-hash "$BLOCK_HASH" --app-hash "$APP_HASH" \
+  --sha256 "$ARCHIVE_SHA256"
+xian snapshot verify "$@" --scratch-dir "$SCRATCH"
+xian snapshot restore "$@"
+```
+
+`xian recovery validate` is an alias for the disposable verification drill.
+Restore checks the archive again and refuses signer configurations or
+conflicting stores. Retry interruptions with the same inputs. Provision
+required state patches, start the replica and check `xian node health`.
+Compare blocks, application roots and receipts against an independent
+node. Keep [signer recovery](#malachite-validator-signing-and-recovery)
+separate. State snapshots cannot reconstruct signing history.
+
 ### Install a Certified State Snapshot
 
 Keep the replica's application and consensus processes stopped during installation.
