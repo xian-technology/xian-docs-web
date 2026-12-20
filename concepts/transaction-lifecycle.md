@@ -84,6 +84,19 @@ in block order. The first transaction for each sender is checked against
 committed state. Each later transaction from that sender must advance by
 1 to 1,024 from the preceding one in the block.
 
+Peers can receive the same payments in different orders. When building
+a proposal, the native node tries a sender's available `currency.transfer`
+calls in ascending nonce order within that sender's candidate slots.
+For example, if 13 arrives before 12 and both are available, the proposer
+tries 12 first. It keeps other senders' slots in place. A different call
+from the same sender, an unknown format or a binary private payment
+separates groups of transfers.
+
+This preference cannot guarantee inclusion. If 12 is missing from the
+candidate list, fails a check or does not fit, 13 can still commit.
+Wait for a successful receipt before sending the next payment when
+every payment must execute.
+
 Committing a transaction with nonce 13 makes every lower nonce unusable
 for that sender, even if some transactions are still pending. A committed
 call that fails also consumes its nonce. If one call depends on the outcome
