@@ -89,8 +89,22 @@ Deployment accounting includes:
 
 ## Changing metadata
 
-The current developer can call `submission.change_developer` to redirect
-developer attribution. The current runtime owner can call
+The current developer can call `submission.change_developer` to transfer
+future developer rewards **and** the authority to change the developer
+again. Check that the intended recipient controls the account before
+transferring that authority. Validation checks the account format only.
+
+The new developer must satisfy the same account rules as
+`currency.validate_account`. Use a nonempty string of at most 493 UTF-8
+bytes without `:` or `.`. A 64-digit hexadecimal key must be lowercase
+and have no surrounding whitespace. Named accounts such as `con_vault`
+are also valid. The special developer `sys` redirects the developer share
+to validators.
+
+A rejected change leaves the previous developer and future reward
+destination intact. Normal transaction fees still apply.
+
+The current runtime owner can call
 `submission.change_owner` to transfer authority. A contract deployed with
 no runtime owner cannot acquire one through this call. Neither operation
 changes the executable source or application-defined ownership variables.
