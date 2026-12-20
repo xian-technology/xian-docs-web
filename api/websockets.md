@@ -7,7 +7,7 @@ block and transaction notifications. A default localnet exposes the first
 node at `ws://127.0.0.1:37000/websocket`.
 
 ```json
-{"jsonrpc":"2.0","id":1,"method":"subscribe","params":{"query":"tm.event='Tx'"}}
+{"jsonrpc":"2.0","id":1,"method":"subscribe","params":{"query":"xian.event='Tx'"}}
 ```
 
 Wait for the matching `id` and an empty `result` before using the subscription
@@ -17,8 +17,8 @@ was refused. Transaction notifications reuse the request ID, carry hashes in
 `result.data.value.TxResult.result`. The notification's `result.data.type`
 is `xian/event/Tx` for transactions and `xian/event/NewBlock` for blocks.
 
-The node accepts `tm.event='Tx'`, `tm.event='NewBlock'`, and exact contract
-event filters such as `tm.event='Tx' AND Transfer.contract='currency'`.
+The node accepts `xian.event='Tx'`, `xian.event='NewBlock'`, and exact contract
+event filters such as `xian.event='Tx' AND Transfer.contract='currency'`.
 To remove one filter, send `unsubscribe` with that same query. Use
 `unsubscribe_all` to remove every filter on the connection.
 
