@@ -20,16 +20,25 @@ when you need recorded cross-repo evidence.
 
 ### When each suite runs
 
-| Check | Trigger in `xian-stack` | Coverage |
-| --- | --- | --- |
-| Smoke | The Validate workflow on matching branch pushes and pull requests, or manual dispatch | A payment, relay and validator restart |
-| Core | Run `make localnet-e2e` locally. No scheduled or pull-request workflow selects core. | The 12-phase chain lifecycle, including payments, BDS recovery, fees, quorum and catch-up |
-| Full | Localnet Safety at 02:17 UTC daily or on manual dispatch, and the release gate for `v*` tags | Broader contract, governance, workload, replay, snapshot and live pruning checks |
+| Event in `xian-stack` | Checks |
+| --- | --- |
+| Push to any branch, including names with slashes | Validate runs smoke after repository checks |
+| Pull request targeting `main` | Validate runs smoke and Localnet Safety runs core |
+| Pull request targeting another branch | Validate runs smoke |
+| Push to `main`, including a merge | Localnet Safety also runs full |
+| Daily at 02:17 UTC | Localnet Safety runs full |
+| Push a `v*` release tag | Release requires full before publishing images |
 
-`make release-safety` runs the full suite after local repository validation.
-The two suites share several phases. Some core checks have broader counterparts
-in full, such as the contract workload and BDS catch-up phases. The separate
-performance and IntentKit workflows select their own suites.
+To run a check manually, open **Actions** in `xian-stack`. Choose **Validate**
+for smoke, or **Localnet Safety → Run workflow** and select `core` or `full`.
+The manual workflow defaults to `full`. Locally, `make localnet-e2e` defaults
+to `core`. Use `make release-safety` for repository validation followed by full.
+The performance and IntentKit workflows have their own triggers.
+
+Full runs all 12 core phases exactly once, in the same relative order and
+with the same implementations. It interleaves additional checks on the same
+run. Of its 39 registered phases, 38 are required by default. The optional
+IntentKit x402 check becomes required when enabled.
 
 ## Run the Harness
 
@@ -129,8 +138,8 @@ The default five-validator suite checks:
   payment router calls prove successful settlement, rollback of nested writes and
   events, and fee and nonce accounting after a failed call.
 - Consensus progress during a PostgreSQL outage and recovery of the indexed
-  transaction and its typed state after PostgreSQL restarts. The core and
-  full BDS phases record `retention_watermarks` in the phase report and public
+  transaction and its typed state after PostgreSQL restarts. Both suites use
+  `09-bds-chain-continuity` to record `retention_watermarks` in the phase report and public
   proof. The verified index height must drop to zero during the outage to
   block pruning, then reach at least the outage transaction's height.
 - A governed fee-split change and distribution of fees from a subsequent transaction.
@@ -176,11 +185,17 @@ private network/configuration files and signed payment payloads.
 
 ### Full Suite
 
-Run `make localnet-e2e LOCALNET_E2E_SUITE=full` for the native protocol checks
-and broader application scenarios. The run exercises contract workloads,
-account and fee policy, BDS outage recovery, DEX operations, and independent
-chain checks. Use its per-phase reports to determine which scenarios executed
-and compare results across revisions.
+Run `make localnet-e2e LOCALNET_E2E_SUITE=full` for core plus contract
+workloads, DEX operations, validator governance, recovery and pruning.
+
+Use the shared phase names to compare evidence across suites. For example,
+`03-contract-payment` settles payments and verifies rollback. Full continues
+with `03-contract-functionality` using the same contracts and balances. Add
+both reports' scenario counts for the total. The BDS outage is recorded in
+`09-bds-chain-continuity` and the additional pagination checks in
+`10-retrieval-surfaces`. Look for fee distribution in `12-governed-fees`,
+validator policy changes in `12-validator-governance` and non-voting node
+sync in `21-observer-catchup`.
 
 The mixed workload submits transactions from independent wallets concurrently.
 Each wallet waits for its receipt before sending the next nonce because a
