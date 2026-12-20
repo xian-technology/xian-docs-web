@@ -45,18 +45,29 @@ flowchart TD
 
 ## Deploy to a Localnet
 
-Start a [localnet](/node/malachite-localnet) with the standard genesis
-profile and use the RPC URL and `founder_key_file` reported by initialization.
-The DEX repository owns the bootstrap script and bundle.
+Use a standard [localnet](/node/malachite-localnet). Run these commands
+from the workspace root with `xian-stack` and `xian-dex` as siblings.
+If you already have a running localnet, skip initialization and use the
+`founder_key_file` and RPC URL for that home.
+
+```bash
+make -C xian-stack localnet-build
+make -C xian-stack localnet-init
+make -C xian-stack localnet-up
+make -C xian-stack localnet-status
+```
+
+The default home is `xian-stack/.malachite-localnet`. Its `network.json`
+contains the first validator's port in `nodes[0].rpc_port`. The disposable
+development seed lives in `founder.key` beside that file.
 
 ```bash
 export XIAN_NODE_URL=http://127.0.0.1:37000
-export XIAN_DEX_DEPLOYER_KEY_FILE="$PWD/malachite-dev/founder.key"
+export XIAN_DEX_DEPLOYER_KEY_FILE="$PWD/xian-stack/.malachite-localnet/founder.key"
 cd xian-dex
 uv run python scripts/bootstrap_dex.py --recipe local-demo
 ```
 
-Run from the workspace root with `xian-stack` and `xian-dex` as siblings.
 Adjust the URL and absolute key path before running the commands if you
 used a different home or port offset. Check `ok`, `chain_id` and `pair` in
 the JSON output. Verify the [pool with an SDK](/products/dex#reading-dex-state-from-sdks).

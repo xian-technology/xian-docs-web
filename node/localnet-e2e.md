@@ -50,7 +50,7 @@ To run the private scenario separately, choose an unused home.
 
 ```bash
 make localnet-build
-./scripts/prepare-matrict-localnet.sh --native
+./scripts/prepare-matrict-localnet.sh
 .venv/bin/python scripts/localnet_malachite_matrict.py --home .artifacts/malachite-matrict
 ```
 
@@ -65,12 +65,8 @@ The full harness writes artifacts under the following path.
 
 Successful runs contain `summary.json`, per-phase JSON, and the generated
 network description. Each phase records a `passed`, `skipped`, or `failed`
-status in its report. The summary includes skipped phases and their reasons. A failed phase writes its error to its phase JSON and
-captures bounded RPC, peer, container-state, and container-log diagnostics in
-`<phase>-failure/nodes.json` before cleanup.
-Unavailable probes are recorded as errors without replacing the original
-failure. The protocol safety harness captures the same diagnostics in its
-own artifact directory.
+status in its report. The summary includes skipped phases and their reasons.
+When a phase fails, inspect the phase report and the validator logs.
 
 ## Coverage
 

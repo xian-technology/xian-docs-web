@@ -42,8 +42,8 @@ stored value bytes (`xian-state-root-v3`). These rules, numeric semantics and
 metering all affect replay compatibility.
 
 Application snapshots use format 2 and carry the execution policy. Import
-checks the policy before replacing application state. Bootstrap a node through
-replay or a verified full node-store snapshot. The exported state includes
+checks the policy before replacing application state. For node bootstrap use
+[certified replay or a certified state snapshot](/node/recovery-plans#malachite-replica-bootstrap). The exported state includes
 the protected policy in its application-root commitment.
 
 ## Consensus Backend Compatibility

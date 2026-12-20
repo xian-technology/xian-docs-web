@@ -181,10 +181,9 @@ Block production follows the configured
 
 Malachite expires evidence after both its block age and its time age exceed
 their limits. A block-count pruning setting is therefore not a substitute for
-the committed time window. A full node-store snapshot must preserve the
-historical consensus data needed for the complete live evidence window,
-including its security checkpoints. Application state alone is insufficient; see
-[Bootstrap and Snapshots](/node/configuration#bootstrap-and-snapshots).
+the committed time window. Certified snapshots must retain the historical
+validator context and security checkpoints needed for the live evidence
+window. See [Bootstrap and Snapshots](/node/configuration#bootstrap-and-snapshots).
 
 Slashable value can include self-bond, the delegation pool, and pending
 unbonds created at or after the infraction height. This prevents a validator or

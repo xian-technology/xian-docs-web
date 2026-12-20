@@ -193,5 +193,5 @@ simulation once it is committed. See
 [Chain Chi Caps](/concepts/chi#chain-chi-caps).
 
 See [Runtime Features](/node/runtime-features) for the operator-facing runtime
-reference and [Node Profiles](/node/profiles) for the high-level `xian-cli`
-profile flow.
+reference and [Node Profiles](/node/profiles) for localnet genesis
+settings and host roles.

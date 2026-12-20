@@ -26,6 +26,9 @@ sibling checkouts or through explicit directory flags.
 | Group | Purpose |
 | --- | --- |
 | `xian network localnet` | initialize, start, inspect, and stop a fresh [localnet](/node/malachite-localnet) |
+| `xian network package-operator-bundle` | distribute a network manifest and its pinned genesis |
+| `xian doctor` | check workspace directories and application imports |
+| `xian keys validator` | generate a local validator seed or prove [ML-DSA-65 enrollment](/node/validators) |
 | `xian node malachite prepare` | prepare a private validator or replica home for [native deployment](/node/#fresh-malachite-network) |
 | `xian contract` | build offline artifacts and validate hash-pinned bundles |
 | `xian client` | wallet, query, call, simulation, and transaction automation |
@@ -43,6 +46,23 @@ xian network localnet status --home ./xian-dev
 
 Follow [Localnet](/node/malachite-localnet) to build the node, use its generated
 development account, or select a strict genesis profile.
+
+## Package an Operator Bundle
+
+From the sibling workspace root, use the local manifest for a rehearsal.
+
+```bash
+xian network package-operator-bundle local --archive
+```
+
+The CLI looks for `networks/local/manifest.json` in the workspace, then in
+`xian-configs`. Select a specific file with `--network-manifest`. A bundle
+genesis requires a pinned genesis time. For a source genesis the CLI copies
+the exact bytes, checks the chain ID and verifies any supplied SHA-256.
+
+The archive contains public operator inputs. Confirm the genesis digest
+through an independent channel before [preparing a home](/node/#fresh-malachite-network).
+Generate each node's private keys on the host that will use them.
 
 ## Query and Submit
 

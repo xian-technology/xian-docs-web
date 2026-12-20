@@ -46,7 +46,6 @@ them before deployment. See [Config Taxonomy](/node/config-taxonomy).
 ### Deploy Binding
 A host-specific deployment value used by `xian-deploy`, such as a remote path,
 published port, database credential, or memory limit.
-Deploy bindings do not define node runtime posture; the node profile does.
 See [Config Taxonomy](/node/config-taxonomy).
 
 ## E
@@ -103,9 +102,7 @@ Object-Relational Mapping. In Xian, refers to the `Variable`, `Hash`, `ForeignVa
 
 ### Package
 A code or build distribution unit, such as an SDK package, app package,
-wallet package, or generated example artifact. Packages may use contract bundles,
-bundles, profiles, and templates, but they are not the same thing as those
-runtime and protocol artifacts. See [Config Taxonomy](/node/config-taxonomy).
+wallet package, or generated example artifact. See [Config Taxonomy](/node/config-taxonomy).
 
 ### Product
 An optional application or protocol surface with one owning repo. Products are
@@ -113,9 +110,9 @@ installed after a chain exists; they are not genesis contracts and are not
 shipped in node images. See [Products](/products/).
 
 ### Profile
-A node-local JSON contract that tells `xian-cli`, `xian-stack`, and
-`xian-deploy` what one node should run. Profiles are usually generated from a
-network manifest and a template. See [Node Profiles](/node/profiles).
+A selection of settings for a node or network. A localnet genesis profile
+chooses the account and validator policies. For a deployed node, its home
+and inventory determine its [role and services](/node/profiles).
 
 ## R
 
@@ -134,11 +131,6 @@ The original signer of a transaction, available as `ctx.signer`. This value neve
 A hash-based signature scheme used for [release and checkpoint approvals](/node/upgrading#establish-trust).
 
 ## T
-
-### Template
-A reusable starter shape for creating or joining networks and generating node
-profiles. Templates live in `xian-configs/templates/`; they are defaults, not
-live network state. See [Config Taxonomy](/node/config-taxonomy).
 
 ### Transaction
 A signed request to execute a contract call or change account authority.

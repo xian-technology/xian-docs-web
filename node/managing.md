@@ -131,15 +131,15 @@ head while it catches up.
 
 Initialize a new chain with a fresh BDS database using the selected node
 release. Verify schema 10, genesis, execution policy and native block
-history. In the stack BDS overlay, set `XIAN_PUBLIC_QUERY_ENABLED=1` even
-when your TLS proxy connects over loopback. The private development CLI
-has no readiness gate. Never forward public traffic to that CLI.
+history. Configure the PostGraphile proxy with `POSTGRAPHILE_RPC_URL` for
+the node's private RPC and `POSTGRAPHILE_CONNECTION` for the BDS reader.
+Expose only the proxy port through your TLS gateway.
 
 Use the gated listener for both `/graphql` and `/readyz`. Keep the node RPC
 private and use a direct read-only connection to the same PostgreSQL
 database as BDS. The proxy confirms the reader session with the node,
 compares synced RPC, committed and indexed heights, and checks the block
-hash. Pin the accepted genesis digest with `XIAN_POSTGRAPHILE_GENESIS_SHA256`
+hash. Pin the accepted genesis digest with `POSTGRAPHILE_GENESIS_SHA256`
 for a specific launch. Disable HTTP caching and stale responses.
 
 Probe failures, alerts and lag close access with HTTP 503. Fresh checks

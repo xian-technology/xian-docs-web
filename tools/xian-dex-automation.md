@@ -242,10 +242,8 @@ periodic counts and a recovery transition instead of logging every retry.
 Private keys, raw signed transactions and arbitrary upstream exception text
 are excluded; exception types, stack locations and safe numeric status remain.
 
-The stack exposes `dex_automation_log_path` in status. Its process capture has
-seven-day application retention with size caps and idle cleanup; see
-[Logs and Retention](/node/managing#logs). Transaction outcomes remain in the
-service's durable run records, independently of log expiry.
+Capture the service logs with your process supervisor. The service keeps
+transaction outcomes in its durable run records independently of log expiry.
 
 ### Local Strategy-Vault Exercise
 
@@ -280,9 +278,11 @@ uv run --extra dev python scripts/bootstrap_strategy_vault.py \
   --execute-swap
 ```
 
-The helper reads only disposable localnet founder material from
-`../xian-stack/.localnet/network.json`. Do not reuse those keys outside the
-local network. A swap is reported as successful only after acceptance,
+By default the helper reads the first node's `rpc_port` from
+`../xian-stack/.malachite-localnet/network.json` and uses the disposable
+`founder.key` beside that file. For a localnet initialized under another
+home, pass `--network /path/to/home/network.json` on each invocation.
+Keep these keys local to the development network. A swap is reported as successful only after acceptance,
 finalization, and a successful transaction receipt; a hash alone is not
 treated as execution success.
 

@@ -14,7 +14,8 @@ Wait for the matching `id` and an empty `result` before using the subscription
 to confirm a transaction. A response containing `error` means the subscription
 was refused. Transaction notifications reuse the request ID, carry hashes in
 `result.events["tx.hash"]`, and include the execution result at
-`result.data.value.TxResult.result`.
+`result.data.value.TxResult.result`. The notification's `result.data.type`
+is `xian/event/Tx` for transactions and `xian/event/NewBlock` for blocks.
 
 The node accepts `tm.event='Tx'`, `tm.event='NewBlock'`, and exact contract
 event filters such as `tm.event='Tx' AND Transfer.contract='currency'`.

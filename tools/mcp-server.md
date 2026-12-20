@@ -192,8 +192,8 @@ Simulation is enabled by default.
 
 For event-driven agents, choose the delivery guarantee explicitly:
 
-- `dex_wait_live_event` performs a bounded wait on the node's compatible
-  WebSocket. It is low latency and does not require BDS, but it has no replay
+- `dex_wait_live_event` performs a bounded wait on the node's WebSocket
+  and reports `delivery: node_websocket`. It is low latency and does not require BDS, but it has no replay
   cursor and can miss events across disconnects or restarts. Start the wait
   before the activity being observed.
 - `dex_list_events` reads BDS-indexed DEX history with an `after_id` cursor.

@@ -58,6 +58,22 @@ On an ML-DSA-65 network supply the dedicated public key as 3,904 lowercase hex
 characters and its proof of possession. The key signs the UTF-8 message
 `xian-validator-key-v1\n<chain_id>\n<account>\n<public_key_hex>`, where each
 `\n` is one line feed. The proof uses pure ML-DSA-65 with an empty context.
+
+To generate a local ML-DSA-65 seed for a new validator and produce the
+registration proof, run these commands on the signing host.
+
+```bash
+xian keys validator generate --validator-key-type ml_dsa_65 --out-dir ./private
+xian keys validator prove --key-file ./private/validator.key \
+  --chain-id "$CHAIN_ID" --account "$ACCOUNT"
+```
+
+If you already generated a local ML-DSA-65 seed, run only the second
+command with its path. Keep the 0600 seed file on the signing host. Pass
+the returned `consensus_public_key` and `consensus_proof` to
+`validators.register`. For remote signing, follow the
+[signer enrollment guide](/node/recovery-plans#malachite-validator-signing-and-recovery).
+
 Each member's binding is immutable. Use a successor member and the normal
 validator-set transition for a new consensus key. Retain historical
 associations for evidence referring to earlier heights.

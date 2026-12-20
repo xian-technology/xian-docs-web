@@ -37,9 +37,9 @@ language, compiler, storage model, metering, and standard-library bridges.
 | --- | --- |
 | `xian-contracting` | restricted Python contract language, canonical compiler, native VM, local test client |
 | `xian-abci` | native consensus node, deterministic application, queries, state, snapshots, BDS, metrics, optional dashboard |
-| `xian-configs` | network manifests, templates, genesis contract bundles, launch assets |
-| `xian-cli` | operator-facing network, node, recovery, and client commands |
-| `xian-stack` | Docker images, Compose topology, localnet, monitoring, optional services |
+| `xian-configs` | network manifests, genesis contract bundles, launch assets |
+| `xian-cli` | localnet management, node preparation and client commands |
+| `xian-stack` | node images, localnet runtime and integration tests |
 | `xian-deploy` | remote Linux deployment playbooks |
 
 Use the `local` manifest for development. The `mainnet` manifest is a rehearsal draft.
@@ -64,11 +64,11 @@ verification.
 
 Network assets and optional products have different owners:
 
-- `xian-configs` owns network manifests, templates, and genesis bundles.
+- `xian-configs` owns network manifests, and genesis bundles.
 - Product repositories such as `xian-dex`, `xian-stable-protocol`, and
   `xian-nft` own their contracts, applications, bundle manifests, and
   post-genesis bootstrap scripts.
-- `xian-cli` validates generic contract bundles and creates local profiles.
+- `xian-cli` validates contract bundles and prepares node homes.
 - `xian-stack` runs nodes and optional services; it does not own product code.
 
 Keep cross-repo inputs hash-pinned or manifest-pinned. Do not rely on symlinks

@@ -38,8 +38,7 @@ as unused configuration. The exempt `xian-intentkit` checkout was not changed.
    dataclass fields and is parsed once before state initialization. Removed the
    unused environment input and retired-variable list. Replaced historical
    diagnostics with supported-field errors that do not echo secret values.
-8. Removed the unused snapshot import aliases/re-exports and moved stack
-   exporters, localnet checks and their tests to `xian.full_node_store`.
+8. Removed the unused snapshot import aliases and re-exports.
 9. Found and removed ignored `block_service_mode` settings in all three hidden
    node-test fixtures through full-suite startup validation.
 10. In `xian-stack`, removed unversioned credential parsing and the retired BDS
@@ -48,8 +47,7 @@ as unused configuration. The exempt `xian-intentkit` checkout was not changed.
     tests, preserving literal values, private files and atomic writes.
 11. In `xian-deploy`, removed the parallel-setting special case in favor of the
     existing supported-field checks. Deleted two error-only playbooks and their
-    references/tests; replay and verified full-store restore are the supported
-    bootstrap workflows.
+    references/tests.
 12. Wrote behavior tests before changing runtime/credential handling and observed
     failures for the intended reasons. Ran focused and full validation, repaired
     affected consumers, and checked complexity, duplication and mutations.
