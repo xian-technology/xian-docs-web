@@ -86,7 +86,10 @@ when `LOCALNET_E2E_INTENTKIT_X402=1` is set.
 - The full suite checks the monotonic committed clock, native block and
   transaction byte limits, the committed-block feed against a native
   certificate and successor header, and offline certified checkpoint
-  restoration into a fresh application before rejoining the chain.
+  restoration into a fresh application before rejoining the chain. If the
+  donor stopped during a commit, the harness isolates it for one recovery
+  restart. It checks the exported chain ID, height and both hashes against
+  the stopped store before replay.
 - The recovery phase also installs a successor-certified state snapshot,
   verifies a historical receipt, and checks that replica pruning cannot remove
   history inside the live evidence window. The release gate separately tests
@@ -111,7 +114,10 @@ The default five-validator suite checks:
   payment router calls prove successful settlement, rollback of nested writes and
   events, and fee and nonce accounting after a failed call.
 - Consensus progress during a PostgreSQL outage and recovery of the indexed
-  transaction and its typed state after PostgreSQL restarts.
+  transaction and its typed state after PostgreSQL restarts. The core and
+  full BDS phases record `retention_watermarks` in the phase report and public
+  proof. The verified index height must drop to zero during the outage to
+  block pruning, then reach at least the outage transaction's height.
 - A governed fee-split change and distribution of fees from a subsequent transaction.
 - Private deposits, payments, wallet restoration and a withdrawal. After
   restarting all five validators, the sponsor signs the first payment again
@@ -122,9 +128,12 @@ The default five-validator suite checks:
   4/1 split, a signed transfer commits on the quorum side and appears exactly once on
   every validator after healing. A transfer submitted through the previously isolated
   side confirms that transaction service resumes after the 3/2 halt.
-- Catch-up from genesis on a fresh non-voting observer. The nonce checks cover
-  rejection of a first nonce of 1,024, a valid jump of 1,024 after a failed
-  call, rejection of larger jumps, replay and queue cleanup after commit.
+- Catch-up from genesis on a fresh non-voting observer. The harness checks
+  that the replica has no signing session, signing duty or recorded votes.
+  Full-suite replay and snapshot restores repeat this check.
+- Nonce checks cover rejection of a first nonce of 1,024, a valid jump of
+  1,024 after a failed call, rejection of larger jumps, replay and queue
+  cleanup after commit.
 
 ### IntentKit Payment Integration
 
