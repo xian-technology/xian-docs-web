@@ -208,6 +208,32 @@ and `watch` APIs use cursors and have separate semantics. See
 [indexed event filters](/api/websockets#indexed-event-filters) for the wire
 format and matching rules.
 
+## Filtered replay
+
+Use `event_page` with a BDS-enabled node for [filtered event pages](/api/bds#filtered-event-pages).
+Both `Xian` and `XianAsync` accept the same indexed values as live filters.
+Await the call with `XianAsync`. This example reads forward from the beginning.
+
+```python
+from xian_py import Xian
+
+with Xian("http://127.0.0.1:37000") as client:
+    cursor = 0
+    while True:
+        page = client.event_page(
+            "currency", "Transfer", filters={"to": "bob"}, after_id=cursor
+        )
+        for event in page.items:
+            print(event.id, event.data_indexed)
+        cursor = page.scanned_id
+        if not page.full:
+            break
+```
+
+Persist the cursor after handling each page, including empty pages.
+Omit `after_id` to read the newest page first and seed a fresh cursor.
+An unsupported node raises an error. The SDK never retries without the filter.
+
 ## Submission Modes and Errors
 
 Use `async` to return after broadcast, `checktx` to wait for mempool validation,

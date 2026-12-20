@@ -108,6 +108,7 @@ retain their usual meaning.
 /events_for_tx/<tx_hash>
 /events/<contract>/<event>/limit=50/offset=0
 /events/<contract>/<event>/limit=50/after_id=<cursor>
+/event_page/<selector_hex>/limit=50/after_id=<cursor>
 /recent_events/limit=50/offset=0
 
 # State and tokens
@@ -131,6 +132,33 @@ Use `after_id` for resumable event consumption and offset pagination for browsin
 Private XIAN wallets scan the committed native pool ledger.
 For `/token_contracts` and `/token_balances`, `total` counts all matching
 entries before pagination, including when the requested page is empty.
+
+### Filtered event pages
+
+Use `/event_page` to resume a filtered subscription. Encode a JSON array
+such as `["currency","Transfer",{"to":"bob"}]` as UTF-8, then hex-encode
+those bytes for `<selector_hex>`. The decoded selector can use up to 32 KiB.
+Pass up to three indexed names with exact string values or an empty object
+for every occurrence. The node uses the [live matching rules](/api/websockets#indexed-event-filters)
+on each event's indexed fields.
+
+With `after_id=0`, begin at the oldest event. A positive cursor excludes that
+ID and all earlier events. Omit `after_id` for the newest page in descending
+order, for example to initialize a new subscription at the current tip.
+
+The node scans up to `limit` events of the requested contract and event name
+(1–1,000 per request). The response contains three fields.
+
+| Field | Meaning |
+|---|---|
+| `items` | Only matching events, in scan order |
+| `scanned_id` | Highest ID scanned, including nonmatches, or the input cursor (zero by default) if there were no rows |
+| `full` | The scan reached the limit and another page may be available |
+
+During forward replay, process every item successfully before saving
+`scanned_id` as the next cursor. Continue while `full` is true even if
+`items` is empty. This lets a sparse subscription pass long stretches of
+unrelated activity. Keep a separate cursor for each subscription.
 
 ### Candle pages
 

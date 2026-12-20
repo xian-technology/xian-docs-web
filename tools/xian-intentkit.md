@@ -77,7 +77,41 @@ Typical workflow:
 - Scheduled tasks run at configured intervals.
 - Xian-event tasks react to matching indexed contract events.
 
-When a transaction arrives, the listener checks BDS and briefly retries if
+To run a task for incoming payments, open **New Task**, choose **Xian event**,
+and set the contract to `currency` and the event to `Transfer`. Select **Add
+filter**, enter `to` as the field and paste the recipient's account identifier
+as the exact value. Add `from` to restrict the sender too. Choose the target
+agent, enter a prompt, and save. Create a new task to change the event source
+or filters.
+
+The corresponding task request includes this object. Replace `bob` with
+the recipient's actual identifier.
+
+```json
+{
+  "xian_event": {
+    "network_id": "xian-localnet",
+    "contract": "currency",
+    "event": "Transfer",
+    "filters": {"to": "bob"}
+  }
+}
+```
+
+Omit `filters` to receive every occurrence of that contract event. You can
+specify up to three distinct indexed field names, each up to 128 characters.
+Values are exact, case-sensitive strings of up to 1,024 UTF-8 bytes. All
+fields must match the same event. A missing or unindexed field such as
+`currency.Transfer.amount` never matches. See the [event matching rules](/api/websockets#indexed-event-filters)
+for value formats.
+
+The node applies the same filters to [live notifications](/api/websockets#indexed-event-filters)
+and [BDS replay](/api/bds#filtered-event-pages). Tasks with identical
+subscriptions share a live feed and keep their own cursors. Use a node and
+Python SDK that support both paths. There is no unfiltered fallback.
+IntentKit still evaluates cooldowns and DEX price thresholds.
+
+When a matching transaction arrives, the listener checks BDS and briefly retries if
 indexing is still in progress. It saves the matching event in PostgreSQL and
 wakes the scheduler through Redis. The agent can start as soon as a run slot
 is free. Each task runs one event at a time.
