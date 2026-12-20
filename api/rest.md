@@ -23,6 +23,22 @@ curl -fsS http://127.0.0.1:8080/api/status
 Address, event, and history-oriented routes require BDS when their underlying
 indexed query is not available from current node state.
 
+## Node monitoring
+
+- `/api/status` includes the committed height, sync state, and Malachite
+  signing observations. A replica or an inactive signer has a null
+  `validator_info`. Check `signing.mode` to distinguish them.
+- `/api/consensus` forwards the Malachite `/ready` check. Look for `height`
+  on success or `error.data` for the node's reason when it is unready.
+  Use the node's own `/ready` endpoint for HTTP health probes.
+- `/api/validators` combines all pages of the validator set for the same
+  `block_height`. The default set applies to the next height. An incomplete
+  set returns an error.
+- `/api/monitoring` includes `perf`, `bds`, and the counts from
+  `/num_unconfirmed_txs` under `unconfirmed_txs`. Read `total` and
+  `total_bytes` for pool size. For a sample of pending transactions, use
+  `/api/unconfirmed_txs`. A section with an `error` indicates a failed read.
+
 ## ABCI Query Pass-Through
 
 The dashboard decodes ABCI key/value fields and exposes the node query path
@@ -167,7 +183,9 @@ That label identifies the chain's initial state.
 Block details and stored contract source come from the node. Transaction
 lookups and receipt rewards use the node's transaction index. Indexed address
 and event history and reward summaries use BDS. The backend restricts
-explorer targets to the configured node and known peers.
+explorer targets to the configured RPC endpoint and its resolved IP aliases.
+Malachite peer addresses identify P2P connections and do not advertise RPC
+endpoints.
 
 The contract explorer's `/api/contracts` endpoint returns bounded name-ascending
 pages selected by `after`; it does not reconstruct global date sorting or

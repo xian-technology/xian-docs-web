@@ -81,6 +81,16 @@ connectivity, signer logs and the signing journal. Preserve the journal
 during diagnosis. A local signature cannot establish delivery. See
 [validator liveness](/node/validators#liveness-and-activation-limits).
 
+### BDS recovery
+
+On the Grafana **Xian BDS Recovery** dashboard, check the minimum retained
+history margin alongside height lag. The margin is the next block BDS needs
+minus the earliest block retained by its node. A negative margin means at
+least one reporting indexer needs history that its node has pruned. Zero
+means the next required block is the earliest one available. If the margin
+is absent, check the BDS database and block source before assuming recovery
+is possible.
+
 ## Measure Storage Growth
 
 ```bash

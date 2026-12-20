@@ -101,6 +101,21 @@ uv run --project xian-abci --locked xian-dashboard --rpc-url "$XIAN_NODE_URL"
 ```
 
 Open `http://127.0.0.1:8080` for live blocks, validators, and the explorer.
+The header reports node readiness. **Live blocks** indicates a connected
+event feed. The dashboard also polls the node so it can update when the
+feed disconnects.
+
+Compare the last prevote and precommit with the **Sample height** in
+**Malachite Signing**. The live block height can advance between samples.
+These are local observations since process start. A signature alone does
+not establish delivery. See [signing alerts](/node/managing#signing-alerts)
+for the warning thresholds. A replica follows blocks without signing.
+
+**Execution Health** shows the entire mempool. Enable
+[performance capture](/node/performance) for finalize, commit and native
+batch timings. The batch averages measure calls, which can include several
+transactions.
+
 Block details show the parent block, the previous application root, and the
 root after execution. Indexed event and address history require BDS on the
 selected node. Configure `[bds].rpc_url` to use that node's Malachite RPC.
