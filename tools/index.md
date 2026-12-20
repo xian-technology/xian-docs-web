@@ -44,7 +44,7 @@ open. A changed request or a finished transfer returns `409`. An omitted or
 `null` refund address means no address was supplied.
 
 Deposit the quoted amount. Before moving or burning source tokens, the bridge
-rechecks the minimum payout, enforces the quote and per-transfer limits, reserves rolling daily capacity,
+rechecks the minimum deposit, enforces the quote and per-transfer limits, reserves rolling daily capacity,
 and reserves liquidity for transfers paid from a destination wallet.
 A resumed native XIAN transfer excludes fee top-ups from the original deposit.
 For SOL payouts the worker checks the actual amount against the recipient's
