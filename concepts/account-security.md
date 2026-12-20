@@ -50,10 +50,11 @@ the chain ID, nonce, call arguments and chi limit.
 
 ::: warning Recovery requires an unused nonce
 Spending, rotation and recovery share one [nonce sequence](/concepts/transaction-lifecycle).
-Never sign a transaction at the maximum nonce (9,007,199,254,740,991).
-If that transaction commits, even if execution fails, the account cannot
-spend, rotate or recover. A stolen active credential can exhaust the nonce
-sequence even when the owner has a separate recovery credential.
+Each transaction can advance the nonce by at most 1,024. A spend that
+commits first can still invalidate a pending recovery. In that case, fetch
+the next nonce and sign the recovery again. If the maximum nonce
+(9,007,199,254,740,991) ever commits, even a failed call leaves no nonce
+for spending, rotation or recovery.
 :::
 
 An encrypted master backup can recreate both roles. Store it offline and

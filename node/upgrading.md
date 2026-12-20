@@ -17,7 +17,7 @@ for a fresh chain built from the current source.
 | `set_codec` | `xian-set-1` |
 | `compiler_admission_revision` | `xian-admission-9` |
 | `tx_admission_revision` | `xian-fastpath-admission-6` |
-| `account_authorization_revision` | `xian-account-authorization-2` |
+| `account_authorization_revision` | `xian-account-authorization-3` |
 
 Read the committed policy with [`/get/__execution_policy`](/api/#current-state-queries).
 The node checks genesis, stored state, account authorization, the native VM

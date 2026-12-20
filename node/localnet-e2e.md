@@ -46,8 +46,7 @@ then runs the private network. Once that network stops, the original five
 validators restart and must advance before the next phase. A missing prover or
 skipped privacy phase leaves qualification incomplete.
 
-To run the private scenario separately, choose an unused home. The runner
-checks a payment, withdrawal and restart on five validators.
+To run the private scenario separately, choose an unused home.
 
 ```bash
 make localnet-build
@@ -112,12 +111,18 @@ The default five-validator suite checks:
 - Consensus progress during a PostgreSQL outage and recovery of the indexed
   transaction and its typed state after PostgreSQL restarts.
 - A governed fee-split change and distribution of fees from a subsequent transaction.
+- Private deposits, payments, wallet restoration and a withdrawal. After
+  restarting all five validators, the sponsor signs the first payment again
+  with a fresh nonce. Every validator must report `Note already spent.`
+  The sponsor pays the failed call's fee. Notes, encrypted deliveries, spent
+  serials, escrow and the public payout must stay unchanged.
 - Concurrent writers, nonce ordering, crash recovery, and quorum behavior. During the
   4/1 split, a signed transfer commits on the quorum side and appears exactly once on
   every validator after healing. A transfer submitted through the previously isolated
   side confirms that transaction service resumes after the 3/2 halt.
-- Catch-up from genesis on a fresh non-voting observer. Nonce gaps, cancellation
-  of lower pending nonces, replay rejection, and queue cleanup after commit.
+- Catch-up from genesis on a fresh non-voting observer. The nonce checks cover
+  rejection of a first nonce of 1,024, a valid jump of 1,024 after a failed
+  call, rejection of larger jumps, replay and queue cleanup after commit.
 
 ### IntentKit Payment Integration
 

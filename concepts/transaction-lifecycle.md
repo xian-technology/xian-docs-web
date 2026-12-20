@@ -42,11 +42,12 @@ ASCII bytes. For strict account spends it receives a binary frame.
 in that frame. RPC headers and transport Base64 are outside the hash.
 
 Use a distinct chain ID for each network to prevent cross-network replay.
-The nonce protects each sender
-against replay on the same chain. A transaction can use any nonce greater
-than the sender's latest committed nonce. The first transaction can use
-any nonce from zero through 9,007,199,254,740,991. Committing the maximum
-exhausts that sender's nonce space.
+The nonce protects each sender against replay on the same chain. Use the
+next nonce unless you need to skip a pending transaction. A sender's first
+nonce can be 0 through 1,023. After that, the mempool accepts nonces 1 to
+1,024 above the sender's latest committed nonce. For example, after nonce
+10 commits, the range is 11 through 1,034. Pending transactions leave this
+range unchanged. The wire maximum remains 9,007,199,254,740,991.
 
 SDKs support `async`, `checktx`, and `commit` broadcast modes. An `async`
 acknowledgment confirms submission without waiting for admission. The
@@ -78,10 +79,10 @@ against the current state.
 ## Consensus and Execution
 
 Proposers select transactions within the block's byte budget and the
-`max_block_chi` sum of supplied chi. Within the proposed order, each transaction
-from a sender must have a nonce greater than that sender's committed nonce
-and every earlier included transaction from that sender. Other validators
-check the proposed sequence before voting.
+`max_block_chi` sum of supplied chi. Validators check the same nonce limit
+in block order. The first transaction for each sender is checked against
+committed state. Each later transaction from that sender must advance by
+1 to 1,024 from the preceding one in the block.
 
 Committing a transaction with nonce 13 makes every lower nonce unusable
 for that sender, even if some transactions are still pending. A committed

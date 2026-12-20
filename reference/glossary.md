@@ -92,7 +92,7 @@ ML-KEM helps establish a shared secret for [encrypted peer connections](/concept
 ## N
 
 ### Nonce
-A per-sender number that prevents replay. A transaction must exceed the sender’s last committed nonce. Gaps are allowed. Committing a higher nonce invalidates lower pending ones, even if execution fails. See [Transaction Lifecycle](/concepts/transaction-lifecycle).
+A per-sender number that prevents replay. The first nonce can be 0 through 1,023. Each later nonce must increase by 1 through 1,024 in block order. Committing a higher nonce invalidates lower pending ones, even if execution fails. See [Transaction Lifecycle](/concepts/transaction-lifecycle).
 
 ## O
 
