@@ -106,7 +106,12 @@ segments are rejected. Nodes compile replacement source when loading the
 bundle so operators can catch compilation errors before voting.
 Validators recursively sort JSON object keys in patch
 values before applying them. Object key order leaves the bundle hash and state
-root unchanged. Arrays retain their order.
+root unchanged for those values. Arrays retain their order.
+
+For source changes, omit `comment` or use a plain text string. Distribute
+the same file to every validator. An object inside a source comment can
+produce different execution hashes if a tool reorders its fields. The
+approval hash alone cannot detect that difference.
 
 ### Fee and execution settings
 
