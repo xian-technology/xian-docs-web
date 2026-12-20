@@ -46,8 +46,7 @@ then runs the private network. Once that network stops, the original five
 validators restart and must advance before the next phase. A missing prover or
 skipped privacy phase leaves qualification incomplete.
 
-To run the private scenario separately, choose an unused home. The runner
-checks a payment, withdrawal and restart on five validators.
+To run the private scenario separately, choose an unused home.
 
 ```bash
 make localnet-build
@@ -98,6 +97,12 @@ when `LOCALNET_E2E_INTENTKIT_X402=1` is set.
   a successful prune with an expired-history fixture and remote signer
   replacement on a five-validator ML-DSA-65 network.
 
+The block-limit check submits a transaction at the largest size the fee
+policy and node both allow. With the default 200,000-chi cap and 16 bytes
+per chi, that is 3,200,000 signed bytes. It checks rejection above this
+boundary and above the 4 MiB node limit, then verifies that a batch spanning
+multiple blocks respects the 8 MiB block limit.
+
 See the [recovery guide](/node/recovery-plans) for operator recovery procedures.
 
 ### Core Suite
@@ -112,6 +117,11 @@ The default five-validator suite checks:
 - Consensus progress during a PostgreSQL outage and recovery of the indexed
   transaction and its typed state after PostgreSQL restarts.
 - A governed fee-split change and distribution of fees from a subsequent transaction.
+- Private deposits, payments, wallet restoration and a withdrawal. After
+  restarting all five validators, the sponsor signs the first payment again
+  with a fresh nonce. Every validator must report `Note already spent.`
+  The sponsor pays the failed call's fee. Notes, encrypted deliveries, spent
+  serials, escrow and the public payout must stay unchanged.
 - Concurrent writers, nonce ordering, crash recovery, and quorum behavior. During the
   4/1 split, a signed transfer commits on the quorum side and appears exactly once on
   every validator after healing. A transfer submitted through the previously isolated
