@@ -133,13 +133,16 @@ history, including exited validators.
 
 The browser bundle verifier orders change keys by Unicode code point and
 serializes strings with the node's ASCII escaping rules. Numeric-looking object
-keys retain lexicographic ordering. Both bundle paste flows preserve original
-numeric tokens for verifying the patch bundle's exact content. Contract amounts in V2 transaction arguments use canonical numeric wrappers. Explicit null fields are preserved.
+keys retain lexicographic ordering. Both bundle paste flows apply the node's
+V2 JSON number rule: plain numbers must be safe integers other than `-0`.
+Write larger integers as `{"__big_int__": "..."}` and fractions as
+`{"__fixed__": "..."}`; the verifier rejects any bundle the node would refuse
+to load. Contract amounts in V2 transaction arguments use the same canonical
+numeric wrappers. Explicit null fields are preserved.
 The verifier rejects duplicate change keys and direct generated-artifact patches.
 For each `contract_name.__source__` change, omit `comment` or supply a plain
-text string. The verifier accepts standard JSON with finite numbers, up to
-1 MiB of text and 128 nesting levels. Use the original bundle file when
-verifying numeric values.
+text string. The verifier accepts up to 1 MiB of text and 128 nesting
+levels. Use the original bundle file when verifying numeric values.
 
 In the state-patch proposal form, **Compute & use bundle hash** fills in the
 patch ID, activation height, and hash from the same bundle. After any edit to
