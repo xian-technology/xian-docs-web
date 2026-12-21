@@ -35,9 +35,9 @@ import { VmChain, runtimeInfo } from "@xian-tech/vm";
 
 const info = JSON.parse(runtimeInfo());
 if (info.vm_profile !== "xian_vm_v2" ||
-    info.execution_revision !== "xvm-execution-21" ||
+    info.execution_revision !== "xvm-execution-22" ||
     info.gas_schedule !== "xvm-gas-8" ||
-    info.compiler_admission_revision !== "xian-admission-9") {
+    info.compiler_admission_revision !== "xian-admission-10") {
   throw new Error("Incompatible VM or compiler");
 }
 

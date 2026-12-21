@@ -1,7 +1,7 @@
 # Chi Cost Table
 
 These costs describe the native `xian_vm_v2` runtime with execution revision
-`xvm-execution-21` and gas schedule `xvm-gas-8`. Use readonly simulation
+`xvm-execution-22` and gas schedule `xvm-gas-8`. Use readonly simulation
 against the target node for a complete operation estimate.
 
 ## Accounting
@@ -193,6 +193,7 @@ iteration, storage and transaction work is charged separately.
 | `hashlib.sha3_hex` | 0 | 6 per encoded input byte |
 | `hashlib.sha256` | 0 | 4 per raw input byte |
 | `hashlib.sha3` | 0 | 6 per raw input byte |
+| `crypto.verify_account` | 645,000 | 8 per message UTF-8 byte |
 | `crypto.verify` | 95,000 | 4 per message UTF-8 byte, plus 2 per encoded key/signature byte |
 | `crypto.verify_ml_dsa_65` | 500,000 | 4 per message UTF-8 byte, plus 2 per encoded key/signature byte |
 | `crypto.key_is_valid` | 0 | 0; wrong-length inputs return `False` without a payload copy |

@@ -6,10 +6,25 @@ account identifier validation.
 ## Available Functions
 
 ```python
+crypto.verify_account(owner, msg, signature)
 crypto.verify(vk, msg, signature)
 crypto.verify_ml_dsa_65(vk, msg, signature)
 crypto.key_is_valid(key)
 ```
+
+## `crypto.verify_account(owner, msg, signature)`
+
+Execution revision 22 verifies a contract proof against the active Ed25519
+and ML-DSA-65 keys and epoch in the account registry. Pass a canonical
+lowercase 64-hex account handle, a UTF-8 message up to 65,536 bytes and a
+lowercase hex hybrid proof. Both signatures must verify. A missing registry,
+unregistered owner, stale epoch or invalid proof returns `False`. Oversized
+messages exceed the VM resource limit.
+
+The proof binds the owner and message. Include the chain ID, contract,
+purpose, all authorized terms, expiry and nonce in your message. Check the
+deadline and consume the nonce in the same transaction. See the
+[native permit example](/smart-contracts/standards/xsc-0002#native-xian).
 
 ## `crypto.verify(...)`
 

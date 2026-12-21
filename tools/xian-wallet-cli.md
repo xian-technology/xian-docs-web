@@ -170,6 +170,8 @@ A `completed` submission reports a successful finalized transaction.
   envelope. WalletConnect requires Node.js 22 or later, `walletconnect setup`,
   and a Reown project ID.
 - Use `x402 quote`, `x402 approve`, and `x402 submit` for exact GET payments.
+  For native XIAN, approve with `x402 approve offer.json --active-backup FILE
+  --out payment.json` using the registered buyer's active backup.
 
 ## Private XIAN
 
