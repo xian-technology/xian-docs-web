@@ -70,7 +70,7 @@ receipt and check the resulting record before relying on a transition.
 
 A registered account rejects an Ed25519-only signature even when it uses the right
 address, nonce and call. Contracts that authorize through a separate signer,
-external bridge, or custom proof have their own trust assumptions. [Native currency permits](/smart-contracts/standards/xsc-0002#native-xian)
+external bridge, or custom proof have their own trust assumptions. [Native currency permits](/smart-contracts/standards/xsc-0006)
 require both current active keys on migration and strict networks. The experimental [private XIAN pool](/concepts/private-xian) requires a separate genesis selection.
 
 The [Solana bridge](/tools/#solana-bridge) can issue one-time hybrid

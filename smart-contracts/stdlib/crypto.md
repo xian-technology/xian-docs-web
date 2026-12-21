@@ -24,7 +24,7 @@ messages exceed the VM resource limit.
 The proof binds the owner and message. Include the chain ID, contract,
 purpose, all authorized terms, expiry and nonce in your message. Check the
 deadline and consume the nonce in the same transaction. See the
-[native permit example](/smart-contracts/standards/xsc-0002#native-xian).
+[native permit example](/smart-contracts/standards/xsc-0006).
 
 ## `crypto.verify(...)`
 
