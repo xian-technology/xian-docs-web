@@ -208,7 +208,9 @@ make localnet-e2e LOCALNET_E2E_SUITE=intentkit-x402 LOCALNET_E2E_INTENTKIT_X402=
 ```
 
 This runs bootstrap, health, live ABCI consistency, x402 settlement, and the
-IntentKit x402 buyer phase. A skipped phase fails this suite. The separate
+IntentKit x402 buyer phase. The settlement phase pays in native XIAN and a
+factory-created XSC-0006 token, checking balances, consumed allowances and
+replay rejection for both. A skipped phase fails this suite. The separate
 `IntentKit x402 Integration` GitHub workflow uses the Malachite release pins,
 runs weekly and on relevant pull requests, and supports manual dispatch.
 The core suite runs independently of IntentKit.
