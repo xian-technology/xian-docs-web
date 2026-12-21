@@ -24,7 +24,7 @@ messages exceed the VM resource limit.
 The proof binds the owner and message. Include the chain ID, contract,
 purpose, all authorized terms, expiry and nonce in your message. Check the
 deadline and consume the nonce in the same transaction. See the
-[native permit example](/smart-contracts/standards/xsc-0006).
+[native permit example](/smart-contracts/standards/xsc-0002).
 
 ## `crypto.verify(...)`
 
@@ -62,7 +62,7 @@ to the message and encoded key/signature bytes. The runtime charges before
 decoding or verification, including for malformed inputs within the limits.
 See the [hash and crypto cost table](/reference/chi-costs#hashing-and-signatures).
 
-For token approvals, use [XSC-0006](/smart-contracts/standards/xsc-0006).
+For token approvals, use [XSC-0002](/smart-contracts/standards/xsc-0002).
 The token verifies the registered account proof with `crypto.verify_account`.
 
 ## `crypto.verify_ml_dsa_65(...)`

@@ -91,7 +91,7 @@ Bad assumptions:
 
 ### Permit Deadlines
 
-An [XSC-0006 permit](/smart-contracts/standards/xsc-0006) must be redeemed
+An [XSC-0002 permit](/smart-contracts/standards/xsc-0002) must be redeemed
 in a block with `now < deadline`. For a noon deadline, a signature made at
 `11:59:59` expires if the block arrives at `12:00:00`. The deadline does
 not expire an allowance that the token has already granted.

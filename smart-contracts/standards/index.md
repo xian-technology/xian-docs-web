@@ -6,10 +6,10 @@ payment primitives that other tools expect.
 ## Standards
 
 - [XSC-0001](/smart-contracts/standards/xsc-0001): fungible token core
+- [XSC-0002](/smart-contracts/standards/xsc-0002): optional account permits for fungible tokens
 - [XSC-0003](/smart-contracts/standards/xsc-0003): streaming fungible token
 - [XSC-0004](/smart-contracts/standards/xsc-0004): wrapped token
 - [XSC-0005](/smart-contracts/standards/xsc-0005): non-fungible token core
-- [XSC-0006](/smart-contracts/standards/xsc-0006): optional account permits for fungible tokens
 
 Reference standards live in `xian-xips`. Canonical system contracts and
 product repositories implement the relevant interfaces where needed.

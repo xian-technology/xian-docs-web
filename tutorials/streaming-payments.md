@@ -14,7 +14,7 @@ Each stream:
 - lets the sender or receiver claim the accrued portion
 - lets the sender shorten the stream and recover the unvested refund
 - lets the receiver forfeit the unvested part of the stream
-- supports relayed creation with an XSC-0006 token
+- supports relayed creation with an XSC-0002 token
 - exposes `claimable_amount(...)` and `stream_info(...)` read helpers for
   clients
 
@@ -75,7 +75,7 @@ for this stream. Budget for transaction fees separately.
 
 ## Relaying a stream with one permit
 
-For a trusted [XSC-0006 token](/smart-contracts/standards/xsc-0006), the
+For a trusted [XSC-0002 token](/smart-contracts/standards/xsc-0002), the
 sender can sign once and let a relayer open the stream. The token grants
 the exact deposit to the stream contract, which spends it in the same
 transaction. No prior `approve` is needed. This replaces any existing
@@ -130,4 +130,4 @@ the same. If funding fails, the token rolls back the allowance and nonce.
 ## Related Pages
 
 - [XSC-0003: Streaming Token](/smart-contracts/standards/xsc-0003)
-- [XSC-0006 account permits](/smart-contracts/standards/xsc-0006)
+- [XSC-0002 account permits](/smart-contracts/standards/xsc-0002)
