@@ -28,7 +28,10 @@ separate home for a fresh chain.
 
 Contracts and governance patches cannot change the execution policy.
 Validators can adjust [fee limits and minimums](/node/protocol-governance#local-bundle).
-Use compatible SDKs for [binary private payments](/concepts/private-xian).
+Use compatible SDKs for [binary private payments](/concepts/private-xian)
+and [account permits](/smart-contracts/standards/xsc-0002). Execution
+revision 22 verifies permits against the registered active account keys,
+so sign them with an SDK release that supports account permits.
 
 The VM charges canonical module IR reads before parsing or traversing
 imports, using the transaction's shared budget. The first load of each module
