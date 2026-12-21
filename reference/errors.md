@@ -30,6 +30,7 @@ A CheckTx rejection leaves the committed nonce and balance unchanged.
 | Invalid signature or chain ID | Confirm the network, account policy and active signing keys. |
 | Invalid private payment frame | Use a compatible SDK to prepare the [binary record](/concepts/private-xian#transaction-size). Preserve the exact submitted bytes for lookup. |
 | Nonce at or below the committed nonce | Look up the original transaction before reserving another nonce. |
+| `a transaction with this sender and nonce is already pending` | The node holds another transaction for this nonce. Wait for its receipt; see [Nonces and Ordering](/concepts/transaction-lifecycle#nonces-and-ordering). |
 | `chi_supplied` below the minimum | Check [both minimums](/concepts/chi#transaction-minimums) against the full signed size. |
 | `chi_supplied` above `max_tx_chi` | Read [the current caps](/api/#current-state-queries). Reduce the budget or split the work if necessary. |
 | `insufficient_chi` | The fee payer must cover the entire reservation at the active rate. |

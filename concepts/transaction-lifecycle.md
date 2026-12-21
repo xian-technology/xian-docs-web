@@ -43,10 +43,7 @@ in that frame. RPC headers and transport Base64 are outside the hash.
 
 Use a distinct chain ID for each network to prevent cross-network replay.
 The nonce protects each sender against replay on the same chain. Use the
-next nonce. A proposer never lets a later nonce overtake a lower one that is
-pending in its mempool. It also holds a later nonce for about three seconds
-while a missing lower one may still be relayed, then lets it skip the gap. A
-committed later nonce makes every lower pending nonce invalid. A sender's first
+next nonce; see [Nonces and Ordering](#nonces-and-ordering). A sender's first
 nonce can be 0 through 1,023. After that, the mempool accepts nonces 1 to
 1,024 above the sender's latest committed nonce. For example, after nonce
 10 commits, the range is 11 through 1,034. Pending transactions leave this
@@ -68,9 +65,9 @@ cover the submitted chi limit at the chi rate. CheckTx checks the fee reservatio
 alone. During execution, a native `currency.transfer` can spend only the
 balance left after that reservation.
 
-Admission leaves the sender's committed nonce unchanged. Two pending
-transactions from the same sender can use the same nonce. If one commits,
-the other becomes invalid. `/get_next_nonce/<address>` returns the latest
+Admission leaves the sender's committed nonce unchanged. A node refuses a
+second transaction for a sender and nonce that is already pending in its
+mempool. `/get_next_nonce/<address>` returns the latest
 committed nonce plus one, or zero when no transaction has committed for that
 sender.
 
@@ -87,24 +84,10 @@ in block order. The first transaction for each sender is checked against
 committed state. Each later transaction from that sender must advance by
 1 to 1,024 from the preceding one in the block.
 
-Peers can receive the same payments in different orders. When building
-a proposal, the native node tries a sender's available `currency.transfer`
-calls in ascending nonce order within that sender's candidate slots.
-For example, if 13 arrives before 12 and both are available, the proposer
-tries 12 first. It keeps other senders' slots in place. A different call
-from the same sender, an unknown format or a binary private payment
-separates groups of transfers.
-
-This preference cannot guarantee inclusion. If 12 is missing from the
-candidate list, fails a check or does not fit, 13 can still commit.
-Wait for a successful receipt before sending the next payment when
-every payment must execute.
-
-Committing a transaction with nonce 13 makes every lower nonce unusable
-for that sender, even if some transactions are still pending. A committed
-call that fails also consumes its nonce. If one call depends on the outcome
-of another, wait for the first call's successful receipt before submitting
-the second. See [The Application Boundary](/concepts/abci#transaction-path-across-the-boundary)
+Proposers order each sender's transactions by nonce and hold a later
+nonce back while a lower one may still arrive; see
+[Nonces and Ordering](#nonces-and-ordering). A committed call that fails
+also consumes its nonce. See [The Application Boundary](/concepts/abci#transaction-path-across-the-boundary)
 and [Chain Chi Caps](/concepts/chi#chain-chi-caps).
 
 Malachite decides the transaction order and block timestamp. The Xian
@@ -121,6 +104,72 @@ For each transaction, the runtime:
 
 Transactions in a block run one after another in block order. See
 [Block Execution](/concepts/block-execution).
+
+## Nonces and Ordering
+
+### Send in Nonce Order Through One Node
+
+Let the SDK assign nonces, and send each sender's transactions in nonce
+order through one node. That node then sees the whole sequence. It refuses
+a second transaction for a nonce that is already pending there, and every
+transaction of the sequence is available when it proposes. Other proposers
+receive the transactions by relay, which can reorder them. A proposer then
+waits for the missing lower nonce, usually until the next block.
+
+Spreading one sender's transactions over several nodes also works, but it
+waits more often. Different nodes can also each accept a different
+transaction for the same nonce, and only one of them can commit. Switching
+to another node when the first one is unavailable is fine.
+
+`/get_next_nonce/<address>` counts committed transactions only. To send
+several transactions without waiting for each commit, keep track of the
+next nonce in the client, as the SDKs do.
+
+### How Proposers Order a Sender's Transactions
+
+When building a block, a proposer:
+
+- places each sender's transactions in ascending nonce order within that
+  sender's positions in its candidate list, for every kind of call;
+- holds a transaction while a lower nonce from the same sender is pending
+  in its mempool;
+- holds a transaction for about three seconds after it arrives while a
+  missing lower nonce may still be relayed, then lets it skip that nonce.
+
+A committed transaction makes every lower pending nonce of its sender
+invalid. These are proposer rules: block validation accepts any nonce that
+advances by 1 to 1,024. A proposer that stays cut off from the lower nonce
+for longer than three seconds, or one that does not follow these rules,
+can still commit a later nonce first. When every transaction must execute,
+or one call depends on the outcome of another, wait for the successful
+receipt before sending the next transaction.
+
+### Retry an Uncertain Submission
+
+When a broadcast times out or its outcome is unknown, look up its hash. To
+retry, resend the same signed bytes. Identical bytes have the same hash and
+execute at most once. Signing the same call again with a new nonce creates
+a second transaction, and both can execute if the first one is still
+pending somewhere.
+
+A CheckTx rejection does not use the nonce. Fix the cause and sign the
+corrected transaction with the same nonce.
+
+### Skip a Nonce
+
+Skip a nonce only when no node holds a transaction for it, for example a
+reserved nonce whose transaction was never broadcast. Sign the next
+transaction with a higher nonce. Proposers hold it for about three seconds
+in case the missing nonce arrives, then include it. The skipped nonce can
+never be used afterwards.
+
+A skip does not cancel a pending transaction, because proposers include the
+pending lower nonce first. A pending transaction cannot be replaced either:
+a node refuses a second one for the same sender and nonce with
+`a transaction with this sender and nonce is already pending`. A pending
+transaction leaves a node's mempool when it commits, when a recheck finds
+it invalid, or five minutes after that node received it. Until every node
+has dropped it, it can still commit.
 
 ## Commit
 
