@@ -75,6 +75,27 @@ different leaves. Malachite records that `app_hash` in the next block header. Va
 execute the same block differently produce a different root and cannot remain
 aligned with the network.
 
+### State root format
+
+The root (`xian-state-root-v4`) is a binary Merkle trie over the hashed keys.
+It depends only on the set of keys and stored values, not on write order:
+
+- each key has a 256-bit path, `sha256("xian-state-root-v4:path:" | key)`,
+  read from the most significant bit; bit `d` picks the side at depth `d`
+  (0 left, 1 right)
+- a leaf is `sha256("xian-state-root-v4:leaf:" | len8(key) | key | len8(stored) | stored)`,
+  with `len8` a big-endian 64-bit length and `stored` the exact stored bytes;
+  a stored JSON `null` counts as an absent key
+- the entries whose paths share a `d`-bit prefix hash to
+  `sha256("xian-state-root-v4:empty")` when there are none, to their leaf when
+  there is one, and otherwise to
+  `sha256("xian-state-root-v4:node:" | left | right)` over the two halves
+  split by bit `d`; the root is this hash for all entries
+
+The trie is about `log2(keys)` levels deep. Making one key `k` levels deeper
+requires grinding about `2^k` keys, and no path exceeds 256 levels, so the
+hashing work of a block is bounded by its writes.
+
 ## Queries
 
 Direct state queries read committed state, not an in-flight transaction:

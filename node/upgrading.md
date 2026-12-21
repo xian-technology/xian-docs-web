@@ -38,7 +38,7 @@ imports and deployment constructors. See [Module preparation](/reference/chi-cos
 The runtime uses structured VM exception types and arguments for failure
 categories, never parsed message text. Only exported functions are external
 entrypoints; constructors run through deployment. State roots commit exact
-stored value bytes (`xian-state-root-v3`). These rules, numeric semantics and
+stored value bytes (`xian-state-root-v4`, see [State root format](/concepts/state-model#state-root-format)). These rules, numeric semantics and
 metering all affect replay compatibility.
 
 Application snapshots use format 2 and carry the execution policy. Import
