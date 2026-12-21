@@ -39,6 +39,14 @@ ML-DSA-65 transport keys and a public peer roster. Their `founder_account_file`
 contains the funded account's private credentials. Keep this file private and
 use test funds only.
 
+### Founder allocation
+
+Both local bundles list the initial XIAN balances. A preset build funds the
+listed accounts. When you create a fresh localnet, the builder moves the
+allocation marked by `local_founder_account` to the supplied founder and
+preserves the other balances and total supply. The founder cannot also be
+another listed recipient.
+
 ### Customize validators in the Python builder
 
 When calling `build_local_network_genesis` with the standard local bundle,
