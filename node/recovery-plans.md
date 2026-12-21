@@ -157,6 +157,17 @@ committed receipts. Its duration grows with the archive history. The
 application process used for the replay exits when the replay disconnects.
 Start both processes under the normal node supervisor after restore.
 
+## Corrupted Block History
+
+The node checks each stored block against its certified hash, height, time
+and parent commit whenever it reads one. A block that fails is never served:
+the node logs `stored block failed its integrity check` with the height,
+RPC reads of that height return an error, and syncing peers are sent nothing
+for it and fetch it from another node. The node keeps validating new blocks.
+Pruning, checkpoint export and snapshot validation stop at the damaged
+height. Stop the node and restore its stores from a trusted certified
+snapshot or checkpoint, as in [Malachite Replica Bootstrap](#malachite-replica-bootstrap).
+
 ## Malachite Validator Signing and Recovery
 
 To restart a locally signed validator, keep its original network, peer TLS and
