@@ -335,6 +335,12 @@ the latest eight heights the node retains and follows new blocks until the
 deadline. For older receipts, use a node with a transaction index covering
 that history. A timeout alone does not establish the transaction's outcome.
 
+## Response size limits
+
+The client reads every response up to `MAX_RESPONSE_BYTES` (32 MiB; set
+`maxResponseBytes` in the client options) and throws `ResponseTooLargeError`
+past it, also for chunked bodies without a length.
+
 ## Transaction encoding
 
 Use the SDK's builder and signer together. The signer authorizes the canonical

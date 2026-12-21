@@ -299,6 +299,13 @@ impersonate typed values with reserved codec keys. Use actual runtime values
 when writing contract state; accepting raw transaction tags does not weaken
 those [storage rules](/smart-contracts/storage#persistent-sets).
 
+## Response size limits
+
+Every RPC, GraphQL and HTTP response is read up to `MAX_RESPONSE_BYTES`
+(32 MiB, `max_response_bytes` in the client config) and an x402 payment
+challenge up to 64 KiB. A larger or endless body stops the read and raises
+`ResponseTooLargeError`, so a hostile node or paid API cannot exhaust memory.
+
 ## Recovering uncertain submissions
 
 Automatic sends are coordinated per client, chain, and sender. Local validation
