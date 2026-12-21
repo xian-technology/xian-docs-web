@@ -57,14 +57,16 @@ requires separate release approval. The integrated image remains the default.
 | Push to any branch, including names with slashes | Validate runs smoke after repository checks |
 | Pull request targeting `main` | Validate runs smoke and Localnet Safety runs core |
 | Pull request targeting another branch | Validate runs smoke |
-| Push to `main`, including a merge | Localnet Safety also runs full |
+| Push to `main`, including a merge | Localnet Safety also runs full; Validator Rehearsal runs the validator image test |
 | Daily at 02:17 UTC | Localnet Safety runs full |
-| Push a `v*` release tag | Release requires full before publishing images |
+| Push a `v*` release tag | Release requires full before publishing images; Validator Rehearsal runs the validator image test |
 
 To run a check manually, open **Actions** in `xian-stack`. Choose **Validate**
 for smoke, or **Localnet Safety → Run workflow** and select `core` or `full`.
 The manual workflow defaults to `full`. Locally, `make localnet-e2e` defaults
 to `core`. Use `make release-safety` for repository validation followed by full.
+Choose **Validator Rehearsal** to build the validator image from the
+release-manifest pins and run the standard and MatRiCT networks.
 The performance and IntentKit workflows have their own triggers.
 
 Full runs all 12 core phases exactly once, in the same relative order and

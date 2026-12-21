@@ -20,6 +20,8 @@ for a fresh chain built from the current source.
 | `account_authorization_revision` | `xian-account-authorization-3` |
 
 Read the committed policy with [`/get/__execution_policy`](/api/#current-state-queries).
+The node also requires the VM's exact host API revision (`xvm-host-api-1`,
+reported by `runtime_info`) at startup and refuses to start on any other.
 The node checks genesis, stored state, account authorization, the native VM
 and both the standalone and embedded compilers. A missing field, incompatible
 revision or missing native interface stops startup. Use the matching node,

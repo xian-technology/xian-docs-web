@@ -27,12 +27,49 @@ local check. Compare progress with other operators before and after each
 For maintenance, restart one validator at a time and verify it has caught up
 before continuing. Keep the only live signer and its journal together.
 
+On `XianClockDrift` (offset above one second for five minutes),
+`XianClockDriftCritical` (above five seconds) or `XianClockUnsynchronised`,
+check `chronyc tracking` and the [clock requirements](/node/malachite-localnet#synchronize-validator-host-clocks).
+Peers refuse proposals timed more than five seconds ahead.
+
 ## Onboard or Exit
 
 Use the approved validator account and consensus identity. Follow
 [validator onboarding](/node/validators) and confirm the on-chain change before
 making the operational change. Keep signer state and evidence through the
 applicable unbonding window.
+
+## Corrupted Consensus WAL
+
+The consensus WAL (`consensus.wal` in the node data directory) holds the
+votes this validator signed and the inputs of the height in progress. On
+restart the node replays it, so it does not sign a conflicting vote.
+
+A damaged WAL header stops startup. The node exits and logs
+`Actor panicked during startup 'Invalid WAL version'` or
+`Failed to read sequence number`. A missing or emptied WAL stops it with
+`consensus WAL is missing or empty on an initialized node`. A damaged entry
+after a valid header does not stop the node. On `Failed to read WAL entry N`
+it drops that entry and every later one; on `Failed to decode WAL entry N`
+it skips the entry. The signing journal still refuses a conflicting vote.
+Compare the node with its peers and keep the logs.
+
+Do not delete, truncate, recreate or replace the WAL with an older copy.
+A WAL without a vote the validator already signed can lead it to sign a
+conflicting vote at the same height, which is a double sign. Stop the node
+and copy its whole home, including stores, WAL, keys and signing journal,
+as evidence. Then recover:
+
+- With a remote signer, restore a
+  [certified snapshot](/node/recovery-plans#install-a-certified-state-snapshot)
+  into a fresh replica home and connect the same signer and its journal,
+  following the [signer recovery procedure](/node/recovery-plans#malachite-validator-signing-and-recovery).
+  The certified height must cover every height the validator signed.
+- With a local signer, the node refuses a restored snapshot. Replace the
+  signing identity through governance.
+
+Xian offers no WAL reset, automatic or manual. Keep any recovery under
+review by the network operators.
 
 ## Halt Recovery
 

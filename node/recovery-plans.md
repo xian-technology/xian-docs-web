@@ -159,14 +159,27 @@ Start both processes under the normal node supervisor after restore.
 
 ## Corrupted Block History
 
-The node checks each stored block against its certified hash, height, time
-and parent commit whenever it reads one. A block that fails is never served:
-the node logs `stored block failed its integrity check` with the height,
-RPC reads of that height return an error, and syncing peers are sent nothing
-for it and fetch it from another node. The node keeps validating new blocks.
-Pruning, checkpoint export and snapshot validation stop at the damaged
-height. Stop the node and restore its stores from a trusted certified
-snapshot or checkpoint, as in [Malachite Replica Bootstrap](#malachite-replica-bootstrap).
+Each stored block carries a SHA-256 checksum over the whole stored record,
+including its application hash, execution results and validator sets. Whenever
+the node reads a block it checks that checksum and checks the block against its
+certified hash, height, time and parent commit. A block that fails is never
+served: the node logs `stored block failed its integrity check` with the
+height, RPC reads of that height return an error, and syncing peers are sent
+nothing for it and fetch it from another node. The node keeps validating new
+blocks. Pruning, checkpoint export and snapshot validation stop at the damaged
+height.
+
+The running node counts every refusal in the
+`xian_store_integrity_failures_total` counter on its `/metrics` endpoint,
+labelled by the reader that hit it: `rpc`, `sync`, `prune` or `evidence`.
+Alert on any increase. Checkpoint export and snapshot commands run against a
+stopped node and report a damaged block as a command error. Stop the node and
+restore its stores from a trusted certified snapshot or checkpoint, as in
+[Malachite Replica Bootstrap](#malachite-replica-bootstrap).
+
+A node refuses to open a chain store written before these checksums with
+`chain store format 1 is not supported`. Start it from a fresh home or restore a
+snapshot taken by the current release.
 
 ## Malachite Validator Signing and Recovery
 
