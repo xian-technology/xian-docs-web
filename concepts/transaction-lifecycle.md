@@ -43,7 +43,10 @@ in that frame. RPC headers and transport Base64 are outside the hash.
 
 Use a distinct chain ID for each network to prevent cross-network replay.
 The nonce protects each sender against replay on the same chain. Use the
-next nonce unless you need to skip a pending transaction. A sender's first
+next nonce. A proposer never lets a later nonce overtake a lower one that is
+pending in its mempool. It also holds a later nonce for about three seconds
+while a missing lower one may still be relayed, then lets it skip the gap. A
+committed later nonce makes every lower pending nonce invalid. A sender's first
 nonce can be 0 through 1,023. After that, the mempool accepts nonces 1 to
 1,024 above the sender's latest committed nonce. For example, after nonce
 10 commits, the range is 11 through 1,034. Pending transactions leave this
