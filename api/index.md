@@ -46,6 +46,10 @@ The object has `mode` (`local`, `remote` or `replica`), booleans `expected` and
 `session_up`, and integer fields `expected_since_height`, `last_prevote_height`,
 `last_precommit_height` and `failures_total`. Vote heights start at zero each
 process start. These are [local diagnostics](/node/managing#signing-alerts).
+`result.protocol_info` reports `protocol`, `supported_protocols`,
+`next_upgrade_height` (a string), `next_upgrade_protocol`,
+`next_upgrade_supported` and `upgrade_required`. The `next_upgrade_` fields
+are null when no upgrade is scheduled. See [protocol upgrade alerts](/node/managing#protocol-upgrade-alerts).
 Use `net_info` to check the node's current connections.
 
 The application query path `/retention_policy` returns the committed
@@ -94,7 +98,8 @@ Use the [latest committed height](/concepts/state-model#queries).
 | `/get/chi_cost.S:value` | Chi per XIAN |
 | `/get/__fee_policy` | Fee mode, maximum chi per transaction and maximum supplied chi per block |
 | `/get/__chi_minimums` | [Minimum chi and bytes per chi](/concepts/chi#transaction-minimums) |
-| `/get/__execution_policy` | [Runtime, admission and account authorization revisions](/node/upgrading#execution-policy) |
+| `/get/__execution_policy`, `/execution_schedule` | [Execution schedule](/node/upgrading#execution-policy): each protocol, its start height and components |
+| `/protocol_status` | Protocol of the next height, the next upgrade, whether this build supports them, and the build's protocols |
 | `/get/_accounts.policy` | [Account authorization policy](/concepts/post-quantum-security#check-your-network), when configured |
 | `/get/_accounts.records:<address>` | Registered active and recovery public keys and current epoch, when present |
 | `/keys/<prefix>/limit=25` | Matching keys with a [continuation cursor](/api/rest#abci-query-pass-through) |

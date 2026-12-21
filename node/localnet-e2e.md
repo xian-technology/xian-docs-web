@@ -62,7 +62,8 @@ requires separate release approval. The integrated image remains the default.
 | Push a `v*` release tag | Release requires full before publishing images; Validator Rehearsal runs the validator image test |
 
 To run a check manually, open **Actions** in `xian-stack`. Choose **Validate**
-for smoke, or **Localnet Safety → Run workflow** and select `core` or `full`.
+for smoke, or **Localnet Safety → Run workflow** and select `core`, `full` or
+[`upgrade`](#upgrade-suite).
 The manual workflow defaults to `full`. Locally, `make localnet-e2e` defaults
 to `core`. Use `make release-safety` for repository validation followed by full.
 Choose **Validator Rehearsal** to build the validator image from the
@@ -266,6 +267,39 @@ Inspect `27-live-pruning.json` for the payment heights, the retention floor
 before and after restart, the last archived height checked and consensus
 agreement. The phase measures history availability. Freed pages can remain
 inside the database file for reuse.
+
+### Upgrade Suite
+
+Run `make localnet-e2e LOCALNET_E2E_SUITE=upgrade` to rehearse a
+[protocol upgrade](/node/upgrading#protocol-upgrades). The suite is opt-in.
+It is not part of core or full. Select `upgrade` under
+**Localnet Safety → Run workflow** to run it in CI.
+
+The suite starts a separate five-validator chain with schedule limits of 20
+and 5 blocks. Four validators run an application built with vm-core's
+test-only protocol 2. That protocol charges one more base chi per transaction.
+The fifth validator runs the release build. With `LOCALNET_E2E_BUILD=1` the
+harness builds the test application into its output directory. Otherwise pass
+a prebuilt one with `LOCALNET_E2E_TEST_PROTOCOL_APP_BIN`.
+
+The phase `28-protocol-upgrade` then checks these steps in order:
+
+1. An upgrade that is cancelled before the cutoff leaves only the genesis
+   entry.
+2. A second upgrade is scheduled. A cancellation approved after the cutoff
+   is refused, and the upgrade stays scheduled.
+3. The release validator stops after the height before activation with exit
+   status 86 and `protocol stop:`. A restart refuses again before it opens
+   its socket.
+4. The other four cross the activation height on protocol 2. A transfer
+   supplied with exactly its simulated chi costs one more chi after the
+   boundary.
+5. The fifth validator restarts on the test build, catches up and agrees with
+   the others.
+
+Release images never contain test protocols. The image build and the release
+workflow check that the release reports `supported_protocols: [1]` and no test
+protocols.
 
 ## Release Safety
 

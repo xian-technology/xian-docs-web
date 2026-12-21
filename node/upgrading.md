@@ -6,8 +6,10 @@ recovery with the same release and genesis.
 
 ## Execution Policy
 
-Genesis binds each chain to one `__execution_policy`. These are the values
-for a fresh chain built from the current source.
+Genesis writes the chain's execution schedule to `__execution_policy`. Each
+entry names a protocol and the height it applies from. A protocol fixes the
+execution rules and these components. A new chain runs protocol 1 from height 1.
+Current releases implement protocol `1` only.
 
 | Field | Required value |
 | --- | --- |
@@ -18,8 +20,23 @@ for a fresh chain built from the current source.
 | `compiler_admission_revision` | `xian-admission-10` |
 | `tx_admission_revision` | `xian-fastpath-admission-6` |
 | `account_authorization_revision` | `xian-account-authorization-3` |
+| `state_root` | `xian-state-root-v4` |
 
-Read the committed policy with [`/get/__execution_policy`](/api/#current-state-queries).
+Genesis also fixes two limits for later entries. These limits never change.
+
+| Limit | Public networks | Local and e2e networks |
+| --- | --- | --- |
+| `min_lead_blocks` | 10,000 | 20 |
+| `cancel_cutoff_blocks` | 1,000 | 5 |
+
+An upgrade activates at least `min_lead_blocks` after the block that approves
+it. A cancellation must be approved at least `cancel_cutoff_blocks` before the
+activation height.
+
+Read the committed schedule with [`/get/__execution_policy`](/api/#current-state-queries)
+or the `/execution_schedule` query. `/protocol_status` reports the protocol of
+the next height, the next upgrade, whether this build supports both, and the
+protocols this build implements.
 The node also requires the VM's exact host API revision (`xvm-host-api-1`,
 reported by `runtime_info`) at startup and refuses to start on any other.
 The node checks genesis, stored state, account authorization, the native VM
@@ -28,7 +45,9 @@ revision or missing native interface stops startup. Use the matching node,
 VM and genesis for replay and recovery. Keep existing data intact and use a
 separate home for a fresh chain.
 
-Contracts and governance patches cannot change the execution policy.
+Contracts and state patches cannot change the schedule. Only an approved
+[protocol upgrade](#protocol-upgrades) adds an entry, and only an approved
+cancellation removes one.
 Validators can adjust [fee limits and minimums](/node/protocol-governance#local-bundle).
 Use compatible SDKs for [binary private payments](/concepts/private-xian)
 and [account permits](/smart-contracts/standards/xsc-0002). Execution
@@ -50,6 +69,52 @@ Application snapshots use format 2 and carry the execution policy. Import
 checks the policy before replacing application state. For node bootstrap use
 [certified replay or a certified state snapshot](/node/recovery-plans#malachite-replica-bootstrap). The exported state includes
 the protected policy in its application-root commitment.
+
+## Protocol Upgrades
+
+A protocol upgrade changes execution rules at an agreed height without a new
+genesis. A release can implement several protocols and runs each block under
+the protocol the schedule names for its height.
+
+1. A release that implements the new protocol is published and approved.
+2. A validator proposes it with `propose_protocol_upgrade(protocol, components,
+   activation_height, summary, uri, emergency)`. The activation height must be
+   at least the governance upgrade delay after the proposal. The public delay
+   is 1,209,600 blocks, or 86,400 blocks in an emergency. Validators vote. On
+   approval the node schedules the entry and sets the proposal's status to
+   `scheduled`. The node refuses entries that break the schedule rules. It sets
+   the status to `refused` and logs `protocol proposal {id} refused:` with the
+   reason.
+3. Install the release at any time before the activation height, one host at
+   a time. It continues on the current protocol until that height, so the
+   validators do not need to stop at the same time.
+4. A node whose release lacks the scheduled protocol reports
+   `upgrade_required` in `/protocol_status` and its `/status` `protocol_info`.
+   It logs an error every 1,000 blocks. The
+   [protocol alerts](/node/managing#protocol-upgrade-alerts) fire.
+5. At the activation height every upgraded node switches. A node that was not
+   upgraded stops after committing the block before that height. It logs
+   `protocol stop:` with the required protocol and exits with status `86`.
+   On restart it refuses again with the same line, before it opens its socket.
+   The container supervisor keeps restarting it. Repeated exits with status 86
+   mean the host needs the new release. Install it and the node catches up.
+6. After the activation height, export a certified state snapshot at or above
+   it and archive it with the release.
+
+Cancel an upcoming upgrade with `propose_protocol_cancel(protocol, summary,
+emergency)`. The cancellation's status becomes `applied` and the upgrade's
+becomes `cancelled`. An upgrade can be cancelled until `cancel_cutoff_blocks`
+before its activation height. After that, the node refuses the cancellation.
+
+If more than a third of the voting power runs a release without the new
+protocol, the chain halts at the activation height. It resumes when those
+validators install a supporting release. No node runs a block under the
+wrong protocol, so the chain cannot fork.
+
+A release replays every height from its replay floor. Startup refuses state
+whose next height runs a protocol below that floor. The refusal names the
+snapshot to restore or the release to use. The localnet `upgrade` suite
+rehearses the whole procedure; see [Localnet E2E](/node/localnet-e2e#upgrade-suite).
 
 ## Consensus Backend Compatibility
 
@@ -152,7 +217,7 @@ python3 roles/xian_malachite/files/release_auth.py verify \
 | Change | Procedure |
 | --- | --- |
 | Compatible image or operational update | Rehearse on localnet and use the agreed one-host-at-a-time maintenance order. Check readiness and the committed checkpoint between hosts. |
-| Compiler, execution, metering, state format, or consensus-rule change | Coordinate an activation boundary and a recovery plan with the network's operators. Validate exact replay compatibility. |
+| Compiler, execution, metering, state format, or consensus-rule change | Ship it as a new protocol and schedule it through a [protocol upgrade](#protocol-upgrades). Validate exact replay compatibility and agree on a recovery plan with the network's operators. |
 
 Run the [native release checks](/node/localnet-e2e#release-safety), verify
 artifacts on the deployment architectures, and keep an independently checked

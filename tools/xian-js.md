@@ -8,6 +8,23 @@ The trusted chain policy determines the wire encoding. Retain the exact
 signed transaction for retry and use the RPC hash of its submitted bytes
 to look up its receipt. See [account creation and recovery](/concepts/account-security).
 
+`HybridAccountSigner` also signs off-chain proofs, each in its own signing
+role. `signPermit(terms)` signs an [XSC-0002 permit](/smart-contracts/standards/xsc-0002)
+for the signer's chain and account. `constructPermitMessage(terms)` builds the
+same message as xian-py's `construct_permit_message`, byte for byte; both SDKs
+check this against one set of shared vectors. `signContractProof(contract,
+message)` signs any other message for `crypto.verify_account` in exactly that
+contract. `signWalletApproval(proposalId)` approves a wallet proposal, as
+`xian-wallet approve` does, and `verifyWalletApproval` checks one.
+
+```ts
+const owner = signer.getAddress();
+const nonce = BigInt(((await client.getState(token, "permit_nonces", [owner])) as number | bigint | null) ?? 0);
+const terms = { tokenContract: token, spender: "con_dex", value: "2.5", deadline: "2099-01-01 00:00:00", nonce };
+const signature = signer.signPermit(terms);
+// Call `permit` on the token with owner, spender, amount (terms.value), deadline, nonce and signature.
+```
+
 ## Packages
 
 | Package | Purpose |

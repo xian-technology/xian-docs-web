@@ -31,6 +31,7 @@ At minimum, alert on:
 - validator signing activity, signer connectivity and sync transitions
 - disk space and retained history
 - host clock offset and synchronization
+- scheduled protocol upgrades this release does not implement
 - application errors and transaction rejection rate
 - BDS indexed height, lag, pool use, and alerts when enabled
 
@@ -255,6 +256,24 @@ host to monitor that host's clock.
 
 `XianBdsAlertsPresent` tracks five minutes of active BDS alerts separately
 for each target. Inspect the affected instance in **Xian BDS Recovery**.
+
+### Protocol upgrade alerts
+
+The native node exports `xian_protocol` (the protocol of the next height),
+`xian_protocol_upgrade_height` (zero when no upgrade is scheduled) and
+`xian_protocol_upgrade_supported` (zero when this release lacks the scheduled
+protocol). `/status` carries the same values in `protocol_info`.
+
+| Alert | Severity | Trigger |
+| --- | --- | --- |
+| `XianProtocolUpgradeUnsupported` | warning | An upgrade this release lacks has been scheduled for five minutes |
+| `XianProtocolUpgradeImminent` | critical | That upgrade activates in fewer than 10,000 blocks |
+
+Alertmanager suppresses the warning while the critical alert fires. Install a
+release that implements the scheduled protocol before the activation height.
+Otherwise the node stops after the height before it. It exits with status 86
+and logs `protocol stop:`. The supervisor restarts it into the same refusal
+until you install that release. See [Protocol Upgrades](/node/upgrading#protocol-upgrades).
 
 ## Recovery and Maintenance
 

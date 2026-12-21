@@ -32,6 +32,32 @@ On `XianClockDrift` (offset above one second for five minutes),
 check `chronyc tracking` and the [clock requirements](/node/malachite-localnet#synchronize-validator-host-clocks).
 Peers refuse proposals timed more than five seconds ahead.
 
+## Protocol Upgrades
+
+Follow the [upgrade procedure](/node/upgrading#protocol-upgrades) when governance
+schedules a new protocol.
+
+1. Before voting yes, confirm that a release implementing the protocol and its
+   exact components is published and approved. A yes vote commits you to
+   running it before the activation height.
+2. Install that release one host at a time, well before activation. Check that
+   `/protocol_status` shows `upgrade_required: false` and that
+   `next_upgrade.supported` is `true`. Then compare the block ID and
+   application root with trusted peers.
+3. `XianProtocolUpgradeUnsupported` and `XianProtocolUpgradeImminent` mean a
+   host still lacks the release.
+4. If a host exits repeatedly with status 86 and logs `protocol stop:`, it
+   missed the upgrade. Install the release it names and restart it. The
+   node catches up from its last committed height. Its store needs no other
+   change.
+5. After activation, confirm that all validators report the new protocol in
+   `/status` `protocol_info`. Then archive a certified state snapshot taken at
+   or above the activation height.
+
+To withdraw an upgrade, approve `propose_protocol_cancel` before
+`cancel_cutoff_blocks` remain. The node refuses a later cancellation, and the
+upgrade activates as scheduled.
+
 ## Onboard or Exit
 
 Use the approved validator account and consensus identity. Follow

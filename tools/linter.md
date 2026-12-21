@@ -27,6 +27,17 @@ Use `xian-linter check -` to read standard input.
 Files and standard input must contain valid UTF-8. Invalid source encoding
 produces an error on standard error and exit status 2.
 
+A contract cannot import itself (`xian.lint.E027`). The linter only reports
+that when it knows the name the contract will be deployed under:
+
+```bash
+xian-linter check con_token.py --contract-name con_token
+```
+
+The name must be 1 to 64 lowercase ASCII letters, digits or underscores and
+start with a letter. An invalid name exits with status 2. Without
+`--contract-name`, every other check still runs.
+
 ## Using The Compiler Diagnostics
 
 Use `diagnose_contract` from the compiler package when you are already inside
@@ -151,7 +162,12 @@ Inline usage:
 from xian_linter import lint_code_sync
 
 errors = lint_code_sync(source)
+named = lint_code_sync(source, contract_name="con_token")
 ```
+
+`contract_name` also reports an import of the contract itself, and is accepted
+by `lint_code_inline` and the async `lint_code`. An invalid name raises
+`ValueError`.
 
 ### Raw Source Example
 
