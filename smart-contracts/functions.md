@@ -76,6 +76,10 @@ for example:
 If `typecheck=True` is enabled, those nested container annotations are checked
 recursively at runtime.
 
+Variadic parameters annotate each extra argument: `*args: int` and
+`**kwargs: str` check (and, for decimals, promote) every element as that type,
+not the tuple or dict as a whole.
+
 An exported decimal parameter accepts a decimal or an exactly representable integer. An integer parameter accepts integers. The source default in `rate: decimal = 0.1` is exactly one tenth. See [Numbers, division and rounding](/smart-contracts/numbers).
 
 ### Return Annotations

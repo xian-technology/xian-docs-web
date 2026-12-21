@@ -21,9 +21,12 @@ lowercase hex hybrid proof. Both signatures must verify. A missing registry,
 unregistered owner, stale epoch or invalid proof returns `False`. Oversized
 messages exceed the VM resource limit.
 
-The proof binds the owner and message. Include the chain ID, contract,
-purpose, all authorized terms, expiry and nonce in your message. Check the
-deadline and consume the nonce in the same transaction. See the
+The proof binds the owner, the message and the contract that calls
+`crypto.verify_account` (`ctx.this`), under its own signing role
+`contract_proof`. A proof for one contract returns `False` in every other
+contract, and a transaction signature never verifies as a contract proof.
+Include the chain ID, purpose, all authorized terms, expiry and nonce in your
+message. Check the deadline and consume the nonce in the same transaction. See the
 [native permit example](/smart-contracts/standards/xsc-0002).
 
 ## `crypto.verify(...)`

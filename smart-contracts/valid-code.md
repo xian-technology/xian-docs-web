@@ -74,6 +74,8 @@ violations as `xian.lint.E0xx`.
 | positional or `*args` arguments to `Variable`/`Hash`/`ForeignVariable`/`ForeignHash`, `**kwargs` to any of these or `LogEvent`, or a `ForeignVariable`/`ForeignHash` without `foreign_contract=` and `foreign_name=` or with `contract=`/`name=` | `xian.lint.E023` | declarations use explicit keyword arguments; `LogEvent` takes its event name and params positionally |
 | a `Variable` or `ForeignVariable` (`foreign_name=`) name longer than 446 bytes, or a `Hash` or `ForeignHash` name longer than 445 bytes | `xian.lint.E024` | under the longest (64-byte) contract name, the storage key `contract.name` (plus `:` for a hash) must fit the node's 511-byte limit |
 | invalid export or argument name | `xian.lint.E025` | start with an ASCII letter, then use only ASCII letters, digits and underscores |
+| `import` of an invalid contract name | `xian.lint.E026` | "Cannot import 'X': contract names are 1 to 64 lowercase ASCII letters, digits or underscores and start with a letter" |
+| a contract importing itself | `xian.lint.E027` | "Contract 'X' cannot import itself" (checked at deployment, where the contract's name is known) |
 
 ## Allowed Builtins
 

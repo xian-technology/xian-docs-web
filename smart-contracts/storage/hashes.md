@@ -102,3 +102,5 @@ write, and roll back completely on failure. `clear("alice")` deletes descendants
 such as `balances["alice", "token"]`; it leaves the exact scalar key
 `balances["alice"]` intact. Set that scalar key to `None` to delete it too.
 Foreign hashes can be clone sources, but cannot be bulk-write destinations.
+Assigning to a `ForeignHash` key, including `+=`, fails with "foreign hashes
+are read-only".

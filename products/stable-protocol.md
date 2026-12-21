@@ -34,7 +34,7 @@ flowchart TD
 |----------|------|
 | `con_stable_token` | controller-minted fungible stable asset |
 | `con_oracle` | governed multi-reporter oracle with freshness and quorum controls |
-| `con_savings` | share-based savings vault whose share price increases when fees are routed in |
+| `con_savings` | share-based savings vault whose share price rises as routed fees unlock over 7 days |
 | `con_vaults` | CDP engine: vault types, borrowing, debt-share accrual, partial liquidation, auctions, and bad-debt handling |
 | `con_psm` | peg-stability module that mints and redeems against reserve assets with configurable fees |
 
@@ -106,6 +106,19 @@ Savings deposits and redemptions use the vault’s virtual share and asset
 offsets. The contract rounds down once at 30 decimal places. When the vault
 has no shares or assets, the first deposit mints one share per asset, even
 for the smallest unit. A deposit that would mint zero shares reverts.
+
+New savings income unlocks linearly over 7 days. Shares are priced on
+unlocked assets only: `total_assets()` returns them, `locked_assets()` the
+rest. The share price therefore rises smoothly, and a deposit placed just
+before a fee payment earns only the part released while it stays. Income
+that arrives during an unlock joins the locked remainder; the new unlock time
+is the amount-weighted mean of the time left and a full period. `con_vaults`
+calls `record_income()` when it pays fees or sweeps surplus into savings.
+Income sent another way counts as locked and starts unlocking at the next
+deposit, withdrawal or `record_income()` call, which anyone may make. While no
+shares exist, everything the vault holds is locked again for the next savers.
+For yield displays, `locked_assets()` is income still to come, not part of
+the current share price.
 
 ### Financial Clock Views
 
