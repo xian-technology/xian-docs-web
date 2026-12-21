@@ -240,10 +240,21 @@ progress separately. Local agreement cannot prove the wider network is live.
 Alert on validator participation, peer count, stalled blocks, disk pressure,
 and BDS lag. The shared rules read the node exporter's kernel clock state:
 `XianClockDrift` warns at an offset above one second for five minutes,
-`XianClockDriftCritical` fires above five seconds, and
+`XianClockDriftCritical` fires above five seconds for one minute, and
 `XianClockUnsynchronised` warns after fifteen unsynchronised minutes.
 Check the [clock requirements](/node/malachite-localnet#synchronize-validator-host-clocks)
 on these alerts and when peers reject proposals or finality slows.
+
+Use the **Xian Shared Network** dashboard to compare clock offset and
+synchronization by instance. After two minutes of failed scrapes,
+`XianNodeExporterDown` warns that disk and clock monitoring are unavailable.
+If the exporter responds but either clock series is missing for two minutes,
+`XianClockMetricsMissing` warns you to check the timex collector. On Docker
+Desktop the exporter reads the Linux VM clock. Run it on the validator
+host to monitor that host's clock.
+
+`XianBdsAlertsPresent` tracks five minutes of active BDS alerts separately
+for each target. Inspect the affected instance in **Xian BDS Recovery**.
 
 ## Recovery and Maintenance
 

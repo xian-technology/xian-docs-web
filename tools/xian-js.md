@@ -339,7 +339,8 @@ that history. A timeout alone does not establish the transaction's outcome.
 
 The client reads every response up to `MAX_RESPONSE_BYTES` (32 MiB; set
 `maxResponseBytes` in the client options) and throws `ResponseTooLargeError`
-past it, also for chunked bodies without a length.
+past it, including chunked bodies without a length and HTTP error bodies
+read for JSON-RPC errors.
 
 ## Transaction encoding
 
