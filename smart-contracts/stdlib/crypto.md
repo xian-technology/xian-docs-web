@@ -62,11 +62,8 @@ to the message and encoded key/signature bytes. The runtime charges before
 decoding or verification, including for malformed inputs within the limits.
 See the [hash and crypto cost table](/reference/chi-costs#hashing-and-signatures).
 
-Where the account policy allows it, uses include:
-
-- permit-style approvals
-- signed off-chain authorizations
-- relayed action authorization patterns
+For token approvals, use [XSC-0006](/smart-contracts/standards/xsc-0006).
+The token verifies the registered account proof with `crypto.verify_account`.
 
 ## `crypto.verify_ml_dsa_65(...)`
 

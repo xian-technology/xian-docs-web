@@ -14,7 +14,7 @@ Each stream:
 - lets the sender or receiver claim the accrued portion
 - lets the sender shorten the stream and recover the unvested refund
 - lets the receiver forfeit the unvested part of the stream
-- supports permit-style creation flows
+- supports relayed creation with an XSC-0006 token
 - exposes `claimable_amount(...)` and `stream_info(...)` read helpers for
   clients
 
@@ -38,7 +38,6 @@ Choose a token that makes exact transfers on both legs.
 Receivers that are public keys use 64 lowercase hexadecimal characters.
 Mixed- or uppercase keys are rejected; named contract receivers remain valid.
 The stream escrow contract cannot be its own receiver.
-Permit signatures are checked against the exact supplied receiver value.
 
 ## Core Flow
 
@@ -74,6 +73,40 @@ is 30 tokens if nobody has claimed. Either party can call `balance_stream`
 to pay the receiver. A successful claim of 30 leaves 90 tokens in escrow
 for this stream. Budget for transaction fees separately.
 
+## Relaying a stream with one permit
+
+For a trusted [XSC-0006 token](/smart-contracts/standards/xsc-0006), the
+sender can sign once and let a relayer open the stream. The token grants
+the exact deposit to the stream contract, which spends it in the same
+transaction. No prior `approve` is needed. This replaces any existing
+allowance for that spender.
+
+For the example above, use the sender's active wallet and a future UTC
+`deadline`. Choose the exact deployed contract names and receiver.
+
+```python
+token = "currency"
+spender = "con_stream_payments"
+begins = "2030-01-01 12:00:00"
+closes = "2030-01-01 12:01:00"
+nonce = await client.get_state(token, "permit_nonces", wallet.public_key) or 0
+signature = wallet.sign_permit(
+    token_contract=token,
+    spender=spender,
+    amount="120",
+    deadline=deadline,
+    nonce=nonce,
+    context=f"xian-stream-v1|{receiver}|2|{begins}|{closes}",
+)
+```
+
+The relayer calls `create_stream_from_permit` on the stream contract with
+the five example fields plus `sender=wallet.public_key`, `deadline`, `nonce`
+and `signature`. The context uses the exact receiver, canonical decimal
+rate and both UTC timestamps. Only the stream contract can redeem the
+permit. Changing the schedule invalidates it even if the deposit stays
+the same. If funding fails, the token rolls back the allowance and nonce.
+
 ## Important Behavior
 
 - accrual is lazy; nothing runs between blocks
@@ -93,10 +126,8 @@ for this stream. Budget for transaction fees separately.
   extension in place
 - `close_balance_finalize(...)` settles an already-ended stream through its
   existing close time
-- `create_stream_from_permit(...)` authorizes the stream parameters, but the
-  token-side approval needed for escrow funding has to exist
 
 ## Related Pages
 
 - [XSC-0003: Streaming Token](/smart-contracts/standards/xsc-0003)
-- [Permit Standard](/smart-contracts/standards/xsc-0002)
+- [XSC-0006 account permits](/smart-contracts/standards/xsc-0006)

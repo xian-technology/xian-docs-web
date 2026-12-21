@@ -52,9 +52,8 @@ Decimal display formatting also truncates discarded digits toward zero. To displ
 
 `str(x)` of a decimal is plain fixed-point text: no exponent, no trailing
 fractional zeros, and `0` for zero. `str(decimal("1000.50"))` is `"1000.5"`
-and `str(decimal("1e6"))` is `"1000000"`. Signed messages that embed an amount,
-such as [XSC-0002 permits](/smart-contracts/standards/xsc-0002), can use
-`str(amount)` directly. Off-chain, `ContractingDecimal` from current
+and `str(decimal("1e6"))` is `"1000000"`. [XSC-0006 permits](/smart-contracts/standards/xsc-0006)
+use this canonical decimal text when hashing the amount field. Off-chain, `ContractingDecimal` from current
 `xian-runtime-types` prints the same text and accepts the same format specs, for
 example `f"{amount:.4f}"`.
 

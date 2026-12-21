@@ -91,18 +91,10 @@ Bad assumptions:
 
 ### Permit Deadlines
 
-In the XSC-0002 permit authorizer, a permit is valid only if the inclusion
-block satisfies:
-
-```python
-assert now < deadline, "Permit has expired."
-```
-
-That means:
-
-- signing at `11:59:59` does not guarantee success
-- the transaction must be included before the deadline block time
-- this is correct and deterministic
+An [XSC-0006 permit](/smart-contracts/standards/xsc-0006) must be redeemed
+in a block with `now < deadline`. For a noon deadline, a signature made at
+`11:59:59` expires if the block arrives at `12:00:00`. The deadline does
+not expire an allowance that the token has already granted.
 
 ### Streaming Payments
 
