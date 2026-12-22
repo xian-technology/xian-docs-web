@@ -46,7 +46,7 @@ For local compilation with `compileContractArtifacts`, install the optional
 prebuilt WASM package unless you inject your own compiler.
 
 ```bash
-npm install --save-exact @xian-tech/compiler@0.3.1
+npm install --save-exact @xian-tech/compiler@0.3.2
 ```
 
 ### SDK development
