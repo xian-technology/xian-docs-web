@@ -113,6 +113,19 @@ omitted from the policy editor. Investigate [signing alerts](/node/managing#sign
 before considering a separate membership proposal. If preflight simulation
 rejects a proposal or vote, the console displays the contract error.
 
+### Protocol Upgrade Proposals
+
+**Create → Protocol Upgrade** schedules a new protocol number. Paste the eight
+component revisions from the approved release as a JSON object. The form names
+missing or unknown components and shows the earliest activation height for the
+configured upgrade delay. **Create → Protocol Cancellation** stops an upcoming
+upgrade before its cancel cutoff. Approval alone does not schedule anything:
+check that the proposal status becomes `scheduled`, or `applied` for a
+cancellation. See [Protocol Upgrades](/node/upgrading#protocol-upgrades) for
+the full procedure.
+
+### Review and Sign
+
 In the proposal form, review the target and arguments under **Exact call to
 sign**. Use **Copy call** to copy those details, **Simulate** to check the
 call against current chain state, and **Submit with wallet** to request a
