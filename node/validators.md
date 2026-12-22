@@ -160,6 +160,11 @@ are re-checked when they finalize. An ineligible target causes the proposal
 to finish as `rejected`. A pending power change cannot restore power to an
 inactive validator.
 
+Active members and waiting candidates share 64 slots. `remove_member` can also
+remove a candidate, for example when registrations that will never validate
+fill the slots. The candidate gets its registration fee back and may register
+again.
+
 ## Voting Power
 
 | Mode | Active power |
