@@ -48,6 +48,20 @@ Run `npm run dev` and open `http://127.0.0.1:4173`. Check the displayed network 
 The header displays the configured network name. A dropdown appears when the
 console offers multiple networks.
 
+## Find Your Way Around
+
+| Page | Use it to |
+| --- | --- |
+| **Overview** | See what needs your vote, the state of the network, and recent activity. |
+| **Proposals** | Filter all proposals and open one to read its effect, its votes, and to vote. |
+| **Validators** | Check validator states and the next step for an operator or candidate. |
+| **Patches** | See scheduled state patches and verify a bundle against the approved hash. |
+| **Rules** | Read the thresholds, delays, validator policy, and allowed vote types. |
+| **New proposal** | Prepare, simulate, and sign a proposal. |
+
+Each proposal, validator, and patch has its own address, so you can share a
+link such as `/proposals/protocol/14`.
+
 ## Voting Model
 
 The connected wallet account is the signer. Running a node or publishing an
@@ -107,7 +121,7 @@ fee-paying transaction's actual reward recipients and amounts.
 
 ### Validator Policy Proposals
 
-In **Create → Validator Governance → Update policy**, you can set the maximum
+In **New proposal → Validator governance → Update policy**, you can set the maximum
 new voting power. Stored downtime settings are marked inactive and
 omitted from the policy editor. Investigate [signing alerts](/node/managing#signing-alerts)
 before considering a separate membership proposal. If preflight simulation
@@ -115,10 +129,10 @@ rejects a proposal or vote, the console displays the contract error.
 
 ### Protocol Upgrade Proposals
 
-**Create → Protocol Upgrade** schedules a new protocol number. Paste the eight
+**New proposal → Protocol upgrade** schedules a new protocol number. Paste the eight
 component revisions from the approved release as a JSON object. The form names
 missing or unknown components and shows the earliest activation height for the
-configured upgrade delay. **Create → Protocol Cancellation** stops an upcoming
+configured upgrade delay. **New proposal → Upgrade cancellation** stops an upcoming
 upgrade before its cancel cutoff. Approval alone does not schedule anything:
 check that the proposal status becomes `scheduled`, or `applied` for a
 cancellation. See [Protocol Upgrades](/node/upgrading#protocol-upgrades) for
