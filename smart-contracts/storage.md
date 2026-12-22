@@ -38,7 +38,9 @@ shape you use when reading state through `/get/<state-key>`.
 
 - `Variable` uses `.set()` and `.get()`, and also supports top-level dict/list
   helpers for mutable values
-- `Hash` uses index syntax like `balances["alice"]`
+- `Hash` uses index syntax like `balances["alice"]`, also in swaps
+  (`h[a], h[b] = h[b], h[a]`), chained assignments (`h[a] = h[b] = v`) and as
+  a loop target. A helper in the same contract can write to a hash passed to it
 - hash keys can be multi-dimensional
 - foreign storage is read-only by design
 - values are encoded deterministically for consensus safety

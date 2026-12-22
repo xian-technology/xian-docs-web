@@ -84,15 +84,19 @@ For read-after-write behavior, wait for the indexed height to reach the
 transaction's block or poll the indexed transaction path.
 
 At height zero BDS indexes the genesis entries followed by any final reward
-writes. Subsequent state changes come from transaction receipts and configured
-state patches. System-only keeper, penalty and liveness writes are outside that
-projection. An indexed height equal to the node height, zero reported lag, or a
-completed reindex therefore does not make those system-derived fields current.
-This is the indexing boundary even when BDS is healthy.
+writes. Every later state change comes from one of three sources, named by
+`origin_type` in the state history:
 
-Use direct ABCI contract/state reads for checkpoint readiness, resolved position
-start times, pending-unbond anchors and claim maturity. Use BDS for the supported
-indexed history; reindexing does not add transitions absent from its inputs.
+| `origin_type` | Source |
+| --- | --- |
+| `transaction` | The receipt of a transaction |
+| `state_patch` | The changes of a governed state patch |
+| `system` | The [block's system receipt](/api/#system-receipt): penalties, epoch rebalances, time records, patch and protocol-change records |
+
+System changes of block `H` appear under the hash `SYSTEM_<H>`, after the
+block's transactions and patches. Contract events of system calls, such as the
+transfer of a slashed stake, have the same hash. Account nonces are not
+indexed. Read `/get_next_nonce/<address>` from the node instead.
 
 ## Control characters in PostgreSQL
 

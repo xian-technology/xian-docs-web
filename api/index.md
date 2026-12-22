@@ -141,6 +141,21 @@ from base64. Its 32 bytes match the hexadecimal `app_hash` in the BDS row
 for `H`. The hexadecimal `block.header.app_hash` describes the state entering
 that block. The two hashes can differ even at height 1.
 
+### System receipt
+
+Validators also change state without a transaction: they apply penalties,
+rebalance the validator set at an epoch, record block times and carry out
+approved patches and protocol changes. A block with such changes has one
+`SystemReceipt` entry in `block_results.finalize_block_events`. Its `data`
+attribute is a JSON text with two lists:
+
+- `events`: the contract events these calls emitted, in order
+- `state`: each changed `key` with its final `value` in this block, or `null`
+  for a deletion
+
+Values have the format of transaction receipts. Apply `state` after the
+receipts of the block's transactions. A block without such changes has no entry.
+
 The native `/block`, `/committed_blocks` and WebSocket `NewBlock` responses
 list included duplicate-vote proofs in `block.evidence.evidence`. Each
 `xian/MalachiteDuplicateVoteEvidence` entry contains `value.vote_a` and

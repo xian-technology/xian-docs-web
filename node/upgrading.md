@@ -37,7 +37,7 @@ Read the committed schedule with [`/get/__execution_policy`](/api/#current-state
 or the `/execution_schedule` query. `/protocol_status` reports the protocol of
 the next height, the next upgrade, whether this build supports both, and the
 protocols this build implements.
-The node also requires the VM's exact host API revision (`xvm-host-api-1`,
+The node also requires the VM's exact host API revision (`xvm-host-api-2`,
 reported by `runtime_info`) at startup and refuses to start on any other.
 The node checks genesis, stored state, account authorization, the native VM
 and both the standalone and embedded compilers. A missing field, incompatible
