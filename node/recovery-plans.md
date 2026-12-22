@@ -103,6 +103,9 @@ validator context. The
 archive contains no signer keys, WAL, or signer journal. If installation is
 interrupted, retry with the same archive before starting the replica. The
 installer accepts identical staged data and refuses to replace other stores.
+Exit status 86 means the snapshot needs a [protocol](/node/upgrading#protocol-upgrades)
+this release does not support. Install a newer release and retry; the same
+applies to `snapshot-export`.
 
 To publish a snapshot, stop a source replica at height H. Use a second stopped
 archival replica that has committed H+1 as the witness. Both must use the same

@@ -150,6 +150,13 @@ All endpoints default to `xian_vm_v2`. A request can also name the profile expli
 POST /lint?mode=xian_vm_v2
 ```
 
+`contract_name` works like `--contract-name` and also reports an import of the
+contract itself. An invalid name returns HTTP 400; an empty value is ignored.
+
+```text
+POST /lint?contract_name=con_token
+```
+
 ## Validation
 
 The `xian_vm_v2` mode checks compiler diagnostics, PyFlakes-style warnings and native
