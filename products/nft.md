@@ -42,14 +42,18 @@ whenever royalties are enabled.
 The marketplace (Vite + React + TypeScript + Tailwind + daisyUI) covers the
 full XSC-0005 surface:
 
-- explore page with hot listings, featured collections, and live activity
+- home page with art for sale, collections, and live activity
+- market with every piece the visitor can buy across collections, with search,
+  filters, and sorting that can be shared as a link
 - collection browsing, registration of any XSC-0005 collection by contract
   address, and auto-discovery of new collections via indexer events
-- token detail with buy, list, cancel, transfer, burn, like, and
-  prove-ownership actions. Listings and purchase confirmations show the full
-  on-chain price in native XIAN (`currency`)
-- minting into any collection you operate, including an in-browser
-  pixel-grid editor with palette and animation-frame support
+- token pages that offer what fits the visitor: buy and like for visitors, and
+  list, change price, cancel, transfer, burn, and prove-ownership for the owner.
+  Listings and purchase confirmations show the full on-chain price in native
+  XIAN (`currency`)
+- a create page where artists draw pixel art with palettes and animation
+  frames, or upload a file, and connect a wallet only to mint. Minting works in
+  any collection you operate
 - per-token and collection-wide approval management
 - profiles, global activity feed, and operator tools for collection metadata
 
