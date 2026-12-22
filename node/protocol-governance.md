@@ -1,12 +1,17 @@
 # Protocol Governance and State Patches
 
-The canonical `governance` contract supports two proposal kinds:
+The canonical `governance` contract supports four proposal kinds:
 
 - `contract_call`: execute an approved contract call immediately
 - `state_patch`: schedule a deterministic forward state patch
+- `protocol_upgrade`: change the execution rules at an agreed height
+- `protocol_cancel`: cancel an upcoming protocol upgrade
 
 Governance decides what may happen. Every validator must also possess the exact
-approved patch bundle before its activation height.
+approved patch bundle before its activation height. For a protocol upgrade it
+needs a release that supports the new protocol instead; see
+[Protocol Upgrades](/node/upgrading#protocol-upgrades) for the procedure, delays
+and proposal statuses.
 
 ## Membership and Thresholds
 
@@ -31,7 +36,7 @@ threshold. Accepted launch configuration is authoritative.
 
 ```mermaid
 flowchart TD
-  Propose["Active member proposes a contract call or state patch"]
+  Propose["Active member submits a proposal"]
   Snapshot["Snapshot voters, weights, expiry, and threshold"]
   FirstVote["Proposer casts the first yes vote"]
   Voting["Snapshotted members vote"]
@@ -42,6 +47,7 @@ flowchart TD
   Kind{"Proposal kind"}
   Execute["Execute contract call immediately"]
   Schedule["Schedule state patch activation"]
+  Protocol["Node checks and applies the protocol change"]
 
   Propose --> Snapshot --> FirstVote --> Voting --> Outcome
   Outcome -->|"yes threshold reached"| Approved --> Kind
@@ -49,6 +55,7 @@ flowchart TD
   Outcome -->|"expiry handled by a later call"| Expired
   Kind -->|"contract_call"| Execute
   Kind -->|"state_patch"| Schedule
+  Kind -->|"protocol_upgrade or protocol_cancel"| Protocol
 ```
 
 Contract calls execute through
