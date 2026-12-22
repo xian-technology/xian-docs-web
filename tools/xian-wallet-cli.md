@@ -66,9 +66,7 @@ Save and verify the encrypted replacement master before signing. Transfer
 the signed file to your verifying node and use `account submit-transition`.
 After the new record commits, `account restore-active` can reconstruct the active
 backup from the matching master and a freshly exported authority file.
-For the release candidate, run `uv sync --locked` in a standalone wallet checkout,
-then use `uv run --locked xian-wallet`. The wallet guide covers custody and
-recovery files. [Hybrid account workflow](https://github.com/xian-technology/xian-wallet-cli/blob/main/docs/WALLET.md#hybrid-accounts)
+The wallet guide covers custody and recovery files. [Hybrid account workflow](https://github.com/xian-technology/xian-wallet-cli/blob/main/docs/WALLET.md#hybrid-accounts)
 
 The default node RPC is `http://127.0.0.1:26657`. Use the [node CLI](/tools/xian-cli)
 to start a local network. The first localnet validator uses `http://127.0.0.1:37000` by default. To save a different RPC, obtain the chain ID and
@@ -173,9 +171,6 @@ A `completed` submission reports a successful finalized transaction.
   envelope. WalletConnect requires Node.js 22 or later, `walletconnect setup`,
   and a Reown project ID.
 - Use `x402 quote`, `x402 approve`, and `x402 submit` for exact GET payments.
-  Approval and submission require an SDK with `HybridWallet.sign_permit`
-  and `supports_x402_token`. For a source-built localnet, use the matching
-  Python packages in the [local installation steps below](#private-xian).
   Quote with `--asset currency` for XIAN or the deployed contract name of an
   [XSC-0002 token](/smart-contracts/standards/xsc-0002#x402-exact-payments).
   Approve with `x402 approve offer.json --active-backup FILE --out payment.json`
