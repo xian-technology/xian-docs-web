@@ -219,7 +219,7 @@ head while it catches up.
 ### Public GraphQL
 
 Initialize a new chain with a fresh BDS database using the selected node
-release. Verify schema 10, genesis, execution policy and native block
+release. Verify schema 11, genesis, execution policy and native block
 history. Configure the PostGraphile proxy with `POSTGRAPHILE_RPC_URL` for
 the node's private RPC and `POSTGRAPHILE_CONNECTION` for the BDS reader.
 Expose only the proxy port through your TLS gateway.
