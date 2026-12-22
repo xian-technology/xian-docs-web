@@ -59,7 +59,6 @@ requires separate release approval. The integrated image remains the default.
 | Pull request targeting another branch | Validate runs smoke |
 | Push to `main`, including a merge | Localnet Safety also runs full; Validator Rehearsal runs the validator image test |
 | Daily at 02:17 UTC | Localnet Safety runs full |
-| Daily at 05:17 UTC | Localnet Safety runs upgrade |
 | Push a `v*` release tag | Release requires full before publishing images; Validator Rehearsal runs the validator image test |
 
 To run a check manually, open **Actions** in `xian-stack`. Choose **Validate**
@@ -73,7 +72,7 @@ The performance and IntentKit workflows have their own triggers.
 
 Full runs all 12 core phases exactly once, in the same relative order and
 with the same implementations. It interleaves additional checks on the same
-run. Of its 39 registered phases, 38 are required by default. The optional
+run. Of its 40 registered phases, 39 are required by default. The optional
 IntentKit x402 check becomes required when enabled.
 
 ## Run the Harness
@@ -91,8 +90,10 @@ make localnet-e2e
 
 Malachite E2E starts five fresh validator processes with one-second periodic
 blocks and a disposable PostgreSQL container. The runner builds the release
-binary from the sibling `xian-abci` checkout. Set `LOCALNET_E2E_BUILD=0` to
-reuse that binary. If a native phase fails, start a fresh run. The runner
+binary from the sibling `xian-abci` checkout. Set `LOCALNET_E2E_NODE_BIN` to
+use an existing binary instead. `LOCALNET_E2E_BUILD=0` builds nothing: it
+reuses the last release binary, and the full and upgrade suites then need
+`LOCALNET_E2E_TEST_PROTOCOL_APP_BIN`. If a native phase fails, start a fresh run. The runner
 stops the validators and database and keeps the artifacts for inspection.
 
 The default E2E range is 27000–27032. Set `LOCALNET_E2E_PORT_OFFSET` to
@@ -103,7 +104,7 @@ connections cannot take a validator's port while it is offline.
 The runner reserves a native RPC and peer port triplet per
 validator, one triplet for the observer, and a separate five-triplet range
 for the private-transfer network. The full suite reuses that range for the
-pruning chain after the private network stops. Use distinct ranges for
+pruning chain after the private network stops, then for the upgrade chain. Use distinct ranges for
 concurrent runs.
 
 Core and full suites require the five-validator MatRiCT+ scenario. The runner
@@ -272,18 +273,18 @@ inside the database file for reuse.
 ### Upgrade Suite
 
 Run `make localnet-e2e LOCALNET_E2E_SUITE=upgrade` to rehearse a
-[protocol upgrade](/node/upgrading#protocol-upgrades). It is not
-part of core or full. CI runs it daily; select `upgrade` under
-**Localnet Safety → Run workflow** to run it at any time.
+[protocol upgrade](/node/upgrading#protocol-upgrades) on its own. The full
+suite runs the same `28-protocol-upgrade` phase last; core does not include
+it. Select `upgrade` under **Localnet Safety → Run workflow** to run it in CI.
 
-The suite starts a separate five-validator chain with schedule limits of 20
+The phase starts a separate five-validator chain with schedule limits of 20
 and 5 blocks. Four validators run an application built with vm-core's
 test-only protocol 2. That protocol charges one more base chi per transaction.
 The fifth validator runs the release build. With `LOCALNET_E2E_BUILD=1` the
 harness builds the test application into its output directory. Otherwise pass
 a prebuilt one with `LOCALNET_E2E_TEST_PROTOCOL_APP_BIN`.
 
-The phase `28-protocol-upgrade` then checks these steps in order:
+The phase then checks these steps in order:
 
 1. An upgrade that is cancelled before the cutoff leaves only the genesis
    entry.
@@ -318,7 +319,8 @@ cargo build --locked --release --manifest-path ../xian-abci/malachite-node/Cargo
 cargo test --locked --release --manifest-path ../xian-abci/malachite-node/Cargo.toml
 XIAN_MALACHITE_E2E_NODE_BIN="$PWD/../xian-abci/malachite-node/target/release/xian-malachite" \
   uv run --locked pytest -q tests/test_malachite_localnet.py tests/test_malachite_signer_recovery.py
-make localnet-e2e LOCALNET_E2E_SUITE=full LOCALNET_E2E_BUILD=0
+make localnet-e2e LOCALNET_E2E_SUITE=full \
+  LOCALNET_E2E_NODE_BIN="$PWD/../xian-abci/malachite-node/target/release/xian-malachite"
 ```
 
 Keep the pinned node source, Cargo lockfile and Linux build context

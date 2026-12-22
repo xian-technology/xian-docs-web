@@ -113,8 +113,8 @@ wrong protocol, so the chain cannot fork.
 
 A release replays every height from its replay floor. Startup refuses state
 whose next height runs a protocol below that floor. The refusal names the
-snapshot to restore or the release to use. The localnet `upgrade` suite
-rehearses the whole procedure; see [Localnet E2E](/node/localnet-e2e#upgrade-suite).
+snapshot to restore or the release to use. The localnet `full` and
+`upgrade` suites rehearse the whole procedure; see [Localnet E2E](/node/localnet-e2e#upgrade-suite).
 
 ## Consensus Backend Compatibility
 
