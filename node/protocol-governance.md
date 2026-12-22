@@ -148,6 +148,12 @@ to set the fee split. The following rules apply to state patches.
   fit the effective `max_tx_chi`. Include related cap changes in the same bundle.
   The new minimums govern transactions from the next block.
 
+- `time_checkpoints` records drive a queue that every block reads. Nodes reject
+  a bundle that sets `protocol_version`, `keeper_ready`, `queue_head`,
+  `job_heights` or `job_next` to a value the next blocks cannot read, or that
+  deletes only some of the three markers. At activation, a `queue_head` other
+  than 0 must name a job with a height. Valid repairs to the queue stay possible.
+
 This entry restores the genesis minimums.
 
 ```json
