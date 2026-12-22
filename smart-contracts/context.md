@@ -68,6 +68,13 @@ During the child's module and constructor execution:
 caller, at both transaction entry and nested contract calls. An owner of `None`
 allows public calls; application-level checks still apply.
 
+For both deployment and transfer, use the exact account address or contract
+name that will call the contract. `submission` rejects empty strings and
+leading or trailing whitespace, including Unicode whitespace. It never trims
+the value. Check the destination carefully because only the new owner can
+transfer ownership again. A public contract cannot acquire a runtime owner
+through `change_owner`.
+
 Deployment and protected contract-metadata changes require the built-in
 `submission` contract to be executing. Calling an ordinary contract from a
 transaction that originally entered `submission` does not grant that contract

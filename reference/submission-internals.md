@@ -26,6 +26,9 @@ flowchart TD
 Submit `name` and `code` to `submission.submit_contract`. Pass optional
 `constructor_args` as a dictionary. Set `owner` only if all calls should be
 restricted to that [runtime owner](/smart-contracts/context#runtime-ownership).
+Both `owner` and `change_owner`'s `new_owner` must be nonempty strings without
+surrounding whitespace when assigning ownership. Omit `owner` or pass `None`
+to deploy a public contract.
 Use the [deployment example](/getting-started/deploying) for a public export.
 
 Validators compile the source and reject client-supplied executable artifacts.
