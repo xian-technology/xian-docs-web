@@ -9,21 +9,24 @@ with the active credential. Retain the prepared bytes and RPC hash for
 
 ## Install
 
-From the directory containing the [V2 contracting checkout](/getting-started/dev-environment#contract-only-setup), install the Python SDK. Its uv configuration resolves runtime-types and accounts from that sibling checkout.
+Use Python 3.14. In a uv project, add the released package and check it.
+Expect `xian_vm_v2`.
 
 ```bash
-git clone https://github.com/xian-technology/xian-py.git
-cd xian-py
-uv sync --frozen
-uv run --no-sync python -c 'from xian_py import XianClientConfig; print(XianClientConfig().vm_profile)'
+uv add xian-tech-py
+uv run python -c 'from xian_py import XianClientConfig; print(XianClientConfig().vm_profile)'
 ```
 
-Use `uv sync --frozen --extra hybrid` for hybrid signing. Other extras include `hd` for mnemonic/HD wallets, `eth` for
+Use `uv add 'xian-tech-py[hybrid]'` for hybrid signing. Other extras include `hd` for mnemonic/HD wallets, `eth` for
 Ethereum-style key helpers, `app` for application examples, and `compile` for
 offline compiler inspection (it adds the Rust compiler core,
 `xian-tech-compiler-core`; use `xian_compiler_core.compile_contract_artifact`).
 Contract deployment itself does not need the `compile` extra because validators
 compile submitted source.
+
+To work on the SDK itself, use the [sibling workspace](/getting-started/dev-environment#recommended-workspace).
+Its uv configuration resolves runtime-types and accounts from the
+`xian-contracting` checkout.
 
 ## Read and Submit
 
