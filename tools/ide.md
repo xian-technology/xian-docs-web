@@ -5,21 +5,43 @@ checks, contract queries, simulation, and wallet-based deployment and calls.
 Private keys stay in the injected wallet. Select the same network in the IDE
 and wallet before signing.
 
-Opening a contract from a node creates a read-only source tab with its
-original chain ID and RPC endpoint. The tab keeps its source when you switch
-networks. The explorer and contract calls require both values to match the
-selected network. Choose **Reopen on selected network** to create a separate
-tab. Tabs without a recorded network show **Unknown network** until
-you open the contract again.
+## Write and deploy
+
+Start a draft from a template. Drafts stay in your browser. The compiler checks
+a draft whenever you pause typing.
+
+The **Deploy** panel shows everything the deployment will use: the name on the
+network, the constructor arguments, the network and the account. Its button
+names the next step, such as **Show the problem**, **Connect wallet** or
+**Deploy con_token**. The name starts as `con_` plus the draft's file name,
+because the network only accepts user contracts whose name starts with `con_`.
+Optional constructor arguments use the contract defaults when left blank.
+
+## Use a deployed contract
+
+Open a contract by name. Its panel lists the exported functions and the stored
+state. **Simulate** shows the result and the chi cost without a signature.
+**Send transaction** simulates first, then asks your wallet to sign. The outcome
+appears under the function. **Edit a copy** turns the source into a draft.
+
+The IDE keeps a read-only copy with the original chain ID and RPC endpoint.
+Contract calls require both values to match the selected network. Otherwise the
+panel offers to switch to the copy's network, or to open the contract of the
+same name on the selected one. Copies without a recorded network show
+**Unknown network** until you open the contract again.
+
+Press `⌘K` (`Ctrl+K`) to search commands, drafts and contract names.
+
+## Details
 
 The editor compiles and simulates for `xian_vm_v2`. Enter decimal arguments as decimal text. Integer, decimal and nested JSON argument fields preserve the digits you enter through simulation and wallet signing.
 
 Compiler diagnostics highlight the original text in the editor. Deployment
 stores normalized source and canonical Xian VM IR.
 
-**Execute** simulates with the displayed wallet account and requests signing
-for that same account. If the account changes during the operation, review the
-call with the selected account and try again. Signed actions require an
+A call is simulated and signed for the wallet account the IDE shows. If the
+account changes during the operation, review the call with the selected account
+and try again. Signed actions require an
 injected wallet that supports sender binding.
 
 The editor, language tooling, compiler WebAssembly, and editor worker are bundled
@@ -27,12 +49,6 @@ with the static site. Loading the editor does not require third-party CDN
 scripts; contract execution uses the selected RPC endpoint.
 An operation keeps the RPC endpoint it started with. A network change applies
 to the next operation.
-
-**Deploy Contract** compiles the active file and opens a typed form when its
-constructor takes arguments. Optional fields use the contract defaults when
-left blank. The form preserves large integers and fixed-point decimals exactly.
-If the file, account, or network changes while the form is open, reopen it to
-review the current deployment.
 
 ## Run locally
 
