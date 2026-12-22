@@ -59,6 +59,7 @@ requires separate release approval. The integrated image remains the default.
 | Pull request targeting another branch | Validate runs smoke |
 | Push to `main`, including a merge | Localnet Safety also runs full; Validator Rehearsal runs the validator image test |
 | Daily at 02:17 UTC | Localnet Safety runs full |
+| Daily at 05:17 UTC | Localnet Safety runs upgrade |
 | Push a `v*` release tag | Release requires full before publishing images; Validator Rehearsal runs the validator image test |
 
 To run a check manually, open **Actions** in `xian-stack`. Choose **Validate**
@@ -271,9 +272,9 @@ inside the database file for reuse.
 ### Upgrade Suite
 
 Run `make localnet-e2e LOCALNET_E2E_SUITE=upgrade` to rehearse a
-[protocol upgrade](/node/upgrading#protocol-upgrades). The suite is opt-in.
-It is not part of core or full. Select `upgrade` under
-**Localnet Safety → Run workflow** to run it in CI.
+[protocol upgrade](/node/upgrading#protocol-upgrades). It is not
+part of core or full. CI runs it daily; select `upgrade` under
+**Localnet Safety → Run workflow** to run it at any time.
 
 The suite starts a separate five-validator chain with schedule limits of 20
 and 5 blocks. Four validators run an application built with vm-core's
