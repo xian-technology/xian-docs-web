@@ -154,7 +154,7 @@ charge and creates no execution-fee debit or fee-derived reward.
 | submitted contract source | 128 KiB |
 | modules prepared by one transaction, including imports | 512 |
 | combined canonical IR prepared by one transaction | 16 MiB |
-| `range(...)` and bounded sequence repetition | 131,072 entries |
+| list or tuple built from an iterable or by repetition (`range(...)` itself is lazy) | 131,072 entries |
 | bounded binary allocation and string repetition | 128 KiB |
 | chain per-transaction chi cap (`max_tx_chi`, default) | 200,000 |
 | chain per-block chi cap (`max_block_chi`, default) | 3,000,000 |
