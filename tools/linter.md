@@ -173,8 +173,8 @@ named = lint_code_sync(source, contract_name="con_token")
 ```
 
 `contract_name` also reports an import of the contract itself, and is accepted
-by `lint_code_inline` and the async `lint_code`. An invalid name raises
-`ValueError`.
+by `lint_code_inline` and the async `xian_linter.linter.lint_code`. An invalid
+name raises `ValueError`.
 
 ### Raw Source Example
 
