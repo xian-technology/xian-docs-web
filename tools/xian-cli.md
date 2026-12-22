@@ -6,7 +6,15 @@ transaction commands.
 
 ## Install
 
-For the CLI, use the sibling source checkouts described in
+For wallet, query and transaction commands, install the released CLI. It
+needs Python 3.14.
+
+```bash
+uv tool install xian-tech-cli
+xian --version
+```
+
+For localnets and node preparation, use the sibling source checkouts described in
 [Development environment](/getting-started/dev-environment). From the workspace root:
 
 ```bash
