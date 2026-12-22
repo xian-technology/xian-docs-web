@@ -75,13 +75,12 @@ Configure the target network explicitly. Local development defaults are:
 When in doubt, read `result.node_info.network` from the node's `/status`
 response and use that value for `XIAN_CHAIN_ID`.
 
-For a local stack node, point the MCP server at the local RPC and
-GraphQL endpoints (stack defaults shown):
+For a [localnet](/node/malachite-localnet) with default settings, override the
+RPC URL and chain ID:
 
 ```bash
-XIAN_NODE_URL=http://127.0.0.1:26657
-XIAN_GRAPHQL=http://127.0.0.1:5000/graphql
-XIAN_CHAIN_ID=xian-local-1
+XIAN_NODE_URL=http://127.0.0.1:37000
+XIAN_CHAIN_ID=xian-malachite-local-1
 ```
 
 Use the chain ID from the node's `/status` response when running against a
