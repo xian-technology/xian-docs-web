@@ -98,6 +98,11 @@ injected browser wallet provider for writes:
 | `/liquidity` | add/remove liquidity, new-pair creation, router and LP-token approvals |
 | `/portfolio` | all token balances plus every LP position |
 
+A swap supplies its simulated chi plus 10. Swaps that land first change the
+pool, and on a pool with few trades that can raise the cost by up to 10 chi. If
+a swap still runs out of chi, SnakX says that the chain state changed. Review
+the quote and try again. Liquidity changes use the wallet's 2-chi margin.
+
 The frontend waits for a successful approval receipt before sending a dependent
 liquidity transaction. A submission with a hash stays pending while its
 execution outcome is being checked.
