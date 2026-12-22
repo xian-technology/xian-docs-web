@@ -13,7 +13,7 @@ the exact version of each file.
    specific release. For example, searching for `con_pairs` finds the
    [DEX](/products/dex), including its router, helper and optional LP token template.
 3. Review the roles and deployment order. Select a contract to see its source,
-   lint results and version history. **View package release** returns to the
+   lint results and version history. **View release** returns to the
    package containing that version.
 
 Use **Contracts** for individual contracts, author searches, categories, tags,
