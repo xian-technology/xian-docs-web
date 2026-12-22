@@ -152,6 +152,10 @@ execute at most once. Signing the same call again with a new nonce creates
 a second transaction, and both can execute if the first one is still
 pending somewhere.
 
+Accepted transactions wait in memory. If every node that holds one stops, it
+is gone. A waiting transaction is also dropped when its sender can no longer
+cover its fee. Resend the same bytes in both cases.
+
 A CheckTx rejection does not use the nonce. Fix the cause and sign the
 corrected transaction with the same nonce.
 

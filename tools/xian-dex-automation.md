@@ -16,6 +16,11 @@ choose an action.
 - keep the service on loopback unless it is behind authenticated, protected
   infrastructure
 - treat rule changes and wallet rotation as privileged operations
+- replacing the wallet keeps the previous key in an archive file beside the
+  active one; move remaining funds and delete that file yourself
+- `recipient` must be a 64-character lowercase hex address or a `con_` contract
+- `max_slippage_bps` limits the move between quote and execution; it does not
+  protect against somebody who moves the pool price to trigger a rule
 - prefer a strategy vault when the keeper should not have direct custody: the
   contract fixes the pair, direction, action, trade and cumulative spend caps,
   slippage, cooldown, deadline horizon, keeper, and withdrawal authority
@@ -77,7 +82,7 @@ do not advance the rule's price baseline or start its action cooldown.
 ## Interruption and Concurrency Recovery
 
 Before broadcasting a swap, the service saves its exact signed bytes, hash,
-original RPC and chain, and intended baseline update in SQLite. Workers and API
+and original RPC and chain in SQLite. Workers and API
 evaluations sharing that database on one host serialize execution. A busy manual
 evaluation returns `execution_busy`; event processing waits before advancing its
 cursor. Only one transaction can remain unresolved across all rules.
@@ -89,8 +94,10 @@ With `wallet.execute: false`, it checks receipts without broadcasting. It never
 signs a replacement while the original transaction's outcome is unknown.
 
 Inspect `GET /runs` for `pending` status, the transaction hash, and
-`details.recovery_error`. Confirmed success updates the run, baseline, and
-cooldown atomically; cooldown starts when success is reconciled. Confirmed
+`details.recovery_error`. Confirmed success updates the run, clears
+the baseline, and starts the cooldown atomically. The next observed price
+becomes the new baseline, so a swap's own price impact cannot trigger the rule
+again. Confirmed
 failure or a definitive first-attempt rejection does not advance rule state.
 When the receipt is missing, recovery checks the saved signer's committed
 nonce on the original chain. If it is consumed, the worker checks the same

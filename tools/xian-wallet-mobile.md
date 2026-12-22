@@ -105,8 +105,8 @@ only on a trusted local/private network; prefer HTTPS elsewhere.
 - invalid session records fail closed to the locked state
 - locking invalidates pending session operations; a delayed session read or
   save cannot restore the unlocked state
-- WalletConnect approves required Xian scopes only and rechecks chain, method,
-  and account on every request
+- WalletConnect grants exactly the Xian scopes shown for approval and rechecks
+  chain, method, and account on every request
 - simple sends normalize 64-hex public-key recipients before review; generic
   contract arguments stay exact, and WalletConnect rejects conflicting inner
   and session chain IDs

@@ -65,17 +65,19 @@ violations as `xian.lint.E0xx`.
 | no `@export` function present | `xian.lint.E013` | contract needs a public API |
 | forbidden builtin or reserved name | `xian.lint.E014` | unsafe builtins and reserved identifiers are blocked |
 | exported arg shadows ORM name | `xian.lint.E015` | avoids confusing state collisions |
-| invalid argument annotation | `xian.lint.E016` | exported args must use allowed types |
+| invalid argument annotation | `xian.lint.E016` | exported args must use allowed types, unquoted; containers are `list[T]`, `set[T]`, `frozenset[T]` or `dict[K, V]` |
 | missing export annotation | `xian.lint.E017` | exported args must be typed |
-| invalid export return annotation | `xian.lint.E018` | export returns may only use allowed types |
+| invalid export return annotation | `xian.lint.E018` | export returns may only use allowed types, written as for arguments |
 | nested function definition | `xian.lint.E019` | avoids closures and hidden state |
 | invalid decorator arguments | `xian.lint.E021` | `@export` only supports `typecheck=True/False`; `@construct` takes no arguments |
-| `Variable`, `Hash` or `LogEvent` called anywhere except as the whole value of a module-level `name = X(...)` | `xian.lint.E022` | storage and events are declared once, at module level |
-| positional or `*args` arguments to `Variable`/`Hash`/`ForeignVariable`/`ForeignHash`, `**kwargs` to any of these or `LogEvent`, or a `ForeignVariable`/`ForeignHash` without `foreign_contract=` and `foreign_name=` or with `contract=`/`name=` | `xian.lint.E023` | declarations use explicit keyword arguments; `LogEvent` takes its event name and params positionally |
+| `Variable`, `Hash` or `LogEvent` called anywhere except as the whole value of a module-level `name = X(...)` outside `if`, `for` and `while` | `xian.lint.E022` | storage and events are declared once, at module level |
+| positional or `*args` arguments to `Variable`/`Hash`/`ForeignVariable`/`ForeignHash`, `**kwargs` to any of these or `LogEvent`, a `ForeignVariable`/`ForeignHash` without `foreign_contract=` and `foreign_name=` or with `contract=`/`name=`, an option the declaration does not have, or a `LogEvent` without exactly an event name and a params schema | `xian.lint.E023` | declarations use explicit keyword arguments; `LogEvent` takes its event name and params positionally |
 | a `Variable` or `ForeignVariable` (`foreign_name=`) name longer than 446 bytes, or a `Hash` or `ForeignHash` name longer than 445 bytes | `xian.lint.E024` | under the longest (64-byte) contract name, the storage key `contract.name` (plus `:` for a hash) must fit the node's 511-byte limit |
 | invalid export or argument name | `xian.lint.E025` | start with an ASCII letter, then use only ASCII letters, digits and underscores |
 | `import` of an invalid contract name | `xian.lint.E026` | "Cannot import 'X': contract names are 1 to 64 lowercase ASCII letters, digits or underscores and start with a letter" |
 | a contract importing itself | `xian.lint.E027` | "Contract 'X' cannot import itself" (checked at deployment, where the contract's name is known; `xian-linter check --contract-name NAME` checks it too) |
+| a statement after a line holding only `\`, or with a form feed in its indentation | `xian.lint.E028` | its indentation would not be what the source shows |
+| `break` or `continue` outside a loop, `return` outside a function, or augmented assignment to a tuple or list | `xian.lint.E029` | Python refuses to compile these too |
 
 ## Allowed Builtins
 

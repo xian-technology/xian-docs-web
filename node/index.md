@@ -100,6 +100,12 @@ digest from the operators. Arrange reciprocal peer enrollment, then use
 the same preparation command with a new home. Follow the
 [replica bootstrap procedure](/node/recovery-plans#malachite-replica-bootstrap)
 to catch up. Voting requires admission to the network's validator set.
+
+A home keeps the role of its first start: a replica that has run cannot
+become a validator. Configure the validator key or remote signer before the
+first start. With a local key the node must sync from genesis. A home restored
+from a snapshot accepts only a remote signer.
+
 For an existing signer, follow the signing recovery procedure above to
 preserve the signing history.
 
