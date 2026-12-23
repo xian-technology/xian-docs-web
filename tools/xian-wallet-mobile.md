@@ -92,7 +92,8 @@ updates the original account and network entry.
 
 Transfer review shows the exact recipient, token, and amount used for the fee
 estimate. For boolean arguments in **Contract call**, enter
-`true` or `false`.
+`true` or `false`. Enter dates in UTC, as in `2026-12-31 23:59`, and durations in
+seconds.
 
 ## Connect to a Local Node
 
@@ -156,6 +157,11 @@ only on a trusted local/private network; prefer HTTPS elsewhere.
 
 Record the recovery phrase offline. A device backup is not a substitute for
 seed recovery material.
+
+The phrase restores the accounts derived from it. Hybrid accounts and
+private XIAN are not part of it: they come back only from a backup file, from
+**Settings → Encrypted backup**. Private XIAN also needs its own password again. On Android the wallet asks where to save the
+file. On iOS choose **Save to Files** in the share sheet.
 
 ## Validate a Checkout
 

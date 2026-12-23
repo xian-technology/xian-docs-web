@@ -40,6 +40,11 @@ Set a wallet password, record the recovery phrase offline, and verify the
 active network before receiving or sending funds. The built-in local preset
 targets loopback endpoints; add an explicit preset for any other network.
 
+The phrase restores the accounts derived from it. Hybrid accounts and
+private XIAN are not part of it: they come back only from a backup file, which you
+export under **Settings → Encrypted backup**. Private XIAN also needs its own
+password again.
+
 RPC endpoints must use HTTP or HTTPS. Remote plaintext HTTP endpoints require a per-preset opt-in. Prefer HTTPS for
 anything outside a trusted local or private environment.
 
