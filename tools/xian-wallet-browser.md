@@ -66,6 +66,25 @@ and the network name to change networks.
 Each account has its own small pattern, made from its address. It helps you tell
 accounts apart. Always compare the address itself before you send.
 
+## Names and Pictures
+
+On a network with the name registry `con_nameservice`, the wallet understands
+[XSC-006 names](/smart-contracts/standards/xsc-0006):
+
+- **Pay by name.** Enter a name such as `alice` under **To**. The review shows the
+  name, its picture and the full account. The wallet looks the name up when you
+  open the review and signs the account shown there, not the name.
+- **Your own name.** After you set a primary name, the wallet shows it
+  next to your address, together with its picture.
+- **Pictures from NFTs.** A picture can be an NFT that is stored on the chain. It
+  is shown only while the account owns that NFT. Pictures from
+  the web are not loaded for other people, because that would show their server
+  who is looking.
+
+If nobody has the name, the wallet warns you before you can go on. If the node
+gives no answer, the wallet says so and does not open the review. A name tells you
+who registered it first, not who that person is, so compare the account.
+
 ## Main Workflows
 
 Check the chain ID saved in your network profile, including when using a

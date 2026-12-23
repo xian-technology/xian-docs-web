@@ -157,6 +157,32 @@ points, invalid point encodings, and noncanonical signature scalars. Verificatio
 uses the exact message bytes; do not trim or otherwise rewrite signed text.
 Key and signature length checks alone do not establish a valid signature.
 
+## Names and avatars
+
+The client reads [XSC-006 names](/smart-contracts/standards/xsc-0006) from the
+registry `con_nameservice`:
+
+```ts
+import { XianClient, lookupAccount } from "@xian-tech/client";
+
+const client = new XianClient({ rpcUrl: "http://127.0.0.1:37000" });
+const found = await lookupAccount(client, "alice");
+
+if (found) {
+  console.log(found.account, found.name, found.image);
+}
+```
+
+`lookupAccount` accepts a name or an account and returns the account, its name and
+its picture. It returns `null` for a name nobody has and throws when the node gives
+no answer, so that a failed lookup never looks like an unknown name. Look a name up
+right before a payment, show the full account and sign the account, not the name.
+
+`image` is a `data:` URL when the picture is stored on the chain and an `https:` URL
+when it is on the web. Show it in an image element, never as markup. A web picture
+shows its server who is looking. `resolveName`, `accountName` and `nameAvatar` answer
+the same questions one at a time.
+
 ## Exact numeric arguments
 
 The default client uses `xian_vm_v2`. Pass a safe integer or `bigint` for an
