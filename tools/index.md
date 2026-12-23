@@ -15,6 +15,7 @@ for isolated tests. To interact with a chain, use the URL from
 | [xian-wallet-browser](/tools/xian-wallet-browser) | browser wallet extension and injected provider |
 | [xian-wallet-mobile](/tools/xian-wallet-mobile) | mobile wallet application |
 | [xian-py](/tools/xian-py) | Python client, watchers and indexed reads |
+| [NFT client](/tools/nft-client) | mint image files as pixel art from the command line or Python |
 | [xian-intentkit](/tools/xian-intentkit) | agent-facing automation stack for Xian-native workflows |
 | [xian-dex-automation](/tools/xian-dex-automation) | deterministic DEX event automation service for rule-based trades |
 

@@ -101,31 +101,15 @@ use an indexed node for automatic discovery, profiles, and activity.
 
 ## Minting From Files And Scripts
 
-Artists can mint without the site. The `client` package in the NFT repository
-reads a PNG, GIF, or WebP file with at most 64 colors and mints it as pixel art,
-signed with the artist's own account. The piece then appears on PixelSnek by
-itself. It works in collections the artist operates and in open collections.
+Artists can also mint without the site. The [NFT client](/tools/nft-client) turns
+a PNG, GIF or WebP file into pixel art and mints it with the artist's own account:
 
 ```bash
-cd xian-nft
-uv tool install ./client
-export XIAN_WALLET_PRIVATE_KEY=...
-export XIAN_NODE_URL=http://127.0.0.1:26657
+uv tool install xian-tech-nft
 xian-nft-mint snek.png --name "Tiny Snek" --attribute Background=Blue --royalty 5
 ```
 
-```python
-from xian_nft import PixelArt, mint
-from xian_py import Wallet, Xian
-
-with Xian("http://127.0.0.1:26657", wallet=Wallet(private_key)) as client:
-    mint(client, PixelArt.from_image("snek.png"), name="Tiny Snek")
-```
-
-The client stores the exact picture. An enlarged export is stored at its real
-size, which looks the same and costs less. The
-[client guide](https://github.com/xian-technology/xian-nft/blob/main/client/README.md)
-lists the limits and options.
+The piece then appears on PixelSnek by itself.
 
 ## Installing The NFT Product
 
@@ -153,4 +137,5 @@ CLI validator and Python SDK.
 ## Related Pages
 
 - [Products overview](/products/)
+- [NFT client](/tools/nft-client)
 - [XSC-0005: Non-Fungible Token](/smart-contracts/standards/xsc-0005)
