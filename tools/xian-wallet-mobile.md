@@ -4,7 +4,8 @@
 and iOS. It signs transactions on-device using the authority selected by the
 network and the account. It uses the Xian TypeScript client for node access.
 
-On a strict network, create or restore a hybrid account. For a fresh address,
+On a strict network, create or restore a hybrid account in
+**Settings → Hybrid account keys**. For a fresh address,
 fund its registration fee and check the committed record. Activate the account
 before accepting payments. Enrollment of an existing address requires an
 open v1 enrollment window. Rotation and recovery require the
@@ -41,6 +42,25 @@ simulator runtime.
 For the V2 chain, build the wallet from current source with the
 [V2 JavaScript SDK](/tools/xian-js#packages). Check the SDK revision when using a release build.
 
+## Finding Your Way
+
+The tabs at the bottom are **Home**, **Activity**, **Apps** and **Settings**.
+Home shows your balance and your assets, with **Send**, **Receive**, **Swap**
+and **Private** above them. Tap the account name at the top to switch accounts.
+The network name beside it shows whether the node answers; tap it to refresh.
+**Manage** next to Assets adds, hides and reorders tokens.
+
+| Settings | What it holds |
+| --- | --- |
+| Wallet | accounts, contacts, private XIAN |
+| Backup | recovery phrase, private key, encrypted backup |
+| Security | biometric unlock, auto-lock, hybrid account keys |
+| Network | networks, block explorer |
+| Preferences | light or dark appearance, position of the Home actions |
+
+Each account has its own small pattern, made from its address. It helps you tell
+accounts apart. Always compare the address itself before you send.
+
 ## Wallet Workflows
 
 - create or restore a mnemonic-backed wallet
@@ -51,7 +71,7 @@ For the V2 chain, build the wallet from current source with the
 - inspect balances and indexed activity
 - trade through the configured DEX contracts
 - manage network presets
-- call contract methods through the advanced transaction screen
+- call contract methods through **Send → Contract call**
 - connect WalletConnect dapps with explicit per-session scopes
 - export and import encrypted wallet backups
 
@@ -71,7 +91,7 @@ before broadcast. If you resume it and recover its final receipt, Activity
 updates the original account and network entry.
 
 Transfer review shows the exact recipient, token, and amount used for the fee
-estimate. For boolean arguments in the advanced transaction screen, enter
+estimate. For boolean arguments in **Contract call**, enter
 `true` or `false`.
 
 ## Connect to a Local Node
@@ -146,7 +166,7 @@ build.
 
 ## Private XIAN
 
-Choose **Send → Pay with private XIAN** to pay an invoice, or **Receive → Receive private XIAN** to request a payment. Public XIAN remains the default. **Home → Private XIAN → Manage** opens funding, withdrawal, balance and backup controls.
+Choose **Send → Pay privately** to pay an invoice, or **Receive → Receive privately** to request a payment. Public XIAN remains the default. **Settings → Private XIAN** opens funding, withdrawal, balance and backup controls.
 
 ### Set up and receive
 

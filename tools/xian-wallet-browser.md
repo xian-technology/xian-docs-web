@@ -4,7 +4,7 @@
 browsers. It stores keys locally and exposes the Xian provider contract to
 dapps.
 
-In Account security, create a hybrid account for a strict network. Fund the
+In **Settings → Hybrid account keys**, create a hybrid account for a strict network. Fund the
 displayed address for registration, check the committed record and activate
 the account before accepting payments. Enrollment of an existing address
 requires an open v1 enrollment window. Rotation and recovery require the
@@ -22,6 +22,7 @@ Confirm the committed account record and keep the encrypted master offline.
    **Load unpacked**.
 4. Select the extracted directory that contains `manifest.json`.
 
+The extension needs Chrome or another Chromium browser, version 123 or newer.
 Verify release provenance before importing a funded account.
 
 For local development, [build from source](#build-from-source) with the matching
@@ -41,6 +42,24 @@ targets loopback endpoints; add an explicit preset for any other network.
 
 RPC endpoints must use HTTP or HTTPS. Remote plaintext HTTP endpoints require a per-preset opt-in. Prefer HTTPS for
 anything outside a trusted local or private environment.
+
+## Finding Your Way
+
+The tabs at the bottom are **Home**, **Activity**, **Apps** and **Settings**.
+Home shows your balance and your assets, with **Send**, **Receive**, **Swap**
+and **Private** above them. Tap the account name at the top to switch accounts
+and the network name to change networks.
+
+| Settings | What it holds |
+| --- | --- |
+| Wallet | accounts, contacts, private XIAN |
+| Backup | recovery phrase, private key, encrypted backup |
+| Security | auto-lock, hybrid account keys |
+| Network | networks, block explorer |
+| Preferences | light or dark appearance, popup or side panel |
+
+Each account has its own small pattern, made from its address. It helps you tell
+accounts apart. Always compare the address itself before you send.
 
 ## Main Workflows
 
@@ -164,7 +183,7 @@ Load `apps/wallet-extension/dist/` as an unpacked extension.
 
 ## Private XIAN
 
-Choose **Send privately** from the native XIAN **Send** screen or **Receive privately** from **Receive**. The extension opens a wallet-owned page for that action. **Settings → Manage private XIAN** opens funding, balance and backup controls.
+Choose **Send privately** from the native XIAN **Send** screen or **Receive privately** from **Receive**. The extension opens a wallet-owned page for that action. **Settings → Private XIAN** opens funding, balance and backup controls.
 
 ### Set up and receive
 
