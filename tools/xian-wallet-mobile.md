@@ -123,6 +123,9 @@ only on a trusted local/private network; prefer HTTPS elsewhere.
 - unlocked secret material exists only in process memory
 - the secure-store session record contains wrapped session data, not raw keys
 - invalid session records fail closed to the locked state
+- the wallet locks itself five minutes after the last touch
+- a wallet you lock yourself waits for a tap before it asks for your face or
+  fingerprint
 - locking invalidates pending session operations; a delayed session read or
   save cannot restore the unlocked state
 - WalletConnect grants exactly the Xian scopes shown for approval and rechecks
