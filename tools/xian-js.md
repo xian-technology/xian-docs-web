@@ -183,6 +183,29 @@ when it is on the web. Show it in an image element, never as markup. A web pictu
 shows its server who is looking. `resolveName`, `accountName` and `nameAvatar` answer
 the same questions one at a time.
 
+For the owner of names there are `nameOffer` (price, period and what the registry may
+already take), `nameStanding` (whether a name is free, yours, taken, a contract or
+invalid), `ownedNames` with their expiry dates, `ownedPictures` for the NFTs an account
+can show, and `nameCalls`, which builds the calls to approve a price, register or renew a
+name, make it the primary one and set its picture:
+
+```ts
+import { nameCalls, nameOffer, nameStanding, ownedNames } from "@xian-tech/client";
+
+const offer = await nameOffer(client, account); // null without a registry
+if (offer?.open && (await nameStanding(client, "alice", account)) === "free") {
+  const calls = [nameCalls.approve(offer.price), nameCalls.register("alice")];
+  // Send one after the other, each with { sender, signer }.
+}
+
+const { names, complete } = await ownedNames(client, account, ["alice"]);
+```
+
+`expires` is `null` for one or two blocks after a registration or renewal. Wait until it
+holds a date before you estimate the next call for that name: an estimate made earlier
+is too low. `complete` is `false` when the node has no index. The list then holds the
+primary name and those of the names you pass in that belong to the account.
+
 ## Exact numeric arguments
 
 The default client uses `xian_vm_v2`. Pass a safe integer or `bigint` for an
