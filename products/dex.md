@@ -31,15 +31,19 @@ The bundle defines three named contracts and a template for each pair’s LP tok
 
 Behavior worth knowing before integrating:
 
+- One account owns the DEX and receives the protocol fees. `con_pairs` stores it
+  and `con_dex` reads it from there. The owner names a successor with
+  `con_pairs.change_owner(new_owner)`, who takes over with `accept_ownership()`.
+  Until then the owner can stop it with `cancel_ownership_transfer()`.
 - Pair balance crediting is router-driven; unsolicited token transfers into
   `con_pairs` are not attributed to any pair.
-- The standard swap fee path is 30 bps. Router-owner-approved signers can be
+- The standard swap fee path is 30 bps. Signers approved by the DEX owner can be
   flagged with `set_zero_fee_trader(...)` for zero-fee routing through the
   router; direct pair swaps stay on the standard fee path.
-- Factory-owner calls to `con_pairs.enableFee(...)` advance the protocol-fee
+- The owner's calls to `con_pairs.enableFee(...)` advance the protocol-fee
   epoch. Each pair establishes a fresh `kLast` baseline at its next liquidity
   event, so fee-off growth is not charged retroactively after re-enabling.
-- Every pair binds an XSC-0001 LP token contract. The factory owner registers
+- Every pair binds an XSC-0001 LP token contract. The DEX owner registers
   the canonical LP token with `registerLpToken(tokenA, tokenB, lpToken)` before
   the pair exists. `createPair(tokenA, tokenB)` and router auto-creation during
   `addLiquidity` use the registered token; an optional `lpToken` argument is
