@@ -1,7 +1,7 @@
 # Contract Standards
 
-Xian uses a small set of contract interface standards for token, NFT, and
-payment primitives that other tools expect.
+Xian uses a small set of contract interface standards for tokens, NFTs,
+payments, and names that other tools expect.
 
 ## Standards
 
@@ -10,6 +10,7 @@ payment primitives that other tools expect.
 - [XSC-0003](/smart-contracts/standards/xsc-0003): streaming fungible token
 - [XSC-0004](/smart-contracts/standards/xsc-0004): wrapped token
 - [XSC-0005](/smart-contracts/standards/xsc-0005): non-fungible token core
+- [XSC-0006](/smart-contracts/standards/xsc-0006): name resolution
 
 Reference standards live in `xian-xips`. Canonical system contracts and
 product repositories implement the relevant interfaces where needed.

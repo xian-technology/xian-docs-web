@@ -132,7 +132,8 @@ export default defineConfig({
             { text: 'XSC-0002: Account Permits', link: '/smart-contracts/standards/xsc-0002' },
             { text: 'XSC-0003: Streaming Token', link: '/smart-contracts/standards/xsc-0003' },
             { text: 'XSC-0004: Wrapped Token', link: '/smart-contracts/standards/xsc-0004' },
-            { text: 'XSC-0005: Non-Fungible Token', link: '/smart-contracts/standards/xsc-0005' }
+            { text: 'XSC-0005: Non-Fungible Token', link: '/smart-contracts/standards/xsc-0005' },
+            { text: 'XSC-0006: Name Resolution', link: '/smart-contracts/standards/xsc-0006' }
           ]
         },
         {

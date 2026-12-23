@@ -55,8 +55,8 @@ readiness through current direct contract/RPC views. BDS index height, zero lag
 or reindexing does not imply that keeper anchors or unbond maturity are current;
 see [BDS Consistency](/api/bds#consistency).
 
-A pending name lease has `get_expiry_time(name) == None` while
-`get_owner(name)` remains valid. It cannot expire or be reassigned while its
+A pending name lease has `expiry_of(name) == None` while
+`owner_of(name)` remains valid. It cannot expire or be reassigned while its
 anchor is pending. Renewal uses the later of the existing expiry and the
 successor anchor, plus the captured lease period.
 
