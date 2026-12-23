@@ -4,7 +4,7 @@ Use `ContractingClient` to compile and test contracts without running a node.
 
 ## Install
 
-Follow [Contract-only setup](./dev-environment#contract-only-setup) and stay in the `xian-contracting` directory. The `xian-tech-contracting` package provides the `contracting` import.
+Follow [Contract-only setup](./dev-environment#contract-only-setup) and stay in the `my-contracts` directory. The `xian-tech-contracting` package provides the `contracting` import.
 
 ## Contract and Test
 
@@ -59,8 +59,7 @@ def test_only_owner_can_reset(client):
     assert counter.increment() == 1
 ```
 
-Run it from the checkout's environment, naming the file (a bare `pytest` there
-runs the checkout's own test suite):
+Run it:
 
 ```bash
 uv run --no-sync pytest -q test_counter.py

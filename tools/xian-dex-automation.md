@@ -20,7 +20,8 @@ choose an action.
   active one; move remaining funds and delete that file yourself
 - `recipient` must be a 64-character lowercase hex address or a `con_` contract
 - `max_slippage_bps` limits the move between quote and execution; it does not
-  protect against somebody who moves the pool price to trigger a rule
+  protect against somebody who moves the pool price to trigger a rule. Set
+  [`min_price`](#minimum-price) for that
 - prefer a strategy vault when the keeper should not have direct custody: the
   contract fixes the pair, direction, action, trade and cumulative spend caps,
   slippage, cooldown, deadline horizon, keeper, and withdrawal authority
@@ -54,8 +55,22 @@ rules:
       type: "swap_exact_in"
       src: "currency"
       amount_in: "1"
+      min_price: "0.9"
       max_slippage_bps: 100
 ```
+
+### Minimum price
+
+`min_price` is the fewest output tokens per source token that a rule accepts,
+after the pool fee and price impact. Below it the rule skips with
+`below_min_price` and stays armed. The limit is also part of the signed minimum
+output, so the swap reverts if the price falls before it runs.
+
+The field is optional but recommended. The trigger, the quote and
+`max_slippage_bps` all use the pool's current price, so they cannot stop
+somebody who moves that price to trigger the rule and trade against it. The
+larger `amount_in` is compared with the pool, the more this pays. Choose a price
+that you would accept in any market.
 
 Rule IDs must be unique within a configuration: each ID owns its persisted
 baseline, cooldown and unresolved-outcome hold. Invalid API configuration

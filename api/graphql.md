@@ -88,7 +88,10 @@ When using the `xian-stack` PostGraphile configuration:
   the node before forwarding a request
 - public query mode requires `first` or `last` on connections and bounds page
   sizes, offsets, depth and operation cost. Grouped aggregates are available
-  on private endpoints.
+  on private endpoints
+- public query mode refuses an answer above 32 MiB with the error code
+  `QUERY_LIMIT`. Request fewer rows or fewer large fields such as contract
+  source
 
 ## Availability
 

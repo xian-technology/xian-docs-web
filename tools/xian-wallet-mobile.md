@@ -175,7 +175,9 @@ PBKDF2-HMAC-SHA256 at 600,000 iterations. Imports accept work factors from
 600,000 through 2,000,000 and validate the 16-byte salt, 12-byte nonce, and
 minimum authenticated ciphertext size before deriving a key.
 
-Use a strong, unique wallet password. Encrypted backups use version 3 when
+A new wallet needs a password of at least 12 characters. Wallets and backups
+created earlier keep their password. Use a strong, unique one: whoever has the
+vault or backup file can try passwords offline. Encrypted backups use version 3 when
 they include hybrid account custody data and version 2 otherwise.
 
 Mnemonic accounts use the same indexed derivation as the browser wallet,

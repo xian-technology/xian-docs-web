@@ -104,6 +104,10 @@ xian client tx submit-source ./contracts/con_counter.s.py \
   --mode commit
 ```
 
+`client tx transfer` accepts an account address (64 lowercase hex characters) or
+the name of a deployed contract. It refuses any other recipient before sending,
+since tokens sent to a mistyped name are lost.
+
 Pass `--nonce` to set the transaction nonce explicitly with `client tx transfer`,
 `client tx send`, or `client tx submit-source`.
 

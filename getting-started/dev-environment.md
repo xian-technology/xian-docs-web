@@ -1,30 +1,37 @@
 # Development Environment
 
-Install Python 3.14, `uv`, Git and Rust 1.98 or newer. Use the same
-`xian-contracting` checkout for local tests and SDK development.
+To write and test contracts, install the published package. To work on the
+node, SDK or runtime, clone the repositories.
 
 ## Contract-Only Setup
 
-Run these commands in a directory where you want to keep the repositories.
+Install [`uv`](https://docs.astral.sh/uv/). It downloads Python 3.14 when needed.
 
 ```bash
-git clone https://github.com/xian-technology/xian-contracting.git
-cd xian-contracting
-uv sync --frozen --group dev
+uv init --bare --python 3.14 my-contracts
+cd my-contracts
+uv add xian-tech-contracting
+uv add --dev pytest
 uv run --no-sync python -c 'from xian_compiler_core import compiler_version; print(compiler_version()["vm_profile"])'
 ```
 
-Expect `xian_vm_v2`. The checkout includes the compiler, native VM and
+Expect `xian_vm_v2`. The package includes the compiler, native VM and
 `ContractingClient`. Continue with [your first contract](./first-contract)
 to run tests without starting a network.
 
+Prebuilt packages exist for macOS (Apple silicon and Intel), Linux x86-64 and
+Windows x86-64. On Linux ARM64, `uv add` builds the compiler and VM from
+source and needs Rust 1.98 or newer.
+
 ## Recommended Workspace
 
-For node development, clone the other repositories **beside**
-`xian-contracting`. Several packages resolve dependencies by relative path.
+For node, SDK or runtime development, install Git and Rust 1.98 or newer as well.
+Clone the repositories **beside** each other. Several packages resolve
+dependencies by relative path.
 
 ```bash
-cd ..
+git clone https://github.com/xian-technology/xian-contracting.git
+uv sync --project xian-contracting --frozen --group dev
 for repo in xian-cli xian-stack xian-abci xian-configs xian-py; do
   git clone "https://github.com/xian-technology/$repo.git"
 done
@@ -32,6 +39,10 @@ uv sync --project xian-cli --frozen --group dev
 uv sync --project xian-abci --frozen --group dev
 uv sync --project xian-py --frozen
 ```
+
+The `xian-contracting` checkout can also serve as the contract environment, for
+example to test contracts against runtime changes that are not released yet.
+Name the test file there: a bare `pytest` runs the checkout's own test suite.
 
 Follow [Localnet](/node/malachite-localnet) to start native validators.
 For a release rehearsal use the sibling commits pinned by the selected

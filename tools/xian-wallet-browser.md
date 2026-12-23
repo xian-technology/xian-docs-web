@@ -187,6 +187,12 @@ If confirmation is interrupted, reopen **Manage private XIAN** and use **Check o
 
 On a fresh installation, **Restore offline with this profile** opens an encrypted private backup using its password. Reconnect to the trusted validating node and check the finalized balance to find received XIAN. A full wallet backup also retains configured private profiles and their encrypted backups. [Private XIAN payments](/concepts/private-xian)
 
+## Approving Requests
+
+When a site asks for a connection, signature or transaction, the approve button
+becomes active half a second after the request appears. A site therefore cannot
+place an approval under a click that you were already making.
+
 ## Password Protection and Recovery
 
 Local vaults and encrypted backup exports use AES-256-GCM with salted
@@ -194,7 +200,9 @@ PBKDF2-HMAC-SHA256 at 600,000 iterations. Imports accept work factors from
 600,000 through 2,000,000 and validate the 16-byte salt, 12-byte nonce, and
 minimum authenticated ciphertext size before deriving a key.
 
-Use a strong, unique wallet password. Encrypted backups use version 3 when
+A new wallet needs a password of at least 12 characters. Wallets and backups
+created earlier keep their password. Use a strong, unique one: whoever has the
+vault or backup file can try passwords offline. Encrypted backups use version 3 when
 they include hybrid account custody data and version 2 otherwise.
 
 Mnemonic accounts use the same indexed derivation as the mobile wallet,

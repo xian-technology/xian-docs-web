@@ -65,6 +65,12 @@ cover the submitted chi limit at the chi rate. CheckTx checks the fee reservatio
 alone. During execution, a native `currency.transfer` can spend only the
 balance left after that reservation.
 
+Each node holds a bounded number of pending transactions. Once its pool is half
+full, by count or by size, a sender can hold at most 64 pending transactions or
+512 KiB there. This keeps room for other senders. A node with a full pool, or a
+sender beyond its share, answers `transaction pool is full`; submit the same
+signed transaction again after some of the pending ones commit.
+
 Admission leaves the sender's committed nonce unchanged. A node refuses a
 second transaction for a sender and nonce that is already pending in its
 mempool. `/get_next_nonce/<address>` returns the latest
