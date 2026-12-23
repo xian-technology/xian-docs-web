@@ -21,6 +21,10 @@ the Rust and application checkpoints at a recent height. Verify the chain ID
 and head with `/status`. Restart one validator at a time and confirm readiness
 against trusted peers before proceeding.
 
+After a start, a node waits up to three seconds for enough of its configured
+`peers` to connect before it joins consensus. If peers stay unreachable, it
+starts without them. Compare the peer list with `/net_info` in that case.
+
 ## What to Monitor
 
 At minimum, alert on:
