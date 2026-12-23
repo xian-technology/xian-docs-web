@@ -22,14 +22,22 @@ flowchart TD
 | Contract | Role |
 |----------|------|
 | `con_xsc005` | XSC-0005 interface checker exposed through `is_XSC005` |
-| `con_xsc005_nft` | reference collection and marketplace contract: minting, listing, buying, royalties, approvals, likes, ownership proofs, chunked content, and PixelGrid support |
+| `con_xsc005_nft` | reference collection and marketplace contract: minting, listing, buying, royalties, approvals, likes, ownership proofs, attributes, large files, and PixelGrid support |
 
 The reference collection implements the full
 [XSC-0005 standard](/smart-contracts/standards/xsc-0005), including the
 PixelGrid extension for fully on-chain pixel art with palettes and animation
-frames. Its marketplace accepts only the seeded chain `currency` contract for
-settlement; listings that name arbitrary interface-compatible contracts fail
-closed before any purchase can occur.
+frames. Its marketplace settles in the chain's `currency` contract only. A
+purchase names the price the buyer saw and fails if it has changed.
+
+An artwork, its colors, and its attributes are stored in one transaction. A
+16x16 drawing costs about 950 chi. The chain charges at least 1 chi per 8 bytes
+of transaction, so large files cost more: about 12,600 chi for 100,000
+characters. Attributes and artwork cannot be changed after the mint.
+
+Only the operator of a collection can mint into it, until the operator opens it
+to everyone. Artists who mint into an open collection sign with their own wallet
+and are recorded as the creator.
 
 Collection ownership, token recipients, approvals, and royalty recipients use
 lowercase hexadecimal public keys or exact named accounts. Public keys with
@@ -43,8 +51,8 @@ The marketplace (Vite + React + TypeScript + Tailwind + daisyUI) covers the
 full XSC-0005 surface:
 
 - home page with art for sale, collections, and live activity
-- market with every piece the visitor can buy across collections, with search,
-  filters, and sorting that can be shared as a link
+- market with every piece the visitor can buy across collections, with search
+  by name or attribute, filters, and sorting that can be shared as a link
 - collection browsing, registration of any XSC-0005 collection by contract
   address, and auto-discovery of new collections via indexer events
 - token pages that offer what fits the visitor: buy and like for visitors, and
@@ -52,17 +60,19 @@ full XSC-0005 surface:
   Listings and purchase confirmations show the full on-chain price in native
   XIAN (`currency`)
 - a create page where artists draw pixel art with palettes and animation
-  frames, or upload a file, and connect a wallet only to mint. Minting works in
-  any collection you operate
+  frames, or upload a file, add attributes, and connect a wallet only to mint.
+  Minting works in any collection you operate and in open collections
 - per-token and collection-wide approval management
 - profiles, global activity feed, and operator tools for collection metadata
+  and for opening a collection to every artist
 
 Image content can contain a UTF-8 HTTP(S) or IPFS URL; the marketplace resolves
 that URL as an image source. Embedded image bytes and SVG content remain supported.
 
-If an upload stops during a chunked mint, select the same collection, enter the
-same token ID, and upload the original media again. PixelSnek checks the existing
-mint on-chain and skips matching chunks before locking the content.
+Files up to about 70 KB take one transaction, larger ones up to about 700 KB one
+per part. If an upload stops, select the same collection, enter the same token
+ID, and upload the original file again. PixelSnek checks which parts are on the
+chain and sends only the missing ones.
 
 ```bash
 cd xian-nft
