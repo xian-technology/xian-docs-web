@@ -72,8 +72,8 @@ npm run dev   # http://localhost:5180
 
 The app reads through `@xian-tech/client` plus the node's indexer endpoints
 and writes through the injected browser wallet provider. When the configured
-node does not expose the indexer surface, the app shows an indexer-down
-banner and degrades gracefully. Collection discovery, token grids, profiles,
+node does not answer, or answers without its event index (BDS), the app says
+which of the two it is and keeps working as far as it can. Collection discovery, token grids, profiles,
 and activity need indexed events; direct token reads use contract state. The
 marketplace combines indexed event identifiers with the remaining event data
 and displays contract timestamps consistently across browser timezones.
