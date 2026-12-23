@@ -197,11 +197,6 @@ container log limits. PostgreSQL and the Rust node retain their native record fo
 containers to apply changed driver options. Do not delete or truncate files
 inside Docker's log storage directly.
 
-The detached DEX worker has bounded process-capture logs available through its backend status path. The limits use `XIAN_SERVICE_LOG_MAX_FILE_MB`, `XIAN_SERVICE_LOG_MAX_TOTAL_MB`
-and `XIAN_SERVICE_LOG_RETENTION_DAYS` with the same 50/250 MiB and seven-day
-defaults. Capture rotates hourly and checks expiry every five minutes, including
-quiet periods. Restart these services to change their capture limits.
-
 Budgets apply per log root or container, not to the whole host. Include every
 enabled container and application log root in disk sizing. Chain data, BDS data,
 backups, exported incident evidence and E2E artifacts have separate retention.
