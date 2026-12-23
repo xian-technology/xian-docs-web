@@ -47,7 +47,8 @@ flowchart TD
 
 - **System contracts** (`currency`, `governance`, `rewards`, …) are part of
   canonical network state, defined in `xian-configs`, and exist from genesis.
-- **Products** are optional on-chain surfaces with their own apps, installed
-  post-genesis from their owning repos.
+- **Products** are optional on-chain surfaces with their own apps, developed in
+  their owning repos and usually installed post-genesis. The nameservice and the
+  DEX contracts are deployed at genesis, so nobody else can take their names.
 - **[Tools & SDKs](/tools/)** (`xian-cli`, `xian-py`, `xian-js`, wallets, …)
   do not own on-chain state; they operate networks and build against them.

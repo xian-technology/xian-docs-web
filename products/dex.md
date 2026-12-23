@@ -142,8 +142,9 @@ uv run --project ../xian-cli xian contract bundle validate contract-bundle.json
 uv run python scripts/bootstrap_dex.py --recipe local-demo   --rpc-url "$XIAN_NODE_URL" --deployer-key-file "$XIAN_KEY_FILE"
 ```
 
-The `core` recipe deploys only the DEX contracts; `local-demo` also seeds a
-demo token and liquidity for local testing. For a stack-managed localnet, see
+A localnet already has the DEX contracts from its genesis block, owned by its
+founder. The `core` recipe deploys only the DEX contracts, where they are missing;
+`local-demo` also seeds a demo token and liquidity for local testing. For a stack-managed localnet, see
 [Local DEX Bootstrap](/node/local-dex-bootstrap).
 
 Both recipes supply each transaction's simulated chi plus the SDK margin. The

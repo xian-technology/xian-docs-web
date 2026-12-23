@@ -38,7 +38,12 @@ and recovery secrets out of the bundle.
 Use fresh epoch-zero records and set the validators contract's
 `genesis_consensus_keys` map to the founding operators' consensus keys.
 Final mainnet validation requires a public record or deployed contract
-for the foundation owner even if the owner holds no XIAN.
+for the foundation owner, the nameservice manager and the DEX owner even if they
+hold no XIAN.
+
+Genesis deploys contracts as `sys`, an account nobody can sign for. Name the
+account that manages a contract in its `constructor_args`. The builder refuses a
+bundle in which `sys` would get a role or a balance.
 
 Before choosing `transition_chi`, sign and measure creation, rotation
 and recovery transactions with the intended wallets. Their budgets must

@@ -105,9 +105,10 @@ A code or build distribution unit, such as an SDK package, app package,
 wallet package, or generated example artifact. See [Config Taxonomy](/node/config-taxonomy).
 
 ### Product
-An optional application or protocol surface with one owning repo. Products are
-installed after a chain exists; they are not genesis contracts and are not
-shipped in node images. See [Products](/products/).
+An optional application or protocol surface with one owning repo. Most products are
+installed after a chain exists. The nameservice and the DEX contracts are part of
+the genesis block, so nobody else can take their names. Products are not shipped
+in node images. See [Products](/products/).
 
 ### Profile
 A selection of settings for a node or network. A localnet genesis profile

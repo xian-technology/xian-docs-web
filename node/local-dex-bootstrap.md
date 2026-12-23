@@ -1,7 +1,8 @@
 # Local DEX Bootstrap
 
-Deploy the DEX after starting a standard localnet. The `local-demo` recipe
-adds a funded trading pair for the [SnakX interface](/products/dex)
+A localnet starts with the DEX contracts already deployed and owned by its
+founder. The bootstrap deploys them on networks that lack them. Its `local-demo`
+recipe adds a funded trading pair for the [SnakX interface](/products/dex)
 and local integration tests.
 
 ## What It Deploys
