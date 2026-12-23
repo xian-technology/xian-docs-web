@@ -64,7 +64,9 @@ Pass JSON booleans for `vote.support` and `propose_state_patch.emergency`.
 
 ## State Patch Proposal
 
-A patch proposal identifies:
+Supply the following fields for a state patch proposal. Both `patch_id` and
+`bundle_hash` must be JSON strings. Governance rejects an array of characters
+before opening a vote.
 
 - unique `patch_id` matching `[a-z0-9][a-z0-9_-]{2,127}`
 - exact `bundle_hash` as 64 lowercase hexadecimal SHA-256 digits
