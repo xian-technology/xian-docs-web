@@ -265,7 +265,8 @@ export default defineConfig({
             { text: 'Overview', link: '/products/' },
             { text: 'Xian DEX', link: '/products/dex' },
             { text: 'Stable Protocol', link: '/products/stable-protocol' },
-            { text: 'Xian NFT', link: '/products/nft' }
+            { text: 'Xian NFT', link: '/products/nft' },
+            { text: 'Xian DAO', link: '/products/dao' }
           ]
         }
       ],

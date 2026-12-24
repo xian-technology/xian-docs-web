@@ -65,8 +65,8 @@ verification.
 Network assets and optional products have different owners:
 
 - `xian-configs` owns network manifests, and genesis bundles.
-- Product repositories such as `xian-dex`, `xian-stable-protocol`, and
-  `xian-nft` own their contracts, applications, bundle manifests, and
+- Product repositories such as `xian-dex`, `xian-stable-protocol`,
+  `xian-nft`, and `xian-dao` own their contracts, applications, bundle manifests, and
   post-genesis bootstrap scripts.
 - `xian-cli` validates contract bundles and prepares node homes.
 - `xian-stack` runs nodes and optional services; it does not own product code.
