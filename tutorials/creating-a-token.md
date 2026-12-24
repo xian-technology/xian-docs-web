@@ -127,11 +127,12 @@ configured fee target burn 2% and distribute 3% to reward-eligible holders.
 Exclude DEX pool addresses from rewards and use the DEX supporting-fee swap path.
 
 Keep a reward-eligible balance when depositing initial liquidity. A transfer
-with a nonzero reflection fee fails if it would leave no eligible balance or
-make the reflection rate unrepresentable. The failed call preserves balances,
-supply, and allowances. Including an excluded holder preserves holder balances
-subject to decimal rounding.
+with a nonzero reflection fee fails if it would leave no eligible balance. The
+failed call preserves balances, supply, and allowances. Including an excluded
+holder preserves all balances.
 
-The minimum transferable amount depends on the reflection rate: transfers whose
-reflected debit truncates to zero are rejected. Check the package README and
-tests before integrating this extension.
+Read balances with `balance_of`: it includes rewards that the `balances` hash
+receives with the holder's next transfer. Rewards earn further rewards once they
+are credited there. Exclude a team wallet that holds much of the supply, or it
+receives most of the rewards. Check the package README and tests before
+integrating this extension.
