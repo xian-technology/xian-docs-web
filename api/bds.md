@@ -149,6 +149,10 @@ Private XIAN wallets scan the committed native pool ledger.
 For `/token_contracts` and `/token_balances`, `total` counts all matching
 entries before pagination, including when the requested page is empty.
 
+`/token_balances` reports the balance each token has stored. Tokens that credit
+rewards later, such as the reflection token, can owe the account more. Call the
+token's `balance_of` for the current amount.
+
 ### Filtered event pages
 
 Use `/event_page` to resume a filtered subscription. Encode a JSON array

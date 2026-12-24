@@ -65,7 +65,12 @@ Behavior worth knowing before integrating:
   `con_pairs.pairs[pair_id, "lpToken"]` (or `con_pairs.lpTokenFor(pair_id)`).
 - Fee-on-transfer tokens must be flagged with
   `set_fee_on_transfer_token(...)`; plain swap routes reject flagged tokens
-  and require the supporting-fee router path instead.
+  and require the supporting-fee router path instead. The DEX owner has to set
+  the flag before trading starts: a buyer of an unflagged token cannot sell it
+  on SnakX.
+- `addLiquidity(...)` moves a fee-on-transfer token first and takes only as much
+  of the other token as matches what arrived. The first deposit into a pool uses
+  both amounts in full, so the opening price follows the amount after the fee.
 - Tokens exposing `get_metadata().precision` route with precision-aware
   settlement. The router compares actual swap and liquidity receipts against
   signed minimums without rounding the minimums down. Swaps return the amount
@@ -107,6 +112,15 @@ A swap supplies its simulated chi plus 10. Swaps that land first change the
 pool, and on a pool with few trades that can raise the cost by up to 10 chi. If
 a swap still runs out of chi, SnakX says that the chain state changed. Review
 the quote and try again. Liquidity changes use the wallet's 2-chi margin.
+
+For a flagged fee-on-transfer token, SnakX simulates the swap, deposit, or
+withdrawal on the node and sets the minimums from the amounts that arrive after
+the fee. The slippage setting then covers price changes only. The simulation
+needs the approval, so until then a swap shows the amount before the fee and
+says so.
+
+The portfolio lists the tokens the node's index knows and then asks each token
+for its balance, which includes rewards the index does not see yet.
 
 The frontend waits for a successful approval receipt before sending a dependent
 liquidity transaction. A submission with a hash stays pending while its
