@@ -63,11 +63,12 @@ Behavior worth knowing before integrating:
   token (`<lpToken>.approve(amount, to="con_dex")`) and then call
   `removeLiquidity(...)`. Resolve the per-pair LP token from
   `con_pairs.pairs[pair_id, "lpToken"]` (or `con_pairs.lpTokenFor(pair_id)`).
-- Fee-on-transfer tokens must be flagged with
-  `set_fee_on_transfer_token(...)`; plain swap routes reject flagged tokens
-  and require the supporting-fee router path instead. The DEX owner has to set
-  the flag before trading starts: a buyer of an unflagged token cannot sell it
-  on SnakX.
+- Fee-on-transfer tokens need no registration. Every swap calculates from what
+  arrived, and the `...SupportingFeeOnTransferTokens` swaps do the same as the
+  plain ones. When less arrives than was sent, the router sets
+  `con_dex.fee_on_transfer_tokens[token]`, usually in the first deposit. Read
+  the flag to know that a reserve quote leaves out the token's fee. A flagged
+  token cannot be the bridge of a multi-hop route.
 - `addLiquidity(...)` moves a fee-on-transfer token first and takes only as much
   of the other token as matches what arrived. The first deposit into a pool uses
   both amounts in full, so the opening price follows the amount after the fee.

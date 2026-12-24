@@ -124,10 +124,8 @@ to set the constructor arguments. Verify the sender’s balance and inspect
 The [reflection-token package](https://github.com/xian-technology/xian-contracts/tree/main/contracts/reflection-token)
 provides a candidate fee-on-transfer implementation. Transfers involving a
 configured fee target burn 2% and distribute 3% to reward-eligible holders.
-Exclude DEX pool addresses from rewards and use the DEX supporting-fee swap path.
-Before trading starts, have the DEX owner register the token with
-`con_dex.set_fee_on_transfer_token(token, True)`. Without it, buyers cannot sell
-the token on SnakX.
+Exclude DEX pool addresses from rewards. The DEX recognizes the fee in the first
+deposit, so the token needs no registration there.
 
 Keep a reward-eligible balance when depositing initial liquidity. A transfer
 with a nonzero reflection fee fails if it would leave no eligible balance. The
