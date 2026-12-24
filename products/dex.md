@@ -12,7 +12,7 @@ flowchart TD
   Bundle --> CLI["xian-cli bundle validation"]
   Bootstrap --> Chain["Running Xian network"]
   Web["SnakX web frontend"] -->|reads through SDK| Chain
-  Web -->|writes through wallet provider| Wallet["Browser wallet"]
+  Web -->|writes through wallet provider| Wallet["Xian wallet"]
   Wallet --> Chain
   Chain --> Events
   Events["DEX events"] --> Automation["xian-dex-automation"]
@@ -92,7 +92,8 @@ Behavior worth knowing before integrating:
 The SnakX frontend (`web/`, Vite + React + TypeScript) talks to the canonical
 contract names through `@xian-tech/client` for reads, consumes
 `@xian-tech/dex` for deterministic route and transaction planning, and uses the
-injected browser wallet provider for writes:
+connected wallet, a browser extension or a phone through WalletConnect, for
+writes:
 
 | Route | Purpose |
 |-------|---------|
@@ -133,7 +134,7 @@ override the build's RPC default. These variables are public frontend data,
 so never include signing keys or other secrets.
 
 Serve the generated `dist/` directory with an `index.html` fallback for client
-routes. The browser wallet must also use the same chain and a reachable RPC;
+routes. The wallet must also use the same chain and a reachable RPC;
 changing the frontend RPC does not reconfigure the wallet.
 
 ## Installing The DEX

@@ -2,17 +2,17 @@
 
 `xian-governance-web` is a validator-facing console for inspecting proposals,
 creating supported proposal types, and submitting votes through the Xian
-browser wallet. It is an optional application, not part of a validator node.
+wallet, as browser extension or on a phone through WalletConnect. It is an optional application, not part of a validator node.
 
 ## Requirements
 
 - Node.js and npm
 - a trusted Xian RPC endpoint
-- a Xian browser wallet build with sender binding for signed actions
+- a Xian wallet with sender binding for signed actions
 - an active validator account for proposal and voting actions
 
 Read-only users can inspect governance state without validator authority.
-Release the compatible browser wallet before deploying this console for signed
+Release the compatible wallet before deploying this console for signed
 actions. When the connected wallet lacks sender binding, the console asks the
 operator to update the wallet before requesting a signature. Read-only views
 and simulations remain available.

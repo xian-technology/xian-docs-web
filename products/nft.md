@@ -13,7 +13,7 @@ flowchart TD
   Bundle --> CLI["xian-cli bundle validation"]
   Bootstrap --> Chain["Running Xian network"]
   App["PixelSnek marketplace"] -->|reads through SDK + indexer| Chain
-  App -->|writes through wallet provider| Wallet["Browser wallet"]
+  App -->|writes through wallet provider| Wallet["Xian wallet"]
   Wallet --> Chain
 ```
 
@@ -81,7 +81,8 @@ npm run dev   # http://localhost:5180
 ```
 
 The app reads through `@xian-tech/client` plus the node's indexer endpoints
-and writes through the injected browser wallet provider. When the configured
+and writes through the connected wallet: the browser extension, or a phone
+through WalletConnect. When the configured
 node does not answer, or answers without its event index (BDS), the app says
 which of the two it is and keeps working as far as it can. Collection discovery, token grids, profiles,
 and activity need indexed events; direct token reads use contract state. The
@@ -92,7 +93,7 @@ For a browser preview on another device, set `XIAN_NFT_PREVIEW_RPC_URL` to the
 RPC URL reachable by the Vite server. This lets the preview read NFT data
 through its own origin. Set the variable before starting `npm run dev`, or
 set it for both `npm run build` and `npm run preview` to test a built copy.
-Connect a browser wallet on the same chain to buy, list, or mint. If a token
+Connect a wallet on the same chain to buy, list, or mint. If a token
 detail page cannot reach the node, select **Retry**.
 
 Collection verification uses the native VM's read-only dynamic `ForeignHash`

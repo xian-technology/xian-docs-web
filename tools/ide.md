@@ -2,8 +2,8 @@
 
 `xian-ide-web` provides a browser editor for Xian contracts, with compiler
 checks, contract queries, simulation, and wallet-based deployment and calls.
-Private keys stay in the injected wallet. Select the same network in the IDE
-and wallet before signing.
+Private keys stay in your wallet. Select the same network in the IDE and wallet
+before signing.
 
 ## Write and deploy
 
@@ -16,6 +16,19 @@ names the next step, such as **Show the problem**, **Connect wallet** or
 **Deploy con_token**. The name starts as `con_` plus the draft's file name,
 because the network only accepts user contracts whose name starts with `con_`.
 Optional constructor arguments use the contract defaults when left blank.
+
+## Connect a wallet
+
+**Connect wallet** offers the [browser extension](/tools/xian-wallet-browser) and
+the [wallet on your phone](/tools/xian-wallet-mobile). For the phone, open
+**Apps** in the wallet and scan the code, or tap **Open wallet** when you use the
+IDE on the phone itself. The connection lasts through a reload until you
+disconnect in the IDE or in the wallet. It is approved for one network, so
+connect again after you switch to another one.
+
+The connection to a phone runs through WalletConnect. Its encoding cannot carry
+very long whole numbers. The IDE refuses such a call and asks you to use the
+extension for it.
 
 ## Use a deployed contract
 
@@ -41,8 +54,8 @@ stores normalized source and canonical Xian VM IR.
 
 A call is simulated and signed for the wallet account the IDE shows. If the
 account changes during the operation, review the call with the selected account
-and try again. Signed actions require an
-injected wallet that supports sender binding.
+and try again. Signed actions require a
+wallet that supports sender binding.
 
 The editor, language tooling, compiler WebAssembly, and editor worker are bundled
 with the static site. Loading the editor does not require third-party CDN

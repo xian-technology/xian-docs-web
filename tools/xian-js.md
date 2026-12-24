@@ -280,6 +280,27 @@ account to match its active signer. `InjectedXianWallet` checks
 `capabilities.expectedSender` before forwarding a bound intent. If you use
 the raw provider interface, verify that capability before sending.
 
+## WalletConnect in Web Apps
+
+`enableWalletConnect` from `@xian-tech/web-kit` adds wallets on the phone to a
+site (releases after 0.6.1). Call it once before the app renders:
+
+```ts
+import { enableWalletConnect } from "@xian-tech/web-kit";
+
+enableWalletConnect({
+  projectId: "your-reown-project-id",
+  name: "My app",
+  network: () => client,
+});
+```
+
+`useXianWallet` and the other helpers then talk to the wallet the user picks:
+the extension or a phone. The site waits for the receipt of a phone's call
+through `network()`, because the relay does not carry large answers. Offer a
+way to disconnect, and allow `wss://relay.walletconnect.org` and
+`https://verify.walletconnect.org` in your content security policy.
+
 ## Reads, Simulation, and Events
 
 For native XIAN, `client.getBalance(address)` and `client.token().balanceOf(address)`
