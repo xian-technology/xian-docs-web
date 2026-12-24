@@ -50,6 +50,18 @@ and **Private** above them. Tap the account name at the top to switch accounts.
 The network name beside it shows whether the node answers; tap it to refresh.
 **Manage** next to Assets adds, hides and reorders tokens.
 
+While the wallet is open, the node reports transfers to and from your address at
+once: the balance changes by itself, and the wallet says what others sent you.
+It also reads all balances when you return to it and every 30 seconds. In the
+background and while locked it asks for nothing, so there is no notification then.
+Tokens you hold without having added them appear under **Found on your address**.
+Anyone can send you a token with any name, so add only those you expect.
+
+**Apps** lists the sites your wallet is connected to, with the time each connection
+began. If you connect to a site again, for example from another browser, the wallet
+asks whether the new connection replaces the earlier one. Removing the wallet from
+the phone ends all its connections.
+
 | Settings | What it holds |
 | --- | --- |
 | Wallet | accounts, names, contacts, private XIAN |
@@ -199,6 +211,8 @@ only on a trusted local/private network; prefer HTTPS elsewhere.
 - the wallet locks itself five minutes after the last touch
 - a wallet you lock yourself waits for a tap before it asks for your face or
   fingerprint
+- the lock screen always offers the password, also when the face or fingerprint
+  check does not appear
 - locking invalidates pending session operations; a delayed session read or
   save cannot restore the unlocked state
 - WalletConnect grants exactly the Xian scopes shown for approval and rechecks
