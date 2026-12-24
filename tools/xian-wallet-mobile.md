@@ -56,10 +56,34 @@ The network name beside it shows whether the node answers; tap it to refresh.
 | Backup | recovery phrase, private key, encrypted backup |
 | Security | biometric unlock, auto-lock, hybrid account keys |
 | Network | networks, block explorer |
-| Preferences | light or dark appearance, position of the Home actions |
+| Preferences | light or dark appearance, position of the Home actions, currency |
 
 Each account has its own small pattern, made from its address. It helps you tell
 accounts apart. Always compare the address itself before you send.
+
+The wallet locks itself after five minutes without use. **Settings → Auto-lock**
+changes the time, from one minute to one hour, or switches it off. With **Never**,
+the wallet stays open until you lock it yourself, even after a restart.
+
+**Receive** shows your address as a QR code and asks the node whether your wallet's
+keys still control it. If the node cannot be reached, the code is shown with a notice
+that the address is not checked.
+
+## Your Balance in Another Currency
+
+Tap the XIAN balance on Home to see it in your currency, and tap again to go back.
+Choose the currency in **Settings → Currency**.
+
+The price comes from the DEX of your network. Under **Settings → Networks**, edit the
+network and enter its **Dollar token**: the contract of a token worth one US dollar
+that has a pool with XIAN. Only use a token you trust, because anyone can create
+one with a similar name. Without a dollar token or a pool, the balance stays in XIAN
+and the wallet says why.
+
+For other currencies than the dollar, the wallet asks `api.frankfurter.dev` for
+the exchange rate of the European Central Bank, only while the balance is shown in
+that currency. The service learns the currency and your IP address, not your account.
+The amount is an estimate.
 
 ## Names and Pictures
 
