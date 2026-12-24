@@ -32,7 +32,33 @@ xian contract bundle validate contract-bundle.json
 The archive contains the original manifest and the contract sources it lists.
 The owner repository provides application code, tests and bootstrap instructions.
 Older releases without a stored manifest offer individual source downloads.
-Verify deployed code on the target chain separately.
+
+Networks created with the current genesis already have the
+[DEX and nameservice contracts](/products/). Skip those steps of a deployment order; their names are taken.
+
+## Compare deployed code
+
+The chain stores [normalized source](/introduction/architecture-overview#contract-execution)
+without comments, so its hash never equals the hash in a manifest.
+Normalize the downloaded file with the compiler from the `compile` extra of
+[xian-py](/tools/xian-py) (`xian-tech-py[compile]`), then compare the two texts.
+
+```python
+from pathlib import Path
+
+from xian_compiler_core import normalize_source
+from xian_py import Xian
+
+name = "con_pairs"
+source = Path("con_pairs.py").read_text()
+
+with Xian("http://127.0.0.1:37000") as client:
+    deployed = client.get_contract_source(name)
+
+print(normalize_source(name, source) == deployed)
+```
+
+`False` means different code, or a node release with another compiler version.
 
 ## Read a release from the API
 
