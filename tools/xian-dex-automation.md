@@ -286,7 +286,7 @@ uv run --extra dev python scripts/bootstrap_strategy_vault.py --execute
 
 The standard localnet helper uses 100 currency only as a minimum keeper floor.
 It estimates the exact prepared vault call, adds the fixed 10-chi swap margin
-(`swap_chi_to_supply`), reads `chi_cost.current_value()`, computes
+(`swap_chi_to_supply`), reads the state key `chi_cost.S:value`, computes
 `ceil(supplied_chi / chi_cost)`, and raises the funding target when required;
 the swap supplies that chi. `--keeper-gas-funding` is a minimum override.
 The estimate and submission reuse one call plan so quote/deadline kwargs cannot
