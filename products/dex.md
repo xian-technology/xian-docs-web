@@ -142,9 +142,9 @@ npm run dev
 For a hosted frontend, set `VITE_XIAN_RPC_URL` to the operator's HTTPS RPC
 endpoint at build time (`npm run build`). The default remains localhost for
 development. `VITE_XIAN_NETWORK_LABEL` optionally labels the deployed network
-in the footer; label disposable testnets clearly. Set `VITE_XIAN_TOKEN_CONTRACTS`
+in the footer. Label test networks clearly. Set `VITE_XIAN_TOKEN_CONTRACTS`
 to a comma-separated list of deployed token contracts to show them in the token
-picker alongside XIAN. Existing browser settings
+picker alongside XIAN. Settings saved in the browser
 override the build's RPC default. These variables are public frontend data,
 so never include signing keys or other secrets.
 
@@ -159,7 +159,7 @@ to the funded key from the [standard localnet](/getting-started/deploying#connec
 
 ```bash
 uv run --project ../xian-cli xian contract bundle validate contract-bundle.json
-uv run python scripts/bootstrap_dex.py --recipe local-demo   --rpc-url "$XIAN_NODE_URL" --deployer-key-file "$XIAN_KEY_FILE"
+uv run python scripts/bootstrap_dex.py --recipe local-demo --rpc-url "$XIAN_NODE_URL" --deployer-key-file "$XIAN_KEY_FILE"
 ```
 
 A localnet already has the DEX contracts from its genesis block, owned by its
@@ -227,9 +227,9 @@ for the other.
 
 ## Deployment Readiness
 
-The package is a candidate deployment: its contracts and bootstrap are tested,
-but operators should complete independent review, workload testing, monitoring,
-and incident planning before using it with material value.
+The contracts and the bootstrap are tested. An operator who deploys an own
+copy should add independent review, workload testing, monitoring and incident
+planning before it holds material value.
 
 ## Related Pages
 

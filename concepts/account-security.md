@@ -73,7 +73,7 @@ address, nonce and call. Contracts that authorize through a separate signer,
 external bridge, or custom proof have their own trust assumptions. [Native currency permits](/smart-contracts/standards/xsc-0002)
 require both current active keys on migration and strict networks. The experimental [private XIAN pool](/concepts/private-xian) requires a separate genesis selection.
 
-The [Solana bridge](/tools/#solana-bridge) can issue one-time hybrid
+The [Solana bridge](/products/bridge) can issue one-time hybrid
 deposit addresses on a strict network after an operator provisions them
 offline. The worker receives an encrypted spending credential and a signed
 account creation transaction. The operator keeps recovery material offline.

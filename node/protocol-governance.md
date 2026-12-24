@@ -1,6 +1,7 @@
 # Protocol Governance and State Patches
 
-The canonical `governance` contract supports four proposal kinds:
+[Network Governance](/concepts/governance) gives an overview of all votes. This
+page covers the `governance` contract, which supports four proposal kinds:
 
 - `contract_call`: execute an approved contract call immediately
 - `state_patch`: schedule a deterministic forward state patch
@@ -19,18 +20,18 @@ Governance imports the configured membership contract, normally `validators`,
 and snapshots members and voting weights when a proposal is created. Later
 membership or power changes do not alter that proposal.
 
-Checked-in local bundles use:
+Genesis sets the thresholds and delays.
 
-| Setting | Value |
-| --- | ---: |
-| approval threshold | 4/5 weighted power |
-| proposal expiry | 7 days |
-| normal patch delay | 20 blocks |
-| emergency threshold | unanimous weighted power |
-| emergency patch delay | 5 blocks |
+| Setting | Default | `mainnet` bundle |
+| --- | ---: | ---: |
+| approval threshold | 4/5 weighted power | unanimous weighted power |
+| emergency threshold | unanimous weighted power | unanimous weighted power |
+| proposal expiry | 7 days | 7 days |
+| patch delay | 20 blocks | 20 blocks |
+| emergency patch delay | 5 blocks | 5 blocks |
 
-The draft mainnet rehearsal bundle begins with a one-validator bootstrap
-threshold. Accepted launch configuration is authoritative.
+See [Network Parameters](/reference/network-parameters#governance) for the
+protocol upgrade delays.
 
 ## Proposal Lifecycle
 

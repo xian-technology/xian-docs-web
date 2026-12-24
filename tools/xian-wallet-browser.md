@@ -125,14 +125,14 @@ the expected chain ID.
 - send tokens and review indexed activity
 - manage assets, contacts, and network presets
 - connect dapps and approve connection, signing, and transaction requests
+- switch configured networks after explicit approval
+- export and restore encrypted backups
 
 Dapp transaction requests return `rejected`, `pending`, or `committed`.
 A pending request includes the signed transaction hash even if the reply was
 lost. The wallet protects that account's nonce across restarts while the
 submission is unresolved. Use the hash to check execution. A committed receipt
 has its own `success` field.
-- switch configured networks after explicit approval
-- export and restore encrypted backups
 
 Wallet activity can show local submissions while indexed history catches up.
 Each submission stays with the account and network it used, even if you
@@ -272,8 +272,7 @@ PBKDF2-HMAC-SHA256 at 600,000 iterations. Imports accept work factors from
 600,000 through 2,000,000 and validate the 16-byte salt, 12-byte nonce, and
 minimum authenticated ciphertext size before deriving a key.
 
-A new wallet needs a password of at least 12 characters. Wallets and backups
-created earlier keep their password. Use a strong, unique one: whoever has the
+A wallet needs a password of at least 12 characters. Use a strong, unique one: whoever has the
 vault or backup file can try passwords offline. Encrypted backups use version 3 when
 they include hybrid account custody data and version 2 otherwise.
 

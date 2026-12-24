@@ -2,7 +2,8 @@
 
 `xian-governance-web` is a validator-facing console for inspecting proposals,
 creating supported proposal types, and submitting votes through the Xian
-wallet, as browser extension or on a phone through WalletConnect. It is an optional application, not part of a validator node.
+wallet, as a browser extension or on a phone through WalletConnect. It is an
+optional application, not part of a validator node.
 
 ## Requirements
 
@@ -12,8 +13,7 @@ wallet, as browser extension or on a phone through WalletConnect. It is an optio
 - an active validator account for proposal and voting actions
 
 Read-only users can inspect governance state without validator authority.
-Release the compatible wallet before deploying this console for signed
-actions. When the connected wallet lacks sender binding, the console asks the
+When the connected wallet lacks sender binding, the console asks the
 operator to update the wallet before requesting a signature. Read-only views
 and simulations remain available.
 
@@ -114,7 +114,7 @@ A `reward_change` payload uses this order:
 ```
 
 All four ratios must be numeric and non-negative, and their sum must equal one.
-Zero-valued buckets are valid. The checked-in genesis default is
+Zero-valued buckets are valid. The genesis default is
 `[0.70, 0, 0, 0.30]`; a later vote can enable burn or foundation funding.
 After approval, verify the `rewards` value on multiple nodes and inspect a
 fee-paying transaction's actual reward recipients and amounts.
@@ -122,8 +122,8 @@ fee-paying transaction's actual reward recipients and amounts.
 ### Validator Policy Proposals
 
 In **New proposal → Validator governance → Update policy**, you can set the maximum
-new voting power. Stored downtime settings are marked inactive and
-omitted from the policy editor. Investigate [signing alerts](/node/managing#signing-alerts)
+new voting power. The node applies no penalty for downtime, so the
+policy editor leaves those settings out. Investigate [signing alerts](/node/managing#signing-alerts)
 before considering a separate membership proposal. If preflight simulation
 rejects a proposal or vote, the console displays the contract error.
 

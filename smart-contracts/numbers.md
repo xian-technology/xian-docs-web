@@ -1,6 +1,6 @@
 # Numbers, division and rounding
 
-Contracts on a fresh Xian chain use the `xian_vm_v2` numeric profile. Use
+Xian contracts use the `xian_vm_v2` numeric profile. Use
 `int` for counts, IDs and indivisible units. Use `decimal` for an amount or
 rate that can have a fractional part.
 

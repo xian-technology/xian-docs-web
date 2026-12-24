@@ -180,9 +180,9 @@ stopped node and report a damaged block as a command error. Stop the node and
 restore its stores from a trusted certified snapshot or checkpoint, as in
 [Malachite Replica Bootstrap](#malachite-replica-bootstrap).
 
-A node refuses to open a chain store written before these checksums with
-`chain store format 1 is not supported`. Start it from a fresh home or restore a
-snapshot taken by the current release.
+A node refuses to open a chain store in another format with `chain store
+format … is not supported`. Start it from a fresh home or restore a snapshot
+taken by the same release.
 
 ## Malachite Validator Signing and Recovery
 

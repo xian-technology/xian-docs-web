@@ -19,10 +19,10 @@ relative paths beside the manifest first, then in the workspace.
 text. The application starts at height zero. When present, `abci_genesis.number`
 must be zero.
 
-The `mainnet` manifest in `xian-configs` is a rehearsal draft.
-Manifest validation renders genesis and checks each XIAN balance and total
-supply against `mainnet_allocations.json`. The allocation file accepts XIAN
-only. A final manifest requires strict account policy v2, custody records for
+`xian-configs` holds one manifest per network under `networks/`.
+Validating the `mainnet` manifest renders genesis and checks each XIAN balance
+and the total supply against `mainnet_allocations.json`. The allocation file
+accepts XIAN only. The manifest requires strict account policy v2, custody records for
 funded public keys and deployed code for funded contract names. Reconcile
 every allocation and test spending under the intended policy. Keep signing
 keys on the signer. Share only public identities and independently verify
@@ -37,7 +37,7 @@ and recovery secrets out of the bundle.
 
 Use fresh epoch-zero records and set the validators contract's
 `genesis_consensus_keys` map to the founding operators' consensus keys.
-Final mainnet validation requires a public record or deployed contract
+Validation requires a public record or deployed contract
 for the foundation owner, the nameservice manager and the DEX owner even if they
 hold no XIAN.
 

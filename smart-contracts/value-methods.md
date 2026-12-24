@@ -2,10 +2,8 @@
 
 Contract values expose a bounded, deterministic selection of Python-style
 methods. The [runtime surface inventory](https://github.com/xian-technology/xian-contracting/tree/main/tests/surface)
-records the exact reviewed names, examples and remaining exclusions. Source
-acceptance alone does not establish that every host Python API is available.
-A public name on a Python class does not make its method available to contracts;
-class-method aliases must belong to the reviewed callable catalog.
+lists every supported name with an example. A method that Python has can be
+missing here.
 
 ## Bound Methods and Arguments
 
@@ -44,10 +42,6 @@ also cover values inserted into shared arguments by a callee. Ordinary data
 containers retain their shared identity across contract calls. An explicit
 read-only foreign-contract storage reference remains tied to its named contract.
 
-Native string representations of bound methods are deterministic, such as
-`<bound method list.append>`. They omit host object addresses and therefore do
-not reproduce CPython's address-bearing representation.
-
 Allowed module functions and constructors can also be retrieved, assigned to
 local variables, kept in local containers and used as callbacks. Direct and
 aliased calls share the same signatures, validation, deterministic behavior and
@@ -73,16 +67,8 @@ Retrieving a permitted [public callable alias](/smart-contracts/imports/importin
 from an imported module is supported, but the retrieved value has the same
 argument, result and storage boundary restrictions.
 
-`importlib.Func` and `importlib.Var` aliases create mutable descriptor objects
-with supported fields, class checks and identity-based equality. Descriptors can
-retain shared identity across contract calls, but cannot be persisted or returned
-as public transaction results. Function interfaces compare positional parameter
-names and order; keyword-only and variadic parameters are excluded. See
-[Interface Patterns](/smart-contracts/imports/interface-patterns) for exact
-matching rules, callable metadata and descriptor boundary restrictions. Custom
-interface predicates receive an immutable metadata subject, not a live foreign
-function or storage object. The subject has its own execution-local boundary;
-copy its ordinary field values to store or return inspection results.
+Descriptors from `importlib.Func` and `importlib.Var` follow their own rules. See
+[Interface Patterns](/smart-contracts/imports/interface-patterns).
 
 ## Attribute Mutation
 
@@ -120,7 +106,7 @@ Built-in sets retain their kind and shared identity across contract calls when
 all contained values are allowed across that boundary. They cannot be persisted
 or returned as transaction results, including inside another container. Convert
 explicitly with `set(view_result)` for those uses. The deterministic `set()` and
-`frozenset()` wrappers are supported by the current execution revision's typed
+`frozenset()` wrappers are supported by the typed
 state codec, including when nested in ordinary containers. Members must satisfy
 the normal state type and numeric-range rules.
 
@@ -133,28 +119,10 @@ Augmented assignment between built-in sets mutates the original receiver;
 when the right operand is a dictionary view, it produces a new set and leaves
 aliases of the original unchanged.
 
-Built-in sets use Python-style key eligibility. They accept ordinary hashable
-scalar values, tuples of eligible keys, deterministic frozen sets, and local
-objects that are valid dictionary keys: functions, constructors, bound methods,
-contract handles and interface descriptors. Repeated retrieval of a method from
-the same receiver matches the existing key; ordinary bound methods on distinct
-receivers remain distinct even when those receivers contain equal values. These local objects
-retain their own boundary restrictions. Converting a callable-bearing built-in
-set with `set(...)` or `frozenset(...)` fails rather than making its callbacks
-serializable.
-
-The wrapper and built-in key domains differ. Fixed values from `decimal(...)`,
-`datetime.datetime(...)` and `datetime.timedelta(...)` are accepted by the
-wrappers, but cannot be direct built-in members or tuple-contained built-in keys.
-A deterministic frozen set containing these values is itself a valid built-in
-key.
-
-Eligible scalar and structural keys keep their canonical order. Local object
-keys, and tuples containing them, follow those keys in stable encounter order.
-Equal local keys retain the first representative; removing and adding a key
-places it at the end of that group. This order is deterministic for the same
-execution, but reversing the insertion order of distinct callbacks can change
-their iteration order. Mutable receiver contents do not determine method order.
+Built-in sets accept any valid dictionary key, including functions and bound
+methods. The `set()` and `frozenset()` wrappers accept storable values only, and
+also `decimal`, `datetime` and `timedelta` values, which built-in sets reject.
+Iteration order is the same on every validator.
 
 ```python
 keys = {"a": 1, "b": 2}.keys()
@@ -290,7 +258,5 @@ Python version. `float.from_number`, `Decimal.from_number`
 and `bytearray.resize` are outside this surface. Exceptions expose their argument
 payload through `args`; `add_note` and traceback access are not supported.
 
-Test both successful and failing paths against the native runtime. Method-name
-coverage is not proof for all input combinations, aliases or resource bounds;
-the shared inventory and native regression suites provide the detailed
-evidence for each supported operation.
+Test both successful and failing paths with the
+[local runtime](/smart-contracts/testing/).

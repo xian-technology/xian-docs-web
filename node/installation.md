@@ -44,7 +44,7 @@ ansible-playbook -i "$INVENTORY" playbooks/deploy.yml
 ansible-playbook -i "$INVENTORY" playbooks/health.yml
 ```
 
-Use the checked-in playbooks from the same `xian-deploy` release as the
+Use the playbooks from the same `xian-deploy` release as the
 inventory schema. Verify trusted time synchronization, peer reachability,
 chain ID, and readiness before routing traffic to the deployment. The
 [deployment role](https://github.com/xian-technology/xian-deploy/tree/main/roles/xian_malachite)
@@ -52,10 +52,9 @@ describes the inventory variables and stopped-node maintenance commands.
 
 ## Python-free validator
 
-The current signed release uses the integrated image. The native runtime
-is opt-in and requires its own approved release. Use the
-[local rehearsal](/node/localnet-e2e#packaged-validator-rehearsal) for
-unsigned images. Python remains a dependency for Ansible on the controller
+The integrated image is the default. The native runtime is a second image
+without Python, with its own signed release. Test it with the
+[local rehearsal](/node/localnet-e2e#packaged-validator-rehearsal) first. Python remains a dependency for Ansible on the controller
 and managed host. Neither validator process uses Python.
 
 Prepare a fresh home with `--runtime native --metrics` in step 2. Install

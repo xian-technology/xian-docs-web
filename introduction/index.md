@@ -4,11 +4,6 @@ Xian is a blockchain platform for writing smart contracts in a restricted
 subset of Python. Validators agree on the order of transactions with
 Malachite and run the same compiled contract code in the Xian VM.
 
-::: info Network availability
-This stack runs on local and operator-managed networks. Test contracts
-[offline](/getting-started/first-contract) or start a [local network](/node/malachite-localnet).
-:::
-
 ## How a contract works
 
 Consider a token transfer. The contract stores a balance for each address
@@ -30,9 +25,11 @@ network, incurs an [execution fee](/concepts/chi).
 - **Build an application.** Use the [Python](/tools/xian-py) or
   [TypeScript](/tools/xian-js) SDK to query state, submit calls and check
   receipts. Use [BDS](/api/bds) for indexed history.
+- **Learn how the network works.** Read about the [XIAN token](/concepts/xian-token),
+  [governance](/concepts/governance) and the [system contracts](/reference/system-contracts).
 - **Operate a network.** Follow the [architecture overview](/introduction/architecture-overview)
   and [localnet guide](/node/malachite-localnet) to start validators and
   check that they agree.
-- **Explore optional features.** [Products](/products/) run on an existing
-  chain. The experimental [private XIAN pool](/concepts/private-xian)
+- **Explore the products.** [Products](/products/) add a name service, a DEX,
+  DAOs, NFTs, a stable token and a bridge on top of the chain. The experimental [private XIAN pool](/concepts/private-xian)
   requires a dedicated genesis and test funds.

@@ -36,10 +36,9 @@ Fee-on-transfer or no-op incoming transfers revert without creating liabilities.
 
 ## Stake, Anchor, Then Unstake
 
-The local bundle's `0.3.0` lifecycle depends on the canonical
-`time_checkpoints` service and the node's automatic successor checkpoint work.
-Use it with a matching node runtime. A missing service must fail closed; do not
-replace it with local time or an application-owned clock.
+A position's clock depends on the `time_checkpoints` system contract and on the
+node, which records the next block's time automatically. Do not replace it with
+local time or an application-owned clock.
 
 `stake(pool_id)` transfers principal, applies entry fees, captures the pool terms
 and reserves the maximum reward. The stored position records `created_block`
@@ -66,17 +65,8 @@ An unready `unstake` fails with `Stake activation pending.` even when early
 withdrawal is otherwise allowed. Preserve a null start time in clients and show
 it as pending; never substitute the stake request time, Unix epoch or local clock.
 
-IDE and playground forms discover exported methods from the selected source
-or deployed contract. The live node supplies automatic checkpoints; the offline
-playground does not run that node driver merely because its block-height control
-changes. A full offline lifecycle test needs an explicit canonical-service and
-checkpoint fixture. Use a matching node for the integrated workflow.
-
-The hub keeps source versions immutable. Bundle checksums cover the original
-UTF-8 source bytes, including line endings. Import the accepted owner bundle as a
-new version and select that version when opening source in the playground. Its
-source-only handoff does not install runtime dependencies. Pin the deployed
-source version and its matching runtime dependencies.
+The offline [playground](/tools/playground) does not record these checkpoints.
+Test the full lifecycle on a node, or add a checkpoint fixture to the test.
 
 ## Custody Liabilities
 

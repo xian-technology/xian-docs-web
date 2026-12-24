@@ -87,8 +87,8 @@ peers. Ordinary transfers remain visible on the ledger.
 Isolated validators have processed hybrid transfers, rejected an unenrolled
 peer, maintained quorum during a peer outage and restored a certified
 snapshot. These checks exercise the implementation on one host. They leave
-independent-host performance, signer custody and the exact launch genesis
-and release to be verified for each deployment.
+independent-host performance, signer custody and the exact genesis and
+release to be verified for each deployment.
 
 ## Standards and scope
 

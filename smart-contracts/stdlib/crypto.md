@@ -14,7 +14,7 @@ crypto.key_is_valid(key)
 
 ## `crypto.verify_account(owner, msg, signature)`
 
-Execution revision 22 verifies a contract proof against the active Ed25519
+The VM verifies a contract proof against the active Ed25519
 and ML-DSA-65 keys and epoch in the account registry. Pass a canonical
 lowercase 64-hex account handle, a UTF-8 message up to 65,536 bytes and a
 lowercase hex hybrid proof. Both signatures must verify. A missing registry,

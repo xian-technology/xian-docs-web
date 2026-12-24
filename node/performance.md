@@ -48,36 +48,18 @@ once. To measure a software change, keep both runs on the same profile.
 
 ## Transaction Relay and Compact Proposals
 
-The relay announces transactions of at least 256 bytes by their 32-byte
-transaction ID. A peer requests missing bodies over the same connection.
-Smaller transactions travel inline. Reconnecting peers receive offers for
-the pending queue. Live forwarding skips the authenticated sender.
-Nodes run admission checks on received transactions and filter
-delayed copies from the last two committed blocks.
+Peers announce transactions of at least 256 bytes by ID and send the body on
+request. Smaller ones travel inline. Each node checks a transaction before it
+passes it on.
 
-A [private payment](/concepts/private-xian) travels between peers in its
-canonical binary transaction frame. The receiving peer checks the ID
-against these bytes. The node uses the same bytes for block limits and
-fee metering. Wallets can use [binary broadcast](/api/#binary-broadcast).
+A proposer can send a block as a list of transaction IDs when the block has at
+least 16 KiB. Validators fill in the bodies from their own queue and request
+missing ones, for up to 900 ms. They check the rebuilt block before they vote.
+Later rounds, history and sync use the full block.
 
-In round zero the proposer can send block fields and an ordered list of
-transaction IDs for blocks of at least 16 KiB when the list saves space.
-Validators use a bounded local cache and request
-missing transactions. They reconstruct the canonical block, check its
-signed ID and run normal proposal validation before voting. A cache miss
-can delay a vote. A validator can wait up to 900 ms for missing data.
-Re-streams, later rounds, history and certified sync use the full block.
-
-For a block of 68 private payments, the IDs alone take 2,176 bytes.
-Include proposal metadata, signatures, initial transaction distribution,
-missing bodies and retries when measuring bandwidth. Compare publication
-intervals on every validator with warm and cold caches.
-
-The validator checks its ML-DSA-65 signing output. Repeated precommit
-verification can reuse a successful result only for the same signed bytes,
-key and signature. Validator membership, signer uniqueness and quorum
-remain mandatory. Measure first and repeated checks separately. A reduction
-in node CPU time does not change the [chi schedule](/reference/chi-costs).
+For a block of 68 [private payments](/concepts/private-xian), the IDs take 2,176
+bytes instead of about 6.9 MB. When you measure bandwidth, include the first
+distribution of the transactions, signatures and retries.
 
 ## Block Chi Capacity
 
@@ -115,26 +97,16 @@ See [Block Execution](/concepts/block-execution).
 
 ## Private Payment Verification
 
-On Unix, the application verifies adjacent native private payments in
-parallel by default. It runs one verification locally while an isolated
-helper verifies the next payment using the same native VM. The helper
-starts only when needed and returns a fixed-size binary result over a
-local socket. The application checks that the payment and its ledger
-notes still match. If the reply is missing, malformed or no longer
-applicable, the application verifies the payment locally. It applies
-spends, fees and state changes in block order.
+On Unix, the application verifies two neighbouring private payments at the same
+time, one of them in a helper process. If the helper gives no valid answer, the
+application verifies the payment itself. Results are applied in block order.
 
-Set `XIAN_MATRICT_VERIFY_PROCESSES=1` in the ABCI process environment
-before startup to verify serially. Unset the variable or set it to `2`
-to use the helper. Other values select serial verification. Platforms
-without Unix helper support always verify locally. This setting is local
-to each node and leaves fees, block limits and consensus rules unchanged.
+Set `XIAN_MATRICT_VERIFY_PROCESSES=1` before startup to verify one at a time. `2`
+or no value uses the helper. The setting is local and changes neither fees nor
+consensus.
 
-When profiling private payments, use `tx_native_prepare` to measure
-argument preparation and transaction hashing. The VM passes a single
-string `record` argument directly from the decoded payload. Proof
-verification and time waiting for the helper fall under `tx_native_execute`.
-The helper's reply stays on the validator and contributes no peer traffic.
+In a profile, proof verification and the wait for the helper count as
+`tx_native_execute`.
 
 When validators share CPU, compare both settings under the same load.
 Check the time from the block timestamp to local publication and the
@@ -169,37 +141,13 @@ between commits. If that interval grows while execution stays steady, inspect
 the pending transaction queue, proposal preparation, and consensus rounds.
 Measure queue depth alongside the application's admission and recheck timings.
 
-Malachite can check new compact spends against the last committed state
-while the VM executes a block of XIAN transfers. For mixed blocks and other
-contract calls, the application gives execution priority to avoid CPU
-contention with signature checks. One dedicated CheckTx connection handles
-these submissions and peer relays in order. Requests that need the live
-driver wait for execution. Admission pauses during commit, publication and
-queue rechecks. Enabling the application profiler also serializes admission
-with execution. Use unprofiled runs to measure throughput and separate
-profiled runs to investigate individual stages.
+Execution has priority over signature checks for new transactions, except for
+blocks that contain only XIAN transfers. Profiling runs both one after the other,
+so measure throughput without it and use it only to find a slow stage.
 
-The native admission cache reuses validation of identical signed transaction
-bytes. Each ABCI process keeps up to 32,768 entries within a 128 MiB accounted
-cache budget. CheckTx and rechecks enforce the current signing authority,
-committed nonce, and chi limits. On paid chains, the sender must also be able to
-cover the full fee budget. Execution checks the transfer amount against
-the balance left after preceding transactions and fee reservation.
-Track the committed receipt to see whether a transfer succeeded.
-
-Different relay paths can deliver transactions out of order. When preparing
-a proposal, the node orders adjacent compact spends from one sender by
-nonce. It keeps the first eligible spend for a duplicate nonce and never
-moves spends across another sender or a key change. See
-[Nonces and Ordering](/concepts/transaction-lifecycle#nonces-and-ordering)
-for how proposers order and hold each sender's transactions. Check receipts
-before assuming a submitted batch has settled.
-
-After a compact spend passes signature verification, the native path checks
-the committed account record, policy, nonce and fee inputs in one snapshot.
-Proposals can reuse the decoded document for identical bytes. Each proposal
-still checks the sender’s current authority and any earlier account change
-in the same block.
+Each application process caches the checks of up to 32,768 signed transactions
+within 128 MiB. Nonce, balance, limits and signing keys are still checked against
+the committed state every time.
 
 With profiling enabled, finalized blocks report cache statistics in
 `recent_blocks[].metadata.admission_cache` in the performance snapshot.

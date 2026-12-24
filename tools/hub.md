@@ -31,10 +31,9 @@ xian contract bundle validate contract-bundle.json
 
 The archive contains the original manifest and the contract sources it lists.
 The owner repository provides application code, tests and bootstrap instructions.
-Older releases without a stored manifest offer individual source downloads.
 
-Networks created with the current genesis already have the
-[DEX and nameservice contracts](/products/). Skip those steps of a deployment order; their names are taken.
+The [DEX, nameservice and DAO contracts](/reference/system-contracts) are part
+of the genesis block. Skip them in a deployment order; their names are taken.
 
 ## Compare deployed code
 
@@ -123,14 +122,8 @@ HTTPS reverse proxy with WebSocket forwarding:
 uv run reflex run --env prod --single-port --frontend-port 8001 --backend-port 8001
 ```
 
-Its app adapter preserves successful document status for declared dynamic page
-links and error status for unknown routes or missing assets.
-The successful shell status does not attest that a package, contract or developer exists;
-an unknown identifier on a declared page route renders the client not-found view.
-A raw static export needs equivalent route-aware HTML fallback and
-backend/WebSocket configuration; Reflex's plain static-file server can render a
-dynamic page in the browser while returning HTTP 404 for its initial document.
-Avoid a blanket HTTP-200 fallback.
+A page route answers with HTTP 200 even when the package or contract does not
+exist; the page then shows a not-found view. Use the API to check existence.
 
 Opening a contract needs no saved deployment target or Playground account.
 Hub operators configure the Playground address with

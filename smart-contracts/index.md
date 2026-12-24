@@ -73,6 +73,7 @@ outside public submission.
 - [Standard Library](/smart-contracts/stdlib/)
 - [Imports & Interfaces](/smart-contracts/imports/)
 - [Contract Standards](/smart-contracts/standards/)
+- [Contract Library](/smart-contracts/contract-library)
 - [Curated Multi-Token Staking](/smart-contracts/staking)
 - [Testing](/smart-contracts/testing/)
 - [Security](/smart-contracts/security/)

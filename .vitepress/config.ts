@@ -137,8 +137,9 @@ export default defineConfig({
           ]
         },
         {
-          text: 'Maintained Packages',
+          text: 'Reusable Contracts',
           items: [
+            { text: 'Contract Library', link: '/smart-contracts/contract-library' },
             { text: 'Multi-Token Staking', link: '/smart-contracts/staking' }
           ]
         },
@@ -168,6 +169,8 @@ export default defineConfig({
           text: 'Core Concepts',
           items: [
             { text: 'Overview', link: '/concepts/' },
+            { text: 'The XIAN Token', link: '/concepts/xian-token' },
+            { text: 'Network Governance', link: '/concepts/governance' },
             { text: 'Account Security', link: '/concepts/account-security' },
             { text: 'Post-Quantum Security', link: '/concepts/post-quantum-security' },
             { text: 'Transaction Lifecycle', link: '/concepts/transaction-lifecycle' },
@@ -254,7 +257,8 @@ export default defineConfig({
             { text: 'xian-dex-automation', link: '/tools/xian-dex-automation' },
             { text: 'Xian Hub', link: '/tools/hub' },
             { text: 'Linter', link: '/tools/linter' },
-            { text: 'MCP Server', link: '/tools/mcp-server' }
+            { text: 'MCP Server', link: '/tools/mcp-server' },
+            { text: 'AI Resources', link: '/tools/ai-resources' }
           ]
         }
       ],
@@ -263,10 +267,12 @@ export default defineConfig({
           text: 'Products',
           items: [
             { text: 'Overview', link: '/products/' },
+            { text: 'Nameservice', link: '/products/nameservice' },
             { text: 'Xian DEX', link: '/products/dex' },
             { text: 'Stable Protocol', link: '/products/stable-protocol' },
             { text: 'Xian NFT', link: '/products/nft' },
-            { text: 'Xian DAO', link: '/products/dao' }
+            { text: 'Xian DAO', link: '/products/dao' },
+            { text: 'Solana Bridge', link: '/products/bridge' }
           ]
         }
       ],
@@ -287,6 +293,8 @@ export default defineConfig({
           text: 'Reference',
           items: [
             { text: 'Overview', link: '/reference/' },
+            { text: 'System Contracts', link: '/reference/system-contracts' },
+            { text: 'Network Parameters', link: '/reference/network-parameters' },
             { text: 'Cheat Sheet', link: '/reference/cheat-sheet' },
             { text: 'Submission Internals', link: '/reference/submission-internals' },
             { text: 'Chi Cost Table', link: '/reference/chi-costs' },

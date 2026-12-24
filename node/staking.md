@@ -124,9 +124,8 @@ no next unlock means records are waiting for a time anchor. A non-null next
 unlock describes the earliest dated record, not every pending record. Check
 each record's own `unlock_at` before claiming.
 
-The checked-in local bundles use a 7-day unbonding period. The draft
-mainnet rehearsal bundle uses 14 days. The policy active on the target chain is
-authoritative.
+The `mainnet` bundle uses a 14-day unbonding period and the `local` bundle
+7 days. Read `/validators_policy` for the value active on a chain.
 
 `unbonding_period_days` must be an integer from 0 through 106750. The upper
 bound keeps the period plus one retention day within the supported duration range.
@@ -141,43 +140,16 @@ After leave, removal, or withdrawal, stake follows the normal unbonding clock.
 Governance can slash a validator. The runtime can also apply verified duplicate-vote
 evidence included in a committed Malachite block.
 
-Fresh genesis gives evidence a time window of at least the seeded unbonding
-period plus one day. The draft manifest’s 14-day unbonding therefore starts with at least
-15 days of evidence retention. Existing larger evidence settings are preserved.
+Genesis gives evidence a time window of at least the unbonding period plus
+one day. A 14-day unbonding period therefore keeps at least 15 days of evidence.
 
-Increasing the unbonding period raises a committed retention target to cover
-the greatest required period observed, including successful intermediate
-policy changes within one block. The authenticated schedule records a base
-duration, a growth-start timestamp and that target. At a finalized block
-timestamp, the effective duration is the smaller of the target and the base
-plus elapsed consensus time since growth started. This keeps the historical
-expiry cutoff from moving backwards and covers new infractions during the
-increase.
+A vote that raises the unbonding period also raises this window. The window grows
+with chain time, so evidence that has expired does not become valid again. A vote
+that lowers the period leaves the window and existing unbonds as they are.
 
-A higher target first evaluates the existing schedule at that block's timestamp
-and starts the next schedule there. Time spent idle before the increase cannot
-be banked as immediate growth. Reducing the policy does not lower the time
-retention target or shorten existing unbonds. The configured base block-age limit and
-evidence-byte cap stay fixed.
-
-The committed policy also records `security_checkpoint_height`,
-`security_checkpoint_nanos` and nullable `previous_security_checkpoint_height`.
-A previous height of zero is valid; it is distinct from no previous checkpoint.
-At height `H`, the effective block-age limit is the greater of the configured
-base and `H` minus the oldest protected checkpoint height. This keeps
-still-live pre-jump infractions inside the height window while their fresh
-challenge horizon is served. The effective block-age limit can grow or decrease as an old floor
-is safely retired; it is not a change to the configured base.
-
-A checkpoint rotates at most once per finalized block, only after actual
-consensus time since the current checkpoint reaches the retention target.
-Target increases are applied first. A long idle gap does not synthesize missed
-rotations and discard the protected floor. The duration-growth fields change
-when their target increases; checkpoint fields change at these actual-time
-rotations. Neither mechanism writes an application clock on every block, so a
-pending increase does not itself force a repeated idle proof-block loop.
-Block production follows the configured
-[block policy](/concepts/time-and-blocks); no timer executes in the background.
+The block-age limit grows when needed to cover the same time span after a long
+idle period. Read the effective limits with
+[`/evidence_policy`](/api/#current-state-queries).
 
 Malachite expires evidence after both its block age and its time age exceed
 their limits. A block-count pruning setting is therefore not a substitute for
@@ -192,7 +164,7 @@ delegator already earned stay claimable. A fully slashed pool refuses new
 delegations; its holders leave with
 `undelegate(validator, 0)`.
 
-Checked-in development bundles apply these defaults:
+The genesis bundles apply these defaults:
 
 | Evidence | Slash | Jail |
 | --- | ---: | --- |
@@ -254,7 +226,7 @@ in one vote, even when the cap is one.
 Automatic selection skips underfunded candidates. Its churn limit counts
 newcomers filling empty seats and those replacing incumbents.
 
-The draft mainnet bundle starts in `manual` mode with `min_self_bond = 100000` and
+The `mainnet` bundle starts in `manual` mode with `min_self_bond = 100000` and
 `min_total_bond = 500000`. Moving to `hybrid` or `auto_top_n` is one
 `update_policy` vote; its finalization rebalances at once, so validators that
 should stay must meet the minimum bond first (a switch that would leave no

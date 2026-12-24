@@ -63,8 +63,7 @@ The portable format has no deployment record for that contract, so the
 playground blocks export and sharing while it is present. Save the contract's
 source and state separately before replacing your workspace.
 
-Version 1 files replay from the state and deployment settings they contain.
-Future deployments begin collecting history once the file opens. Use Export /
+Use Export /
 Import when a workspace exceeds the share-link size limit.
 
 [Xian Hub](/tools/hub) uses this format for **Open in Playground**.

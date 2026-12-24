@@ -39,9 +39,6 @@ Use Java 17 and an Android SDK for Android builds. The iOS app requires
 iOS 16.4 or later. To build it locally, use macOS with Xcode and an installed
 simulator runtime.
 
-For the V2 chain, build the wallet from current source with the
-[V2 JavaScript SDK](/tools/xian-js#packages). Check the SDK revision when using a release build.
-
 ## Finding Your Way
 
 The tabs at the bottom are **Home**, **Activity**, **Apps** and **Settings**.
@@ -290,8 +287,7 @@ PBKDF2-HMAC-SHA256 at 600,000 iterations. Imports accept work factors from
 600,000 through 2,000,000 and validate the 16-byte salt, 12-byte nonce, and
 minimum authenticated ciphertext size before deriving a key.
 
-A new wallet needs a password of at least 12 characters. Wallets and backups
-created earlier keep their password. Use a strong, unique one: whoever has the
+A wallet needs a password of at least 12 characters. Use a strong, unique one: whoever has the
 vault or backup file can try passwords offline. Encrypted backups use version 3 when
 they include hybrid account custody data and version 2 otherwise.
 

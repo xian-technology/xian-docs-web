@@ -6,7 +6,7 @@ Use the following repositories to run a node.
 - `xian-stack`: release images, localnet runtime and integration tests
 - `xian-abci`: native consensus node, deterministic application, snapshots, BDS, metrics, and
   optional dashboard
-- `xian-configs`: manifests, genesis bundles, and launch assets
+- `xian-configs`: manifests, system contracts and genesis bundles
 - `xian-deploy`: remote Linux deployment playbooks
 
 Use a [localnet](/node/malachite-localnet) for development. For an operator

@@ -133,32 +133,19 @@ with Xian(os.environ["XIAN_NODE_URL"], wallet=sender) as client:
 
 ## Important Caveats
 
-- dry runs do not commit writes
-- dry runs are estimates against the node's current state view, not a predicted
-  later state
-- simulation does not authenticate the supplied sender or prove that a nonce
-  or signature will pass transaction admission
-- the estimate reserves its own chi from the sender's balance, as the
-  transaction supplying it will, only when the sender can pay it; for a sender
-  who cannot, nothing is reserved and the estimate cannot establish
-  affordability or a balance-dependent result (the transaction itself would
-  fail its reservation)
-- state can change between simulation and real submission
-- preparation captures the latest committed height H, timestamp and state;
-  it does not guess H+1 or use wall-clock time
-- all estimation rounds read the same committed snapshot and pending-state
-  fork, even when another block commits while the worker runs
-- preparation briefly uses the state-transition lock; execution releases it
-  so CheckTx, FinalizeBlock and Commit can proceed
-- a storage map resize can invalidate a prepared snapshot; retry the query
-  with a fresh snapshot instead of treating that result as a contract failure
-- block metadata is supplied by the simulator; values derived from time,
-  height, or randomness are not a prediction of the eventual transaction block
-- `simulate_tx` is free compute, so operators should not expose it as an
-  unrestricted public validator RPC endpoint
-- if you expose dry runs to users, front them with gateway-level protections
+- A dry run writes nothing and is an estimate for the current state, which can
+  change before the transaction runs.
+- It does not check the sender's signature or nonce.
+- It reserves the estimated fee only when the sender can pay it. For a sender who
+  cannot, the estimate says nothing about affordability.
+- Time, height and randomness differ from the block that will hold the
+  transaction.
+- If a query fails because the database was resized, send it again.
+- `simulate_tx` costs the caller nothing, so operators should not expose it as an
+  unrestricted public validator RPC endpoint.
+- If you expose dry runs to users, front them with gateway-level protections
   such as rate limiting, request timeouts, concurrency caps, and preferably a
-  dedicated BDS-backed or API tier
+  dedicated BDS-backed or API tier.
 
 ## Operator Controls
 

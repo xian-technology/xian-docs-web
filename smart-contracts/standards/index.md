@@ -12,7 +12,7 @@ payments, and names that other tools expect.
 - [XSC-0005](/smart-contracts/standards/xsc-0005): non-fungible token core
 - [XSC-0006](/smart-contracts/standards/xsc-0006): name resolution
 
-Reference standards live in `xian-xips`. Canonical system contracts and
+Reference standards live in [`xian-xips`](https://github.com/xian-technology/xian-xips). Canonical system contracts and
 product repositories implement the relevant interfaces where needed.
 
 Account arguments in the reference contracts use 64-character lowercase

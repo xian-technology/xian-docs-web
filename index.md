@@ -1,14 +1,14 @@
 ---
 layout: home
 title: Xian Documentation
-description: Write and test Xian smart contracts in Python, run a local blockchain and connect your application.
+description: How the Xian blockchain works, how to write smart contracts for it in Python, and how to build on it and run a node.
 ---
 
 <div class="xian-intro">
   <div>
-    <p class="network-note">Local development</p>
+    <p class="network-note">Documentation</p>
     <h1>Smart contracts<br/>in <span>Python</span></h1>
-    <p class="intro-text">Write a contract, test it in the Xian VM and deploy it to a local blockchain.</p>
+    <p class="intro-text">Write a contract, test it in the Xian VM and deploy it. Learn how the network works and how to run a node.</p>
     <div class="start-links">
       <a href="/getting-started/">Get started</a>
       <a href="/introduction/">What is Xian?</a>
@@ -67,8 +67,10 @@ def increment() -> int:
 
 - [Core concepts](/concepts/)
 - [Transaction lifecycle](/concepts/transaction-lifecycle)
+- [The XIAN token](/concepts/xian-token)
 - [Chi and fees](/concepts/chi)
 - [Consensus and finality](/concepts/consensus)
+- [Network governance](/concepts/governance)
 
 </section>
 <section>
@@ -84,6 +86,8 @@ def increment() -> int:
   <h2>Reference</h2>
 
 - [Cheat sheet](/reference/cheat-sheet)
+- [System contracts](/reference/system-contracts)
+- [Network parameters](/reference/network-parameters)
 - [Chi cost table](/reference/chi-costs)
 - [Error reference](/reference/errors)
 - [Glossary](/reference/glossary)

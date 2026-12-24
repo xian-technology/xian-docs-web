@@ -18,6 +18,11 @@ compute fees, execute contracts and agree on state.
 - [Deterministic Execution](/concepts/deterministic-execution) for the rules
   that keep every validator aligned
 
+## Token and governance
+
+- [The XIAN Token](/concepts/xian-token) for its uses, its supply and where fees go
+- [Network Governance](/concepts/governance) for what validators decide and how
+
 ## Runtime-Specific Concepts
 
 - [The Xian VM](/concepts/xian-vm) for the split between Python authoring and

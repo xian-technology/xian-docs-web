@@ -45,8 +45,7 @@ sibling checkouts or through explicit directory flags.
 | `xian contract` | build offline artifacts and validate hash-pinned bundles |
 | `xian client` | wallet, query, call, simulation, and transaction automation |
 
-The local and draft mainnet assets are rehearsal inputs. Use an explicitly
-approved manifest and genesis for a network deployment.
+For a network deployment, use the manifest and genesis its operators agreed on.
 
 ## Create a Local Node
 
@@ -61,7 +60,7 @@ development account, or select a strict genesis profile.
 
 ## Package an Operator Bundle
 
-From the sibling workspace root, use the local manifest for a rehearsal.
+This example packages the `local` manifest from the sibling workspace root.
 
 ```bash
 xian network package-operator-bundle local --archive

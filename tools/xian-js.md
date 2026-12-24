@@ -68,7 +68,7 @@ revision in `release-manifest.json` for wire fixtures and MatRiCT assets.
 ## DEX Planning
 
 Use `@xian-tech/dex` when an app or agent needs the same exact-input route and
-transaction planning as SnakX without coupling that logic to a wallet or RPC
+transaction planning as the DEX website without coupling that logic to a wallet or RPC
 transport:
 
 ```ts
@@ -283,7 +283,7 @@ the raw provider interface, verify that capability before sending.
 ## WalletConnect in Web Apps
 
 `enableWalletConnect` from `@xian-tech/web-kit` adds wallets on the phone to a
-site (releases after 0.6.1). Call it once before the app renders:
+site. Call it once before the app renders:
 
 ```ts
 import { enableWalletConnect } from "@xian-tech/web-kit";

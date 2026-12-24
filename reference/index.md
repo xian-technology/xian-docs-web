@@ -14,6 +14,13 @@ fast answers instead of long walkthroughs.
 - [Contract Submission Internals](/reference/submission-internals) for the
   actual deployment path and stored artifacts
 
+## Network Reference
+
+- [System Contracts](/reference/system-contracts) for what genesis deploys, what
+  each contract does and who controls it
+- [Network Parameters](/reference/network-parameters) for fees, limits,
+  validator policy and governance delays
+
 ## General Reference
 
 - [Glossary](/reference/glossary) for terms used across the docs

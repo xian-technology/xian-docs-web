@@ -182,9 +182,8 @@ unrelated activity. Keep a separate cursor for each subscription.
 
 A fresh index assigns event IDs in committed order. A rolled-back indexing
 attempt consumes no IDs, so replaying the same blocks preserves cursors.
-When replacing an index that used nontransactional event sequences, rebuild
-from complete history and reset saved cursors. Reconcile previously handled
-events by transaction hash and event index before repeating any side effects.
+Identify an event by transaction hash and event index before repeating any
+side effects.
 
 ### Candle pages
 
@@ -211,7 +210,7 @@ Transaction hashes are named `tx_hash` in raw/Python rows, `txHash` in
 
 When a governed patch changes contract source, BDS refreshes the source
 and XSC001 token classification. It preserves the original submission
-transaction and time. Reindex to refresh these fields for past patches.
+transaction and time.
 
 Local inventory and scheduled-chain reads do not require BDS:
 

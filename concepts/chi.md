@@ -96,7 +96,7 @@ Internal unmetered system work is exempt from transaction minimums.
 
 ## Transaction Minimums
 
-Fresh genesis stores two governance settings in `__chi_minimums`.
+Genesis stores two governance settings in `__chi_minimums`.
 
 | Field | Default | Meaning |
 | --- | ---: | --- |

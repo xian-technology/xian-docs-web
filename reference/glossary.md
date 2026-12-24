@@ -43,6 +43,12 @@ them before deployment. See [Config Taxonomy](/node/config-taxonomy).
 
 ## D
 
+### Delegation
+XIAN that a holder adds to a validator's stake for a share of its fees. See [Staking Mechanics](/node/staking).
+
+### Developer
+The account that receives the developer share of a contract's fees. It is the deployer until it [passes the role on](/reference/submission-internals#changing-metadata).
+
 ### DAO
 A group that holds funds together and decides by vote what happens with them. On
 Xian each DAO is one contract whose account is the treasury. See [Xian DAO](/products/dao).
@@ -61,6 +67,15 @@ product repo.
 
 ### Export
 The `@export` decorator marks a function as publicly callable -- by user transactions or by other contracts. All arguments must have type annotations.
+
+## G
+
+### Genesis
+The first state of a chain: its chain ID, balances, validators, settings and
+[system contracts](/reference/system-contracts). Every node starts from the same file.
+
+### Governance
+The [votes](/concepts/governance) by which validators change the network's settings.
 
 ## H
 
@@ -110,7 +125,7 @@ wallet package, or generated example artifact. See [Config Taxonomy](/node/confi
 
 ### Product
 An optional application or protocol surface with one owning repo. Most products are
-installed after a chain exists. The nameservice, the DEX and the DAO contracts are
+installed on a running chain. The nameservice, the DEX and the DAO contracts are
 part of the genesis block, so nobody else can take their names. Products are not shipped
 in node images. See [Products](/products/).
 
@@ -141,6 +156,14 @@ A hash-based signature scheme used for [release and checkpoint approvals](/node/
 A signed request to execute a contract call or change account authority.
 The [account policy](/concepts/account-security) determines which signatures are required.
 
+### Treasury
+XIAN and other tokens held by the system contract `dao`. Validators spend them by vote.
+
+## U
+
+### Unbonding
+The wait before withdrawn stake can be claimed. See [Staking Mechanics](/node/staking#unbonding).
+
 ## V
 
 ### Validator
@@ -153,6 +176,9 @@ A single-value storage primitive that persists on-chain. Declared with `Variable
 
 ## X
 
+### x402
+A way to pay for a web request. Xian supports [exact payments](/smart-contracts/standards/xsc-0002#x402-exact-payments) in XIAN and in tokens with permits.
+
 ### XIAN
-The native currency of the Xian network. Used for transfers between addresses,
-staking, and execution fees on paid-fee networks.
+The [native token](/concepts/xian-token) of the network, held in the contract `currency`.
+It pays execution fees and is staked by validators.

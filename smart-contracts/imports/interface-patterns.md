@@ -72,29 +72,9 @@ can be used. Defaults and annotations do not affect the match; keyword-only
 parameters, `*args`, and `**kwargs` are excluded. A list is preserved as a
 list and does not match the tuple of parameter names.
 
-Fields and additional public attributes on descriptor instances are mutable.
-This does not permit assigning or deleting attributes on the shared `Func` or
-`Var` classes, modules, functions or other runtime helpers. Constructor arguments
-retain their normal identity and aliases observe mutations:
-
-```python
-arguments = ["amount"]
-descriptor = importlib.Func("transfer", arguments)
-arguments.append("to")
-assert descriptor.args is arguments
-
-# Use the required tuple when checking the function signature.
-descriptor.args = ("amount", "to")
-check = descriptor.is_of
-```
-
-Descriptors compare by identity. Two independently created descriptors with
-the same fields are unequal; they can be separate dictionary keys. They are
-not supported as deterministic-set elements.
-
-The standard `is_of` method can be saved and called later. Interface enforcement
-uses the descriptor's current fields. You can replace an instance's `is_of`
-attribute with a local predicate that checks the metadata described below.
+Descriptor fields can be changed after creation, and aliases see the change.
+Two descriptors with the same fields are not equal. They cannot be members of a
+set.
 
 ## Custom Metadata Predicates
 
@@ -127,95 +107,24 @@ The subject exposes only these fields:
 | `args` | Tuple of positional parameter names | `None` |
 | `storage_type` | `None` | One of `"Variable"`, `"Hash"`, `"ForeignVariable"`, `"ForeignHash"`, `"LogEvent"` |
 
-`args` follows the standard function matcher: defaults and annotations do not
-change it, and keyword-only and variadic parameters are excluded. A predicate
-can delegate to the standard matcher, for example
-`importlib.Func("transfer", ("amount", "to")).is_of(subject)` or
-`importlib.Var("balance", Variable).is_of(subject)`. Applying the wrong matcher
-family returns `False`.
+A predicate takes one argument and its result is read as true or false. It runs
+in the inspecting contract, with that contract's caller, permissions and chi
+budget. An error in it fails the transaction. A predicate that returns false only
+fails the interface check, so use `assert` if that should stop the call.
 
-The predicate uses ordinary callable dispatch with one subject argument. Local
-functions, bound methods and admitted builtins can be used when they accept
-that argument. The result's truthiness determines the match; it need not be a
-boolean. Wrong signatures, non-callable overrides and exceptions propagate as
-normal execution errors and roll back the transaction. A falsey result simply
-fails the interface check; use `assert` if that should abort the transaction.
+The subject is read-only. It cannot call the inspected function, and it cannot be
+stored, returned or passed to another contract. Copy the fields you need.
 
-A local predicate runs in the inspecting contract's frame, with its normal
-caller, owner, storage authority and chi budget. It may perform the inspecting
-contract's permitted operations. The subject cannot invoke the inspected
-function or access its storage. Any explicit contract calls made by the
-predicate follow the usual caller and owner checks. An imported exported
-function cannot serve as a remote predicate: transferring the subject to
-another contract is rejected before that function runs.
+## Limits
 
-There is no contract-visible subject constructor. Its fields cannot be assigned
-or deleted, and it has no call, storage or class capability. Subjects cannot be
-stored, returned as public transaction results or transferred between contracts,
-including through nested or shared containers. Copy ordinary field values when
-you need to store or return metadata.
-
-Callbacks run only for members that require function or storage matching.
-Missing or `None` members return `False` without invoking a callback; other
-existing non-function, non-storage values satisfy the name check without one.
-
-## Host callable metadata and exclusions
-
-`Func.is_of` supports a bounded catalog of the current contract-visible Python
-wrappers. Its function name and positional parameter names describe the wrapper,
-which can differ from the public binding or its call signature. For example:
-
-```python
-assert importlib.Func("safe_pow", ()).is_of(pow)
-assert importlib.Func("get_info", ("cls", "name")).is_of(Contract.get_info)
-```
-
-Variadic parameters are excluded from this comparison, while a Python-defined
-bound method's metadata includes its `self` or `cls` parameter. Many builtins and
-constructor classes have no matching Python function metadata; inspecting them
-with `Func.is_of` raises an error. This catalog follows the current guarded
-wrappers. It does not provide general Python reflection.
-
-Direct `Func.is_of` checks and `enforce_interface` also classify values
-differently: enforcement invokes function matching for ordinary Python-defined
-function values, while a bound method can satisfy the existing-attribute check
-without matching its function signature. Use the exported-function checks below
-before calling another contract.
-
-Public [event methods](/smart-contracts/events#call-signatures) and
-[unbound storage methods](/smart-contracts/storage#methods-through-storage-types)
-retain their declared receiver and storage authority. Retrieving a method from
-`Var.type` does not permit constructing writable storage.
-
-The native contract API excludes these helper surfaces:
-
-- Direct low-level deployment from ordinary contracts; call
-  `submission.submit_contract(...)`. The [deployment helpers](/reference/submission-internals#important-constraints)
-  are restricted to the active `submission` contract.
-- Imported-module data globals, raw storage/event handles and private-function
-  aliases. [Public callable aliases](/smart-contracts/imports/importing-contracts#public-callable-aliases)
-  have their own receiver and context checks; interface metadata does not export
-  an arbitrary global value.
-
-These boundaries prevent helper methods and callable values from acquiring
-another contract's storage authority or caller context. Supported descriptor
-metadata does not enable the excluded helper APIs.
-
-## Execution and storage boundaries
-
-Descriptors can pass between contract functions during the same execution,
-including through another contract, while preserving aliases and mutations.
-They cannot be persisted, emitted as event data, or returned as public
-transaction results, including inside nested containers. Return ordinary
-values extracted from their fields instead.
-
-Transferred descriptors must not contain callable or storage-handle
-attributes. Keep a transferred `Var` descriptor's `type` as its storage type
-marker; replacing it with an arbitrary class value can make transfer fail.
-
-A storage marker is class information, not permission to create storage.
-Calling `descriptor.type(...)` or a constructor alias does not create a
-storage declaration. See [Storage Overview](/smart-contracts/storage#declarations-and-storage-authority).
+- Descriptors can be passed between contracts during one execution, but not
+  stored, emitted or returned as a transaction result.
+- A storage marker describes storage and cannot create it. See
+  [Storage Overview](/smart-contracts/storage#declarations-and-storage-authority).
+- `Func.is_of` works on contract functions. Most built-in functions and classes
+  raise an error.
+- An ordinary contract cannot deploy through low-level helpers. Call
+  [`submission.submit_contract(...)`](/reference/submission-internals#important-constraints).
 
 ## Checking an interface safely
 

@@ -58,8 +58,7 @@ Use `approve PROPOSAL --active-backup active.json --authority authority.json
 --out approval.json` to sign a reviewed proposal. The normal `submit` command
 checks the proposal and transaction signatures against the current record.
 The proposal signature uses its own signing role, `wallet_approval`, so it
-never verifies as a transaction. Approvals from earlier wallet versions are
-refused; approve the proposal again.
+never verifies as a transaction.
 On the offline signer, authorize `account change-keys rotate` or
 `account change-keys recover` with the current recovery credential or master.
 Save and verify the encrypted replacement master before signing. Transfer

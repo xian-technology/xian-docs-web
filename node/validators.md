@@ -19,8 +19,7 @@ recovery source before starting. Exchange the peer ID and TLS pin with
 operators before connecting. Use a separate key for consensus. On a
 certified validator change, each node checks the scheduled set against
 its own keys and peer pins. [Resolve key conflicts](/node/#fresh-malachite-network)
-without resetting signing history. Use the rehearsal manifests for local
-qualification until a public network manifest is approved.
+without resetting signing history.
 
 If genesis contains a `validators.__consensus__` baseline, its member
 powers must match the initial roster. Strict bundles map member accounts
@@ -179,14 +178,14 @@ reject larger values. Every power change also keeps the active total within
 the application limit of `MaxInt64 / 8`, so no selection produces a
 validator update that consensus would reject.
 
-The local and draft mainnet bundles start in `manual` selection. The draft
-requires a minimum self bond of 100,000 XIAN and a minimum total bond of
+The `local` and `mainnet` bundles start in `manual` selection. The `mainnet`
+bundle requires a minimum self bond of 100,000 XIAN and a minimum total bond of
 500,000 XIAN for `add_member`. For a later switch to automatic selection,
 it configures at most 13 active validators, equal power, a 720-block rebalance
 interval, a one-epoch activation delay and a churn limit of one newcomer per
 rebalance. Newcomers add at most 20% of the power per rebalance
-(`max_new_power_bps` 2000). These values are rehearsal inputs for the final
-operator launch decision.
+(`max_new_power_bps` 2000). [Network Parameters](/reference/network-parameters#validators)
+lists every value.
 
 ## Governance and Overrides
 

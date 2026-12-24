@@ -175,8 +175,7 @@ reserves room for a full active segment, so deletion can occur before actual
 usage reaches the total. Cleanup runs at startup, rotation and hourly while the
 node is running, including idle periods. Expired files on a stopped node are
 removed when it starts again. Archives are uncompressed to avoid temporary
-duplicate storage during compression. Existing managed timestamped ZIP archives
-are included in cleanup; unrelated files are left alone.
+duplicate storage during compression. Unrelated files are left alone.
 Age is measured from each segment's last write. A record can therefore outlive
 the configured interval by the segment's time span and the cleanup interval;
 these are both bounded while the service is running.
@@ -193,8 +192,8 @@ at least the segment limit. Restart the application after changing logging
 configuration.
 
 Check the selected deployment's Docker logging driver for its separate
-container log limits. PostgreSQL and the Rust node retain their native record formats. Recreate existing
-containers to apply changed driver options. Do not delete or truncate files
+container log limits. PostgreSQL and the Rust node retain their native record formats. Recreate
+a container to apply changed driver options. Do not delete or truncate files
 inside Docker's log storage directly.
 
 Budgets apply per log root or container, not to the whole host. Include every
@@ -229,8 +228,7 @@ database as BDS. The proxy confirms the reader session with the node,
 compares synced RPC, committed and indexed heights, and checks both
 the block ID and application hash at the indexed tip. Require a zero
 signed height difference and no active BDS alerts before routing traffic.
-An index ahead of the node also fails this check. Pin the accepted genesis digest with `POSTGRAPHILE_GENESIS_SHA256`
-for a specific launch. Disable HTTP caching and stale responses.
+An index ahead of the node also fails this check. Pin the network's genesis digest with `POSTGRAPHILE_GENESIS_SHA256`. Disable HTTP caching and stale responses.
 
 Probe failures, alerts and lag close access with HTTP 503. Fresh checks
 reopen it automatically. Simulate an RPC interruption and a database
