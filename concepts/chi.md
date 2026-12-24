@@ -165,7 +165,10 @@ alone does not establish that the account can pay.
 For ordinary calls, `xian-py` and `xian-js` add two chi to a successful
 estimate by default. The helpers `chi_to_supply` and `chiToSupply` cap
 the result at 200,000 and reject estimates above that default. The JavaScript
-helper accepts a custom cap. Check the chain's `max_tx_chi` before setting
+helper accepts a custom cap. Withdrawals from a validator (`undelegate`,
+`unbond_self` and `claim_unbond`) get 120 chi instead, because other withdrawals
+can move their place in the queue. Pass the contract and function to the
+helper to get this margin. Check the chain's `max_tx_chi` before setting
 an explicit limit.
 
 State can change before inclusion. If a submission times out, check its
