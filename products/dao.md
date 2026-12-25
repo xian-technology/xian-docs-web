@@ -154,8 +154,8 @@ uv run --project ../xian-cli xian contract bundle validate contract-bundle.json
 uv run --group deploy python scripts/deploy.py --node-url http://127.0.0.1:26657
 ```
 
-`--unlock-seconds` sets how long unlocked tokens stay in the contract. It can never be
-changed. The [scripts](https://github.com/xian-technology/xian-dao/tree/main/scripts)
+`--unlock-seconds` sets how long unlocked tokens stay in the contract. No function can
+change it later. The [scripts](https://github.com/xian-technology/xian-dao/tree/main/scripts)
 folder also fills a local network with demo DAOs.
 
 ## Related Pages

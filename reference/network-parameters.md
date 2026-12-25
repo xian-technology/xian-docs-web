@@ -98,7 +98,8 @@ These values belong to the `governance` contract.
 | Swap fee of the DEX | 0.3% | 0.3% |
 | Wait after unlocking DAO voting tokens | 3 days | 3 days |
 
-The wait for DAO voting tokens can never change after genesis. The manager of
+No account can change the wait for DAO voting tokens after genesis. Only a
+[state patch](/node/protocol-governance) that the validators approve could. The manager of
 the [nameservice](/products/nameservice) sets the price and the period.
 
 ## Execution

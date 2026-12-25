@@ -150,6 +150,11 @@ a third or more of the power, so one that never signs halts the chain: approve
 only candidates whose node is already synced with the registered consensus
 key.
 
+**Smallest set that can replace a lost validator.** A `remove_member` vote needs
+four fifths of the voting power, and the missing validator counts too. With four
+equal validators the chain goes on when one is lost, but the other three hold only
+75% and cannot vote it out. Run at least five.
+
 Long outages that take the available voting power below quorum halt block
 production and prevent governance transactions from executing. Follow the
 [validator recovery runbook](/node/validator-operations-runbook#halt-recovery).
