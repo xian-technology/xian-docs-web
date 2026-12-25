@@ -90,18 +90,20 @@ Emit one small swap event after deployment:
 uv run python scripts/bootstrap_dex.py --recipe local-demo --emit-test-swap
 ```
 
-Control local demo amounts:
+Set the local demo amounts with the options of the script in `xian-stack`,
+which `bootstrap_dex.py` runs with the defaults shown here:
 
 ```bash
-LOCALNET_DEX_DEMO_TOKEN_SUPPLY=1000000 \
-LOCALNET_DEX_LIQUIDITY_CURRENCY_AMOUNT=10000 \
-LOCALNET_DEX_LIQUIDITY_DEMO_TOKEN_AMOUNT=10000 \
-LOCALNET_DEX_TEST_SWAP_AMOUNT=10 \
-uv run python scripts/bootstrap_dex.py --recipe local-demo
+uv run --project ../xian-stack python ../xian-stack/scripts/localnet-dex-bootstrap.py \
+  --rpc-url "$XIAN_NODE_URL" --emit-test-swap \
+  --demo-token-supply 1000000 \
+  --liquidity-currency-amount 10000 \
+  --liquidity-demo-token-amount 10000 \
+  --test-swap-amount 10
 ```
 
-The bootstrap parses these numeric values as exact decimal contract values. Use
-plain decimal strings such as `0.1` or `2500.75` when overriding them.
+The amounts are exact decimal contract values. Use plain decimal strings such as
+`0.1` or `2500.75`.
 
 Every bootstrap deployment and call supplies xian-py's simulated chi plus its
 2-chi margin. There is no fixed-budget mode: a paid transaction pays half of
