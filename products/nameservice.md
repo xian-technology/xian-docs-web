@@ -70,8 +70,13 @@ name or to deliver an approved one.
 ## The Manager
 
 One account manages the registry and receives the payments. It can change the
-price, the period and the contract allowlist, open or close registration, and
-name another manager. It cannot take a name away from its owner.
+price, the period and the contract allowlist, and open or close registration.
+It cannot take a name away from its owner.
+
+Handing over the role takes two steps. `set_manager` names the successor, who
+takes over with `accept_manager_role`. Until then the current manager keeps the
+role and the payments, and can stop with `cancel_manager_handover`.
+`get_pending_manager` returns the named successor.
 
 ## Related Pages
 
