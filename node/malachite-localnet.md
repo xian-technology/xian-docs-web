@@ -233,3 +233,11 @@ To resume the same chain, repeat `start` with the same home. If the checkouts
 are in separate locations, use `--stack-dir`, `--abci-dir`, or `--configs-dir`
 on the relevant commands. `start` also accepts `--node-bin` and `--app-bin`
 for alternate executable locations.
+
+If `start` fails, read `supervisor.log` in the home, then `app.log` and `node.log`
+in the folder of the node, such as `node-0`.
+
+A new release can change the execution rules that a chain fixes at genesis. An older
+local chain then no longer starts, and `app.log` ends with `components this build does
+not implement`. Local chains are not migrated. Initialize a new home, or go back to
+the release that created the old one.
