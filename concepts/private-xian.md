@@ -11,9 +11,9 @@ optimized prover awaits [independent review](https://github.com/xian-technology/
 
 1. **Set up the wallet.** Select the experimental network and a validating node you trust. Create a private wallet or restore its encrypted backup for that chain and pool. Save a copy and keep its password available. The public account that pays network fees needs its own funds and recovery material.
 2. **Receive an invoice from the recipient.** The recipient creates a fresh one-time invoice and shares the entire `xmi1:` text or invoice file directly with the payer. An invoice identifies where to deliver private notes. Anyone who sees it can look for the matching receipt.
-3. **Fund a private balance.** If the payer needs to move public XIAN into the pool, first approve the exact deposit allowance for `con_native_shielded_pool` and wait for its successful receipt. Then review and submit the deposit. Each operation has its own fee. A new allowance replaces the previous one, and zero revokes an unused allowance.
-4. **Review and pay.** Choose private XIAN, enter the amount and use the recipient’s one-time invoice. Check the destination, network, public fee payer and chi budget. Confirm once and wait for a successful receipt. The recipient can then sync their private wallet to see the finalized balance and spend eligible notes.
-5. **Withdraw to a public account.** To move XIAN out of the pool, choose withdrawal and review the public 64-character destination and disclosed payout. Change stays with the private wallet.
+3. **Fund a private balance.** To move public XIAN into the pool, the payer first permits `con_native_shielded_pool` to take the exact amount and waits for the successful receipt. The deposit follows as a second transaction. Each has its own fee. A new permission replaces the previous one, and zero removes it.
+4. **Review and pay.** Choose private XIAN, enter the amount and use the recipient’s one-time invoice. Check the destination, network, public fee payer and highest fee. Confirm once and wait for a successful receipt. The recipient can then sync their private wallet to see the finalized balance and spend eligible notes.
+5. **Withdraw to a public account.** To move XIAN out of the pool, choose withdrawal and review the public destination and disclosed payout. The wallets use your own public account when you name no other. Change stays with the private wallet.
 
 For wallet-specific controls and recovery steps, see the [mobile wallet](/tools/xian-wallet-mobile#private-xian), [browser wallet](/tools/xian-wallet-browser#private-xian) or [terminal wallet](/tools/xian-wallet-cli#private-xian).
 
@@ -30,6 +30,8 @@ A prepared private payment or withdrawal can be relayed by someone who possesses
 Each spend references 100 distinct, previously enrolled notes arranged as 50 possible input pairs. Nodes fetch those notes from committed state. A larger pool gives the wallet more pairs to choose from. The payment still carries the same number of references and proof bytes.
 
 The wallet spends two private notes. For an exact payment it can deliver both outputs to the recipient, who can then spend the received pair.
+
+A wallet whose whole balance is one note cannot spend it yet. **Prepare for spending** in the wallets, or `private prepare-spending` in the terminal, makes an empty deposit that adds a second note. It costs only the network fee.
 
 ## Transaction size
 

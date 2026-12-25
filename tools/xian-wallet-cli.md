@@ -212,19 +212,23 @@ xian-wallet receive --private-wallet recipient.wallet --out receive.xmi
 
 Use the sender’s private wallet and a funded public fee payer. The `private` commands and `send` accept decimal XIAN with up to eight fractional digits. The `shielded` scripting commands take integer atoms. One XIAN is 100,000,000 atoms.
 
-1. With an empty allowance, run `xian-wallet private deposit sender.wallet --from primary --amount 1.25 --out allowance.json`. Check the reported operation. The CLI simulates the public allowance using the validating node, which sees the payer, pool and amount. Approve the allowance with the fee payer and submit it. Wait for its successful receipt.
-2. Run `xian-wallet private deposit sender.wallet --from primary --amount 1.25 --chi-limit 5600 --out deposit.json`. When the finalized allowance equals the amount, this prepares the deposit. Review, approve and submit that operation separately. To cancel an unused allowance, prepare `xian-wallet private revoke --from primary --out revoke.json`, then approve and submit it.
-3. For a private payment, review the recipient’s invoice fingerprint, amount, fee payer, network and chi cap. Add `--review-only` to see these details before creating a spend record. When you authorize record creation, anyone with the resulting file can relay the approved movement. Keep it on your machine. The subsequent fee-payer signature authorizes the public account to pay the fee.
+1. Run `xian-wallet private deposit sender.wallet --from primary --amount 1.25 --out allowance.json`. This first proposal permits the pool to take exactly this amount. Your validating node simulates it and sees the payer, the pool and the amount. Approve and submit it, then wait for its successful receipt.
+2. Run the same command again with a new file, for example `--out deposit.json`. The permission now matches, so this prepares the deposit itself. Approve and submit it. To remove an unused permission, prepare `xian-wallet private revoke --from primary --out revoke.json`, then approve and submit it.
+3. For a private payment, check the invoice fingerprint, amount, fee payer, network and highest fee. `--review-only` shows them before a spend record exists. Anyone with the file that you create afterwards can submit the approved movement, so keep it on your machine. The signature of the fee payer only authorizes the fee.
 
-For a registered hybrid fee payer named `primary`, use its active backup and the current authority record obtained independently from your validating node. The example uses local caps measured on the experimental network. The CLI checks the supplied budget against the selected validating node’s current transaction limit before private record preparation and again when signing the fee-paying transaction. [Registered hybrid accounts](#registered-hybrid-accounts) · [Chi costs](/reference/chi-costs#native-private-payments)
+Each command shows its fee limit in XIAN: an estimate of your node for the permission, and the usual limit for the other steps. `--chi-limit` sets another one. The CLI checks that the public account can pay before it builds the record.
+
+A payment always uses two private pieces. When your balance is one single piece, `xian-wallet private prepare-spending sender.wallet --from primary --out prepare.json` adds an empty second one for the network fee. `private status` tells you when this is needed, and the largest amount one payment can move.
+
+For a registered hybrid fee payer named `primary`, use its active backup and the current authority record obtained independently from your validating node. The CLI checks the fee limit against the selected validating node’s current transaction limit before private record preparation and again when signing the fee-paying transaction. [Registered hybrid accounts](#registered-hybrid-accounts) · [Chi costs](/reference/chi-costs#native-private-payments)
 
 ```sh
-xian-wallet send --private-wallet sender.wallet --from primary --to receive.xmi --amount 1.25 --chi-limit 44000 --out pay.json
+xian-wallet send --private-wallet sender.wallet --from primary --to receive.xmi --amount 1.25 --out pay.json
 xian-wallet approve pay.json --active-backup active.json --authority authority.json --out pay.approval.json
 xian-wallet submit pay.json --approval pay.approval.json
 ```
 
-Check the proposal ID from local preparation when approving the fee. You can enforce the match with `approve --expected-proposal-id ID`. To withdraw, use `xian-wallet private withdraw sender.wallet --from primary --to PUBLIC_ADDRESS --amount 1.25 --chi-limit 44000 --out withdrawal.json`, then approve and submit it. The withdrawal amount and destination are public.
+Check the proposal ID from local preparation when approving the fee. You can enforce the match with `approve --expected-proposal-id ID`. To withdraw, use `xian-wallet private withdraw sender.wallet --from primary --amount 1.25 --out withdrawal.json`, then approve and submit it. The XIAN goes to the account of the fee payer, or to the one you name with `--to PUBLIC_ADDRESS`. The withdrawal amount and destination are public.
 
 ### Check a receipt or recover
 
