@@ -124,7 +124,8 @@ failed model response does not automatically retry the event.
 
 Event-triggered tasks should confirm the indexed event and relevant current
 state before submitting a transaction. If a workflow depends on DEX events,
-deploy and seed the DEX product first; base local networks do not include it.
+[create a pool with liquidity](/node/local-dex-bootstrap) first. A local network
+starts with the DEX contracts but without a pool.
 
 ## Safety
 
