@@ -1,6 +1,6 @@
 # Solana Bridge
 
-The [bridge](https://github.com/xian-technology/xian-bridge) moves tokens between
+The bridge moves tokens between
 Solana and Xian. It is a service run by an operator, not a contract: the operator
 holds the original tokens and controls minting and burning of the wrapped ones.
 Use a bridge only if you trust its operator.
@@ -69,6 +69,8 @@ curl -s "$BRIDGE_URL/solana_to_xian" \
   covered. Nothing was created, so retry with the same key.
 
 ## Run a Bridge
+
+The repository is private. The commands and links in this section need access to it.
 
 Try it first without any chain. The demo uses built-in models of both chains.
 
