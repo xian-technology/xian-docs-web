@@ -86,7 +86,7 @@ voting goes on for a quarter of the voting period, at most a day.
 ## Use The Website
 
 ```bash
-cd xian-dao
+cd xian-dao/web
 npm install
 npm run dev   # http://localhost:5190
 ```

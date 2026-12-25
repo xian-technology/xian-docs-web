@@ -75,7 +75,7 @@ ID, and upload the original file again. PixelSnek checks which parts are on the
 chain and sends only the missing ones.
 
 ```bash
-cd xian-nft
+cd xian-nft/web
 npm install
 npm run dev   # http://localhost:5180
 ```
