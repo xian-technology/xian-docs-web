@@ -225,7 +225,8 @@ only on a trusted local/private network; prefer HTTPS elsewhere.
   app claims) or known scam domain; treat anything but a verified domain with
   suspicion
 - transaction requests show the chi limit before approval: the simulated chi
-  plus a fixed 2-chi margin when the dapp did not set one (`Not estimated` if
+  plus the [SDK margin](/concepts/chi#estimate-before-submission), usually 2 chi,
+  when the dapp did not set one (`Not estimated` if
   estimation fails)
 - a transaction that runs out of chi because the chain state changed after the
   estimate is reported as such, so you can review it and try again

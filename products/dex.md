@@ -62,7 +62,7 @@ Behavior worth knowing before integrating:
   not `con_pairs`. To remove liquidity, approve the router (`con_dex`) on the LP
   token (`<lpToken>.approve(amount, to="con_dex")`) and then call
   `removeLiquidity(...)`. Resolve the per-pair LP token from
-  `con_pairs.pairs[pair_id, "lpToken"]` (or `con_pairs.lpTokenFor(pair_id)`).
+  `con_pairs.pairs[pair_id, "lpToken"]` (or `con_pairs.lpTokenFor(pair)`).
 - Fee-on-transfer tokens need no registration. Every swap calculates from what
   arrived, and the `...SupportingFeeOnTransferTokens` swaps do the same as the
   plain ones. When less arrives than was sent, the router sets

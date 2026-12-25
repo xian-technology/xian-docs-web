@@ -21,8 +21,8 @@ GET /api/abci_query/simulate_tx/<hex_encoded_payload>
 ```
 
 For ordinary calls without an explicit budget, the Python and JavaScript
-SDKs simulate using the intended nonce and add a two-chi margin to a
-successful estimate, subject to the transaction cap. A failed simulation
+SDKs simulate using the intended nonce and add a [margin](/concepts/chi#estimate-before-submission),
+usually two chi, to a successful estimate, subject to the transaction cap. A failed simulation
 stops automatic submission.
 
 Pass `chi` in Python or `chiSupplied` in JavaScript for native private pool
