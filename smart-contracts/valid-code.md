@@ -44,6 +44,7 @@ violations as `xian.lint.E0xx`.
 | `del` | `xian.syntax.unsupported_statement.delete` | remove dict entries with `pop(key)` instead |
 | `global`, `nonlocal` | `xian.syntax.unsupported_statement.global` / `.nonlocal` | no hidden shared state |
 | `match`, annotated assignment (`x: int = 0`), `type` aliases | `xian.syntax.unsupported_statement.match` / `.ann_assign` / `.type_alias` | outside the supported contract language |
+| type parameters of a function (`def f[T](x: int)`) | `xian.syntax.unsupported_statement.type_params` | outside the supported contract language |
 | `from x import y` | `xian.syntax.unsupported_statement.import_from` | use `import x` then `x.y` |
 | class definitions | `xian.syntax.unsupported_statement.class_def` | contracts are module/function based |
 | async functions, `async for`, `await` | `xian.syntax.unsupported_statement.async_function_def` / `.async_for`, `xian.syntax.unsupported_expression.await` | no async execution in contracts |
