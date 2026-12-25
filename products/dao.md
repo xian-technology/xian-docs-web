@@ -77,7 +77,7 @@ cancel any proposal before it runs, except one that only replaces the guardian.
 | `quorum_votes` | above 0 with a token, 0 with seats | the quorum is never lower than this |
 | `approval_percent` | 50 to 100 | share of votes for among for and against; for must always be more than against |
 | `proposal_votes` | 0 or more with a token, 0 with seats | votes needed to make a proposal |
-| `early_close` | `True` or `False` | end the vote once the missing votes cannot change the result |
+| `early_close` | `True` or `False` | end the vote once the missing votes cannot stop the approval; a certain defeat stays open |
 
 Rules, profile and guardian change only through an approved proposal. Open proposals
 keep the rules they started with. If a vote shortly before the end turns the result,
