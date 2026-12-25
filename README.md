@@ -1,81 +1,77 @@
 # xian-docs-web
 
-`xian-docs-web` is the public Xian Technology documentation site, built
-with [VitePress](https://vitepress.dev/). It owns the published docs
-content (concepts, getting-started, smart-contract guides, API references,
-tutorials, products, and tools) and keeps its repo-internal notes
-hidden under `.meta/` so they are not shipped as public pages.
+[![CI](https://github.com/xian-technology/xian-docs-web/actions/workflows/validate.yml/badge.svg)](https://github.com/xian-technology/xian-docs-web/actions/workflows/validate.yml)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
-The published site is the operator- and developer-facing source of truth
-for the entire Xian stack. When public behavior changes anywhere in the
-workspace, the docs change in the same change set (see the docs-impact
-gate in `xian-meta/docs/CHANGE_WORKFLOW.md`).
+`xian-docs-web` is the source of the Xian documentation at
+[docs.xian.technology](https://docs.xian.technology). It covers the whole stack for
+developers, node operators and users: concepts, guides, API reference, tutorials, products
+and tools.
 
-## Content Shape
+The site is built with [VitePress](https://vitepress.dev/). When public behavior changes in
+any Xian repo, the docs change with it.
+
+## Overview
 
 ```mermaid
 flowchart LR
-  Changes["Public behavior changes"] --> DocsGate["Docs impact gate"]
-  DocsGate --> Content["Published content tree"]
+  Repos["Xian implementation repos"] --> Changes["Public behavior changes"]
+  Changes --> DocsGate["Docs impact gate"]
+  DocsGate --> Content["Published content"]
   Content --> VitePress["VitePress build"]
-  VitePress --> Site["Public docs site"]
+  VitePress --> Site["docs.xian.technology"]
   Internal[".meta internal notes"] -. excluded by srcExclude .-> Excluded["Not published"]
-  Repos["Xian implementation repos"] --> Changes
 ```
+
+| Section | Content |
+| --- | --- |
+| `introduction/` | what Xian is, for first-time readers |
+| `getting-started/` | environment, first contract and deployment |
+| `concepts/` | consensus, chi, state, time, transactions, the VM and private payments |
+| `smart-contracts/` | how to write contracts |
+| `tutorials/` | complete walk-throughs, from a token to a multi-contract app |
+| `api/` | REST, GraphQL, WebSockets and dry runs |
+| `reference/` | lookup material |
+| `tools/` | SDKs, CLI, wallets and other tools |
+| `node/` | running and maintaining a node |
+| `products/` | DEX, NFTs, DAOs, bridge and other products |
 
 ## Quick Start
 
-Use Node.js 24 LTS (minimum supported version: 22.12.0). CI builds and deploys
-with Node.js 24. The default theme ships with VitePress; the local theme adds
-brand styling and interactive Mermaid diagrams.
+You need Node.js 22.12.0 or newer. CI builds and deploys with Node.js 24 LTS.
 
 ```bash
 npm ci
-npm run dev          # local dev server with hot reload
-npm run build        # production build
-npm run preview      # preview the production build
+npm run dev          # local server with hot reload
+npm run build        # production build in .vitepress/dist
+npm run preview      # look at the production build
 ```
 
-The site is statically generated; the build output goes to
-`.vitepress/dist`.
+## Writing Docs
+
+- Each section is a folder with an `index.md`. A page also needs an entry in the sidebar in
+  `.vitepress/config.ts`.
+- Mermaid diagrams work in every page and are interactive on the site.
+- Put internal notes in `.meta/`, which is never published.
+- The [change workflow](https://github.com/xian-technology/xian-meta/blob/main/docs/CHANGE_WORKFLOW.md)
+  says when a code change needs a docs change.
 
 ## Principles
 
-- **Current-state language.** Explain what the stack does and how to use
-  it, not how it changed. Avoid `now`, `old`, `new`, `still`, `no longer`
-  unless the historical contrast is essential for safe use.
-- **Public docs and internal notes are separate.** Published content
-  lives in the top-level content tree. Repo-internal architecture and
-  backlog notes live under `.meta/` so VitePress does not ship them.
-- **Docs travel with implementation changes.** Public-behavior changes
-  in any Xian repo include a docs update in the same change set; this
-  repo is the destination for that update.
-- **Concise, example-driven.** Prefer working examples and workflows
-  over internal terminology or changelog prose.
+- **Describe the present.** Explain what the stack does and how to use it, not how it
+  changed. Avoid "now", "new", "still" and "no longer" unless the contrast matters for safe
+  use.
+- **Docs travel with the change.** A change to public behavior and its docs belong
+  together.
+- **Examples first.** Prefer working examples over internal terms.
+- **Public and internal stay apart.** Architecture and backlog notes live in `.meta/`.
 
 ## Key Directories
 
-- Top-level content sections (each has its own `index.md`):
-  - `getting-started/` — environment setup, first contract, deployment
-    walk-through.
-  - `concepts/` — ABCI, consensus, chi, deterministic execution, state
-    model, time / blocks, transaction lifecycle, block execution, the
-    Xian VM, and private XIAN payments.
-  - `smart-contracts/` — contract authoring guidance.
-  - `api/` — REST, GraphQL, websockets, dry-runs.
-  - `tools/` — operator and developer tools.
-  - `node/` — node operator documentation.
-  - `tutorials/` — long-form, end-to-end walk-throughs (token, dice
-    game, multi-contract dapp, streaming payments).
-  - `reference/` — flat reference material.
-  - `products/` — optional repo-owned product surfaces.
-  - `introduction/` — high-level introductions for first-time readers.
-- `public/` — static assets served as-is.
-- `.vitepress/` — site theme, navigation, sidebar, and build
-  configuration.
-- `.meta/` — repo-internal notes (`ARCHITECTURE.md`, `BACKLOG.md`,
-  `GOLDEN_PATH_IMPLEMENTATION_LOG.md`, `PRODUCT_THESIS_AUDIT_*.md`,
-  `README.md`). Hidden from the published site.
+- the section folders above — published content
+- `public/` — static files
+- `.vitepress/` — configuration, navigation, sidebar and theme
+- `.meta/` — internal notes, hidden from the site
 
 ## Validation
 
@@ -85,19 +81,18 @@ npm run audit:dependencies
 npm run build
 ```
 
-CI and GitHub Pages builds fail on any npm advisory, including findings in
-dev dependencies.
-
-`npm run build` checks page generation and unresolved page links. Review
-sidebar coverage and render Mermaid diagrams separately; the build does not
-validate navigation completeness or browser-side diagram rendering.
+CI fails on any npm advisory, development dependencies included. The build finds broken page
+links. It does not check that every page is in the sidebar or that diagrams render, so look
+at both yourself.
 
 ## Related Docs
 
-- [AGENTS.md](AGENTS.md) — repo-specific guidance for AI agents and contributors
-- internal repo notes (hidden from the published site):
-  - `.meta/README.md`
-  - `.meta/ARCHITECTURE.md`
-  - `.meta/BACKLOG.md`
-  - `.meta/GOLDEN_PATH_IMPLEMENTATION_LOG.md`
-- `../xian-meta/docs/CHANGE_WORKFLOW.md` — docs-impact gate that drives updates here
+- [AGENTS.md](AGENTS.md) — guidance for AI agents and contributors
+- `.meta/README.md` — index of the internal notes
+- `.meta/ARCHITECTURE.md` — structure of the site
+- `.meta/BACKLOG.md` — open work and follow-ups
+- [`xian-meta`](https://github.com/xian-technology/xian-meta) — shared rules of the workspace
+
+## License
+
+MIT, see `LICENSE`.

@@ -91,7 +91,7 @@ points matter most:
   that a payout cannot land, and pruning removes them.
 - **Registered accounts.** On a network with strict accounts, deposits from Xian
   are off until you prepare
-  [one-time hybrid deposit accounts](https://github.com/xian-technology/xian-bridge#provisioning-one-time-policy-2-deposit-addresses)
+  [one-time hybrid deposit accounts](https://github.com/xian-technology/xian-bridge/blob/main/docs/OPERATIONS.md#one-time-deposit-addresses-on-a-strict-network)
   and set `BRIDGE_XIAN_HYBRID_DEPOSITS=1`.
 - **Changing a token pair.** Pause the workers and finish open transfers first.
 - **Restoring a backup.** An old database can pay a transfer twice. Follow the
