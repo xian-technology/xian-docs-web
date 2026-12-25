@@ -61,6 +61,33 @@ indicator before using the result. A committed failure consumes its nonce,
 discards contract writes and events, and incurs the applicable
 [fee](/concepts/chi#reservation-and-failure).
 
+## Common Messages
+
+The SDKs and the CLI estimate a transaction before they send it, so most of these
+mistakes cost nothing.
+
+| Message | What it means |
+| --- | --- |
+| `Cannot connect to host` | Nothing answers at the RPC URL. Check the port, `http` or `https`, and that the node runs. |
+| `Wrong chain_id` | The client was set up for another network. |
+| `Hybrid authorization required` | The network needs a [registered account](/concepts/account-security) with ML-DSA keys. A plain Ed25519 key cannot sign there. |
+| `Not enough coins to send.` | The sender has less than the amount. |
+| `Not enough coins approved to send.` | The token owner has not [approved](/smart-contracts/standards/xsc-0001) this spender for the amount. |
+| `Out of chi.` | `chi` was set by hand and is too low. Leave it out to use the estimate. |
+| `requires persisted __xian_ir_v1__ for contract '...'` | No contract has this name on this network. |
+| `Function '...' is not exported by contract '...'` | The name is misspelled, or the function has no `@export`. |
+| `ABI value must be <class 'decimal'>, got str!` | Pass `Decimal("1.5")`, or `fixed("1.5")` in TypeScript, instead of text. |
+| `decimal input requires decimal text` | A Python `float` is not exact. Pass `"1.5"` or `Decimal("1.5")`. |
+| `Contract must start with con_!` | Name the contract `con_...`. |
+| `Contract already exists.` | The name is taken on this network. |
+
+::: warning Check the recipient yourself
+`transfer` of a token accepts any text as recipient, and so do the SDKs. An address
+with a missing character or with `0x` in front is a valid destination that nobody can
+spend from. Accept only 64 lowercase hex characters, or the name of a contract that
+exists. The CLI and the wallets check this.
+:::
+
 ## Query/Service Errors
 
 Check node readiness and a [direct state query](/api/#examples) first.
