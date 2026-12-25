@@ -50,7 +50,9 @@ Choose one of two ways when you create a DAO. It cannot be changed later.
 - **Seats.** Each member on a list has a number of votes. Only an approved proposal
   changes the list.
 
-Members can delegate their votes to another account and take them back at any time.
+Members can delegate their votes to another account and take them back at any time,
+also while they have nothing locked. A delegation stays when everything is unlocked and
+counts again with the next lock.
 Locked tokens stay the property of the member. They are not part of the treasury.
 
 ## From Proposal To Execution
@@ -81,7 +83,9 @@ cancel any proposal before it runs, except one that only replaces the guardian.
 
 Rules, profile and guardian change only through an approved proposal. Open proposals
 keep the rules they started with. If a vote shortly before the end turns the result,
-voting goes on for a quarter of the voting period, at most a day.
+voting goes on for a quarter of the voting period, at most a day. This time, and the
+wait after an early end, count from the block after the vote, so a halt of the network
+cannot use them up.
 
 ## Use The Website
 
@@ -135,7 +139,9 @@ with Xian("http://127.0.0.1:26657", wallet=wallet) as client:
 ```
 
 Creating a DAO costs about 25,000 chi, a proposal 1,800, locking tokens 830 and a
-vote 1,550, no matter how many members have voted.
+vote 1,620, no matter how many members have voted. A vote that turns the result or
+ends the voting costs up to 1,800. It can need about 190 chi more than its simulation
+showed, so leave some room.
 
 ## Installing The Contracts
 
