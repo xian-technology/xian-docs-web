@@ -48,13 +48,14 @@ State patches and upgrades need preparation on every validator. Follow
 [Protocol Governance](/node/protocol-governance) and
 [Protocol Upgrades](/node/upgrading#protocol-upgrades).
 
-## What Nobody Can Change by Vote
+## What No Contract Call Can Change
 
 - the supply of XIAN
-- a transaction or block that is final
-- the rules of a contract that has no function for it, except through a public
-  state patch that the validators approve
+- the rules of a contract that has no function for it
 - the wait for unlocked [DAO voting tokens](/products/dao#who-votes)
+
+A public state patch that the validators approve can still write these values.
+It exists to repair errors. A transaction or block that is final stays final.
 
 ## Take Part
 
