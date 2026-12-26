@@ -50,6 +50,29 @@ chain ID, and readiness before routing traffic to the deployment. The
 [deployment role](https://github.com/xian-technology/xian-deploy/tree/main/roles/xian_malachite)
 describes the inventory variables and stopped-node maintenance commands.
 
+## Rootless Podman
+
+Docker Compose is the default. For a fresh Debian 13 or Ubuntu 26.04 host
+with systemd and cgroups v2, set `xian_container_runtime: podman` in the
+private inventory **before** installing the home. Run this from `xian-deploy`.
+
+```bash
+ansible-playbook -i "$INVENTORY" playbooks/bootstrap.yml
+```
+
+Bootstrap sets up Podman and a dedicated `xian-node` user with lingering.
+Install the prepared home under a direct path such as `/srv/xian-node`,
+owned by `xian-node` with directory mode 0700 and private file mode 0600.
+Use fully qualified, digest-pinned images. Follow the same release approval
+and lifecycle playbooks. The user manager starts Quadlets at boot and
+respects an explicit `stop.yml` across reboots. Before every validator start,
+the host account must be able to query Chrony. The service retries every five
+seconds until the [clock requirements](/node/malachite-localnet#synchronize-validator-host-clocks)
+are met. Apply the updated role with a rolling restart on existing installations.
+Keep the engine fixed for
+an installed node. See [host operations](https://github.com/xian-technology/xian-deploy/blob/main/docs/OPERATIONS.md#rootless-podman)
+for account, storage and service checks.
+
 ## Python-free validator
 
 The integrated image is the default. The native runtime is a second image
@@ -57,8 +80,9 @@ without Python, with its own signed release. Test it with the
 [local rehearsal](/node/localnet-e2e#packaged-validator-rehearsal) first. Python remains a dependency for Ansible on the controller
 and managed host. Neither validator process uses Python.
 
-Prepare a fresh home with `--runtime native --metrics` in step 2. Install
-it for UID and GID 10001 with directory mode 0700 and file mode 0600.
+Prepare a fresh home with `--runtime native --metrics` in step 2. On Docker,
+install it for UID and GID 10001 with directory mode 0700 and file mode
+0600. On Podman, use the [rootless account](#rootless-podman).
 The CLI places `genesis.json` beside `node.json` and leaves `app/` absent.
 Select `xian_malachite_runtime: native` in inventory. Keep existing homes
 and signing journals separate. Never run two signers for one identity.
@@ -72,7 +96,19 @@ ansible-playbook -i "$INVENTORY" playbooks/verify.yml
 ```
 
 On each Linux host, use the exact approved digest reference for `IMAGE`
-and the absolute private home path for `NODE_HOME`. Initialize once.
+and the absolute private home path for `NODE_HOME`. Initialize once
+using the command for your engine. For Podman run from `/` or another
+directory accessible to the service account.
+
+```bash
+sudo -u xian-node -H env XDG_RUNTIME_DIR="/run/user/$(id -u xian-node)" \
+  podman run --rm --pull=never --network none --read-only --cap-drop ALL \
+  --userns=keep-id:uid=10001,gid=10001 --user=10001:10001 \
+  --security-opt no-new-privileges:true \
+  --volume "$NODE_HOME:/var/lib/xian/malachite:rw,z" "$IMAGE" init
+```
+
+For Docker use the following command.
 
 ```bash
 docker run --rm --pull never --network none --read-only --cap-drop ALL \
