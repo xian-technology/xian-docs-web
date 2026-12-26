@@ -167,8 +167,10 @@ estimate by default. The helpers `chi_to_supply` and `chiToSupply` cap
 the result at 200,000 and reject estimates above that default. The JavaScript
 helper accepts a custom cap. Starting a withdrawal from a validator
 (`undelegate` or `unbond_self`) gets 20 chi and claiming it (`claim_unbond`) 120,
-because other withdrawals can change the validator's queue. Pass the contract
-and function to the helper to get this margin. Check the chain's `max_tx_chi` before setting
+because other withdrawals can change the validator's queue. `propose` and `vote`
+of a DAO and `unlock` of `con_dao_power`
+get 250, because a vote can turn the result. Pass the contract
+and function to the helper to get these margins. Check the chain's `max_tx_chi` before setting
 an explicit limit.
 
 State can change before inclusion. If a submission times out, check its

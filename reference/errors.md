@@ -82,10 +82,11 @@ mistakes cost nothing.
 | `Contract already exists.` | The name is taken on this network. |
 
 ::: warning Check the recipient yourself
-`transfer` of a token accepts any text as recipient, and so do the SDKs. An address
+`transfer` of a token accepts any text as recipient. An address
 with a missing character or with `0x` in front is a valid destination that nobody can
 spend from. Accept only 64 lowercase hex characters, or the name of a contract that
-exists. The CLI and the wallets check this.
+exists. The CLI, the wallets, `send` in `xian-py` and `token().transfer` in both SDKs
+check this. A plain contract call (`send_tx`, `sendTx`) does not.
 :::
 
 ## Query/Service Errors

@@ -80,6 +80,15 @@ violations as `xian.lint.E0xx`.
 | a statement after a line holding only `\`, or with a form feed in its indentation | `xian.lint.E028` | its indentation would not be what the source shows |
 | `break` or `continue` outside a loop, `return` outside a function, or augmented assignment to a tuple or list | `xian.lint.E029` | Python refuses to compile these too |
 
+## Code Outside Functions
+
+A network runs the code outside your functions when it deploys the contract, and
+refuses the contract if that code fails, for example with a division by zero or
+an event field of an unsupported type. The error starts with
+`contract module failed to load`, or `contract constructor failed` if the
+contract has a constructor. `xian-linter` reports it as `XVM003`, except where the
+answer depends on a chain. A contract you only import does not have to exist yet.
+
 ## Allowed Builtins
 
 The builtin allowlist is intentionally small:

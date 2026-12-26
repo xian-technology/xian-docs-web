@@ -225,7 +225,7 @@ The HTTP service returns:
 
 `xian-linter` may also include PyFlakes-style warnings with code `W001`. Processing
 errors from the wrapper itself are returned as `E000`; native VM IR validation
-failures are returned as `XVM002`. Compiler diagnostics use stable `xian.*`
+failures are returned as `XVM002`, and a contract that fails to load as `XVM003`. Compiler diagnostics use stable `xian.*`
 codes across the compiler and standalone service.
 
 Compiler admission is deterministic and rejects inputs that exceed any of
@@ -252,6 +252,7 @@ these bounds:
 | `xian.limit.*` | deterministic compiler admission bounds |
 | `W001` | PyFlakes-style warning from the standalone service |
 | `XVM002` | native Xian VM IR validation failed |
+| `XVM003` | the code outside the functions fails, so a network refuses the contract |
 
 See [Valid Code & Restrictions](/smart-contracts/valid-code) for the supported
 language surface.
