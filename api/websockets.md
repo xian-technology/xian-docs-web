@@ -99,6 +99,9 @@ query replaces its request ID and starts again at the current tip. A slow
 consumer can be disconnected if it falls more than 64 blocks behind or a send
 times out.
 
+The node sends a WebSocket ping every 30 seconds and closes a connection that
+answers neither of two. Browsers and the SDKs answer on their own.
+
 ## Dashboard Subscriptions
 
 The optional dashboard exposes `/ws` for live blocks, node status, state

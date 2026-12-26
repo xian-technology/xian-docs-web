@@ -71,14 +71,15 @@ The consensus WAL (`consensus.wal` in the node data directory) holds the
 votes this validator signed and the inputs of the height in progress. On
 restart the node replays it, so it does not sign a conflicting vote.
 
-A damaged WAL header stops startup. The node exits and logs
-`Actor panicked during startup 'Invalid WAL version'` or
-`Failed to read sequence number`. A missing or emptied WAL stops it with
-`consensus WAL is missing or empty on an initialized node`. A damaged entry
-after a valid header does not stop the node. On `Failed to read WAL entry N`
-it drops that entry and every later one; on `Failed to decode WAL entry N`
-it skips the entry. The signing journal still refuses a conflicting vote.
-Compare the node with its peers and keep the logs.
+A damaged header stops startup. The node exits and logs `Invalid WAL version`
+or `Failed to read sequence number`. A missing or emptied WAL stops it with
+`consensus WAL is missing or empty on an initialized node`. An entry with a
+wrong checksum stops it once with `Malachite safety halt: Corrupted WAL entry
+encountered`; the engine drops that entry and every later one, so the next
+start runs. An entry cut off at the end is dropped without a stop. An entry
+from another release stops every start with `failed to decode WAL entry`; run
+the release that wrote it. The signing journal still refuses a conflicting
+vote in all cases. Compare the node with its peers and keep the logs.
 
 Do not delete, truncate, recreate or replace the WAL with an older copy.
 A WAL without a vote the validator already signed can lead it to sign a

@@ -227,11 +227,13 @@ connection and supervise a single forward per validator.
 ```bash
 ssh -NT -o BatchMode=yes -o StrictHostKeyChecking=yes \
   -o ExitOnForwardFailure=yes -o StreamLocalBindUnlink=yes \
+  -o ServerAliveInterval=5 -o ServerAliveCountMax=2 \
   -L "$NODE_HOME/signer.sock:$SIGNER_HOME/signer.sock" "$SIGNER_SSH_HOST"
 ```
 
-The node exits when a signer exchange fails. Restore the forward before
-restarting the node. [OpenSSH socket forwarding](https://man.openbsd.org/ssh#L)
+The node exits when a signer exchange fails. The signer accepts a new session
+as soon as the old one ends, or after it was silent for 15 seconds. Restore the
+forward before restarting the node. [OpenSSH socket forwarding](https://man.openbsd.org/ssh#L)
 
 For a planned move, stop the old node and its forward. Move its matching
 application and Rust stores, WAL, network key and peer TLS key together, then start the
