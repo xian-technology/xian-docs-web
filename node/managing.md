@@ -139,8 +139,15 @@ Allow space for [retention backlogs](/node/pruning) and restore drills.
 ## Logs
 
 Use localnet `logs --home <home> --node <index>` to read native development
-process logs. For a container, inspect the node's Compose service logs and the
-rotating application logs under the prepared application home. Application log
+process logs. For Docker, inspect the Compose service logs. For rootless
+Podman, read the systemd user journal on the host.
+
+```bash
+sudo journalctl _UID="$(id -u xian-node)" _SYSTEMD_USER_UNIT=xian-node.service
+```
+
+For the integrated image also inspect the rotating application logs under
+the prepared application home. Application log
 settings live in `config/xian.toml`.
 
 Start at `INFO`, use `DEBUG` for focused diagnosis, and use `TRACE` only

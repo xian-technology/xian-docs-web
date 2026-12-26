@@ -87,7 +87,11 @@ additional listener.
 
 ## Remote Inventory
 
-The default runtime is `integrated`. For a fresh
+The container engine defaults to Docker Compose. Set
+`xian_container_runtime: podman` for [rootless Quadlet](/node/installation#rootless-podman)
+before host bootstrap.
+
+The application runtime defaults to `integrated`. For a fresh
 [Python-free validator](/node/installation#python-free-validator), set
 `xian_malachite_runtime: native` and prepare its home with `--runtime native`.
 The runtime selection is independent of the standard or MatRiCT genesis.

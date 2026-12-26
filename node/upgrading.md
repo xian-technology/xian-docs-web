@@ -209,7 +209,7 @@ python3 roles/xian_malachite/files/release_auth.py verify \
   inconsistent chain. Authenticated revocations persist even when later
   checks fail. Preserve the database. If lost, independently confirm the
   latest trusted versions and release sequence before recovery. Direct
-  Docker commands bypass these checks.
+  container or systemd commands bypass these checks.
 
 ## Choose the Procedure
 
