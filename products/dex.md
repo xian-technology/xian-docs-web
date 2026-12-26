@@ -52,7 +52,8 @@ Behavior worth knowing before integrating:
   public keys or exact named accounts. Public keys with uppercase letters
   or surrounding whitespace are rejected before updating the LP ledger.
 - `con_pairs.getPoolSnapshot(pair)` returns one committed view of a pool's
-  token IDs, reserves, and total LP supply. SnakX uses that view to refresh
+  token IDs, reserves, and total LP supply. The supply includes the protocol fee
+  that the next deposit or withdrawal mints first. SnakX uses that view to refresh
   quotes before submitting a swap or liquidity transaction.
 - SnakX scopes transaction history to the active chain and wallet account.
   If either changes during liquidity approvals, the remaining steps stop.
