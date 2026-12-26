@@ -53,7 +53,7 @@ the chain has proved that the earlier one failed or can no longer land.
 | `GET /api/transfers/{deposit_address}` | status and transaction links |
 | `POST /solana_to_xian_resume`, `POST /xian_to_solana_resume` | open an expired transfer again |
 | `POST /api/wallet/solana_deposit_message` | unsigned message to pay from a Solana wallet |
-| `GET /health` | state of the database, the worker and both chains |
+| `GET /health` | state of the database, the worker, both chains and the fee balances |
 
 ```bash
 curl -s "$BRIDGE_URL/solana_to_xian" \
