@@ -42,6 +42,8 @@ shape you use when reading state through `/get/<state-key>`.
   (`h[a], h[b] = h[b], h[a]`), chained assignments (`h[a] = h[b] = v`) and as
   a loop target. A helper in the same contract can write to a hash passed to it
 - hash keys can be multi-dimensional
+- a key is stored as its text, so `h[1]` and `h["1"]` are the same entry, and
+  so are `h[()]` and `h[""]`
 - foreign storage is read-only by design
 - values are encoded deterministically for consensus safety
 

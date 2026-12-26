@@ -72,6 +72,8 @@ for example:
 - `list[int]`
 - `dict[str, int]`
 - `dict[str, list[int]]`
+- `list[tuple[str, int]]`: one type for each position. A tuple type is only
+  allowed inside a container
 
 If `typecheck=True` is enabled, those nested container annotations are checked
 recursively at runtime.
