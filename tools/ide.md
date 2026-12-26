@@ -35,9 +35,11 @@ extension for it.
 Open a contract by name. Its panel lists the exported functions and the stored
 state. **Simulate** shows the result and the chi cost without a signature.
 **Send transaction** simulates first, then asks your wallet to sign. The outcome
-appears under the function. **Edit a copy** turns the source into a draft. If it says
-**No answer from the wallet**, the transaction may have been sent, so look into the
-wallet's activity before you send it again.
+appears under the function. If it says **No answer from the wallet**, the
+transaction may have been sent, so look into the wallet's activity before you send
+it again.
+
+**Edit a copy** turns the source into a draft.
 
 The IDE keeps a read-only copy with the original chain ID and RPC endpoint.
 Contract calls require both values to match the selected network. Otherwise the
