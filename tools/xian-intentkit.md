@@ -13,8 +13,11 @@ when explicit rules fully define the action.
 ## Start with a native localnet
 
 Prepare a [Malachite localnet](/node/malachite-localnet) through the init step.
-Keep `xian-intentkit` alongside the stack and SDK checkouts. Start Docker with
-a Compose version that supports `!override`. Set a model provider key in the shell, for example
+Keep `xian-intentkit` alongside the stack and SDK checkouts. Docker is the default.
+For experimental Podman support, export `XIAN_CONTAINER_RUNTIME=podman`
+before starting the localnet. Use a Compose provider that supports
+`!override`, additional build contexts, `--wait` and JSON status.
+Set a model provider key in the shell, for example
 `OPENROUTER_API_KEY`. From the workspace root, run the following commands
 with the same home you initialized.
 
@@ -35,7 +38,9 @@ node. The default development network supports direct RPC reads.
 uv run --project xian-cli xian network localnet stop --home ./malachite-dev
 ```
 
-Stopping retains Docker volumes and the private `intentkit/stack.env` under
+Status and stop use the engine selected at startup. Keep using that engine
+to access the same volumes on the next start. Stopping retains the volumes
+and the private `intentkit/stack.env` under
 the localnet home. Back up this file securely with the database. Its
 `ENCRYPTION_KEYS` value is needed to unlock stored wallets. Keep the local
 API on loopback because it has no login.

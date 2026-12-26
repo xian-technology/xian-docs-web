@@ -94,7 +94,7 @@ ports are in use, pass `--port-offset` during `init`. Pass `--nodes 1` for
 a single-validator development chain.
 
 To run [IntentKit v4](/tools/xian-intentkit) alongside the validators, add
-`--intentkit` to the start command. This requires Docker Compose and the
+`--intentkit` to the start command. This requires a compatible Compose provider and the
 `xian-intentkit` sibling checkout. The normal status and stop commands
 include the optional services automatically.
 

@@ -21,13 +21,17 @@ or a system contract. For everyday development, start a
 
 Start with the [sibling workspace](/getting-started/dev-environment#recommended-workspace).
 The core and full suites also need [xian-js](https://github.com/xian-technology/xian-js)
-beside `xian-stack`, Node.js 24, npm and Docker.
+beside `xian-stack`, Node.js 24, npm and either Docker or Podman.
 
 ```bash
 cd xian-stack
 uv sync --locked --group dev
 make localnet-e2e
 ```
+
+Docker is the default. To run PostgreSQL with Podman, start your Podman
+machine on macOS and run `make localnet-e2e XIAN_CONTAINER_RUNTIME=podman`.
+The validator processes still run on the host.
 
 The harness builds the node, starts five validators with one-second blocks and a
 PostgreSQL container, runs the phases and stops everything. If a phase fails,
@@ -92,7 +96,13 @@ make localnet-e2e LOCALNET_E2E_SUITE=intentkit-x402 LOCALNET_E2E_INTENTKIT_X402=
 `make validator-e2e` builds the unsigned `xian-validator:local` image and runs a
 standard and a private-payment network with five containers each. It checks
 payments, votes, a full restart, catch-up after a forced stop and a snapshot
-restore. Keep the ports 45200, 45203, 45206, 45209 and 45212 free.
+restore. Keep the ports 27200, 27203, 27206, 27209 and 27212 free.
+
+To run the containers in Podman, first load an existing development image
+with `docker image save xian-validator:local | podman load`. Then run
+`make validator-e2e XIAN_CONTAINER_RUNTIME=podman`. The Podman rehearsal
+uses the local image without rebuilding it. Use Docker for strict build and
+manifest checks.
 
 - `make validator-build` builds only the image.
 - `make validator-operator` checks the handoff between `xian-cli`, `xian-deploy`
