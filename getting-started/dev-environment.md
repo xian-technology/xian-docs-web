@@ -55,7 +55,7 @@ From the workspace root, run the checks for the component you are changing.
 
 ```bash
 uv run --project xian-cli --no-sync xian --help
-(cd xian-contracting && uv run --no-sync pytest tests/unit/test_compiler.py tests/unit/test_lmdb_store.py tests/integration/test_numeric_profile_conformance.py)
+(cd xian-contracting && uv run --no-sync pytest -m "" tests/unit/test_compiler.py tests/unit/test_lmdb_store.py tests/integration/test_numeric_profile_conformance.py)
 (cd xian-abci && uv run --no-sync pytest tests/abci_methods/test_query.py tests/abci_methods/test_finalize_block.py)
 make -C xian-stack validate
 ```
