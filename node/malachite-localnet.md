@@ -214,9 +214,10 @@ checks the order of the committed timestamps independently of the host clock.
 On Linux validator hosts, run Chrony with the infrastructure's trusted time
 sources. The Ansible deployment checks `chronyc tracking` and requires an
 estimated host clock error at or below 250 milliseconds for validator deploy,
-restart, and status. Set `xian_malachite_manage_chrony: true` to install and
+upgrade, restart and status. Set `xian_malachite_manage_chrony: true` to install and
 enable it on supported Debian or Ubuntu hosts. Monitor the host continuously
-with `chronyc tracking` and `chronyc sources -v`. Docker can restart a
+with `chronyc tracking` and `chronyc sources -v`. Validator Quadlets repeat the
+check before every container start. Docker can restart a
 container independently of the Ansible check. [Chrony tracking reference](https://chrony-project.org/doc/latest/chronyc.html#tracking)
 
 ## Read Logs and Stop

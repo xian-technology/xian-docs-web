@@ -65,7 +65,11 @@ Install the prepared home under a direct path such as `/srv/xian-node`,
 owned by `xian-node` with directory mode 0700 and private file mode 0600.
 Use fully qualified, digest-pinned images. Follow the same release approval
 and lifecycle playbooks. The user manager starts Quadlets at boot and
-respects an explicit `stop.yml` across reboots. Keep the engine fixed for
+respects an explicit `stop.yml` across reboots. Before every validator start,
+the host account must be able to query Chrony. The service retries every five
+seconds until the [clock requirements](/node/malachite-localnet#synchronize-validator-host-clocks)
+are met. Apply the updated role with a rolling restart on existing installations.
+Keep the engine fixed for
 an installed node. See [host operations](https://github.com/xian-technology/xian-deploy/blob/main/docs/OPERATIONS.md#rootless-podman)
 for account, storage and service checks.
 

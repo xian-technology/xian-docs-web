@@ -146,6 +146,11 @@ Podman, read the systemd user journal on the host.
 sudo journalctl _UID="$(id -u xian-node)" _SYSTEMD_USER_UNIT=xian-node.service
 ```
 
+If a Podman validator keeps restarting before the container appears, look for
+clock errors here. Run `sudo -u xian-node chronyc -n tracking` on the host and
+check `chronyc sources -v`. Once Chrony synchronizes and the estimated clock
+error is at most 250 ms, the next startup check can pass.
+
 For the integrated image also inspect the rotating application logs under
 the prepared application home. Application log
 settings live in `config/xian.toml`.
