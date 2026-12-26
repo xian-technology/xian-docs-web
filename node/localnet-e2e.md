@@ -38,6 +38,7 @@ start a fresh run.
 | `LOCALNET_E2E_NODE_BIN` | use this node binary instead of building one |
 | `LOCALNET_E2E_BUILD=0` | reuse the last release binary |
 | `LOCALNET_E2E_PORT_OFFSET` | move the ports, counted from 37000. The default range is 27000 to 27032 |
+| `LOCALNET_E2E_NATIVE_APP_BIN` | use this native application (`xian-replay`) instead of building one |
 
 Give concurrent runs different port ranges, outside the host's dynamic TCP ports.
 
