@@ -131,6 +131,9 @@ to set the conversion rate and a [`reward_change` vote](/node/governance-web#rew
 to set the fee split. The following rules apply to state patches.
 
 - `__execution_policy` cannot be patched.
+- Other keys that start with `__` belong to the node, for example the nonces
+  (`__n.`). A patch can write only the fee policy, the chi minimums and the
+  runtime features.
 - `__evidence_policy` cannot be patched or deleted. The node maintains its
   retention target, duration-growth schedule and security checkpoints. A patch to
   `validators.config:unbonding_period_days` must use an integer from 0 through
