@@ -47,7 +47,9 @@ numbers.
 
 Each browser keeps one workspace (editor, environment, deployed contracts and
 their state) in IndexedDB and restores it on the next visit. If the browser
-blocks site storage, the workspace lasts until the tab is closed.
+blocks site storage, the workspace lasts until the tab is closed. When another
+tab has saved a different workspace, the playground stops saving and asks which
+one to keep.
 
 A share link carries the workspace in the URL fragment (`#w=...`,
 deflate-compressed), so it never reaches a server. Opening one asks before it
