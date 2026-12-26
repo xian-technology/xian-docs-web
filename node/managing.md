@@ -56,6 +56,9 @@ xian node health --expect-chain-id "$CHAIN_ID" --require-bds
 
 `status` emits JSON even during an outage. Use `health` in automation for
 a nonzero exit on failure. Inspect `issues`, `ready`, `peer_count` and `bds`.
+`node_info.version` is the release of the consensus node and
+`application_version` that of the application. If they differ, only one of the two
+was updated.
 The probes run sequentially. A busy indexer can briefly lag by a block.
 Check whether the gap closes. A valid peer report with zero connections
 can pass on an isolated node. Verify the expected peers separately.
@@ -70,6 +73,10 @@ between blocks. It starts at zero on an empty store. The shared rules
 raise `XianNodeInfoMissing` if a reachable target omits this gauge or
 `xian_node_info` for two minutes. Check the exporter before relying on
 block progress alerts for that target.
+
+If the application does not answer the node for ten seconds, the node logs
+`the application has not answered yet`. It keeps waiting, so look at the
+application.
 
 ### Signing alerts
 

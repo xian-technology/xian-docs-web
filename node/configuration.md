@@ -70,6 +70,8 @@ application reads its own `config/xian.toml` for local settings such as
 simulation limits, logging, and the optional `[bds]` database connection.
 Set `[bds].rpc_url` to a trusted native RPC that serves the required
 [committed history](/api/#malachite-committed-history).
+Write numbers and `true` or `false` without quotes. The application refuses to
+start on a value of the wrong type and names the setting.
 
 The optional `retention` object in `node.json` defaults to full history.
 Review [pruning safeguards](/node/pruning) before changing it. The
