@@ -166,6 +166,23 @@ local testing (`--no-start-governance-handoff`), start it later by re-running
 the bootstrap script. A handoff already pending to the configured governance
 contract stays in place when bootstrap is run again.
 
+When `governance` accepts `con_oracle`, the former governor may no longer
+report prices and its last price stops counting. With the default bootstrap it
+is the only reporter, so there is no price until governance names reporters:
+nobody can open a vault, borrow, take collateral out of a vault with debt or
+liquidate. Repaying and closing a vault keep working. To avoid the gap, do this
+in order:
+
+1. Run the bootstrap with `--no-start-governance-handoff`, with at least three
+   independent accounts in `XIAN_STABLE_ORACLE_REPORTERS` and with
+   `XIAN_STABLE_MIN_REPORTERS_REQUIRED=2`.
+2. Let each of them report with `con_oracle.submit_price(...)`, and check the
+   fresh prices with `con_oracle.get_reports(asset)`.
+3. Run the bootstrap again with the same variables and without the option, which
+   starts the handoff.
+4. Let governance accept `con_oracle`, and check that `price_info(asset)` still
+   returns a price.
+
 ## Deployment Readiness
 
 This is a deployable reference implementation. Production use requires an

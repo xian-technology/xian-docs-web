@@ -48,6 +48,13 @@ Behavior worth knowing before integrating:
   the pair exists. `createPair(tokenA, tokenB)` and router auto-creation during
   `addLiquidity` use the registered token; an optional `lpToken` argument is
   accepted only when it matches that registration.
+- `registerLpToken` accepts only an unchanged `con_lp_token` whose minter is
+  `con_pairs` and which was deployed without a contract owner. It compares the
+  hash of the token's canonical source and refuses anything else with
+  `SNAKX: INVALID_LP_TOKEN`, so the DEX owner cannot take what a new pair
+  receives. If a later compiler version changes the canonical source, no new LP
+  token can be registered until governance updates `con_pairs`. Existing pairs
+  keep working.
 - LP transfers, approvals, and mint recipients require lowercase hexadecimal
   public keys or exact named accounts. Public keys with uppercase letters
   or surrounding whitespace are rejected before updating the LP ledger.
