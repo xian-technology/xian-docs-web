@@ -36,6 +36,9 @@ the same address in the browser and mobile wallets: [Create an account](/concept
 `account list` and `receive` show the address that an account has on the selected network.
 There is none until the wallet has reached the network once.
 
+If a network took over your old address, it comes first. `account upgrade NAME --out FOLDER`
+gives it new keys and keeps them in the vault. After that it sends like every other account.
+
 The vault asks for a password when an operation needs the signing key.
 Keep encrypted backups in a separate location. Use `account restore-backup
 FILE` to verify and restore a backup. `account restore NAME
@@ -51,10 +54,15 @@ A machine that is never connected can't ask the network which kind of account it
 once, with `network add … --strict-accounts`, before you create the account. It can then sign
 with `approve` from the first transaction on, and a connected machine prepares and submits.
 
+After a change of the keys, or for an old address, give the offline machine the current public
+record: `account export-authority NAME --out authority.json` on your own verifying node, then
+`approve PROPOSAL --account NAME --authority authority.json --out approval.json`.
+
 If somebody may have seen the keys, `account change-keys rotate` replaces them and the address
 stays the same. Afterwards you need the new backup files, because the recovery phrase alone
 no longer opens the account. `account change-keys recover` does the same if only the
 recovery keys are left. Save the new master backup in a second place before you submit.
+Then `account add-keys NAME --active-backup FILE` takes the new keys into the vault.
 
 To give an address of the old network its first new keys, use `account upgrade --out FOLDER`.
 See [Move your old XIAN](/concepts/move-old-xian).
@@ -213,13 +221,13 @@ A `completed` submission reports a successful finalized transaction.
   pools with an explicit spend allowance and minimum output. Use `nft inspect` and
   `nft transfer` for XSC-0005 ownership and transfers.
 - Use `message sign` and `message verify` with the chain-bound Xian message
-  envelope. WalletConnect requires Node.js 22 or later, `walletconnect setup`,
+  envelope. Accounts with new keys sign transactions, not messages. WalletConnect requires Node.js 22 or later, `walletconnect setup`,
   and a Reown project ID.
 - Use `x402 quote`, `x402 approve`, and `x402 submit` for exact GET payments.
   Quote with `--asset currency` for XIAN or the deployed contract name of an
   [XSC-0002 token](/smart-contracts/standards/xsc-0002#x402-exact-payments).
-  Approve with `x402 approve offer.json --active-backup FILE --out payment.json`
-  using the registered buyer's active backup. The wallet checks token support
+  Approve with `x402 approve offer.json --account NAME --out payment.json`. A new
+  account needs one earlier transaction for this. The wallet checks token support
   and reads the permit nonce from the selected token.
 
 ## Private XIAN
@@ -266,11 +274,11 @@ Each command shows its fee limit in XIAN: an estimate of your node for the permi
 
 A payment always uses two private pieces. When your balance is one single piece, `xian-wallet private prepare-spending sender.wallet --from primary --out prepare.json` adds an empty second one for the network fee. `private status` tells you when this is needed, and the largest amount one payment can move.
 
-For a fee payer whose keys are in backup files, use its active backup and the current authority record obtained independently from your validating node. The CLI checks the fee limit against the selected validating node’s current transaction limit before private record preparation and again when signing the fee-paying transaction. [Offline approval and keys](#approve-offline-and-change-keys) · [Chi costs](/reference/chi-costs#native-private-payments)
+The account `primary` pays the fee and signs with the vault password. The CLI checks the fee limit against the selected validating node’s current transaction limit before private record preparation and again when signing the fee-paying transaction. [Chi costs](/reference/chi-costs#native-private-payments)
 
 ```sh
 xian-wallet send --private-wallet sender.wallet --from primary --to receive.xmi --amount 1.25 --out pay.json
-xian-wallet approve pay.json --active-backup active.json --authority authority.json --out pay.approval.json
+xian-wallet approve pay.json --account primary --out pay.approval.json
 xian-wallet submit pay.json --approval pay.approval.json
 ```
 
