@@ -12,15 +12,24 @@ and read `/get/_accounts.records:<address>` on a trusted node.
 | No registry | Spend using the Ed25519 key for that address. |
 | Migration policy (v1) | Enroll an existing address while enrollment is open. Its balance and address carry over. Unenrolled addresses still depend on Ed25519. |
 | Strict policy (v2) | Use an account provisioned at genesis, or create a new address from the initial active and recovery public keys. The chain requires hybrid authorization for outgoing transactions. |
+| Strict policy (v2) with `enrollment_open` | The same. In addition, an old Ed25519 address that genesis lists can register new keys once while the field is `true`. Its old key can do nothing else. |
 
 At a fresh strict genesis, every account address with a nonzero XIAN
-allocation must have a valid active and recovery key record in genesis.
+allocation must have a valid active and recovery key record in genesis, or be
+listed as an old address that can upgrade. Never both.
 This includes balances assigned through genesis rewards. Write each funded
 key as exactly 64 lowercase hex characters. Genesis rejects uppercase and
 whitespace-padded keys even if the canonical address has a record. Operators should
 verify each record with its holder before approving the genesis hash.
 Once the chain is running, a newly derived address can receive XIAN before
 registration. Register both roles before spending.
+
+On a strict network, only genesis can list an address. Read
+`/get/_accounts.legacy:<address>` to check one. The upgrade stays open for one
+year after launch. Then the validators close it with a
+[state patch](/concepts/governance), and no patch can open it again. An address that has not upgraded by
+then keeps its balance, but its holder can no longer move it. See
+[Move your old XIAN](/concepts/move-old-xian).
 
 On a v1 network, closing enrollment leaves the account policy at v1.
 Verify the committed policy before choosing a signing method.
@@ -42,6 +51,11 @@ the chain ID, nonce, call arguments and chi limit.
   while it is trusted. Supply possession proofs for the new roles. Confirm
   the committed record before treating the address as protected. Closing
   enrollment leaves the unenrolled accounts under Ed25519.
+- **Upgrade an old address.** On a strict network with `enrollment_open: true`,
+  a listed address enrolls the same way. The old key signs this one transaction,
+  which binds the new keys, the address, the nonce and the chain ID, so it
+  can't be replayed on another chain. The address pays `transition_chi` from its
+  own balance. From the next block on, only the new keys count.
 - **Rotate or recover.** Use the current recovery credential or its offline
   master to approve replacement of both roles. Each incoming role must prove
   possession. The active credential can spend until the replacement commits.

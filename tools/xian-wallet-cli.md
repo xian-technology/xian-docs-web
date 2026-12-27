@@ -65,6 +65,10 @@ Save and verify the encrypted replacement master before signing. Transfer
 the signed file to your verifying node and use `account submit-transition`.
 After the new record commits, `account restore-active` can reconstruct the active
 backup from the matching master and a freshly exported authority file.
+
+To give an address of the old network its first new keys, use `account upgrade --out FOLDER`.
+See [Move your old XIAN](/concepts/move-old-xian).
+
 The wallet guide covers custody and recovery files. [Hybrid account workflow](https://github.com/xian-technology/xian-wallet-cli/blob/main/docs/WALLET.md#hybrid-accounts)
 
 The default node RPC is `http://127.0.0.1:26657`. Use the [node CLI](/tools/xian-cli)

@@ -56,13 +56,25 @@ peers. Ordinary transfers remain visible on the ledger.
 
    In the decoded [ABCI response](/api/#examples), look for
    `version` equal to `2`. Version 1 allows unregistered addresses to spend with
-   Ed25519 alone, even after enrollment closes. A missing policy or failed
+   Ed25519 alone, even after enrollment closes. A version 2 policy can also have
+   `enrollment_open`. While it is `true`, addresses of the old network that genesis
+   lists can [register new keys once](/concepts/move-old-xian). They can't
+   spend before that. A missing policy or failed
    query cannot establish strict protection. Check the [account record](/concepts/account-security#create-enroll-and-recover)
    and epoch before signing.
 3. **Check the deployment separately.** Verify the agreed genesis digest,
    validator keys, peer roster and release approval with the operators.
    The policy query reports account rules only. A successful `/ready`
    check tells you the node has a recent matching checkpoint.
+
+## Old addresses
+
+An old address has only an Ed25519 key. On a strict network this key can do one
+thing: register the new keys, once, for an address that genesis lists. It
+can't spend, approve or sign a permit. That one step still depends on
+Ed25519. Somebody who can forge such a signature could take over a listed address
+that has not upgraded, so upgrade early. The validators close
+the upgrade one year after launch.
 
 ## Choose your next step
 
