@@ -39,10 +39,45 @@ The same words give the same accounts in all three wallets. To move to another d
 install a wallet there and restore the words.
 
 - Whoever has the words has your XIAN. Nobody from Xian ever asks for them.
-- If somebody may have seen them, create a new wallet and send everything there.
+- If somebody may have seen them, [act at once](#if-somebody-saw-your-words).
 - Add as many accounts as you like. The same words bring them back.
 - [Private XIAN](/concepts/private-xian) and an account whose keys were changed also need
-  their backup file. The wallet tells you when you save one.
+  their backup file. The wallet tells you when you save one. A backup file of the whole wallet
+  opens in all three wallets. Only the browser and mobile wallets take private XIAN from it.
+
+## If somebody saw your words
+
+Whoever knows your words can send from **all** accounts that come from them. The safe way is a
+new wallet with new words:
+
+1. Create it on another device or in another browser profile, because each wallet app holds
+   one set of words. Write down its words and copy its address.
+2. Send everything there from each of your accounts. Leave nothing behind that you need:
+   tokens, NFTs, names and your stake belong to the old address.
+
+If one account has to keep its address, give it other keys. In the browser and mobile wallet,
+open **Settings → Change keys** with this account in use. In the terminal, use
+[`account change-keys`](/tools/xian-wallet-cli#approve-offline-and-change-keys).
+
+1. Save the backup file with the new keys and give it a password of its own.
+2. Let the wallet open the file once. It sends nothing before.
+3. Confirm the price. It is 8.192 XIAN and comes out of the balance of this account.
+
+The account keeps its name, its address and everything it holds. From then on:
+
+- Your twelve words alone no longer open this account. Another device needs the words **and**
+  the backup file. Without the file and its password, nobody can bring the account back.
+- Your other accounts from the same words stay open to whoever knows them. Each one needs
+  this step of its own.
+- A second wallet with the same words says that the keys were changed. Open the backup file
+  there, and it can send again.
+- To change the keys once more, you need the backup file: **Settings → Hybrid account keys**.
+
+An account that never sent anything can't get other keys yet, because the network doesn't know
+its first ones. Use a new wallet for it.
+
+If your wallet says that the keys were changed and it wasn't you, somebody else has your words and
+now controls this account. Send everything from your other accounts to a new wallet at once.
 
 ## Your address on another network
 
@@ -58,6 +93,7 @@ from another one.
 | **Protect your account** | This address comes from the old network. [Give it new keys once](/concepts/move-old-xian). |
 | "Account 1 (new)" next to "Account 1" | The network took over your old address. The new one belongs to the same words, and both are yours. |
 | A site can't get a permission or a payment signed | The network does not know the keys of your account yet. Send something first, then try again. |
+| "The keys of this account were changed" | You or somebody with your words gave the account [other keys](#if-somebody-saw-your-words). Open the backup file from then. |
 | No address for an imported private key | The network requires new accounts and does not know this key. Add an account in the wallet. |
 | The network says something else than before | Your address stays. Use another node before you send, because this one may be wrong. |
 

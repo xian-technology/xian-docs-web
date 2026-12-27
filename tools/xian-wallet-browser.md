@@ -11,10 +11,14 @@ An account from the old network needs new keys before it can send. The wallet sh
 **Protect your account** for it: [Move your old XIAN](/concepts/move-old-xian#in-a-wallet).
 
 If somebody may have seen your twelve words, create a new wallet and send everything there.
-An account that has a master backup file, for example from **Protect your account**, can
-also get other keys and keep its address, under **Settings → Hybrid account keys**. Save the new
-backup with a password of at least 12 characters, and let the wallet open it once before you
-send the change. More about it: [Account security](/concepts/account-security).
+To keep the address of one account, give it other keys under **Settings → Change keys**. You
+need no old backup file for it. Afterwards your words alone no longer open this account, only
+together with the new backup file: [If somebody saw your
+words](/concepts/create-account#if-somebody-saw-your-words).
+
+An account that has a backup file, for example from **Protect your account** or from an earlier
+change, gets other keys under **Settings → Hybrid account keys**. More about it:
+[Account security](/concepts/account-security).
 
 ## Install a Release
 
@@ -46,7 +50,8 @@ targets loopback endpoints; add an explicit preset for any other network.
 The phrase restores all accounts made from it, here and in the other Xian wallets. Private
 XIAN and accounts whose keys were changed are not part of it: they come back only from a
 backup file, which you export under **Settings → Encrypted backup**. Private XIAN also needs its own
-password again.
+password again. The file opens in all three wallets. Importing it here replaces the accounts of
+this wallet, and the password of the file becomes that of the wallet.
 
 RPC endpoints must use HTTP or HTTPS. Remote plaintext HTTP endpoints require a per-preset opt-in. Prefer HTTPS for
 anything outside a trusted local or private environment.
@@ -62,7 +67,7 @@ and the network name to change networks.
 | --- | --- |
 | Wallet | accounts, names, contacts, staking, private XIAN |
 | Backup | recovery phrase, private key, encrypted backup |
-| Security | auto-lock, hybrid account keys |
+| Security | auto-lock, change keys, hybrid account keys |
 | Network | networks, block explorer |
 | Preferences | light or dark appearance, popup or side panel |
 

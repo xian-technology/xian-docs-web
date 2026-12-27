@@ -48,6 +48,22 @@ older addresses and other used accounts of the phrase. Without a connection, run
 `account watch NAME ADDRESS` adds a public address for balance checks and
 transaction preparation.
 
+### One backup file for every Xian wallet
+
+```sh
+xian-wallet account backup --all --out my-wallet.json
+xian-wallet account restore-backup my-wallet.json
+```
+
+The first command saves all accounts, also those with changed keys, in the encrypted file that
+the browser and mobile wallets import. The second one opens such a file from any of the three
+wallets and adds its accounts to those you have. It replaces none of them, and it says what it
+could not take over. Contacts, watched addresses and private XIAN are not in the file that this
+wallet writes.
+
+The browser and mobile wallets work differently: importing a file there replaces the accounts
+of that wallet, and the password of the file becomes the password of the wallet.
+
 ### Approve offline and change keys
 
 A machine that is never connected can't ask the network which kind of account it needs. Tell it

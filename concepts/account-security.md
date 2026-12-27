@@ -95,7 +95,10 @@ the next nonce and sign the recovery again. If the maximum nonce
 for spending, rotation or recovery.
 :::
 
-After a rotation, the twelve words alone no longer open the account. Keep the new backup file.
+The twelve words hold both roles of a new account. So all three wallets can
+[replace its keys](/concepts/create-account#if-somebody-saw-your-words) the first time without an
+older backup file, once the account has sent something. After a rotation, the words alone no
+longer open the account. Keep the new backup file: it holds the recovery credential for the next one.
 
 An encrypted master backup can recreate both roles. Store it offline and
 keep its password separately. If you lose both the recovery credential and
