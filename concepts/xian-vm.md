@@ -71,7 +71,9 @@ Storage writes snapshot values, and reads return detached copies. Mutating a
 read value changes storage only after an explicit write. Cycles may exist in
 memory but cannot cross storage or public result boundaries. The native heap
 limits live object accounting to 128 MiB and 1,048,576 objects; mutable objects
-remain retained until execution ends. Boundary traversal and rendering are
+remain retained until execution ends. The limit includes the values that a
+transaction has read from or written to storage, and one transaction shares it
+with all contracts it calls and all constructors it runs. Boundary traversal and rendering are
 bounded, and a limit failure rolls back transaction effects.
 
 One shared limit permits 128 active interpreter frames per transaction. It
