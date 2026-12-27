@@ -228,3 +228,16 @@ recovery. [Recovery Plans](/node/recovery-plans)
 After each host is ready, verify the expected image and chain ID, compare its
 block ID and application root with trusted peers, and confirm validator
 participation and BDS catch-up where enabled.
+
+Before you stop a host, confirm that the validators left without it sign and
+hold strictly more than two thirds of voting power. With five equal validators,
+one host can be away. If another one fails meanwhile, the chain stands. `/status`
+still says `catching_up: false` then, so watch `latest_block_time`; the
+`XianBlockProductionStalled` alert fires only after about seven minutes. Start
+the stopped host again, with either release. The chain continues at the same
+height.
+
+If the new release does not start, or does not follow its peers, go back to the
+previous image on this host before you touch the next one. A compatible update
+keeps the stores, so the old release continues with them. Approve the previous
+image under a [higher sequence](#rotate-keys-and-prevent-rollback).

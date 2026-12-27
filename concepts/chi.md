@@ -45,9 +45,10 @@ of chi consumes the whole budget. A host failure such as a storage error
 halts the node.
 
 If the balance can no longer cover the failure fee at execution, the node
-debits up to the remaining balance. A negative or nonnumeric balance pays
-nothing and remains unchanged. A nonnumeric balance produces
-`Sender balance is not a number.`
+debits up to the remaining balance. The receipt still shows the full charge
+in `chi_used`, so the balance in its `state` tells what was paid. A negative
+or nonnumeric balance pays nothing and remains unchanged. A nonnumeric
+balance produces `Sender balance is not a number.`
 
 ### Rewards and rounding
 
