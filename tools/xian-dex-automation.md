@@ -106,7 +106,8 @@ Recovery runs on startup and at each polling interval, even without DEX events
 or the original rule/signing key. It checks the saved hash and, when execution
 is enabled, can rebroadcast only the same signed bytes, nonce, and deadline.
 With `wallet.execute: false`, it checks receipts without broadcasting. A swap that was
-signed but never sent ends as failed then. It never
+signed but never sent ends as failed then. One that may have been sent ends as failed
+once the chain's time is past its deadline and its nonce is still unused. Recovery never
 signs a replacement while the original transaction's outcome is unknown.
 
 Inspect `GET /runs` for `pending` status, the transaction hash, and
@@ -136,7 +137,8 @@ This pause is local to the automation database and its dedicated signer. It does
 not lock the DEX or other wallets. A confirmed rejection or reverted transaction
 releases the queue for follow-up evaluations. The shared queue can remain paused
 if neither a receipt nor nonce consumption can be verified; a timeout cannot turn
-an unknown execution into a failed one.
+an unknown execution into a failed one. With `wallet.execute: false`, the unused nonce
+after the deadline settles it.
 
 Restore the original RPC and its transaction history when recovery is blocked.
 Do not delete pending records or start with a fresh database to resume trading:
