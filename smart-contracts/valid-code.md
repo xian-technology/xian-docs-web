@@ -79,6 +79,7 @@ violations as `xian.lint.E0xx`.
 | a contract importing itself | `xian.lint.E027` | "Contract 'X' cannot import itself" (checked at deployment, where the contract's name is known; `xian-linter check --contract-name NAME` checks it too) |
 | a statement after a line holding only `\`, or with a form feed in its indentation | `xian.lint.E028` | its indentation would not be what the source shows |
 | `break` or `continue` outside a loop, `return` outside a function, or augmented assignment to a tuple or list | `xian.lint.E029` | Python refuses to compile these too |
+| a module-level `if`, `for` or `while` that assigns a name already used by a `Hash`, `Variable`, `LogEvent`, import or function | `xian.ir.lowering_error` | a name can only stand for one thing |
 
 ## Code Outside Functions
 

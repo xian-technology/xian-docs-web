@@ -112,8 +112,8 @@ Bundle validation rejects unsafe IDs, non-positive heights, empty changes,
 duplicate keys, and direct writes to derived VM artifacts. To replace contract
 code, patch `contract_name.__source__`; the runtime derives canonical
 `__xian_ir_v1__`. The source key must end exactly at `.__source__`. Additional
-segments are rejected. Nodes compile replacement source when loading the
-bundle so operators can catch compilation errors before voting.
+segments are rejected. Nodes compile the replacement source and load its module
+when they load the bundle, so operators see both kinds of error before voting.
 Validators recursively sort JSON object keys in patch
 values before applying them. Object key order leaves the bundle hash and state
 root unchanged for those values. Arrays retain their order.
