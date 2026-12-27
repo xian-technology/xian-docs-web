@@ -14,6 +14,9 @@ password of at least 12 characters and reopen it before submitting the transitio
 Confirm the committed account record and keep the encrypted master offline.
 [Account security](/concepts/account-security)
 
+An account from the old network needs new keys before it can send. The wallet shows
+**Protect your account** for it: [Move your old XIAN](/concepts/move-old-xian#in-a-wallet).
+
 ## Install or Build
 
 Android release APKs are published on the
@@ -235,6 +238,10 @@ only on a trusted local/private network; prefer HTTPS elsewhere.
   **Use estimate**, while a dapp-supplied limit is preserved
 - auto-approval rules always carry a chi cap; none is offered for a request
   without a chi limit
+- a request to pay or cancel a
+  [treasury payout](/concepts/governance#payouts-from-the-treasury) shows the
+  amount, the token and the full recipient, read from the network, or says that
+  they can't be read. The wallet asks every time, whatever auto-approval rules a site has
 - invisible and text-direction characters in signed text are shown as
   `[U+XXXX]` markers with a warning
 - external message signatures use a chain- and account-bound envelope

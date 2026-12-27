@@ -13,6 +13,9 @@ password of at least 12 characters and reopen it before submitting the transitio
 Confirm the committed account record and keep the encrypted master offline.
 [Account security](/concepts/account-security)
 
+An account from the old network needs new keys before it can send. The wallet shows
+**Protect your account** for it: [Move your old XIAN](/concepts/move-old-xian#in-a-wallet).
+
 ## Install a Release
 
 1. Download `xian-wallet-extension-X.Y.Z.zip` from the
@@ -264,6 +267,10 @@ To restore on a new device, select the same network, turn private XIAN on and ch
 When a site asks for a connection, signature or transaction, the approve button
 becomes active half a second after the request appears. A site therefore cannot
 place an approval under a click that you were already making.
+
+A request to pay or cancel a [treasury payout](/concepts/governance#payouts-from-the-treasury)
+shows the amount, the token and the full recipient, read from the network. If they can't be
+read, the request says so. The wallet asks every time, whatever auto-approval rules a site has.
 
 ## Password Protection and Recovery
 

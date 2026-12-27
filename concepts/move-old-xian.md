@@ -45,7 +45,30 @@ arrives on the new network is not decided yet.
 - Nobody from Xian asks for your key or phrase, and you never have to send XIAN
   anywhere to upgrade.
 
-## Upgrade
+## In a wallet
+
+The [browser wallet](/tools/xian-wallet-browser) and the
+[mobile wallet](/tools/xian-wallet-mobile) guide you through it. Update the wallet first.
+
+1. Import your old private key or recovery phrase, or open the wallet you already have.
+   Choose the new network. If a phrase has several old addresses, the wallet finds them,
+   also those that older wallets made in another way.
+2. You see your balance, and **Protect your account** next to it. Open it.
+3. **Save your backup.** Choose a password with at least 12 characters. The wallet writes
+   your new keys, encrypted, to a file. Keep a second copy of it in another place.
+4. **Check that it opens.** Choose the file you just saved and enter its password.
+5. **Protect account.** The page shows the cost and what stays in your account. Afterwards you
+   can send, swap and use sites as before.
+
+You can stop at any point and go on later, also after closing the wallet. It goes on with the
+same keys and never pays twice. With several old accounts, do this once for each.
+
+::: warning The new backup file is the only way back
+Older backups, your old private key and your recovery phrase don't open the account
+afterwards. If you lose the wallet and the file or its password, nobody can restore it.
+:::
+
+## On the command line
 
 Use the [command-line wallet](/tools/xian-wallet-cli) or the
 [Xian CLI](/tools/xian-cli) on your own computer. Both do the same.
@@ -77,11 +100,11 @@ their password, nobody can restore them.
 
 ## If it does not work
 
-| Message | What it means |
+| What you read | What it means |
 | --- | --- |
 | The address is not listed | The snapshot had no balance for it, or it was below the limits above. Check whether you used the right key. |
-| Too little XIAN | The address can't pay the 8.192 XIAN. |
-| The address already has new keys | It was upgraded before. Use the folder from that time. If you did not do it, somebody else has your old key. |
+| Too little XIAN | The address can't pay the 8.192 XIAN. A wallet shows how much is missing and your address, so that somebody can send it. |
+| The address already has new keys | It was upgraded before. Use the folder from that time, or open that backup file in the wallet under **Settings → Encrypted backup**. If you did not do it, somebody else has your old key. |
 | The upgrade of old addresses is closed | The year is over. |
 
 ## After the year
