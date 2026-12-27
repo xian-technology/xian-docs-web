@@ -52,8 +52,9 @@ console offers multiple networks.
 
 | Page | Use it to |
 | --- | --- |
-| **Overview** | See what needs your vote, the state of the network, and recent activity. |
+| **Overview** | See what needs your vote, which payouts wait, the state of the network, and recent activity. |
 | **Proposals** | Filter all proposals and open one to read its effect, its votes, and to vote. |
+| **Treasury** | See what the treasury holds, and every waiting, paid, and cancelled payout. |
 | **Validators** | Check validator states and the next step for an operator or candidate. |
 | **Patches** | See scheduled state patches and verify a bundle against the approved hash. |
 | **Rules** | Read the thresholds, delays, validator policy, and allowed vote types. |
@@ -126,6 +127,26 @@ new voting power. The node applies no penalty for downtime, so the
 policy editor leaves those settings out. Investigate [signing alerts](/node/managing#signing-alerts)
 before considering a separate membership proposal. If preflight simulation
 rejects a proposal or vote, the console displays the contract error.
+
+### Treasury Payouts
+
+**New proposal → Validator governance → Treasury payout** takes a token, an amount, and a
+recipient. The form shows the share of the treasury and checks the recipient. It warns when
+the address has no account on this network or when nobody has deployed the contract yet.
+Whoever deploys a contract with that name later gets the payout.
+
+An approved payout [waits seven days](/concepts/governance#payouts-from-the-treasury). The
+overview shows it first, with amount, recipient, and the date from which it can run. Open it
+to act:
+
+- **Cancel payout** is for the validators of that vote, also for those who voted yes or have
+  left the validator set since. The page shows how much voting weight has cancelled it and
+  how much is needed. You can't take a cancellation back.
+- **Pay out** appears for every account once the seven days are over and the treasury holds
+  enough. Nothing pays by itself.
+
+To hear about a new payout without opening the console, set up the
+[payout alert](/node/managing#waiting-treasury-payouts).
 
 ### Protocol Upgrade Proposals
 

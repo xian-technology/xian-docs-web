@@ -292,6 +292,20 @@ Otherwise the node stops after the height before it. It exits with status 86
 and logs `protocol stop:`. The supervisor restarts it into the same refusal
 until you install that release. See [Protocol Upgrades](/node/upgrading#protocol-upgrades).
 
+### Waiting treasury payouts
+
+A payout from the treasury [waits seven days](/concepts/governance#payouts-from-the-treasury)
+after its approval, and its voters can cancel it in that time. The `xian-monitoring.tar`
+asset of the stack contains a script that raises an alert for each waiting payout. Run it
+every ten minutes, for example with cron:
+
+```cron
+*/10 * * * * python3 /opt/xian/monitoring/alertmanager/payout_alert.py --rpc-url http://127.0.0.1:26657 --alertmanager-url http://127.0.0.1:9093
+```
+
+The alert `XianTreasuryPayoutWaiting` names amount, token, recipient, and date. Without
+`--alertmanager-url` the script prints the waiting payouts, and cron mails them.
+
 ## Recovery and Maintenance
 
 Use [Recovery Plans](/node/recovery-plans) for certified recovery and
