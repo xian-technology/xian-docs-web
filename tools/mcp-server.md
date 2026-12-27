@@ -207,7 +207,8 @@ of an assistant shows them:
 
 A value that differs from the plan is refused before anything is signed. The server
 sends its own copy of the plan; callers cannot replace the calls, amounts, or
-recipient between planning and execution.
+recipient between planning and execution. Plans take a slippage below 10000 basis
+points (100 percent).
 
 Plans are short-lived, single-use, bounded in memory, and local to one server
 process. A submission attempt consumes the plan before wallet checks,
