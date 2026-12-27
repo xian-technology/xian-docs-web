@@ -194,9 +194,20 @@ For the agent-oriented flow, call a `dex_plan_*` tool and show its complete
 audit JSON before asking for authorization. It includes `plan_version: 2`, the exact typed calls,
 amounts, recipient, deadline, warnings, an opaque `plan_id`, canonical SHA-256
 digest, and issue/expiry timestamps. After approval, call the matching
-`dex_submit_*` tool with only `private_key`, `plan_id`, and the optional
-`simulate` flag. The server retrieves its immutable canonical copy; callers
-cannot replace the calls, amounts, or recipient between planning and execution.
+`dex_submit_*` tool with `private_key`, `plan_id`, every field of the plan's
+`confirm` object and the optional `simulate` flag. The object holds the recipient,
+the tokens, the amounts spent and the least that comes back, so the approval dialog
+of an assistant shows them:
+
+| Tool | Fields of `confirm` |
+| --- | --- |
+| `dex_submit_swap` | `recipient`, `token_in`, `amount_in`, `token_out`, `minimum_output` |
+| `dex_submit_add_liquidity` | `recipient`, `token_a`, `amount_a_desired`, `minimum_a`, `token_b`, `amount_b_desired`, `minimum_b` |
+| `dex_submit_remove_liquidity` | `recipient`, `liquidity`, `token_a`, `minimum_a`, `token_b`, `minimum_b` |
+
+A value that differs from the plan is refused before anything is signed. The server
+sends its own copy of the plan; callers cannot replace the calls, amounts, or
+recipient between planning and execution.
 
 Plans are short-lived, single-use, bounded in memory, and local to one server
 process. A submission attempt consumes the plan before wallet checks,
