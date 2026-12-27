@@ -68,6 +68,9 @@ full XSC-0005 surface:
 
 Image content can contain a UTF-8 HTTP(S) or IPFS URL; the marketplace resolves
 that URL as an image source. Embedded image bytes and SVG content remain supported.
+Files on the chain show at once. A picture, video or sound on another server loads only
+after a click, because that server sees the address of every visitor. Visitors can allow
+it for one collection or for everything.
 
 Files up to about 70 KB take one transaction, larger ones up to about 700 KB one
 per part. If an upload stops, select the same collection, enter the same token
