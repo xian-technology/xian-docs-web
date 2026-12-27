@@ -171,11 +171,11 @@ helper accepts a custom cap. Starting a withdrawal from a validator
 because other withdrawals can change the validator's queue. `propose` and `vote`
 of a DAO and `unlock` of `con_dao_power`
 get 250, because a vote can turn the result.
-`vote` of `validators` and `governance` gets 500 for the same reason, so a vote that does
-not decide pays 250 chi more. That is too little for the deciding vote to add, remove or
-slash a member, to change the validator policy or, with seven or more validators, to jail a
-member, if it was simulated before the vote
-ahead of it arrived. It then fails with `Out of chi.`; vote again. Pass the contract
+`vote` of `validators` and `governance` gets 1900 for the same reason, so a vote that does
+not decide pays 950 chi more. That covers every proposal on a network with up to 13
+validators. With more validators, or with `hybrid` selection, a deciding vote that was
+simulated before the vote ahead of it arrived can still fail with `Out of chi.`; vote
+again. Pass the contract
 and function to the helper to get these margins. Check the chain's `max_tx_chi` before setting
 an explicit limit.
 
