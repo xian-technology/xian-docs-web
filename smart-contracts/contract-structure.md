@@ -107,6 +107,8 @@ def calculate_fee(amount: decimal) -> decimal:
 
 @export
 def transfer_with_fee(to: str, amount: decimal):
+    assert amount > 0, "Amount must be positive"
+    assert balances[ctx.caller] >= amount, "Insufficient balance"
     fee = calculate_fee(amount)
     balances[ctx.caller] -= amount
     balances[to] += amount - fee
