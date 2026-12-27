@@ -16,7 +16,7 @@ Use a bridge only if you trust its operator.
 
 | What happened | Result |
 | --- | --- |
-| Nothing arrived in time | The transfer expires. Open it again from its page. |
+| Nothing arrived in time | The transfer expires. Open it again from its page. While the bridge is paused, only its operator can. |
 | Too little arrived | It is paid out if it covers the minimum and the fee. Otherwise it stays at the address for a refund. |
 | A little too much arrived | The quoted amount is paid. An excess below the token's minimum is kept. |
 | The bridge cannot pay | The deposit stays at the address. Continue later or ask the operator for a refund. |
