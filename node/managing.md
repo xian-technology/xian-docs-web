@@ -71,8 +71,9 @@ Scrape the private application exporter as `xian_abci`.
 `xian_current_block_height` tracks the durable commit marker, including
 between blocks. It starts at zero on an empty store. The shared rules
 raise `XianNodeInfoMissing` if a reachable target omits this gauge or
-`xian_node_info` for two minutes. Check the exporter before relying on
-block progress alerts for that target.
+`xian_node_info` for two minutes. The alert for a stopped chain,
+`XianBlockProductionStalled`, reads Malachite's own height and does not need this
+exporter.
 
 If the application does not answer the node for ten seconds, the node logs
 `the application has not answered yet`. It keeps waiting, so look at the
