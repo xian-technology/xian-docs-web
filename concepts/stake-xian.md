@@ -64,7 +64,7 @@ stake than it needs. It then stops being active, and all stake left there earns 
 | The wallet says | What it means |
 | --- | --- |
 | Shut out | The network has shut the validator out for a fault. Stake there earns nothing until it is let in again. You can take yours out. |
-| Too little stake | The validator has less stake than it needs to be active, and stake there earns nothing. |
+| Too little stake | The validator has less stake than it needs to be active. While it is not active, stake there earns nothing. |
 | Not active yet | The validator waits for its admission. Stake there earns nothing until then. |
 | Stops soon, Stopped | The validator leaves. Take your stake out and choose another one. |
 | Penalty open | A penalty is being decided. Until then nothing can be staked, taken out or moved. This is over after a few blocks as a rule. |
