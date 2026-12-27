@@ -115,6 +115,27 @@ whose next height runs a protocol below that floor. The refusal names the
 snapshot to restore or the release to use. The localnet `full` and
 `upgrade` suites rehearse the whole procedure; see [Localnet E2E](/node/localnet-e2e#upgrade-suite).
 
+## Applied State Patches
+
+A node reads every file in `config/state-patches` when it starts. A new release
+can have stricter rules for contract code. What that means for a file depends on
+the state of the node:
+
+| State patch | What the new release does |
+| --- | --- |
+| Applied, with the same file | Recognizes it by its hash. It is neither checked nor compiled again. This also holds after a snapshot restore. |
+| Applied, but the file is missing | Starts. Rebuilding the BDS index across that height needs the file. |
+| Applied, but the file was changed | Checks it like a new file. Restore the original. |
+| Approved, rejected or unknown | Checks it. If the release refuses the file, the node does not start and names the reason. Remove a rejected file. For an approved one keep the old release and [withdraw the patch](/node/protocol-governance#withdraw-an-approved-patch). |
+
+An empty node that replays from height 1 has not applied any patch yet. If the
+new release refuses an old file, start this node from a
+[certified snapshot](/node/recovery-plans#install-a-certified-state-snapshot)
+above the patch, or replay with the release that applied it.
+
+An index rebuild uses the code that was written when the patch was applied, so
+it gives the same result with a newer release.
+
 ## Consensus Backend Compatibility
 
 Use the schema-two Stack `release-manifest.json` for the
