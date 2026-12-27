@@ -210,6 +210,22 @@ Use emergency mode only when the chain is progressing and validators already
 have the bundle. It shortens the delay but remains a forward patch; it does not
 rewrite finalized history.
 
+## Withdraw an Approved Patch
+
+Validators cannot revoke an approval. If a patch turns out to be wrong, or no
+node has a file with the approved hash, every node stops at its activation
+height. Withdraw it before then with a second patch that activates earlier and
+marks the first one as rejected.
+
+```json
+{"key": "governance.patches:metering_fix_1:status", "value": "rejected"}
+```
+
+A patch that activates at the same height comes too late. An emergency patch
+needs at least five blocks and the votes of all validators, so check a bundle
+against current state before you approve it. For example, a fee cap can be below
+the chain's minimum at activation, although the file itself is valid.
+
 ## When Governance Is Not Enough
 
 If the chain cannot finalize or validators disagree on app hash, an on-chain
