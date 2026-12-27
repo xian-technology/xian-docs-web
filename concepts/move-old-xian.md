@@ -27,6 +27,9 @@ after that block does not count.
 | less than 10 XIAN, but at least 1 USDC | exactly 10 XIAN, so you can pay for the upgrade |
 | less than 10 XIAN and less than 1 USDC | nothing. This address is not carried over |
 
+Only XIAN and USDC move. Other tokens, NFTs and names of the old network do not: swap tokens
+before the snapshot if you want to keep their value.
+
 Each address counts on its own. If you have several small ones, send everything to
 one of them before the snapshot. XIAN on an exchange, in a DEX pool or in another contract is
 not at your address: withdraw it to your own address in time. What is still in
