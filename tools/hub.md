@@ -20,6 +20,9 @@ Use **Contracts** for individual contracts, author searches, categories, tags,
 stars and ratings. A package can contain just one contract. For example,
 [Staking](/smart-contracts/staking) ships one contract and requires a platform service.
 
+Reading and downloading need no account. To star or rate a contract, create one and
+confirm your email address with the link you get by mail.
+
 ## Download and validate
 
 Choose **Download package**, extract the ZIP and use the [CLI](/tools/xian-cli)
@@ -124,6 +127,10 @@ uv run reflex run --env prod --single-port --frontend-port 8001 --backend-port 8
 
 A page route answers with HTTP 200 even when the package or contract does not
 exist; the page then shows a not-found view. Use the API to check existence.
+
+To let accounts confirm their address and reset a password, give the hub a mail account.
+The [hosting guide](https://github.com/xian-technology/xian-hub-web/blob/main/docs/HOSTING.md#mail)
+lists the settings. Without them the site runs, but unconfirmed accounts can't star or rate.
 
 Opening a contract needs no saved deployment target or Playground account.
 Hub operators configure the Playground address with
