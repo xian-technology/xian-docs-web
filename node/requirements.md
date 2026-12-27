@@ -24,7 +24,8 @@ These tools run outside the validator image.
 ## Python Versions
 
 Use Python 3.14 for the CLI, node application, SDK, contract test client
-and linter bindings. The workspace packages require `>=3.14,<3.15`.
+and linter bindings. Run Ansible on Python 3.14 and install it on each
+[managed host](/node/profiles) alongside the distribution's system Python.
 
 The Python-hosted node also requires the matching native
 `xian-tech-vm-core` build. Startup checks the available operations as well

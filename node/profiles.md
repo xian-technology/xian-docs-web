@@ -19,8 +19,12 @@ Use `--metrics` during home preparation. Enable application metrics in
 `app/config/xian.toml` on the private host address and restrict ports
 26660 and 9108 to monitoring. Pin the exact bytes of `node.json` and
 `app/config/xian.toml` with `xian_malachite_config_sha256` and
-`xian_malachite_app_sha256`. The host profile check requires Python 3.11
-or newer. Choose [retention](/node/pruning) separately. Keep full history
+`xian_malachite_app_sha256`. Install Python 3.14 on every host.
+The deployment helpers use `/usr/bin/python3.14`. For a different installation,
+set `xian_malachite_profile_python` to its absolute path in inventory.
+The validator service account must be able to run it for the clock check.
+
+Choose [retention](/node/pruning) separately. Keep full history
 on archives and verify that an indexer has sufficient source history.
 
 On an indexer, independently approve digest-pinned images for PostgreSQL
