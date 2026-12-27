@@ -10,7 +10,9 @@ contract calls, such as a payment, and the DAO makes these calls itself once
 members approve them. There is no owner, no upgrade function and no fee.
 
 ::: warning
-The contracts have not been audited by an outside party.
+The project tested and reviewed these contracts, but nobody audited them
+independently. If a fault is found, nobody can change them quickly: they have no
+owner, and only a state patch that the network's validators approve can fix them.
 :::
 
 A DAO is independent of the network's own votes. Validators decide about the
