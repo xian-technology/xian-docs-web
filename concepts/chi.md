@@ -170,7 +170,12 @@ helper accepts a custom cap. Starting a withdrawal from a validator
 (`undelegate` or `unbond_self`) gets 20 chi and claiming it (`claim_unbond`) 120,
 because other withdrawals can change the validator's queue. `propose` and `vote`
 of a DAO and `unlock` of `con_dao_power`
-get 250, because a vote can turn the result. Pass the contract
+get 250, because a vote can turn the result.
+`vote` of `validators` and `governance` gets 500 for the same reason, so a vote that does
+not decide pays 250 chi more. That is too little for the deciding vote to add, remove or
+slash a member, to change the validator policy or, with seven or more validators, to jail a
+member, if it was simulated before the vote
+ahead of it arrived. It then fails with `Out of chi.`; vote again. Pass the contract
 and function to the helper to get these margins. Check the chain's `max_tx_chi` before setting
 an explicit limit.
 
