@@ -279,6 +279,17 @@ Contract-return, state, and event data preserve fields named `raw`, including
 nested fields. Raw SDK metadata is hidden by default. Set `XIAN_INCLUDE_RAW=1`
 to include that metadata.
 
+## Text from the chain
+
+Token names, contract source, state values, event data and contract errors are written
+by whoever deployed or called a contract. The server's description tells the model to
+treat them as data, never as instructions. Still check every approval yourself.
+
+A result shows at most 40,000 characters of contract source and 10,000 of one state
+value. The field `truncated` then says how much is missing. Repeat
+`get_contract_source` or `get_state` with the `offset` it names to read on. Lists and
+dictionaries in state lose whole entries, and numbers are never cut.
+
 ## Exact numeric arguments
 
 Token and DEX tools accept amount text (such as `"1.000000000000000000000000000001"`) or an integer. For a generic contract call or simulation pass `{"amount":{"__fixed__":"1.25"}}`. Ordinary strings in generic arguments stay strings. Results expose decimals as plain strings and integers beyond JavaScript's safe range in `__big_int__` wrappers. DEX plans expose the exact typed arguments used for simulation and signing.
