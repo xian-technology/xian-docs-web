@@ -16,6 +16,8 @@ Confirm the committed account record and keep the encrypted master offline.
 
 An account from the old network needs new keys before it can send. The wallet shows
 **Protect your account** for it: [Move your old XIAN](/concepts/move-old-xian#in-a-wallet).
+The backup file from there also works in **Settings → Hybrid account keys**, to change or
+recover the keys of that account.
 
 ## Install or Build
 
@@ -64,7 +66,7 @@ the phone ends all its connections.
 
 | Settings | What it holds |
 | --- | --- |
-| Wallet | accounts, names, contacts, private XIAN |
+| Wallet | accounts, names, contacts, staking, private XIAN |
 | Backup | recovery phrase, private key, encrypted backup |
 | Security | biometric unlock, auto-lock, hybrid account keys |
 | Network | networks, block explorer |
@@ -144,6 +146,13 @@ Tap a name to change it:
 If your node keeps no index, it cannot list your names. The wallet then shows your
 primary name and the names it registered itself. Look up any other name of yours to
 add it.
+
+## Staking
+
+**Settings → Staking** lends XIAN to a validator for a part of the network's fees. The page
+shows what your stake is worth now, the rewards to collect, and what is on its way out
+with the date on which it is free. **Home** reminds you once you can move it to your
+wallet. [Stake your XIAN](/concepts/stake-xian) explains each step and the risks.
 
 ## Wallet Workflows
 

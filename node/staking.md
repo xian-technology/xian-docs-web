@@ -5,6 +5,8 @@ delegation, unbonding, commission, membership, and slashing. `rewards` defines
 the global fee split; the runtime uses validator state to distribute the
 validator portion.
 
+To stake with a validator from a wallet, see [Stake your XIAN](/concepts/stake-xian).
+
 ## The Stake of a Validator
 
 A validator has one stake with two parts:
