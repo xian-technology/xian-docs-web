@@ -87,8 +87,9 @@ xian client call currency balance_of --kwargs-json '{"address":"alice"}'
 xian client simulate currency balance_of --kwargs-json '{"address":"alice"}'
 ```
 
-Here `alice` is a sample storage key. Use a funded address to see a
-nonzero balance. For a transfer simulation, use the [Python SDK](/api/dry-runs#sdk-example)
+Here `alice` is a sample storage key, so `query balance` answers 0 and adds a
+hint that it is no address. Use a funded address to see a nonzero balance.
+`simulate` ends with exit code 1 when the call fails; the JSON says why. For a transfer simulation, use the [Python SDK](/api/dry-runs#sdk-example)
 to specify a funded sender.
 
 Use `xian client query block --block-hash <hash>` against a BDS-enabled node.
