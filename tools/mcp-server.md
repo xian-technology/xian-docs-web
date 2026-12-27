@@ -277,14 +277,18 @@ Token and DEX tools accept amount text (such as `"1.0000000000000000000000000000
 - agent workflows that need structured Xian tools
 - prototyping higher-level automation before building a dedicated app backend
 
-## Exact message signatures
+## Message signatures
 
-The local `sign_message` and `verify_signature` tools use the exact supplied
-message text, including leading/trailing spaces, newlines, and Unicode. Keep that
-text unchanged when verifying. These tools expose raw Ed25519 signing.
-Injected wallet message signatures use the separate versioned Xian message
-envelope. A raw Ed25519 signature alone cannot authorize a
-[registered account](/concepts/account-security) transaction.
+`sign_message` and `verify_signature` use the same envelope as the Xian wallets:
+the text is signed together with the chain ID and the account. Such a signature is
+never valid for a transaction or a permit, and it verifies in the wallet CLI and in
+every app that checks wallet signatures. Both tools use the chain in `XIAN_CHAIN_ID`.
+
+The text counts exactly as supplied, including leading and trailing spaces, newlines
+and Unicode. Keep it unchanged when verifying.
+
+Version 0.1.6 and earlier signed the bare text. Those signatures no longer verify, so
+sign the texts again.
 
 ## HD Derivation
 
