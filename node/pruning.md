@@ -34,9 +34,11 @@ and the actual floor. Returning to archive mode preserves the remaining
 history. To recover missing blocks, replay from a complete source.
 
 A new node syncs block by block from its peers. If all of them have pruned
-a height it needs, it stays there, `/ready` keeps answering
-`consensus is catching up` and nothing is logged. Give it a peer with the
-full history or start it from a
+a height it needs, it stays there and `/ready` keeps answering
+`consensus is catching up`. After one minute the node logs the warning
+`cannot catch up: no peer offers block N`. It repeats after ten minutes and
+then every hour. The same warning appears when no peer is reachable. Give the
+node a peer with the full history or start it from a
 [certified snapshot](/node/recovery-plans#install-a-certified-state-snapshot).
 
 ## Malachite Replica Retention
