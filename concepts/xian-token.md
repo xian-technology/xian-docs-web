@@ -50,7 +50,7 @@ Validators can also vote for a burn or a foundation share. See
 
 | Contract | Holds | Who can spend it |
 | --- | --- | --- |
-| `dao` | the network treasury, including slashed stake | validators, with a `dao_payout` vote |
+| `dao` | the network treasury, including slashed stake | validators, with a `dao_payout` vote and a [seven-day wait](/concepts/governance#payouts-from-the-treasury) |
 | `foundation` | XIAN sent to the foundation | the foundation owner |
 | `validators` | bonds, stake, delegations and unclaimed rewards | their owners, under the staking rules |
 

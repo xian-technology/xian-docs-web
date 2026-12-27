@@ -34,6 +34,19 @@ and has no say over the network.
 - Voters and weights are fixed when the vote opens. Later changes to the
   validator set do not affect it.
 - An approved vote takes effect in the transaction that reaches the threshold.
+  A `dao_payout` only starts a waiting period then.
+
+### Payouts from the treasury
+
+An approved `dao_payout` can run after seven days, so that a mistake or stolen
+keys can be noticed. After that, anyone can start it with
+`dao.pay(proposal_id)`. A payout that the treasury can't cover keeps waiting.
+
+Until it has run, the validators of that vote can stop it with
+`dao.cancel_payout(proposal_id)`. It takes as much voting power as rejecting the
+vote would have: two of five equal validators. A validator who voted for the payout can
+cancel it too, and so can one who has been removed since.
+`dao.get_payout(proposal_id)` shows amount, recipient, date and status.
 
 ## Proposals in `governance`
 

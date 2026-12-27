@@ -61,9 +61,10 @@ approved vote changes the values. See [Chi and Metering](/concepts/chi).
 ### `dao`
 
 The network treasury. It holds XIAN and any other token sent to it, and receives
-slashed stake. `transfer_from_dao(...)` runs only through an approved
-`dao_payout` vote. The [DAOs that users create](/products/dao) are separate
-contracts.
+slashed stake. An approved `dao_payout` vote schedules a payout, and `pay(...)` runs
+it seven days later at the earliest. Until then, validators can
+[cancel it](/concepts/governance#payouts-from-the-treasury) with `cancel_payout(...)`.
+The [DAOs that users create](/products/dao) are separate contracts.
 
 ### `foundation`
 
