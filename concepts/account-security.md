@@ -113,10 +113,8 @@ address, nonce and call. Contracts that authorize through a separate signer,
 external bridge, or custom proof have their own trust assumptions. [Native currency permits](/smart-contracts/standards/xsc-0002)
 require both current active keys on migration and strict networks. The experimental [private XIAN pool](/concepts/private-xian) requires a separate genesis selection.
 
-The [Solana bridge](/products/bridge) can issue one-time hybrid
-deposit addresses on a strict network after an operator provisions them
-offline. The worker receives an encrypted spending credential. The operator keeps recovery material offline.
-Telegram declines to issue Ed25519 deposit addresses on a strict network.
+On a strict network, the [Solana bridge](/products/bridge) gives every deposit a new account, and
+the Telegram bot gives one to every user. Like all new accounts, they need no registration.
 Assets and custody on an external chain depend on that chain's signing rules.
 
 Validator votes use separately provisioned consensus keys. Peer connections,

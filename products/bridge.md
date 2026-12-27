@@ -91,10 +91,10 @@ points matter most:
   independent observer nodes.
 - **Xian node.** Use an archival node. The bridge reads committed blocks to prove
   that a payout cannot land, and pruning removes them.
-- **Strict accounts.** On a network with strict accounts, deposits from Xian
-  are off until you prepare
-  [one-time hybrid deposit accounts](https://github.com/xian-technology/xian-bridge/blob/main/docs/OPERATIONS.md#one-time-deposit-addresses-on-a-strict-network)
-  and set `BRIDGE_XIAN_HYBRID_DEPOSITS=1`.
+- **Strict accounts.** A network with strict accounts needs
+  [two settings](https://github.com/xian-technology/xian-bridge/blob/main/docs/OPERATIONS.md#strict-xian-network):
+  the account policy, and an encrypted backup for the bridge wallet. Every deposit then
+  gets a new account at once, without a registration or an extra fee.
 - **Changing a token pair.** Pause the workers and finish open transfers first.
 - **Restoring a backup.** An old database can pay a transfer twice. Follow the
   [restore guide](https://github.com/xian-technology/xian-bridge/blob/main/docs/RESTORE.md)
