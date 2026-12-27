@@ -52,7 +52,8 @@ flowchart TD
 
 The simulator sorts dictionary keys recursively before execution, matching
 the signed transaction. For contract calls it estimates the signature size
-using the sender's registration and the active account policy.
+using the sender's stored keys and the active account policy. The public keys in a first
+transaction cost nothing, so the estimate is the same.
 
 The payload is JSON, encoded to hex. An optional `nonce` (the nonce the
 transaction will be signed with) sizes the estimated envelope exactly; without

@@ -171,6 +171,7 @@ export default defineConfig({
             { text: 'Overview', link: '/concepts/' },
             { text: 'The XIAN Token', link: '/concepts/xian-token' },
             { text: 'Network Governance', link: '/concepts/governance' },
+            { text: 'Create an Account', link: '/concepts/create-account' },
             { text: 'Account Security', link: '/concepts/account-security' },
             { text: 'Post-Quantum Security', link: '/concepts/post-quantum-security' },
             { text: 'Move Your Old XIAN', link: '/concepts/move-old-xian' },

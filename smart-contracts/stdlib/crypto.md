@@ -18,7 +18,7 @@ The VM verifies a contract proof against the active Ed25519
 and ML-DSA-65 keys and epoch in the account registry. Pass a canonical
 lowercase 64-hex account handle, a UTF-8 message up to 65,536 bytes and a
 lowercase hex hybrid proof. Both signatures must verify. A missing registry,
-unregistered owner, stale epoch or invalid proof returns `False`. Oversized
+an owner that never sent a transaction, a stale epoch or invalid proof returns `False`. Oversized
 messages exceed the VM resource limit.
 
 The proof binds the owner, the message and the contract that calls
@@ -66,7 +66,7 @@ decoding or verification, including for malformed inputs within the limits.
 See the [hash and crypto cost table](/reference/chi-costs#hashing-and-signatures).
 
 For token approvals, use [XSC-0002](/smart-contracts/standards/xsc-0002).
-The token verifies the registered account proof with `crypto.verify_account`.
+The token verifies the proof of the account with `crypto.verify_account`.
 
 ## `crypto.verify_ml_dsa_65(...)`
 
@@ -93,7 +93,7 @@ In native execution, a string with the wrong byte length returns `False`
 without copying or scanning its contents. This predicate does not perform
 Ed25519 verification.
 
-To authorize an action for a [registered account](/concepts/account-security),
+To authorize an action for an [account](/concepts/account-security),
 check its active keys and policy. The account identifier alone does not tell
 you which keys currently control it.
 

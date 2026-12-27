@@ -146,7 +146,7 @@ The dashboard returns the transaction object at the top level.
   values when the dashboard can decode them.
 
 The dashboard decodes both hex JSON envelopes and compact hybrid-account
-transactions. Block responses expose decoded transaction entries in
+transactions, including first transactions with their public keys. Block responses expose decoded transaction entries in
 `decoded_txs`, with each transaction hash computed from its original submitted
 bytes.
 

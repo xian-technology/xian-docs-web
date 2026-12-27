@@ -4,19 +4,17 @@
 browsers. It stores keys locally and exposes the Xian provider contract to
 dapps.
 
-In **Settings → Hybrid account keys**, create a hybrid account for a strict network. Fund the
-displayed address for registration, check the committed record and activate
-the account before accepting payments. Enrollment of an existing address
-requires an open v1 enrollment window. Rotation and recovery require the
-current recovery credential or master. Save the replacement master with a
-password of at least 12 characters and reopen it before submitting the transition.
-Confirm the committed account record and keep the encrypted master offline.
-[Account security](/concepts/account-security)
+A new account is free and works at once, on every network:
+[Create an account](/concepts/create-account).
 
 An account from the old network needs new keys before it can send. The wallet shows
 **Protect your account** for it: [Move your old XIAN](/concepts/move-old-xian#in-a-wallet).
-The backup file from there also works in **Settings → Hybrid account keys**, to change or
-recover the keys of that account.
+
+If somebody may have seen your twelve words, create a new wallet and send everything there.
+An account that has a master backup file, for example from **Protect your account**, can
+also get other keys and keep its address, under **Settings → Hybrid account keys**. Save the new
+backup with a password of at least 12 characters, and let the wallet open it once before you
+send the change. More about it: [Account security](/concepts/account-security).
 
 ## Install a Release
 
@@ -45,9 +43,9 @@ Set a wallet password, record the recovery phrase offline, and verify the
 active network before receiving or sending funds. The built-in local preset
 targets loopback endpoints; add an explicit preset for any other network.
 
-The phrase restores the accounts derived from it. Hybrid accounts and
-private XIAN are not part of it: they come back only from a backup file, which you
-export under **Settings → Encrypted backup**. Private XIAN also needs its own
+The phrase restores all accounts made from it, here and in the other Xian wallets. Private
+XIAN and accounts whose keys were changed are not part of it: they come back only from a
+backup file, which you export under **Settings → Encrypted backup**. Private XIAN also needs its own
 password again.
 
 RPC endpoints must use HTTP or HTTPS. Remote plaintext HTTP endpoints require a per-preset opt-in. Prefer HTTPS for
@@ -290,7 +288,7 @@ minimum authenticated ciphertext size before deriving a key.
 
 A wallet needs a password of at least 12 characters. Use a strong, unique one: whoever has the
 vault or backup file can try passwords offline. Encrypted backups use version 3 when
-they include hybrid account custody data and version 2 otherwise.
+they include changed account keys and version 2 otherwise.
 
 Mnemonic accounts use the same indexed derivation as the mobile wallet,
 Python's `Wallet.from_mnemonic(phrase, account_index=n)`, and

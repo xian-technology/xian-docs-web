@@ -101,7 +101,7 @@ Use the [latest committed height](/concepts/state-model#queries).
 | `/get/__execution_policy`, `/execution_schedule` | [Execution schedule](/node/upgrading#execution-policy): each protocol, its start height and components |
 | `/protocol_status` | Protocol of the next height, the next upgrade, whether this build supports them, and the build's protocols |
 | `/get/_accounts.policy` | [Account authorization policy](/concepts/post-quantum-security#check-your-network), when configured |
-| `/get/_accounts.records:<address>` | Registered active and recovery public keys and current epoch, when present |
+| `/get/_accounts.records:<address>` | Active and recovery public keys and current epoch, once the account has sent a transaction |
 | `/keys/<prefix>/limit=25` | Matching keys with a [continuation cursor](/api/rest#abci-query-pass-through) |
 | `/get_next_nonce/<address>` | Next nonce based on committed transactions |
 | `/contract_info/<name>` | Deployment and ownership metadata |

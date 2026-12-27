@@ -3,8 +3,10 @@
 `xian-py` is the Python SDK for Xian applications, workers, automation, and
 operator scripts. The PyPI package is `xian-tech-py`; imports use `xian_py`.
 
-On a [registered account](/concepts/account-security), use `HybridWallet`
-with the active credential. Retain the prepared bytes and RPC hash for
+On a [strict network](/concepts/account-security), use `AccountWallet`. A new account is free and
+can receive at once. Its first transaction carries the public keys, and the client adds
+them by itself. A service that must not hold the recovery keys uses `HybridWallet` with the active
+credential. Retain the prepared bytes and RPC hash for
 [receipt lookup and recovery](#recovering-uncertain-submissions).
 
 ## Install
@@ -17,7 +19,7 @@ uv add xian-tech-py
 uv run python -c 'from xian_py import XianClientConfig; print(XianClientConfig().vm_profile)'
 ```
 
-Use `uv add 'xian-tech-py[hybrid]'` for hybrid signing. Other extras include `hd` for mnemonic/HD wallets, `eth` for
+Use `uv add 'xian-tech-py[hybrid]'` for accounts of strict networks. Other extras include `hd` for mnemonic/HD wallets, `eth` for
 Ethereum-style key helpers, `app` for application examples, and `compile` for
 offline compiler inspection (it adds the Rust compiler core,
 `xian-tech-compiler-core`; use `xian_compiler_core.compile_contract_artifact`).
@@ -95,6 +97,17 @@ assert hd.get_wallet(account_index=1).public_key == second.public_key
 as the browser and mobile wallets: SHA-256 of the BIP39 seed,
 `xian-wallet-seed-v2`, and the four-byte big-endian account index. Both default
 to account index `0`; valid indices are integers from `0` through `4294967295`.
+
+These addresses are for networks without strict accounts. For a strict network, take the
+other address of the same phrase. It is the same in every Xian wallet and needs the extras
+`hd` and `hybrid`:
+
+```python
+from xian_py.account import AccountWallet
+
+account = AccountWallet.from_mnemonic(phrase)  # account_index=1 for the next one
+print(account.public_key)  # offline and free; the account can receive now
+```
 
 The same phrase and account index restore the same Xian address across these
 APIs and the wallets. Record the index with your recovery material.

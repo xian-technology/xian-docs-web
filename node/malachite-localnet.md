@@ -145,7 +145,7 @@ image and listens on the host's loopback interface.
 
 ## Start With Strict Account Authorization
 
-Use this profile to test [registered accounts](/concepts/account-security),
+Use this profile to test [strict accounts](/concepts/account-security),
 authenticated peers and validator signatures.
 
 ```bash

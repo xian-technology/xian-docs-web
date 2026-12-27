@@ -3,7 +3,19 @@
 `xian-js` is the TypeScript SDK workspace for browsers, wallets, dapps, and
 Node.js applications.
 
-Use `HybridAccountSigner` with the active credential to sign for a registered account.
+On a strict network, `XianAccount.fromPhrase(phrase)` makes the account of a recovery phrase:
+offline, for free, and with the same address in every Xian wallet. Pass it as `signer`. Its
+[first transaction](/concepts/account-security#the-first-transaction) carries the public keys,
+and the client adds them by itself.
+
+```ts
+import { XianAccount, XianClient } from "@xian-tech/client";
+
+const account = XianAccount.fromPhrase(phrase); // fromPhrase(phrase, 1) for the next one
+console.log(account.address); // can receive now
+```
+
+A service that must not hold the recovery keys uses `HybridAccountSigner` with the active credential.
 The trusted chain policy determines the wire encoding. Retain the exact
 signed transaction for retry and use the RPC hash of its submitted bytes
 to look up its receipt. See [account creation and recovery](/concepts/account-security).

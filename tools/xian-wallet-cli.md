@@ -30,46 +30,36 @@ xian-wallet receive primary --qr
 xian-wallet ui
 ```
 
-Use `account list` for an offline address inventory. The `receive` command
-and Accounts tab check the selected network through a synced node. On strict
-networks, create a hybrid account, fund its registration fee, complete
-registration and add the address with `account watch NAME ADDRESS`. Confirm
-you control the registered keys before accepting funds.
+A new account is free and works at once, on every network. It has a recovery phrase that gives
+the same address in the browser and mobile wallets: [Create an account](/concepts/create-account).
+
+`account list` and `receive` show the address that an account has on the selected network.
+There is none until the wallet has reached the network once.
 
 The vault asks for a password when an operation needs the signing key.
 Keep encrypted backups in a separate location. Use `account restore-backup
-FILE` to verify and restore a backup. Use `account restore NAME
---mnemonic-file FILE --index INDEX` with an owner-only recovery phrase file
-and the matching account index from the browser or mobile wallet.
+FILE` to verify and restore a backup. `account restore NAME
+--mnemonic-file FILE` takes an owner-only file with a recovery phrase, and also finds
+older addresses and other used accounts of the phrase. Without a connection, run
+`account search NAME` later.
 `account watch NAME ADDRESS` adds a public address for balance checks and
 transaction preparation.
 
-### Registered hybrid accounts
+### Approve offline and change keys
 
-The CLI includes Ed25519 and ML-DSA-65 signing in its default installation.
-Create a native address offline using `account create-hybrid`. After funding its registration
-fee, relay the signed `registration.json` using `account register FILE --address
-ADDRESS`. Keep the master backup offline. Export the current public record from
-your own verifying node with `account export-authority ADDRESS --out authority.json`.
-Transfer this record independently of the proposal. Refresh it after account or
-policy changes.
+A machine that is never connected can't ask the network which kind of account it needs. Tell it
+once, with `network add … --strict-accounts`, before you create the account. It can then sign
+with `approve` from the first transaction on, and a connected machine prepares and submits.
 
-Use `approve PROPOSAL --active-backup active.json --authority authority.json
---out approval.json` to sign a reviewed proposal. The normal `submit` command
-checks the proposal and transaction signatures against the current record.
-The proposal signature uses its own signing role, `wallet_approval`, so it
-never verifies as a transaction.
-On the offline signer, authorize `account change-keys rotate` or
-`account change-keys recover` with the current recovery credential or master.
-Save and verify the encrypted replacement master before signing. Transfer
-the signed file to your verifying node and use `account submit-transition`.
-After the new record commits, `account restore-active` can reconstruct the active
-backup from the matching master and a freshly exported authority file.
+If somebody may have seen the keys, `account change-keys rotate` replaces them and the address
+stays the same. Afterwards you need the new backup files, because the recovery phrase alone
+no longer opens the account. `account change-keys recover` does the same if only the
+recovery keys are left. Save the new master backup in a second place before you submit.
 
 To give an address of the old network its first new keys, use `account upgrade --out FOLDER`.
 See [Move your old XIAN](/concepts/move-old-xian).
 
-The wallet guide covers custody and recovery files. [Hybrid account workflow](https://github.com/xian-technology/xian-wallet-cli/blob/main/docs/WALLET.md#hybrid-accounts)
+The [wallet guide](https://github.com/xian-technology/xian-wallet-cli/blob/main/docs/WALLET.md) has every command for this.
 
 The default node RPC is `http://127.0.0.1:26657`. Use the [node CLI](/tools/xian-cli)
 to start a local network. The first localnet validator uses `http://127.0.0.1:37000` by default. To save a different RPC, obtain the chain ID and
@@ -276,7 +266,7 @@ Each command shows its fee limit in XIAN: an estimate of your node for the permi
 
 A payment always uses two private pieces. When your balance is one single piece, `xian-wallet private prepare-spending sender.wallet --from primary --out prepare.json` adds an empty second one for the network fee. `private status` tells you when this is needed, and the largest amount one payment can move.
 
-For a registered hybrid fee payer named `primary`, use its active backup and the current authority record obtained independently from your validating node. The CLI checks the fee limit against the selected validating node’s current transaction limit before private record preparation and again when signing the fee-paying transaction. [Registered hybrid accounts](#registered-hybrid-accounts) · [Chi costs](/reference/chi-costs#native-private-payments)
+For a fee payer whose keys are in backup files, use its active backup and the current authority record obtained independently from your validating node. The CLI checks the fee limit against the selected validating node’s current transaction limit before private record preparation and again when signing the fee-paying transaction. [Offline approval and keys](#approve-offline-and-change-keys) · [Chi costs](/reference/chi-costs#native-private-payments)
 
 ```sh
 xian-wallet send --private-wallet sender.wallet --from primary --to receive.xmi --amount 1.25 --out pay.json

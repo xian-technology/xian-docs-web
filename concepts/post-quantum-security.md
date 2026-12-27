@@ -78,11 +78,8 @@ the upgrade one year after launch.
 
 ## Choose your next step
 
-- **Wallet users** can create and back up a hybrid account in the
-  [browser](/tools/xian-wallet-browser), [mobile](/tools/xian-wallet-mobile)
-  or [CLI wallet](/tools/xian-wallet-cli#registered-hybrid-accounts).
-  Keep the recovery credential and master offline. Theft of both active
-  keys gives the thief spending authority.
+- **Wallet users** [create an account](/concepts/create-account) for free. On a strict
+  network it has these keys from the start. Whoever gets the twelve words can spend.
 - **Developers** can sign with [Python](/tools/xian-py) or
   [TypeScript](/tools/xian-js). Review [contract signature checks](/smart-contracts/stdlib/crypto)
   separately. Strict v2 disables Ed25519-only verification and BN254 proof

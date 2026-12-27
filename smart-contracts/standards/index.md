@@ -16,7 +16,7 @@ Reference standards live in [`xian-xips`](https://github.com/xian-technology/xia
 product repositories implement the relevant interfaces where needed.
 
 Account arguments in the reference contracts use 64-character lowercase
-hexadecimal addresses. A [registered address](/concepts/account-security)
+hexadecimal addresses. On a strict network, an [address](/concepts/account-security)
 identifies an account whose signing keys can change. Mixed-case or uppercase spellings are
 rejected before changing balances, approvals, ownership, or authority. Named
 contract accounts remain exact, case-sensitive identifiers. Validate the

@@ -51,7 +51,7 @@ cancellation removes one.
 Validators can adjust [fee limits and minimums](/node/protocol-governance#local-bundle).
 Use compatible SDKs for [binary private payments](/concepts/private-xian)
 and [account permits](/smart-contracts/standards/xsc-0002). The VM verifies
-permits against the registered active account keys.
+permits against the active account keys that the network stores.
 
 The VM charges canonical module IR reads before parsing or traversing
 imports, using the transaction's shared budget. The first load of each module

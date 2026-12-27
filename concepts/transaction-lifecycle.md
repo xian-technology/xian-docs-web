@@ -30,14 +30,16 @@ The signed payload includes:
 - keyword arguments
 - submitted chi limit
 
-The account policy determines which signatures authorize the call. Registered
-accounts require Ed25519 and ML-DSA-65 signatures from the active key epoch.
-See [Account security](/concepts/account-security).
+The account policy determines which signatures authorize the call. A strict network
+requires Ed25519 and ML-DSA-65 signatures from the active key epoch. The
+[first transaction](/concepts/account-security#the-first-transaction) of an account also
+carries its public keys, at no extra cost. The SDKs add them.
 
 Sign the canonical payload with the SDK. The **RPC transaction hash** is
 SHA-256 of the submitted transaction, including its authorization. For
 standard Ed25519 calls the node receives lowercase hexadecimal text as
-ASCII bytes. For strict account spends it receives a binary frame.
+ASCII bytes. For strict account spends it receives a binary frame, with the public keys in it
+if it is a first transaction.
 [Private payments](/concepts/private-xian#transaction-size) place the record
 in that frame. RPC headers and transport Base64 are outside the hash.
 

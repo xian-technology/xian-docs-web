@@ -167,7 +167,7 @@ This entry restores the genesis minimums.
 {"key": "__chi_minimums", "value": {"min_tx_chi": 250, "bytes_per_chi": 16}}
 ```
 
-Check signed account creation, rotation and recovery sizes before raising
+Check the sizes of signed upgrades, rotations and recoveries before raising
 either minimum. The strict localnet starts with `_accounts.policy.transition_chi`
 of 4,096 chi. Wallets using that budget must still cover the largest signed
 transition under the proposed settings.

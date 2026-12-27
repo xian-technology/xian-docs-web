@@ -1,7 +1,10 @@
 # Account security
 
-A Xian address is 64 lowercase hexadecimal characters. Contracts use this address for balances, allowances and `ctx.signer`. On a network with
-the account registry, a registered address identifies a record containing the
+Every wallet makes a new account for free: [Create an account](/concepts/create-account).
+This page explains the keys behind it.
+
+A Xian address is 64 lowercase hexadecimal characters. Contracts use this address for balances, allowances and `ctx.signer`. A network with
+strict accounts keeps a record for each address that has sent a transaction. It contains the
 current active and recovery public keys and a key epoch.
 The address stays the same when those keys rotate. A wallet can
 [check the network policy](/concepts/post-quantum-security#check-your-network)
@@ -11,7 +14,7 @@ and read `/get/_accounts.records:<address>` on a trusted node.
 | --- | --- |
 | No registry | Spend using the Ed25519 key for that address. |
 | Migration policy (v1) | Enroll an existing address while enrollment is open. Its balance and address carry over. Unenrolled addresses still depend on Ed25519. |
-| Strict policy (v2) | Use an account provisioned at genesis, or create a new address from the initial active and recovery public keys. The chain requires hybrid authorization for outgoing transactions. |
+| Strict policy (v2) | Create an address from its keys, free and offline. The [first transaction](#the-first-transaction) carries the public keys. The chain requires hybrid authorization for outgoing transactions. |
 | Strict policy (v2) with `enrollment_open` | The same. In addition, an old Ed25519 address that genesis lists can register new keys once while the field is `true`. Its old key can do nothing else. |
 
 At a fresh strict genesis, every account address with a nonzero XIAN
@@ -21,8 +24,7 @@ This includes balances assigned through genesis rewards. Write each funded
 key as exactly 64 lowercase hex characters. Genesis rejects uppercase and
 whitespace-padded keys even if the canonical address has a record. Operators should
 verify each record with its holder before approving the genesis hash.
-Once the chain is running, a newly derived address can receive XIAN before
-registration. Register both roles before spending.
+After the start, everybody creates accounts without asking the network.
 
 On a strict network, only genesis can list an address. Read
 `/get/_accounts.legacy:<address>` to check one. The upgrade stays open for one
@@ -34,6 +36,29 @@ then keeps its balance, but its holder can no longer move it. See
 On a v1 network, closing enrollment leaves the account policy at v1.
 Verify the committed policy before choosing a signing method.
 
+## The first transaction
+
+On a strict network nobody registers. The address of a new account is a hash of its four public
+keys, two for each role. A wallet calculates it offline, and it can receive at once.
+
+The network sees the keys when the account sends for the first time. This transaction is an
+ordinary call that also carries the public keys:
+
+- **It costs the same.** The keys add nothing to the minimum chi or the metered bytes. They
+  count only for the size limits of transactions, blocks and the pool.
+- **Nobody can exchange the keys.** They must give the sender's address, and both active keys
+  sign the transaction in a form that is valid only together with them.
+- **The network stores the keys with the transaction**, also if its call fails. It stores nothing
+  if the account can't pay the fee.
+- **Several can wait at once.** Until the first one is in a block, each transaction carries the
+  keys. From the next block on, the short form without them works.
+- **Before it, a contract knows no keys** of the account. So a
+  [permit](/smart-contracts/standards/xsc-0002) or a payment signature can't be checked yet.
+  Send something first.
+
+Wallets and SDKs choose the form themselves. The account can send the first transaction
+with any call, for example a transfer.
+
 ## Create, enroll and recover
 
 Each role has an independent Ed25519 key and ML-DSA-65 key. An ordinary spend
@@ -41,12 +66,11 @@ requires both signatures from the current active role. The signed transcript
 binds the role, public keys, key epoch and canonical transaction, including
 the chain ID, nonce, call arguments and chi limit.
 
-- **Create.** Generate fresh keys for both roles, export the master backup
-  with a password of at least 12 characters, and reopen
-  it to verify that it restores the same address and public record. On a paid
-  chain, fund the derived address so it can pay for its registration. The
-  holder proves possession of both new roles. Receiving a transfer alone
-  does not register a spending key.
+- **Create.** A wallet derives the keys of both roles from the twelve words, or a program
+  makes fresh ones and exports their master backup. The words or the backup
+  bring the account back as long as its keys were never replaced. The network does
+  not check the recovery keys at the first transaction, so a program should
+  reopen its backup and compare the address before it accepts funds.
 - **Enroll.** On a v1 network, authorize migration with the current Ed25519 key
   while it is trusted. Supply possession proofs for the new roles. Confirm
   the committed record before treating the address as protected. Closing
@@ -71,6 +95,8 @@ the next nonce and sign the recovery again. If the maximum nonce
 for spending, rotation or recovery.
 :::
 
+After a rotation, the twelve words alone no longer open the account. Keep the new backup file.
+
 An encrypted master backup can recreate both roles. Store it offline and
 keep its password separately. If you lose both the recovery credential and
 access to the master, an active credential can spend the remaining funds but
@@ -82,15 +108,14 @@ receipt and check the resulting record before relying on a transition.
 
 ## What the account protects
 
-A registered account rejects an Ed25519-only signature even when it uses the right
+A strict account rejects an Ed25519-only signature even when it uses the right
 address, nonce and call. Contracts that authorize through a separate signer,
 external bridge, or custom proof have their own trust assumptions. [Native currency permits](/smart-contracts/standards/xsc-0002)
 require both current active keys on migration and strict networks. The experimental [private XIAN pool](/concepts/private-xian) requires a separate genesis selection.
 
 The [Solana bridge](/products/bridge) can issue one-time hybrid
 deposit addresses on a strict network after an operator provisions them
-offline. The worker receives an encrypted spending credential and a signed
-account creation transaction. The operator keeps recovery material offline.
+offline. The worker receives an encrypted spending credential. The operator keeps recovery material offline.
 Telegram declines to issue Ed25519 deposit addresses on a strict network.
 Assets and custody on an external chain depend on that chain's signing rules.
 

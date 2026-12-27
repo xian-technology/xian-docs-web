@@ -5,6 +5,7 @@ compute fees, execute contracts and agree on state.
 
 ## Transactions and consensus
 
+- [Create an Account](/concepts/create-account), free and ready at once
 - [Account Security](/concepts/account-security) for address custody, enrollment and recovery
 - [Post-Quantum Security](/concepts/post-quantum-security) for network profiles, peer authentication and release trust
 - [Transaction Lifecycle](/concepts/transaction-lifecycle) for the path from

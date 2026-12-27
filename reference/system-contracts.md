@@ -27,7 +27,7 @@ has a hidden owner.
 
 `submission` is built into the VM. The others are ordinary contracts whose
 source and state anyone can read. The account registry `_accounts` is not a
-contract: the node keeps the keys of [registered accounts](/concepts/account-security)
+contract: the node keeps the keys of [accounts](/concepts/account-security)
 there, and contracts cannot write to it.
 
 ## Money

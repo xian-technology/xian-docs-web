@@ -45,7 +45,7 @@ Genesis deploys contracts as `sys`, an account nobody can sign for. Name the
 account that manages a contract in its `constructor_args`. The builder refuses a
 bundle in which `sys` would get a role or a balance.
 
-Before choosing `transition_chi`, sign and measure creation, rotation
+Before choosing `transition_chi`, sign and measure upgrade, rotation
 and recovery transactions with the intended wallets. Their budgets must
 cover both the policy charge and the minimum for the signed wire size.
 The strict localnet uses 4,096 chi. Recheck the largest transaction when

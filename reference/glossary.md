@@ -85,7 +85,8 @@ A key-value mapping that persists on-chain. Supports up to 16 key dimensions. De
 ### Hybrid account
 An [account](/concepts/account-security) with separate active and recovery
 roles. Each role requires both an Ed25519 signature and an ML-DSA-65
-signature. Its address remains stable across key changes.
+signature. Its address remains stable across key changes. A new one is
+[free and ready at once](/concepts/create-account).
 
 ## I
 

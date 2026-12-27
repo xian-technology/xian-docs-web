@@ -70,7 +70,7 @@ mistakes cost nothing.
 | --- | --- |
 | `Cannot connect to host` | Nothing answers at the RPC URL. Check the port, `http` or `https`, and that the node runs. |
 | `Wrong chain_id` | The client was set up for another network. |
-| `Hybrid authorization required` | The network needs a [registered account](/concepts/account-security) with ML-DSA keys. A plain Ed25519 key cannot sign there. |
+| `Hybrid authorization required` | The network needs an account with ML-DSA keys. A plain Ed25519 key cannot sign there. [Create an account](/concepts/create-account), it is free. |
 | `Not enough coins to send.` | The sender has less than the amount. |
 | `Not enough coins approved to send.` | The token owner has not [approved](/smart-contracts/standards/xsc-0001) this spender for the amount. |
 | `Out of chi.` | `chi` was set by hand and is too low. Leave it out to use the estimate. |
