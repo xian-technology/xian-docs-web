@@ -92,7 +92,7 @@ remove the old profile with `network remove NAME`.
 ## Send and track a transfer
 
 Fund the account on the selected network. Set `RECIPIENT` to the recipient's
-public address or a saved contact.
+public address, a saved contact or `@name` for a registered name.
 
 ```sh
 xian-wallet prepare --from primary --to "$RECIPIENT" --amount 1.25 --out proposal.json
@@ -106,7 +106,11 @@ network, chi limit, and expiry before signing. Use `--token CONTRACT` with
 call. Use a plain decimal string for transfer amounts and
 `{"__fixed__":"1.25"}` for fractional values in generic contract arguments.
 
-`portfolio ACCOUNT` shows native and watched-token balances. Use
+The wallet shows the full address behind a name and keeps it in the proposal, so
+the payment still goes there if somebody else gets the name later.
+
+`portfolio ACCOUNT` shows native and watched-token balances. On a node with a
+history it also lists XSC-0001 tokens on the address that you never added. Use
 `activity --refresh` to check locally tracked approvals and receipts against
 the selected node. `incoming ACCOUNT --token CONTRACT` reads a page of
 BDS-indexed transfers with amounts represented as exact decimal strings. Use
@@ -117,8 +121,56 @@ The wallet reports `pending` until a receipt confirms the outcome.
 
 If submission is interrupted or reports `pending`, use `receipt TX_HASH`
 with the hash in the approval file. Retrying with the same proposal and
-approval uses the same signed transaction. Resolve the original outcome
-before preparing a replacement.
+approval uses the same signed transaction.
+
+The wallet prepares nothing new for this account while an outcome is unknown
+(`earlier_transaction_open`, for up to 10 minutes). If a transaction went through
+although its answer was lost, the wallet refuses to prepare the same one again
+until you have looked it up with `receipt` (`earlier_transaction_completed`).
+
+## Get a name
+
+Others can pay you with a name instead of an address. Registering takes two
+proposals: the permission for exactly the price, then the registration with the
+same command.
+
+```sh
+xian-wallet names find lieselotte
+xian-wallet names register lieselotte --from primary --out step1.json
+xian-wallet names register lieselotte --from primary --out step2.json
+xian-wallet names use lieselotte --from primary --out use.json
+```
+
+`names show ACCOUNT` lists your names and how long you have them. `names renew`
+adds another period. `names use` chooses the name that others see for your address.
+
+## Rename or remove an account
+
+`account rename OLD NEW` changes the name on this device. `account remove NAME
+--backup FILE` first checks that the backup opens and belongs to this account.
+Without a backup, the wallet asks for the full address after `--without-backup`.
+The account can then be lost for good.
+
+## Stake
+
+Choose a validator, prepare the permission for exactly this amount, approve and
+submit it. Then run the same command again for the stake itself.
+
+```sh
+xian-wallet staking validators
+xian-wallet staking stake "$VALIDATOR" 100 --from primary --out step1.json
+xian-wallet staking stake "$VALIDATOR" 100 --from primary --out step2.json
+```
+
+`staking show ACCOUNT` shows your stake, the rewards and what is on its way out.
+`staking collect VALIDATOR` moves the rewards to your balance. `staking take-out
+VALIDATOR AMOUNT` takes out a part, and without an amount everything. Once it is
+free, `staking fetch NUMBER` moves it to your balance; `staking show` has the
+number and the date. Each command prepares a proposal and says what it costs.
+`xian-wallet ui` has the same steps under **Staking**.
+
+[Stake Your XIAN](/concepts/stake-xian) explains what you can lose and what the
+states of a validator mean.
 
 ## Approve a transfer for an agent
 
@@ -167,8 +219,8 @@ A `completed` submission reports a successful finalized transaction.
 
 ## Advanced workflows
 
-- Use `dex quote`, `dex allowance`, and `dex prepare` for a direct swap with
-  an explicit spend allowance and minimum output. Use `nft inspect` and
+- Use `dex quote`, `dex allowance`, and `dex prepare` for a swap over up to three
+  pools with an explicit spend allowance and minimum output. Use `nft inspect` and
   `nft transfer` for XSC-0005 ownership and transfers.
 - Use `message sign` and `message verify` with the chain-bound Xian message
   envelope. WalletConnect requires Node.js 22 or later, `walletconnect setup`,
