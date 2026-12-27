@@ -80,6 +80,8 @@ mistakes cost nothing.
 | `decimal input requires decimal text` | A Python `float` is not exact. Pass `"1.5"` or `Decimal("1.5")`. |
 | `Contract must start with con_!` | Name the contract `con_...`. |
 | `Contract already exists.` | The name is taken on this network. |
+| `xian_vm_v2 import graph contains a cycle: ...` | The new contract imports a contract that [imports it back](/smart-contracts/imports/importing-contracts#missing-and-circular-imports). |
+| `VM heap allocation limit exceeded` | One transaction holds more than [128 MiB](/concepts/xian-vm). Read or build less in one call. |
 
 ::: warning Check the recipient yourself
 `transfer` of a token accepts any text as recipient. An address

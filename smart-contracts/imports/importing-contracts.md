@@ -19,6 +19,21 @@ In Xian, a static import resolves to another deployed contract in chain state.
 Calling an exported function on that imported module creates a contract-to-
 contract call inside the same transaction.
 
+## Missing And Circular Imports
+
+You can deploy a contract before a contract it imports exists. Calls fail until
+the import is deployed.
+
+Contracts cannot import each other in a circle. If `con_a` imports `con_b`, a
+`con_b` that imports `con_a`, directly or through others, is refused with
+`xian_vm_v2 import graph contains a cycle: con_b -> con_a -> con_b`. The name
+stays free, so you can deploy a `con_b` without that import. Load the other
+contract inside a function with a [dynamic import](/smart-contracts/imports/dynamic-imports)
+if both need each other.
+
+A deployment pays for the size of all contracts it imports, directly or through
+others.
+
 ## Public Callable Aliases
 
 An imported contract can expose a public alias to an exported function or an

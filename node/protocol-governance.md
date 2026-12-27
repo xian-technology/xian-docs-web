@@ -114,6 +114,7 @@ code, patch `contract_name.__source__`; the runtime derives canonical
 `__xian_ir_v1__`. The source key must end exactly at `.__source__`. Additional
 segments are rejected. Nodes compile the replacement source and load its module
 when they load the bundle, so operators see both kinds of error before voting.
+A bundle whose contracts import each other in a circle is refused too.
 Validators recursively sort JSON object keys in patch
 values before applying them. Object key order leaves the bundle hash and state
 root unchanged for those values. Arrays retain their order.
@@ -193,8 +194,15 @@ only when:
 A validator missing the exact bundle fails closed at activation. Distribute and
 verify bundles on every validator before the vote reaches approval.
 
+New code can also close an import circle with a contract that somebody deployed
+after the vote. No call could run such code. The nodes then skip the whole patch,
+set its status to `rejected` and log the circle. The chain and other patches of
+that height continue.
+
 After application, governance records the block, time, block hash, and
 execution hash. BDS can index the applied changes for historical inspection.
+A node no longer checks or compiles a file that its chain has applied. See
+[Applied state patches](/node/upgrading#applied-state-patches).
 
 ## Operator Procedure
 
