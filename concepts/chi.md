@@ -175,8 +175,9 @@ get 250, because a vote can turn the result.
 not decide pays 950 chi more. That covers every proposal on a network with up to 13
 validators. With more validators, or with `hybrid` selection, a deciding vote that was
 simulated before the vote ahead of it arrived can still fail with `Out of chi.`; vote
-again. Pass the contract
-and function to the helper to get these margins. Check the chain's `max_tx_chi` before setting
+again.
+`cancel_payout` of `dao` gets 40, because one more cancellation can stop the payout.
+Pass the contract and function to the helper to get these margins. Check the chain's `max_tx_chi` before setting
 an explicit limit.
 
 State can change before inclusion. If a submission times out, check its
