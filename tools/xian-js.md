@@ -314,6 +314,11 @@ Budget separately for the network fee when sending. Simulating
 because the simulation reserves the fee before execution. Other tokens can
 compute their own balances through `balance_of`.
 
+An account without an entry has zero of any existing token. A contract that does
+not exist or keeps no balances throws `TokenNotFoundError`. When the balance cannot
+be read, for example from a busy node, the error of the failed read is thrown. Show
+that balance as unknown, not as zero.
+
 Public-key account identifiers use 64 lowercase hexadecimal characters.
 `normalizeXianRecipient` from `@xian-tech/client` normalizes the case of a valid
 64-hex recipient while preserving named identifiers. Generic transaction

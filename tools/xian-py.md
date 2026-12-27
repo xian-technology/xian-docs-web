@@ -62,6 +62,10 @@ Simulating `currency.balance_of` with that address as the sender can show a
 lower value because the simulation reserves the sender's fee before execution.
 Other tokens can compute their own balances through `balance_of`.
 
+An account without an entry has zero of any existing token. A contract that does
+not exist or keeps no balances raises `TokenNotFoundError`. When the balance cannot
+be read, for example from a busy node, the error of the failed read is raised.
+
 Close clients with their context manager or `close()`. `XianAsync` leaves a
 caller-supplied HTTP session open; any replacement session the client creates
 after that session closes is owned and closed by the client.
