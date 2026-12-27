@@ -33,6 +33,12 @@ stays large. Track [disk growth](/node/managing#measure-storage-growth)
 and the actual floor. Returning to archive mode preserves the remaining
 history. To recover missing blocks, replay from a complete source.
 
+A new node syncs block by block from its peers. If all of them have pruned
+a height it needs, it stays there, `/ready` keeps answering
+`consensus is catching up` and nothing is logged. Give it a peer with the
+full history or start it from a
+[certified snapshot](/node/recovery-plans#install-a-certified-state-snapshot).
+
 ## Malachite Replica Retention
 
 Malachite keeps the full block and receipt history by default. Keep a separate

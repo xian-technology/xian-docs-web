@@ -76,7 +76,9 @@ or `Failed to read sequence number`. A missing or emptied WAL stops it with
 `consensus WAL is missing or empty on an initialized node`. An entry with a
 wrong checksum stops it once with `Malachite safety halt: Corrupted WAL entry
 encountered`; the engine drops that entry and every later one, so the next
-start runs. An entry cut off at the end is dropped without a stop. An entry
+start runs. An entry cut off at the end is dropped without a stop. So are zeros after
+the last entry, which a power loss can leave there. The node then logs
+`dropped the unwritten end of the consensus WAL`. An entry
 from another release stops every start with `failed to decode WAL entry`; run
 the release that wrote it. The signing journal still refuses a conflicting
 vote in all cases. Compare the node with its peers and keep the logs.
