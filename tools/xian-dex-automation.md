@@ -105,7 +105,8 @@ cursor. Only one transaction can remain unresolved across all rules.
 Recovery runs on startup and at each polling interval, even without DEX events
 or the original rule/signing key. It checks the saved hash and, when execution
 is enabled, can rebroadcast only the same signed bytes, nonce, and deadline.
-With `wallet.execute: false`, it checks receipts without broadcasting. It never
+With `wallet.execute: false`, it checks receipts without broadcasting. A swap that was
+signed but never sent ends as failed then. It never
 signs a replacement while the original transaction's outcome is unknown.
 
 Inspect `GET /runs` for `pending` status, the transaction hash, and
