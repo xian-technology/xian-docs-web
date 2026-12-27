@@ -33,14 +33,16 @@ sets against a common committed height before submitting another vote.
 ## On-Chain Lifecycle
 
 1. Read `validators.registration_fee` and the current `/validators_policy`.
-   Fund the account for the registration bond and transaction fees.
+   Fund the account for the registration payment and transaction fees.
 2. Call `currency.approve` with `to="validators"` and the exact registration
    amount. Wait for a successful receipt.
 3. Call `validators.register(...)` directly from the validator account.
    Include the operator profile and required consensus proof. Registration
-   pulls the bond with `currency.transfer_from` and sets status to `pending`.
+   pulls the payment with `currency.transfer_from`, books it as self-bond and sets the
+   status to `pending`.
 4. Check `/validators_validator/<account>` and add self-bond or accept
-   delegations as required by policy.
+   delegations as required by policy. The registration payment counts already. On
+   `mainnet` 400,000 XIAN are missing then. [Keep a margin](/node/staking#the-stake-of-a-validator).
 5. Confirm activation through `/validators_active` after selection.
 6. For a planned exit, call `announce_leave()` and later `leave()`.
 
@@ -48,7 +50,7 @@ Common statuses are `pending`, `approved`, `active`, `leaving`, `left`,
 `removed`, and `withdrawn`. Jailing is a separate flag.
 
 Validator records include the consensus key, reward key, requested/active
-power, commission, profile metadata, registration bond, self-bond, delegation,
+power, commission, profile metadata, self-bond, locked bonus, delegation,
 pending unbonds, and jail/slash/evidence information.
 
 `pending_slash_count` reports unfinished penalty jobs. While it is positive,
@@ -166,7 +168,7 @@ inactive validator.
 
 Active members and waiting candidates share 64 slots. `remove_member` can also
 remove a candidate, for example when registrations that will never validate
-fill the slots. The candidate gets its registration fee back and may register
+fill the slots. Its registration payment becomes a pending unbond, and it may register
 again.
 
 ## Voting Power
@@ -208,11 +210,31 @@ See [Protocol Governance](/node/protocol-governance) for the proposal model.
 
 ## Planned Exit
 
-`announce_leave()` starts the leave delay. `leave()` removes the validator,
-refunds the registration bond, and converts the self bond into a pending
+`announce_leave()` starts the leave delay. `leave()` removes the validator
+and converts its whole self-bond, with the registration payment, into a pending
 unbond. Delegations stay in the validator's pool (earning nothing) until each
 delegator undelegates; their unbonding clock starts at the exit. Stake becomes
 claimable only after the configured unbonding period.
+
+## Bonus of the First Validators
+
+Genesis can give up to five first validators a bonus of 500,000 XIAN each. It comes out of
+the network treasury and is their first self-bond, so they can start without XIAN
+of their own.
+
+- The bonus counts like any own stake, for the minimum stake and for rewards.
+- It is locked for 365 days after genesis. Until then `unbond_self` refuses to touch it.
+  Own stake above it stays free.
+- A validator that leaves or is voted out before that date loses the bonus. It goes
+  back to the treasury `dao`. The rest of its stake becomes a normal unbond.
+  The day of `leave()` counts, not the day of the announcement.
+- A penalty takes its share of the bonus too.
+- Being jailed or falling below the minimum stake does not end the bonus.
+- After the date it is ordinary stake of the validator, which can unbond it and
+  receives it 14 days later.
+
+`get_validator` returns what is locked now as `locked_bonus` and the date as
+`locked_bonus_until`. For a validator without a bonus they are `0` and `None`.
 
 Use [Staking Mechanics](/node/staking) for value flows and the
 [Validator Operations Runbook](/node/validator-operations-runbook) for

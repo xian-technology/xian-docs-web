@@ -23,6 +23,7 @@ has a hidden owner.
 | `con_nameservice` | names for accounts | its manager |
 | `con_pairs`, `con_dex`, `con_dex_helper` | the DEX | the DEX owner |
 | `con_dao_power`, `con_dao_factory` | voting power and creation of DAOs | nobody |
+| `con_foundation` | the money of the Xian Foundation, `mainnet` only | two of its three members |
 
 `submission` is built into the VM. The others are ordinary contracts whose
 source and state anyone can read. The account registry `_accounts` is not a
@@ -71,7 +72,13 @@ The [DAOs that users create](/products/dao) are separate contracts.
 The owner can `withdraw` XIAN held by the contract. Ownership moves in two
 steps: `change_owner` names a successor and `accept_ownership` completes it.
 A foundation share of the fees, if validators vote for one, goes to the owner's
-account.
+account. On `mainnet` the owner is `con_foundation`.
+
+### `con_foundation`
+
+The Xian Foundation of the `mainnet` bundle. It is a [DAO](/products/dao) with three
+members, where two of them approve every payment. `con_dao_factory` doesn't list it,
+because genesis created it, but its source and functions are the same.
 
 ## Validators and Governance
 

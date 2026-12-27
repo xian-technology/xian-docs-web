@@ -17,8 +17,9 @@ The launch date, the last day to upgrade and the chain ID will be on this page o
 
 ## What you get
 
-A snapshot of the old network sets the balances. We announce its time beforehand, so you
-can still collect small amounts on one address.
+A snapshot of the old network at an announced block sets the balances. You can still
+collect small amounts on one address before that. Whatever happens on the old network
+after that block does not count.
 
 | Your address holds | On the new network |
 | --- | --- |
@@ -28,7 +29,8 @@ can still collect small amounts on one address.
 
 Each address counts on its own. If you have several small ones, send everything to
 one of them before the snapshot. XIAN on an exchange, in a DEX pool or in another contract is
-not at your address: withdraw it to your own address in time. How and when USDC
+not at your address: withdraw it to your own address in time. What is still in
+a pool or contract then goes to the treasury of the network. How and when USDC
 arrives on the new network is not decided yet.
 
 ## Before you start

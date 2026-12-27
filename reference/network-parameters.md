@@ -70,7 +70,8 @@ to approve, seven days between `announce_leave` and `leave`, and 64 places for
 active validators and candidates together.
 
 Read the policy with `/validators_policy`. An `update_policy` vote changes it and
-a `change_registration_fee` vote changes the bond. See [Staking Mechanics](/node/staking#policy).
+a `change_registration_fee` vote changes the registration bond. This payment becomes the
+first self-bond of the validator, so it counts for both minimum bonds. See [Staking Mechanics](/node/staking#policy).
 
 ## Governance
 

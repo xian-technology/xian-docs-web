@@ -1,24 +1,38 @@
 # Staking Mechanics
 
-The on-chain `validators` contract owns registration bonds, self-bonding,
+The on-chain `validators` contract owns registration, self-bonding,
 delegation, unbonding, commission, membership, and slashing. `rewards` defines
 the global fee split; the runtime uses validator state to distribute the
 validator portion.
 
-## Registration Bond and Stake
+## The Stake of a Validator
 
-These are different balances:
+A validator has one stake with two parts:
 
-- the registration bond is escrowed in `holdings[validator]`
-- self-bond and delegations contribute to the validator's bonded stake
+- the **self-bond**, its own XIAN. The registration payment is the first part of it
+- the **delegations** of others
+
+On `mainnet` a registration costs 100,000 XIAN. To become active, a validator needs a
+stake of 500,000 XIAN in total, of which at least 100,000 are its own. So 400,000 more
+after the registration are enough, own or delegated.
+
+::: tip Keep a margin
+Every delegator can withdraw at any time. If that takes an active validator below
+500,000 XIAN, it goes back to the approved list and needs a new vote. With 500,000 XIAN
+of its own, no withdrawal of a delegator can do that. A penalty of 5% still can.
+:::
+
+The registration payment stays staked while the validator is registered. To take it out,
+leave or unregister.
 
 Delegations form one pool per validator: `total_delegated` tokens owned by
 `total_shares` shares. A delegator holds shares; `get_delegation` reports
 their current value as `amount`. A slash lowers the pool's tokens, so every
 delegation loses the same fraction without any per-delegator work.
 
-On a clean leave, governed removal, or candidate withdrawal, the registration
-bond is refunded immediately and the self-bond becomes a pending unbond.
+On a clean leave, governed removal, or candidate withdrawal, the whole self-bond with
+the registration payment becomes a pending unbond of the validator account.
+A [bonus](/node/validators#bonus-of-the-first-validators) in its first year is the exception.
 Delegations stay in the exited validator's pool, which earns nothing. Each
 delegator undelegates when it chooses. Once that exit's time anchor is finalized,
 a later withdrawal uses its recorded exit window, including time already served;
@@ -29,7 +43,7 @@ it can be immediately claimable if that window has passed. The displayed
 
 | Function | Purpose |
 | --- | --- |
-| `register(...)` | create a pending candidate and escrow registration bond |
+| `register(...)` | create a pending candidate, with the registration payment as first self-bond |
 | `update_registration(...)` | update candidate power/profile fields |
 | `update_profile(...)` | update active/approved reward and metadata fields |
 | `bond_self(amount)` | add validator self-bond |

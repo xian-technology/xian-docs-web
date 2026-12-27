@@ -23,7 +23,7 @@ and has no say over the network.
 | `jail_member`, `unjail_member`, `slash_member` | punish or restore a validator |
 | `set_member_power` | set voting power, only in `requested` power mode |
 | `update_policy` | change the [validator policy](/reference/network-parameters#validators) |
-| `change_registration_fee` | change the registration bond |
+| `change_registration_fee` | change the registration payment, which is the first self-bond |
 | `chi_cost_change` | change how much chi one XIAN buys |
 | `reward_change` | change the fee split |
 | `dao_payout` | pay from the network treasury |
