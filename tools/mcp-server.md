@@ -26,29 +26,23 @@ MCP checkout.
 
 ## Important Safety Rule
 
-This server can hold private keys and submit transactions.
+The server is made for your own computer. There it can create accounts and submit
+transactions, and your assistant sees the keys. Do not expose it publicly, and keep only
+small amounts in accounts that appear in a chat.
 
-Use it as a local tool. Do not expose it publicly and do not point it at
-production wallets unless you have deliberately accepted that risk.
+`XIAN_MCP_MODE` decides what the server offers:
 
-Secret-bearing wallet tools are disabled by default. To enable wallet
-creation/export, transaction submission helpers, signing, encryption, and
-decryption, set:
+| Mode | Tools | Default for |
+|------|-------|-------------|
+| `local` | all, also those that create or open accounts, sign, encrypt, send or trade | an assistant that starts the server on your computer |
+| `public` | reads, simulations, quotes, DEX plans and Hub tools, none that handles a key | HTTP mode |
 
-```bash
-XIAN_MCP_ENABLE_UNSAFE_WALLET_TOOLS=1
-```
-
-Without that opt-in, the MCP server exposes the safer read/query/indexed
-inspection surface and rejects the unsafe wallet operations.
-
-Those unsafe tools are also omitted from `tools/list` and the HTTP `/tools`
-discovery surface until you opt in, so downstream tool-calling systems only
-see the read-safe default surface.
+In public mode the other tools are missing from `tools/list` and from HTTP `/tools`, and
+the server refuses them.
 
 HTTP mode binds to `127.0.0.1` by default and does not allow browser CORS by
 default. IPv6 loopback uses the raw bind host `::1`, while URLs bracket the
-literal, for example `http://[::1]:8100/tools`. If you enable unsafe tools or
+literal, for example `http://[::1]:8100/tools`. If you use local mode over HTTP or
 bind HTTP to a non-loopback address, including the IPv6 wildcard `::`, set
 `XIAN_MCP_HTTP_TOKEN` and send it as an `Authorization: Bearer ...` header.
 
@@ -63,11 +57,11 @@ Configure the target network explicitly. Local development defaults are:
 | `XIAN_GRAPHQL` | GraphQL endpoint | `http://127.0.0.1:5000/graphql` |
 | `XIAN_CHAIN_ID` | Chain ID used for transaction payloads | `xian-local-1` |
 | `XIAN_INCLUDE_RAW` | Include raw SDK payloads in responses | `false` |
-| `XIAN_MCP_ENABLE_UNSAFE_WALLET_TOOLS` | Enable wallet creation/import, sends, signing, encryption/decryption, and DEX trade helpers | `false` |
+| `XIAN_MCP_MODE` | `local` or `public`, see above | `local`, over HTTP `public` |
 | `HTTP_HOST` | HTTP bind address | `127.0.0.1` |
 | `HTTP_PUBLISH_HOST` | Docker Compose host-publish address; use raw `::1` for IPv6 loopback publishing | unset |
 | `HTTP_PORT` | HTTP bind port | `8100` |
-| `XIAN_MCP_HTTP_TOKEN` | Bearer token for HTTP tools; required for unsafe tools or non-loopback binds | unset |
+| `XIAN_MCP_HTTP_TOKEN` | Bearer token for HTTP tools; required in local mode or for non-loopback binds | unset |
 | `XIAN_MCP_HTTP_CORS_ORIGINS` | Comma-separated browser origins allowed to call HTTP mode | unset |
 | `XIAN_MCP_DEX_PLAN_TTL_SECONDS` | Process-local DEX plan lifetime, bounded to 30-900 seconds | `300` |
 | `XIAN_MCP_DEX_PLAN_MAX_ENTRIES` | Maximum stored DEX plans before oldest-first eviction, bounded to 1-1000 | `256` |
@@ -115,11 +109,11 @@ For IPv6 loopback on a bare-metal process, set `HTTP_HOST=::1` and call
 `HTTP_PUBLISH_HOST=::1`; keep `HTTP_HOST` scoped to the container bind address
 you need.
 
-For Docker Compose or unsafe wallet/signing tools, configure a token:
+For Docker Compose or local mode over HTTP, configure a token:
 
 ```bash
 export XIAN_MCP_HTTP_TOKEN="$(openssl rand -hex 32)"
-export XIAN_MCP_ENABLE_UNSAFE_WALLET_TOOLS=1
+export XIAN_MCP_MODE=local
 docker compose up xian-mcp-http
 
 curl http://localhost:8100/tools \
@@ -141,9 +135,9 @@ Capability groups include:
 - read indexed blocks, transactions, events, and state history
 - verify messages and inspect DEX prices
 
-With `XIAN_MCP_ENABLE_UNSAFE_WALLET_TOOLS=1`, it can also:
+In local mode, it can also:
 
-- create or import wallets, including HD-wallet flows
+- create accounts and open them from a private key or a recovery phrase
 - send transactions and token transfers
 - sign, encrypt, and decrypt messages
 - execute DEX buy/sell helper flows
@@ -181,8 +175,7 @@ The DEX tools use the canonical DEX contract names:
 
 `get_dex_price`, `dex_list_pairs`, `dex_get_pair`, the `dex_quote_*` tools, and
 the `dex_plan_*` tools are read-only. `buy_on_dex`, `sell_on_dex`, and the
-`dex_submit_*` tools submit transactions and therefore require
-`XIAN_MCP_ENABLE_UNSAFE_WALLET_TOOLS=1`.
+`dex_submit_*` tools submit transactions and therefore exist only in local mode.
 
 For swap quotes and plans, omit `path` to search up to 500 pools. On larger
 markets, pass a non-empty list of positive integer pair IDs in trade order,
@@ -313,30 +306,42 @@ and Unicode. Keep it unchanged when verifying.
 Version 0.1.6 and earlier signed the bare text. Those signatures no longer verify, so
 sign the texts again.
 
-## Wallet Tools and Strict Networks
+Accounts of a strict network sign transactions, not messages. Both `sign_message` and
+`encrypt_message` refuse their keys.
 
-The four `create_*wallet*` tools make Ed25519 keys. On a network with the strict account
-policy such an address can receive, but nobody can send from it. The tools ask the node
-first and refuse there. Create the account in a Xian wallet and use its active backup
-file as shown above.
+## Creating an Account
+
+Ask your assistant for a new account. `create_wallet` returns the address, a private key and
+a recovery phrase of 24 words.
+
+- **Recovery phrase:** write it down. It opens the account in every Xian wallet.
+- **Private key:** the assistant passes it to the tools that send. On a strict network only
+  this server and `xian-tech-py` accept it (as `AccountWallet(private_key)`).
+
+The tools ask the node which kind of account its network uses. On a strict network the new
+account is free: nothing is registered, and it can send as soon as it has received XIAN.
+
+An account of the old network can't send anything there until its owner gives it new keys in
+a Xian wallet ("Protect your account"). The tools say so. Afterwards, sign with its active
+backup file as shown above.
 
 ## HD Derivation
 
 `create_hd_wallet` and `create_hd_wallet_from_mnemonic` accept an optional
-`account_index` for Xian, an integer from `0` through `4294967295`, defaulting to
-`0`. They return the numeric `account_index` alongside the wallet material.
+`account_index` for Xian, an integer from `0` through `4294967295` (`2147483647` on a strict
+network), defaulting to `0`. They return the numeric `account_index` alongside the wallet material.
 
 Xian accounts use the shared indexed mnemonic scheme: the same phrase and index
-`n` produce the same account as `Wallet.from_mnemonic(phrase, account_index=n)`,
-`HDWallet(phrase).get_wallet(account_index=n)`, and account `n` in the Xian wallets on
-a network that accepts Ed25519 keys. Restore with the same phrase and account index;
+`n` produce account `n` of the Xian wallets on the same network. In Python that is
+`AccountWallet.from_mnemonic(phrase, account_index=n)` on a strict network, and
+`Wallet.from_mnemonic(phrase, account_index=n)` elsewhere. Restore with the same phrase and account index;
 see [Python mnemonic accounts](/tools/xian-py#mnemonic-accounts-and-recovery).
 
 The Ethereum account in the result always uses the Ethereum helper's first
 account, index `0`, independently of the selected Xian index. The result records
 this as `ethereum_account_index: 0`.
 
-These tools return secret key material under the unsafe-wallet opt-in. Preserve
+These tools return secret key material and exist only in local mode. Preserve
 the phrase and account index securely with your recovery material.
 
 ## Operational Logs
