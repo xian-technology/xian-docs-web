@@ -194,7 +194,7 @@ For the agent-oriented flow, call a `dex_plan_*` tool and show its complete
 audit JSON before asking for authorization. It includes `plan_version: 2`, the exact typed calls,
 amounts, recipient, deadline, warnings, an opaque `plan_id`, canonical SHA-256
 digest, and issue/expiry timestamps. After approval, call the matching
-`dex_submit_*` tool with `private_key`, `plan_id`, every field of the plan's
+`dex_submit_*` tool with `private_key` (not with an active backup), `plan_id`, every field of the plan's
 `confirm` object and the optional `simulate` flag. The object holds the recipient,
 the tokens, the amounts spent and the least that comes back, so the approval dialog
 of an assistant shows them:
@@ -248,8 +248,8 @@ contracts and liquidity for the requested pair.
 
 On a trusted local server, set `XIAN_ACTIVE_BACKUP_FILE` and
 `XIAN_BACKUP_PASSWORD` to use an encrypted active signing credential. Omit
-`private_key` from the buy or sell request in this mode. The helper quotes
-and submits with the same signing account.
+`private_key` from every tool that sends a transaction in this mode. The helper
+quotes and submits with the same signing account.
 
 ## Tool Errors and Result Encoding
 
@@ -313,6 +313,13 @@ and Unicode. Keep it unchanged when verifying.
 Version 0.1.6 and earlier signed the bare text. Those signatures no longer verify, so
 sign the texts again.
 
+## Wallet Tools and Strict Networks
+
+The four `create_*wallet*` tools make Ed25519 keys. On a network with the strict account
+policy such an address can receive, but nobody can send from it. The tools ask the node
+first and refuse there. Create the account in a Xian wallet and use its active backup
+file as shown above.
+
 ## HD Derivation
 
 `create_hd_wallet` and `create_hd_wallet_from_mnemonic` accept an optional
@@ -321,8 +328,8 @@ sign the texts again.
 
 Xian accounts use the shared indexed mnemonic scheme: the same phrase and index
 `n` produce the same account as `Wallet.from_mnemonic(phrase, account_index=n)`,
-`HDWallet(phrase).get_wallet(account_index=n)`, and account `n` in the browser or
-mobile wallet. Restore with the same phrase and account index;
+`HDWallet(phrase).get_wallet(account_index=n)`, and account `n` in the Xian wallets on
+a network that accepts Ed25519 keys. Restore with the same phrase and account index;
 see [Python mnemonic accounts](/tools/xian-py#mnemonic-accounts-and-recovery).
 
 The Ethereum account in the result always uses the Ethereum helper's first

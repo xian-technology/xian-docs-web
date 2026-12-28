@@ -41,6 +41,8 @@ and has no say over the network.
 An approved `dao_payout` can run after seven days, so that a mistake or stolen
 keys can be noticed. After that, anyone can start it with
 `dao.pay(proposal_id)`. A payout that the treasury can't cover keeps waiting.
+The seven days start with the block after the approval, so a chain that stood
+still in between doesn't shorten them.
 
 Until it has run, the validators of that vote can stop it with
 `dao.cancel_payout(proposal_id)`. It takes as much voting power as rejecting the
