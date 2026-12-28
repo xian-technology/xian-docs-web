@@ -103,6 +103,22 @@ Once you add a profile, the wallet requires at least one saved profile. To
 replace the active profile, use `network use NAME` to select another, then
 remove the old profile with `network remove NAME`.
 
+## See what your XIAN is worth
+
+```sh
+xian-wallet network dollar-token main con_usd
+xian-wallet balance primary --in EUR
+xian-wallet ui --in EUR
+```
+
+The price comes from the DEX of the network, by the pool of XIAN with a token that is
+worth one US dollar. You say once which token that is. Only use one you trust, because
+anyone can create a token with a similar name. For other currencies than the dollar, the
+wallet asks `api.frankfurter.dev` for the exchange rate of the European Central Bank.
+The service learns the currency and your IP address, not your account.
+
+The amount is an estimate. Without `--in`, the wallet asks nobody for a price.
+
 ## Send and track a transfer
 
 Fund the account on the selected network. Set `RECIPIENT` to the recipient's

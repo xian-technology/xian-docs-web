@@ -69,10 +69,27 @@ and the network name to change networks.
 | Backup | recovery phrase, private key, encrypted backup |
 | Security | auto-lock, change keys, hybrid account keys |
 | Network | networks, block explorer |
-| Preferences | light or dark appearance, popup or side panel |
+| Preferences | currency, light or dark appearance, popup or side panel |
 
 Each account has its own small pattern, made from its address. It helps you tell
 accounts apart. Always compare the address itself before you send.
+
+## Your Balance in Another Currency
+
+Click the XIAN balance on Home to see it in your currency, and click again to go back.
+Choose the currency in **Settings → Currency**.
+
+The price comes from the DEX of your network. Under **Settings → Networks**, edit the
+network and enter its **Dollar token**: the contract of a token worth one US dollar
+that has a pool with XIAN. Only use a token you trust, because anyone can create
+one with a similar name. The built-in local network cannot be edited, so add your own
+entry for it. Without a dollar token or a pool, the balance stays in XIAN and the
+wallet says why.
+
+For other currencies than the dollar, the wallet asks `api.frankfurter.dev` for
+the exchange rate of the European Central Bank, only while the balance is shown in
+that currency. The service learns the currency and your IP address, not your account.
+The amount is an estimate.
 
 ## Names and Pictures
 
