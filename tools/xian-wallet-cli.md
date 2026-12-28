@@ -34,7 +34,8 @@ A new account is free and works at once, on every network. It has a recovery phr
 the same address in the browser and mobile wallets: [Create an account](/concepts/create-account).
 
 `account list` and `receive` show the address that an account has on the selected network.
-There is none until the wallet has reached the network once.
+You can share it before the wallet has ever reached the network. A note says so until the
+network has confirmed it.
 
 If a network took over your old address, it comes first. `account upgrade NAME --out FOLDER`
 gives it new keys and keeps them in the vault. After that it sends like every other account.

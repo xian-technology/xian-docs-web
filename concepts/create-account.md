@@ -19,9 +19,11 @@ to send something, for the fee of that transaction.
 Send XIAN to this address, or give it to somebody who wants to pay you. After that,
 **Send** works, the first time like every other time.
 
-If the wallet has never reached the network, it says **Waiting for the network** instead of an
-address. The address appears by itself after the first contact, and later also without a
-connection.
+You can do this without a connection. Your address follows from the twelve words, so you can
+share it before the wallet, or the network, has ever heard of it. What somebody sends there
+is yours as soon as you are online. Until then the wallet notes that the network has not
+checked the address yet. An account that was made from a private key only shows its address
+after the first contact.
 
 ## In a terminal
 
