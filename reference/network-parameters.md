@@ -89,6 +89,10 @@ These values belong to the `governance` contract.
 | Shortest notice the node accepts for an upgrade | 10,000 blocks | 20 blocks |
 | Last moment to cancel an upgrade | 1,000 blocks before | 5 blocks before |
 
+The `mainnet` bundle is a draft with one validator, so both of its thresholds are all
+voting weight. For a launch, `scripts/launch_people.py` in `xian-configs` puts in the
+real validators and sets both thresholds to 4/5.
+
 ## Products in Genesis
 
 | Setting | `mainnet` | `local` |

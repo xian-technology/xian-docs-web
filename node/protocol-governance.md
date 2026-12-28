@@ -30,6 +30,9 @@ Genesis sets the thresholds and delays.
 | patch delay | 20 blocks | 20 blocks |
 | emergency patch delay | 5 blocks | 5 blocks |
 
+The bundle is a draft with one validator. A launch with the real validators sets both
+thresholds to 4/5.
+
 See [Network Parameters](/reference/network-parameters#governance) for the
 protocol upgrade delays.
 
@@ -230,7 +233,7 @@ marks the first one as rejected.
 ```
 
 A patch that activates at the same height comes too late. An emergency patch
-needs at least five blocks and the votes of all validators, so check a bundle
+needs at least five blocks and the emergency threshold, so check a bundle
 against current state before you approve it. For example, a fee cap can be below
 the chain's minimum at activation, although the file itself is valid.
 
