@@ -16,8 +16,8 @@ need no old backup file for it. Afterwards your words alone no longer open this 
 together with the new backup file: [If somebody saw your
 words](/concepts/create-account#if-somebody-saw-your-words).
 
-An account that has a backup file, for example from **Protect your account** or from an earlier
-change, gets other keys under **Settings → Hybrid account keys**. More about it:
+An account that already has a backup file, for example from **Protect your account** or from an
+earlier change, gets other keys in the same place. The last step asks for that file. More about it:
 [Account security](/concepts/account-security).
 
 ## Install a Release
@@ -42,10 +42,21 @@ The wallet can:
 - create a mnemonic-backed wallet
 - restore a 12- or 24-word mnemonic
 - import a single 32-byte private-key seed
+- open a backup file, of a whole wallet or of one account
 
-Set a wallet password, record the recovery phrase offline, and verify the
-active network before receiving or sending funds. The built-in local preset
-targets loopback endpoints; add an explicit preset for any other network.
+It leads you from step to step:
+
+1. Choose a password for this device.
+2. Write down the recovery phrase of a new wallet, or enter what you have saved.
+3. If no network answers, enter the address of a node. The chain ID, a name and a block
+   explorer are optional, under **More settings**. **Later** skips this, and you find it again
+   under **Settings → Networks**.
+4. If a restored account needs something before it can send, that opens by itself: new keys for an
+   account from the old network, or the backup file of an account whose keys were changed.
+
+The file of a single account needs a wallet to go into. Choose it at the start, create the wallet,
+then open the file from Home. In a wallet you already have, use **Settings → Accounts → Open an
+account from a file**.
 
 The phrase restores all accounts made from it, here and in the other Xian wallets. Private
 XIAN and accounts whose keys were changed are not part of it: they come back only from a
@@ -73,7 +84,7 @@ such a permission or disconnect the app. **Disconnect all** is at the end of the
 | --- | --- |
 | Wallet | accounts, names, contacts, staking, private XIAN |
 | Backup | recovery phrase, private key, encrypted backup |
-| Security | auto-lock, change keys, hybrid account keys |
+| Security | auto-lock, change keys |
 | Network | networks, block explorer |
 | Preferences | currency, light or dark appearance, popup or side panel |
 

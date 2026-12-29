@@ -73,7 +73,8 @@ The account keeps its name, its address and everything it holds. From then on:
   this step of its own.
 - A second wallet with the same words says that the keys were changed. Open the backup file
   there, and it can send again.
-- To change the keys once more, you need the backup file: **Settings → Hybrid account keys**.
+- To change the keys once more, you need the backup file. In the browser wallet this is again
+  **Settings → Change keys**, in the mobile wallet **Settings → Hybrid account keys**.
 
 An account that never sent anything can't get other keys yet, because the network doesn't know
 its first ones. Use a new wallet for it.
