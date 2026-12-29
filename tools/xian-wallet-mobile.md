@@ -16,8 +16,8 @@ need no old backup file for it. Afterwards your words alone no longer open this 
 together with the new backup file: [If somebody saw your
 words](/concepts/create-account#if-somebody-saw-your-words).
 
-An account that has a backup file, for example from **Protect your account** or from an earlier
-change, gets other keys under **Settings → Hybrid account keys**. More about it:
+An account that already has a backup file, for example from **Protect your account** or from an
+earlier change, gets other keys in the same place. The last step asks for that file. More about it:
 [Account security](/concepts/account-security).
 
 ## Install or Build
@@ -44,6 +44,23 @@ npm run ios       # macOS with Xcode
 Use Java 17 and an Android SDK for Android builds. The iOS app requires
 iOS 16.4 or later. To build it locally, use macOS with Xcode and an installed
 simulator runtime.
+
+## First Start
+
+Create a new wallet, or restore one from your recovery phrase, a private key or a backup file.
+The wallet leads you from step to step:
+
+1. Choose a password for this device.
+2. Write down the recovery phrase of a new wallet, or enter what you have saved.
+3. If no network answers, enter the address of a node. The chain ID, a name and a block
+   explorer are optional, under **More settings**. **Later** skips this, and you find it again
+   under **Settings → Networks**.
+4. If a restored account needs something before it can send, that opens by itself: new keys for an
+   account from the old network, or the backup file of an account whose keys were changed.
+
+The file of a single account needs a wallet to go into. Choose it at the start and create the
+wallet. Then the wallet leads you to the page that opens the file. In a wallet you already have,
+use **Settings → Accounts → Open an account from a file**.
 
 ## Finding Your Way
 
@@ -77,7 +94,7 @@ the phone ends all its connections.
 | --- | --- |
 | Wallet | accounts, names, contacts, staking, private XIAN |
 | Backup | recovery phrase, private key, encrypted backup |
-| Security | biometric unlock, auto-lock, change keys, hybrid account keys |
+| Security | biometric unlock, auto-lock, change keys |
 | Network | networks, block explorer |
 | Preferences | light or dark appearance, position of the Home actions, currency |
 
