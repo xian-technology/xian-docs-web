@@ -63,6 +63,12 @@ Home shows your balance and your assets, with **Send**, **Receive**, **Swap**
 and **Private** above them. Tap the account name at the top to switch accounts
 and the network name to change networks.
 
+**Apps** shows the sites your wallet is connected to, and below them the apps for Xian on
+the network in use, such as SnakX and Xian DAO. Click one to open it in a new tab. An app
+that has no address on this network is not in the list. Click **⋯** next to a connected
+app to see what it may do and which requests it runs without asking. There you take back
+such a permission or disconnect the app. **Disconnect all** is at the end of the page.
+
 | Settings | What it holds |
 | --- | --- |
 | Wallet | accounts, names, contacts, staking, private XIAN |

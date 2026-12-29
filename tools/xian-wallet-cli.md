@@ -175,6 +175,16 @@ xian-wallet names use lieselotte --from primary --out use.json
 `names show ACCOUNT` lists your names and how long you have them. `names renew`
 adds another period. `names use` chooses the name that others see for your address.
 
+## Find the apps
+
+```sh
+xian-wallet apps
+```
+
+This lists the apps for Xian on the selected network with their web addresses, the same
+ones as in the browser and mobile wallets. An app that has no address on this network is
+not in the list.
+
 ## Rename or remove an account
 
 `account rename OLD NEW` changes the name on this device. `account remove NAME

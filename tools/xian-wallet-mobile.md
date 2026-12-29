@@ -60,8 +60,16 @@ background and while locked it asks for nothing, so there is no notification the
 Tokens you hold without having added them appear under **Found on your address**.
 Anyone can send you a token with any name, so add only those you expect.
 
-**Apps** lists the sites your wallet is connected to, with the time each connection
-began. If you connect to a site again, for example from another browser, the wallet
+**Apps** shows the sites your wallet is connected to, and below them the apps for Xian on
+the network in use, such as SnakX and Xian DAO. Tap one to open it in the browser. An app
+that has no address on this network is not in the list. To connect a site on another
+screen, tap **Scan code**; you can also paste its WalletConnect URI there.
+
+Tap **⋯** next to a connected app to see since when it is connected, what it may do and
+which requests it runs without asking. There you take back such a permission or disconnect
+the app. **Disconnect all** is at the end of the page.
+
+If you connect to a site again, for example from another browser, the wallet
 asks whether the new connection replaces the earlier one. Removing the wallet from
 the phone ends all its connections.
 
