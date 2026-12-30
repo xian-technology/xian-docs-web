@@ -3,6 +3,20 @@
 `xian-mcp-server` exposes Xian wallet, query, transaction, indexed-read, crypto, and DEX
 operations to AI assistants and other tool-calling systems.
 
+## Without Installing
+
+`https://mcp.xian.technology/mcp` is a public copy of the server. It reads the test
+network `xian-devnet-1`: balances, contracts, blocks, events, DEX quotes and Hub packages.
+It has no tool that needs a key, so nobody can sign or send with it.
+
+Add the address as a custom connector in Claude, or in Claude Code:
+
+```bash
+claude mcp add --transport http xian https://mcp.xian.technology/mcp
+```
+
+To create accounts or send transactions, install the server on your own computer.
+
 ## Installation
 
 From a standalone `xian-mcp-server` checkout:
@@ -26,9 +40,9 @@ MCP checkout.
 
 ## Important Safety Rule
 
-The server is made for your own computer. There it can create accounts and submit
-transactions, and your assistant sees the keys. Do not expose it publicly, and keep only
-small amounts in accounts that appear in a chat.
+In local mode the server is made for your own computer. It can create accounts and submit
+transactions, and your assistant sees the keys. Never expose local mode publicly, and keep
+only small amounts in accounts that appear in a chat.
 
 `XIAN_MCP_MODE` decides what the server offers:
 
@@ -86,13 +100,15 @@ It supports two transport styles:
 
 | Mode | Use case |
 |------|----------|
-| MCP over stdio | desktop assistants and MCP-native clients |
+| MCP over stdio | assistants that start the server on your computer |
+| MCP over HTTP | assistants that connect to an address |
 | HTTP / REST | web apps, custom tool-calling loops, and automation |
 
 In HTTP mode, the same tool registry is exposed as:
 
 - `GET /tools` for discovery
 - `POST /tools/{name}` for invocation
+- `POST /mcp` for MCP clients (Streamable HTTP, without sessions)
 
 Missing or unexpected tool arguments return HTTP 422. Unexpected failures
 inside a tool return HTTP 500 with a generic message.
