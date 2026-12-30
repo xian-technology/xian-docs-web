@@ -10,8 +10,8 @@ contract `con_nameservice`, part of the genesis block. It implements
 - 3 to 32 letters (`a` to `z`) and digits. Capital letters are accepted and
   stored in lowercase.
 - A name that is already a contract, such as `currency`, cannot be registered.
-- A name belongs to its owner for one period, 365 days by default, and can be
-  renewed at any time.
+- A name costs 5,000 XIAN for one period of 365 days, and can be renewed at any
+  time for the same price. The manager can change both.
 - An expired name is free for anyone.
 - A name can hold up to 20 public records, such as a picture, a website and a
   description. A key has up to 64 characters and a value up to 256.
@@ -38,7 +38,7 @@ wallet = Wallet(private_key=os.environ["XIAN_WALLET_PRIVATE_KEY"])
 with Xian("http://127.0.0.1:26657", wallet=wallet) as client:
     names = client.contract("con_nameservice")
     client.contract("currency").send(
-        "approve", kwargs={"amount": 1, "to": "con_nameservice"}, wait_for_tx=True
+        "approve", kwargs={"amount": 5000, "to": "con_nameservice"}, wait_for_tx=True
     )
     names.send("mint_name", kwargs={"name": "alice"}, wait_for_tx=True)
     print(client.call("con_nameservice", "resolve", {"name": "alice"}))
