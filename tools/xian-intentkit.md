@@ -55,11 +55,36 @@ funding a wallet.
 The [IntentKit localnet payment test](/node/localnet-e2e#intentkit-payment-integration)
 exercises the native Xian integration with a local seller and funded test wallets.
 
-## Creating and backing up a wallet
+## Network profiles
 
-Set the RPC URL and chain ID for the selected network before creating a wallet.
-For `xian-devnet`, both `XIAN_DEVNET_RPC_URL` and `XIAN_DEVNET_CHAIN_ID` are
-required. Set the chain ID to the value reported by your devnet node.
+IntentKit can use multiple networks at once. The stack supplies the localnet
+settings automatically. To add a profile, export its RPC URL and chain ID
+before starting IntentKit. The stack saves them in the private `stack.env`
+file for later starts. Use an RPC address reachable from the containers.
+
+For a standalone deployment, configure each network in the environment
+shared by the API and event worker. For example, two nodes on loopback
+could use these settings.
+
+```dotenv
+XIAN_LOCALNET_RPC_URL=http://127.0.0.1:27657
+XIAN_LOCALNET_CHAIN_ID=xian-localnet-1
+XIAN_LAB_EAST_RPC_URL=http://127.0.0.1:28657
+XIAN_LAB_EAST_CHAIN_ID=lab-east-1
+```
+
+The wallet and event forms offer `xian-localnet` and `xian-lab-east` in
+this example. Use the same ID in an agent's `network_id`. Profile names
+use lowercase letters and digits separated by single hyphens. To derive
+the environment prefix, uppercase the ID and replace hyphens with underscores.
+
+Each profile needs both values. Set the chain ID to the value reported by
+the intended node. Keep the profile ID and chain ID stable for existing
+wallets and tasks, even if the RPC URL changes. If a profile disappears,
+restore the settings and restart the services. Keep the wallet backup
+and encryption keys intact.
+
+## Creating and backing up a wallet
 
 IntentKit checks the node's chain ID and reads `_accounts.policy`. If either
 check fails, resolve the connection or configuration error before retrying.
