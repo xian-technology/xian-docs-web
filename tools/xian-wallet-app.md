@@ -22,9 +22,29 @@ earlier change, gets other keys in the same place. The last step asks for that f
 
 ## Install or Build
 
-Android release APKs are published on the
-[GitHub releases page](https://github.com/xian-technology/xian-wallet-app/releases).
-Verify the release source before installing and importing a funded account.
+[Get the wallet](https://xian.technology/use#wallets) or choose a file from
+the [latest GitHub release](https://github.com/xian-technology/xian-wallet-app/releases/latest).
+
+| System | Download |
+| --- | --- |
+| Android | [Signed APK](https://xian.technology/download/android-wallet) |
+| Windows x64 | [Installer (.exe)](https://xian.technology/download/windows-wallet) |
+| macOS 14 or later, Apple Silicon or Intel | [Universal disk image (.dmg)](https://xian.technology/download/macos-wallet) |
+| Linux x64 | [AppImage](https://xian.technology/download/linux-wallet) or [Debian package (.deb)](https://xian.technology/download/linux-wallet-deb) |
+
+::: warning Desktop signing
+The Windows installer and Linux packages are unsigned. The macOS app has an
+ad hoc signature and is not notarized. Windows or macOS may warn you or
+block installation. If you cannot verify the publisher, stop before
+installing or importing a funded account.
+:::
+
+Compare your file's SHA-256 digest with its entry in `SHA256SUMS` from the
+same release. Use `Get-FileHash` in Windows PowerShell, `shasum -a 256` on
+macOS or `sha256sum` on Linux, followed by the path to the downloaded file.
+A match checks the contents of the download. It cannot verify the publisher.
+
+### Build from source
 
 To build from source, install Node.js and check out
 [`xian-wallet-app`](https://github.com/xian-technology/xian-wallet-app) and
@@ -44,8 +64,6 @@ npm ci
 [Tauri 2 prerequisites](https://v2.tauri.app/start/prerequisites/) for your
 operating system. Run `npm run desktop` to open the wallet or
 `npm run desktop:build` to package it for the computer you're using.
-The macOS package has an ad hoc signature for local testing. Public macOS
-releases need a Developer ID signature and notarization.
 
 **Android and iOS.** Use `npm run android` with Java 17 and an Android SDK
 for a connected device or emulator. On macOS with Xcode and a simulator runtime,
