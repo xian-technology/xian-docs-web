@@ -69,18 +69,20 @@ could use these settings.
 ```dotenv
 XIAN_LOCALNET_RPC_URL=http://127.0.0.1:27657
 XIAN_LOCALNET_CHAIN_ID=xian-localnet-1
-XIAN_LAB_EAST_RPC_URL=http://127.0.0.1:28657
-XIAN_LAB_EAST_CHAIN_ID=lab-east-1
+XIAN_DEVNET_RPC_URL=http://127.0.0.1:28657
+XIAN_DEVNET_CHAIN_ID=<your-devnet-chain-id>
 ```
 
-The wallet and event forms offer `xian-localnet` and `xian-lab-east` in
-this example. Use the same ID in an agent's `network_id`. Profile names
-use lowercase letters and digits separated by single hyphens. To derive
-the environment prefix, uppercase the ID and replace hyphens with underscores.
+Replace `<your-devnet-chain-id>` with the chain ID reported by the second
+node. The wallet and event forms then offer `xian-localnet` and `xian-devnet`.
+Use the selected profile ID in an agent's `network_id`.
 
-Each profile needs both values. Set the chain ID to the value reported by
-the intended node. Keep the profile ID and chain ID stable for existing
-wallets and tasks, even if the RPC URL changes. If a profile disappears,
+You can choose your own profile IDs. Start with `xian-` and use lowercase
+letters, digits and single hyphens. To derive the environment prefix,
+uppercase the ID and replace hyphens with underscores.
+
+Keep the profile ID and chain ID stable for existing wallets and tasks,
+even if the RPC URL changes. If a profile disappears,
 restore the settings and restart the services. Keep the wallet backup
 and encryption keys intact.
 
