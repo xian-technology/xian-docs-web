@@ -55,6 +55,30 @@ funding a wallet.
 The [IntentKit localnet payment test](/node/localnet-e2e#intentkit-payment-integration)
 exercises the native Xian integration with a local seller and funded test wallets.
 
+## Creating and backing up a wallet
+
+Set the RPC URL and chain ID for the selected network before creating a wallet.
+IntentKit checks the node's chain ID and reads `_accounts.policy`. If either
+check fails, resolve the connection or configuration error before retrying.
+
+- **Strict networks (version 2)** use a new hybrid account. Fund it with a
+  small amount and make a regular transfer to a known recipient. Wait for a
+  successful receipt. This first transaction publishes the account keys
+  the seller needs to verify x402 payments.
+- **Networks with version 1 or no account policy** use Ed25519 wallets for
+  ordinary transactions. Xian x402 payments require an active hybrid account.
+
+Back up the wallet database and keep the corresponding `ENCRYPTION_KEYS`
+securely and separately. The encrypted strict wallet contains the master seed
+for both spending and recovery. Restoring it requires the original encryption
+key. Keep previous keys available when rotating the keyring.
+
+**Do not send more funds to an existing Ed25519 address on a strict chain.**
+IntentKit keeps the address for balance checks. Creating a hybrid wallet gives
+you a different address and leaves the old balance in place. A legacy address
+can enroll only if genesis explicitly listed it and enrollment is still open.
+Keep the old backup and check eligibility with the network operator.
+
 ## Agent Setup
 
 An operational agent needs:

@@ -85,7 +85,11 @@ up after it gets the test build. Release images never contain test protocols.
 
 This suite needs a sibling `xian-intentkit` checkout and the PostgreSQL client
 library (libpq). It settles x402 payments in XIAN and in an XSC-0002 token
-against a local seller. It needs no AI provider key.
+against a local seller. The IntentKit phase starts a separate five-validator
+strict network. It creates a wallet through the agent setup code, reloads
+its encrypted credentials, transfers 1.5 XIAN, then pays 0.001 XIAN through
+the x402 tool. The test checks the order, settlement and balances across
+validators. It needs no AI provider key.
 
 ```bash
 make localnet-e2e LOCALNET_E2E_SUITE=intentkit-x402 LOCALNET_E2E_INTENTKIT_X402=1
