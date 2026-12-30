@@ -172,6 +172,9 @@ xian-wallet names register lieselotte --from primary --out step2.json
 xian-wallet names use lieselotte --from primary --out use.json
 ```
 
+This buys the name for one period. Add `--forever` to both `register` commands, or to
+`names renew` later, and it never ends. `names find` shows both prices.
+
 `names show ACCOUNT` lists your names and how long you have them. `names renew`
 adds another period. `names use` chooses the name that others see for your address.
 

@@ -10,9 +10,12 @@ contract `con_nameservice`, part of the genesis block. It implements
 - 3 to 32 letters (`a` to `z`) and digits. Capital letters are accepted and
   stored in lowercase.
 - A name that is already a contract, such as `currency`, cannot be registered.
-- A name costs 5,000 XIAN for one period of 365 days, and can be renewed at any
-  time for the same price. The manager can change both.
-- An expired name is free for anyone.
+- A name costs 500 XIAN for one period of 365 days, or 10,000 XIAN forever. The
+  manager can change both prices and the period.
+- A name with a period can be renewed at any time. Its owner can also make it
+  permanent, for the full price: paid time is not refunded.
+- An expired name is free for anyone. A name bought forever never expires, also
+  when it gets a new owner.
 - A name can hold up to 20 public records, such as a picture, a website and a
   description. A key has up to 64 characters and a value up to 256.
 
@@ -38,7 +41,7 @@ wallet = Wallet(private_key=os.environ["XIAN_WALLET_PRIVATE_KEY"])
 with Xian("http://127.0.0.1:26657", wallet=wallet) as client:
     names = client.contract("con_nameservice")
     client.contract("currency").send(
-        "approve", kwargs={"amount": 5000, "to": "con_nameservice"}, wait_for_tx=True
+        "approve", kwargs={"amount": 500, "to": "con_nameservice"}, wait_for_tx=True
     )
     names.send("mint_name", kwargs={"name": "alice"}, wait_for_tx=True)
     print(client.call("con_nameservice", "resolve", {"name": "alice"}))
@@ -47,16 +50,20 @@ with Xian("http://127.0.0.1:26657", wallet=wallet) as client:
 The period starts with a later block, so `expiry_of` returns `None` for a few
 seconds. Wait for a date before you send the next transaction for that name.
 
+To keep the name forever, approve 10,000 XIAN and send
+`{"name": "alice", "forever": True}`. For such a name `expiry_of` always returns
+`None`, and the state `con_nameservice.permanent:alice` is `True`.
+
 ## Functions
 
 | Function | Who | Effect |
 | --- | --- | --- |
 | `resolve(name)`, `owner_of(name)` | everyone | the account behind a name |
 | `primary_name(address)` | everyone | the name an account chose to show |
-| `expiry_of(name)` | everyone | when the name expires |
+| `expiry_of(name)` | everyone | when the name expires; `None` if it never does |
 | `get_records(name)` | everyone | the public records |
-| `mint_name(name)` | everyone | register a free or expired name |
-| `renew_name(name)` | owner | add one period |
+| `mint_name(name, forever=False)` | everyone | register a free or expired name, for one period or forever |
+| `renew_name(name, forever=False)` | owner | add one period, or make the name permanent |
 | `transfer(name, to)` | owner | give the name away |
 | `approve(name, to)`, `revoke_approval(name, to)` | owner | allow delivery to one account |
 | `transfer_from(name, to, main_account)` | everyone | deliver an approved name |
@@ -70,7 +77,7 @@ name or to deliver an approved one.
 ## The Manager
 
 One account manages the registry and receives the payments. It can change the
-price, the period and the contract allowlist, and open or close registration.
+prices, the period and the contract allowlist, and open or close registration.
 It cannot take a name away from its owner.
 
 Handing over the role takes two steps. `set_manager` names the successor, who

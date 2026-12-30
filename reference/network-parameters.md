@@ -97,7 +97,8 @@ real validators and sets both thresholds to 4/5.
 
 | Setting | `mainnet` | `local` |
 | --- | ---: | ---: |
-| Price of a name per period | 5,000 XIAN | 5,000 XIAN |
+| Price of a name per period | 500 XIAN | 500 XIAN |
+| Price of a name forever | 10,000 XIAN | 10,000 XIAN |
 | Period of a name | 365 days | 365 days |
 | Name registration | opened by the manager | open |
 | Swap fee of the DEX | 0.3% | 0.3% |

@@ -130,17 +130,20 @@ who registered it first, not who that person is, so compare the account.
 ## Your Names
 
 **Settings → Names** lists the names of the account in use with the date each one
-expires. **Receive** leads there too, and shows your primary name once you have one.
+expires, or that it is yours forever. **Receive** leads there too, and shows your
+primary name once you have one.
 
 1. **Get a name.** Type a name and choose **Look up**. For a free name the wallet
-   shows the price, the period, the date it is yours until and your balance.
+   shows what 1 year and forever cost, and your balance. Choose one of them.
 2. **Approve the price.** The registry may then take exactly this amount from your
    account. If you allowed it before, this step is left out.
 3. **Review and register.** The review shows the network fee. The approval and the
    registration each cost one.
 
 A new or renewed period starts with the next block. Until then the wallet holds back
-further changes to that name; this takes a few seconds.
+further changes to that name; this takes a few seconds. A name bought forever is
+ready at once and never needs a renewal. **Renew or keep forever** also turns a name
+you have for a year into one forever, for the full price.
 
 Select a name to change it:
 
