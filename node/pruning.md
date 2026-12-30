@@ -19,6 +19,36 @@ The window is an example, not a disk usage limit.
 {"retention":{"profile":"replica","keep_blocks":250000,"archive_confirmed":true}}
 ```
 
+### Set a history budget in GB
+
+For a signing validator with an independent archive, add these options to
+`xian node malachite prepare` to target 100 GB of block and receipt history.
+
+```bash
+--retention-profile validator --max-history-gb 100 --archive-confirmed
+```
+
+For an existing validator, set the top-level `retention` field in
+`node.json` and restart the node. Verify archive coverage first. Use
+`replica` for an unsigned node.
+
+```json
+{"retention":{"profile":"validator","max_history_gb":100,"archive_confirmed":true}}
+```
+
+The budget accepts positive whole GB (1 GB = 1,000,000,000 bytes). The
+node removes the oldest eligible blocks only when the encoded blocks and
+receipts exceed that size. It keeps at least two blocks. Set `keep_blocks`
+or pass `--keep-blocks` to protect a larger minimum. Evidence requirements,
+a lagging indexer or a maintenance backlog can keep history above budget.
+
+Leave disk space for database overhead, transaction indexes, application
+state, signing history, logs and snapshots. The budget excludes these.
+Monitor free space because the database can reuse pages without shrinking
+the file. After a restart the node measures history in the background.
+
+### What can be pruned
+
 Both pruning paths require the application's committed checkpoint to match
 the node. A block must be older than both evidence limits. The local
 application's `/retention_policy` query reports `indexed_height`. A null
