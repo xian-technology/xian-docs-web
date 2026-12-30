@@ -249,7 +249,7 @@ export default defineConfig({
             { text: 'xian-cli', link: '/tools/xian-cli' },
             { text: 'xian-js', link: '/tools/xian-js' },
             { text: 'xian-wallet-browser', link: '/tools/xian-wallet-browser' },
-            { text: 'xian-wallet-mobile', link: '/tools/xian-wallet-mobile' },
+            { text: 'xian-wallet-app', link: '/tools/xian-wallet-app' },
             { text: 'xian-wallet-cli', link: '/tools/xian-wallet-cli' },
             { text: 'Browser IDE', link: '/tools/ide' },
             { text: 'Playgrounds', link: '/tools/playground' },

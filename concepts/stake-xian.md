@@ -3,7 +3,7 @@
 You can lend your XIAN to a validator, one of the computers that run the network. In
 return you get a part of the fees that people pay. This is called staking. The
 [browser wallet](/tools/xian-wallet-browser) and the
-[mobile wallet](/tools/xian-wallet-mobile) guide you through it under
+[wallet app](/tools/xian-wallet-app) guide you through it under
 **Settings → Staking**. The page of XIAN leads there too. In a terminal, use
 `staking` of the [wallet CLI](/tools/xian-wallet-cli#stake).
 

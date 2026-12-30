@@ -201,7 +201,7 @@ as unused configuration. The exempt `xian-intentkit` checkout was not changed.
 | `tools/xian-js.md` | Updated |
 | `tools/xian-py.md` | Updated |
 | `tools/xian-wallet-browser.md` | Updated |
-| `tools/xian-wallet-mobile.md` | Updated |
+| `tools/xian-wallet-app.md` | Updated |
 | `tools/xian-zk.md` | Reviewed; current behavior retained |
 | `tutorials/creating-a-token.md` | Reviewed; current behavior retained |
 | `tutorials/dice-game.md` | Reviewed; current behavior retained |

@@ -23,20 +23,20 @@ earlier change, gets other keys in the same place. The last step asks for that f
 ## Install or Build
 
 Android release APKs are published on the
-[GitHub releases page](https://github.com/xian-technology/xian-wallet-mobile/releases).
+[GitHub releases page](https://github.com/xian-technology/xian-wallet-app/releases).
 Verify the release source before installing and importing a funded account.
 
 To build from source, install Node.js and check out
-[`xian-wallet-mobile`](https://github.com/xian-technology/xian-wallet-mobile) and
+[`xian-wallet-app`](https://github.com/xian-technology/xian-wallet-app) and
 [`xian-js`](https://github.com/xian-technology/xian-js) in the same parent folder.
-Start in `xian-wallet-mobile` and build the [SDK](/tools/xian-js#packages) first.
+Start in `xian-wallet-app` and build the [SDK](/tools/xian-js#packages) first.
 
 ```bash
 cd ../xian-js
 npm ci
 npm run build
 
-cd ../xian-wallet-mobile
+cd ../xian-wallet-app
 npm ci
 ```
 
@@ -382,4 +382,4 @@ the same address. Record the account index with your recovery material; see
 
 - [Browser Wallet](/tools/xian-wallet-browser)
 - [xian-js](/tools/xian-js)
-- [Source repository](https://github.com/xian-technology/xian-wallet-mobile)
+- [Source repository](https://github.com/xian-technology/xian-wallet-app)

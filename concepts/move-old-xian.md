@@ -48,7 +48,7 @@ arrives on the new network is not decided yet.
 ## In a wallet
 
 The [browser wallet](/tools/xian-wallet-browser) and the
-[mobile wallet](/tools/xian-wallet-mobile) guide you through it. Update the wallet first.
+[wallet app](/tools/xian-wallet-app) guide you through it. Update the wallet first.
 
 1. Import your old private key or recovery phrase, or open the wallet you already have.
    Choose the new network. If a phrase has several old addresses, the wallet finds them,

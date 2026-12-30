@@ -26,7 +26,7 @@ A name shows who registered it first. It does not prove who somebody is.
 ## Use a Wallet
 
 The [browser wallet](/tools/xian-wallet-browser#your-names) and the
-[mobile wallet](/tools/xian-wallet-mobile) register and renew names, set the
+[wallet app](/tools/xian-wallet-app) register and renew names, set the
 picture and pay by name.
 
 ## Use The Website

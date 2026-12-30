@@ -76,7 +76,7 @@ between sibling repositories for release or network assets.
 
 - `xian-py` and `xian-js` provide application-facing clients and signing
   helpers.
-- `xian-wallet-browser` and `xian-wallet-mobile` are wallet products built on
+- `xian-wallet-browser` and `xian-wallet-app` are wallet products built on
   `xian-js`.
 - BDS, GraphQL, the dashboard, DEX automation, and
   IntentKit are optional services outside consensus.

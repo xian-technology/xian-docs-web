@@ -20,13 +20,14 @@ Optional constructor arguments use the contract defaults when left blank.
 ## Connect a wallet
 
 **Connect wallet** offers the [browser extension](/tools/xian-wallet-browser) and
-the [wallet on your phone](/tools/xian-wallet-mobile). For the phone, open
-**Apps** in the wallet and scan the code, or tap **Open wallet** when you use the
-IDE on the phone itself. The connection lasts through a reload until you
+the [wallet app](/tools/xian-wallet-app). On your phone, open **Apps** and scan
+the code, or tap **Open wallet** if the IDE is on the same phone. On desktop,
+save the QR code as an image and use **Apps → Connect → Choose QR image**,
+then **Pair**. The connection lasts through a reload until you
 disconnect in the IDE or in the wallet. It is approved for one network, so
 connect again after you switch to another one.
 
-The connection to a phone runs through WalletConnect. Its encoding cannot carry
+The wallet app connects through WalletConnect. Its encoding cannot carry
 very long whole numbers. The IDE refuses such a call and asks you to use the
 extension for it.
 

@@ -105,7 +105,7 @@ Everything can be read without a wallet. A proposal page says in words what each
 does and tries it against the current chain, so voters see whether it would work.
 Creating, proposing and voting are confirmed in the
 [browser wallet](/tools/xian-wallet-browser), or in the
-[mobile wallet](/tools/xian-wallet-mobile) through WalletConnect.
+[wallet app](/tools/xian-wallet-app) through WalletConnect.
 
 ## Create A DAO From Python
 

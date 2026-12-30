@@ -15,7 +15,7 @@ optimized prover awaits [independent review](https://github.com/xian-technology/
 4. **Review and pay.** Choose private XIAN, enter the amount and use the recipient’s one-time invoice. Check the destination, network, public fee payer and highest fee. Confirm once and wait for a successful receipt. The recipient can then sync their private wallet to see the finalized balance and spend eligible notes.
 5. **Withdraw to a public account.** To move XIAN out of the pool, choose withdrawal and review the public destination and disclosed payout. The wallets use your own public account when you name no other. Change stays with the private wallet.
 
-For wallet-specific controls and recovery steps, see the [mobile wallet](/tools/xian-wallet-mobile#private-xian), [browser wallet](/tools/xian-wallet-browser#private-xian) or [terminal wallet](/tools/xian-wallet-cli#private-xian).
+For wallet-specific controls and recovery steps, see the [wallet app](/tools/xian-wallet-app#private-xian), [browser wallet](/tools/xian-wallet-browser#private-xian) or [terminal wallet](/tools/xian-wallet-cli#private-xian).
 
 The wallet reads the transaction fee limit from the selected validating node before preparing a payment and again before the fee payer signs. A budget equal to the limit is valid. If the policy cannot be verified or the budget exceeds the current limit, review the payment again once the node is available and the budget fits. This check reads public policy data. The private payment record stays on the device until submission.
 

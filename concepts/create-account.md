@@ -11,7 +11,7 @@ to send something, for the fee of that transaction.
 ## In a wallet
 
 1. Install the [browser wallet](/tools/xian-wallet-browser#install-a-release) or the
-   [phone or desktop app](/tools/xian-wallet-mobile#install-or-build).
+   [phone or desktop app](/tools/xian-wallet-app#install-or-build).
 2. Choose to create a new wallet and set a password with at least 12 characters.
 3. **Write down the twelve words** and keep them where nobody else finds them.
 4. Choose your network. **Receive** shows your address and its QR code.

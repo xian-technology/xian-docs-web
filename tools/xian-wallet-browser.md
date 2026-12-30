@@ -364,5 +364,5 @@ extension’s packaged popup and approval pages.
 ## Related Pages
 
 - [xian-js](/tools/xian-js)
-- [Mobile Wallet](/tools/xian-wallet-mobile)
+- [Wallet app](/tools/xian-wallet-app)
 - [Source repository](https://github.com/xian-technology/xian-wallet-browser)
