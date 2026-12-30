@@ -226,16 +226,20 @@ Names can also be sold in [auctions](/products/nameservice). `nameCalls.offer` a
 `nameCalls.auction` start one, `approveBid` and `bid` take part, and `settle` or `cancel`
 end it. `nameAuction` reads the auction of one name.
 
+To buy a name that somebody has, offer XIAN for it: `nameCalls.approveOffer`, then `makeOffer`.
+`withdrawOffer` takes the money back. The owner sells with `allowSale`, then `acceptOffer`.
+
 With a node that has an index (BDS), the events tell more:
 
 ```ts
-import { nameAuctions, nameHistory, nameStatistics } from "@xian-tech/client";
+import { nameAuctions, nameHistory, nameStatistics, offersToBuy } from "@xian-tech/client";
 
 const { names, accounts, income, purchases, sales, complete } = await nameStatistics(client);
 accounts[0]; // { account, names: ["alice", ...], paid: 1500n }, most names first
 purchases[0]; // { name, account, price: 500n, days: 365, renewal: false, at }, oldest first
 const events = await nameHistory(client, "alice"); // bought, renewed, given, sold ...
 const { auctions } = await nameAuctions(client); // open ones, soonest end first
+const { offers } = await offersToBuy(client, "alice"); // open ones, newest first; without a name all of them
 ```
 
 `paid` and `income` are whole XIAN, or `null` on a network whose registry does not put the

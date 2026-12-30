@@ -37,7 +37,7 @@ name or give it away. The site also shows
 
 - the names and payments of every account,
 - how many names there are, who holds the most and what was paid for them,
-- [auctions](#auctions).
+- [auctions](#auctions) and [offers](#offers).
 
 These figures come from the index of the node. On a node without one, buying and
 looking up names still works. Start the site on your computer:
@@ -97,16 +97,17 @@ To keep the name forever, approve 10,000 XIAN and send
 
 Records, the primary name and approvals end when a name gets a new owner. A
 renewal keeps them. A contract needs an entry in the allowlist to register a
-name or to deliver an approved one.
+name or to deliver an approved one. A name reaches a contract only when that contract
+fetches it, so nobody can lock an approved name in there.
 
 Every purchase is an event with the `price` paid and the `days` bought: `0` days for a
 name that never ends.
 
 ## Auctions
 
-`con_name_auctions` sells a name to the highest bidder. Both
-contracts are part of the genesis block, and the registry allows the auctions there. The
-manager can stop new auctions; running ones still end normally.
+`con_name_auctions` sells a name to the highest bidder. It is part of the genesis block,
+and the registry allows it there. The manager can stop new auctions; running ones still
+end normally.
 
 | Function | Who | Effect |
 | --- | --- | --- |
@@ -122,6 +123,25 @@ minutes to answer. There is no fee and no owner.
 
 An auction empties the page of a name: records and primary name end, also if nobody
 bids. A name bought for a period must be valid for 30 days after the auction.
+
+## Offers
+
+`con_name_offers` lets an account offer XIAN for a name that somebody else has. It is part
+of the genesis block and allowed there too.
+
+| Function | Who | Effect |
+| --- | --- | --- |
+| `make_offer(name, amount)` | everyone but the owner | offer whole XIAN, in place of your earlier offer |
+| `withdraw(name)` | the buyer, at any time | take the offer and its money back |
+| `accept(name, buyer, amount)` | owner | sell an approved name for the money of an offer |
+
+Approve the amount in `currency` for the contract before you make an offer. The contract
+holds the money, so an offer can always be paid. An offer is for the name, whoever has it:
+if the name gets another owner, that one can accept it. There is no fee and no owner.
+
+To accept, the owner first approves the name for `con_name_offers`. `accept` takes the
+amount the owner saw and fails if the buyer has changed the offer since then. The page of
+the name is emptied, and a name bought for a period must be valid for 30 more days.
 
 ::: warning
 The project tested these contracts, but nobody audited them independently.

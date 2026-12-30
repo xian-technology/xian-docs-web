@@ -22,6 +22,7 @@ has a hidden owner.
 | `governance` | contract calls, state patches, protocol upgrades | the active validators |
 | `con_nameservice` | names for accounts | its manager |
 | `con_name_auctions` | auctions of names | nobody |
+| `con_name_offers` | offers to buy names | nobody |
 | `con_pairs`, `con_dex`, `con_dex_helper` | the DEX | the DEX owner |
 | `con_dao_power`, `con_dao_factory` | voting power and creation of DAOs | nobody |
 | `con_foundation` | the money of the Xian Foundation, `mainnet` only | two of its three members |
@@ -108,7 +109,7 @@ use it. No extra transaction is needed.
 
 ## Products in Genesis
 
-The nameservice with its auctions, the DEX and the DAO contracts are part of the genesis block, so
+The nameservice with its auctions and offers, the DEX and the DAO contracts are part of the genesis block, so
 nobody else can take their names. Read [Nameservice](/products/nameservice),
 [DEX](/products/dex) and [DAO](/products/dao) for their functions.
 
