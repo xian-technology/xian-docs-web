@@ -9,7 +9,7 @@ test funds.
 
 | Product | Owning repo | On-chain contracts | App / service |
 |---------|------------|--------------------|----------------|
-| [Nameservice](/products/nameservice) | `xian-contracts` | `con_nameservice` | in both [wallets](/tools/) |
+| [Nameservice](/products/nameservice) | `xian-names` | `con_nameservice`, `con_name_auctions` | names website; also in all three [wallets](/tools/) |
 | [Xian DEX](/products/dex) | `xian-dex` | `con_pairs`, `con_dex`, `con_dex_helper`, `con_lp_token` | SnakX web frontend; [`xian-dex-automation`](/tools/xian-dex-automation) companion service |
 | [Stable Protocol](/products/stable-protocol) | `xian-stable-protocol` | `con_stable_token`, `con_oracle`, `con_savings`, `con_vaults`, `con_psm` | bootstrap + governance handoff flows |
 | [Xian NFT](/products/nft) | `xian-nft` | `con_xsc005`, `con_xsc005_nft` | PixelSnek marketplace |

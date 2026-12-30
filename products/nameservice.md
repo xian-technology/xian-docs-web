@@ -3,7 +3,9 @@
 A name such as `alice` stands for an account. Wallets, explorers and bots show
 it and accept it in place of the 64-character address. The registry is the
 contract `con_nameservice`, part of the genesis block. It implements
-[XSC-0006](/smart-contracts/standards/xsc-0006).
+[XSC-0006](/smart-contracts/standards/xsc-0006). The
+[`xian-names` repository](https://github.com/xian-technology/xian-names) has the
+contracts and the website.
 
 ## Names
 
@@ -24,8 +26,31 @@ A name shows who registered it first. It does not prove who somebody is.
 ## Use a Wallet
 
 The [browser wallet](/tools/xian-wallet-browser#your-names) and the
-[mobile wallet](/tools/xian-wallet-mobile) register, renew and transfer names,
-set the picture and pay by name.
+[mobile wallet](/tools/xian-wallet-mobile) register and renew names, set the
+picture and pay by name.
+
+## Use The Website
+
+The website finds and buys names, and each name has a page of its own with its
+picture, text and link, such as `/alice`. Owners change that page there, renew the
+name or give it away. The site also shows
+
+- the names and payments of every account,
+- how many names there are, who holds the most and what was paid for them,
+- [auctions](#auctions).
+
+These figures come from the index of the node. On a node without one, buying and
+looking up names still works. Start the site on your computer:
+
+```bash
+cd xian-names/web
+npm install
+npm run dev   # http://localhost:5191
+```
+
+Build the packages in the sibling `xian-js` checkout first with `npm ci && npm run
+build`. The site reads the node at `http://127.0.0.1:26657`. Choose another one in
+the footer, or set `VITE_XIAN_RPC_URL` before you start it.
 
 ## Register From Python
 
@@ -74,6 +99,33 @@ Records, the primary name and approvals end when a name gets a new owner. A
 renewal keeps them. A contract needs an entry in the allowlist to register a
 name or to deliver an approved one.
 
+Every purchase is an event with the `price` paid and the `days` bought: `0` days for a
+name that never ends.
+
+## Auctions
+
+`con_name_auctions` sells a name to the highest bidder. It is not part of the
+genesis block. The manager of the registry has to allow it once.
+
+| Function | Who | Effect |
+| --- | --- | --- |
+| `start_auction(name, price, days)` | owner | offer an approved name for 1 to 14 days, from `price` whole XIAN |
+| `bid(name, amount)` | everyone but the seller | bid at least 5 % more than the highest bid |
+| `settle(name)` | everyone, after the end | hand over the name and the money |
+| `cancel(name)` | seller, before the first bid | get the name back |
+| `get_auction(name)` | everyone | highest bid, lowest next bid and end |
+
+The contract holds the name and the highest bid until somebody calls `settle`. Whoever
+is outbid gets the money back at once. A bid in the last ten minutes gives others ten
+minutes to answer. There is no fee and no owner.
+
+An auction empties the page of a name: records and primary name end, also if nobody
+bids. A name bought for a period must be valid for 30 days after the auction.
+
+::: warning
+The project tested these contracts, but nobody audited them independently.
+:::
+
 ## The Manager
 
 One account manages the registry and receives the payments. It can change the
@@ -88,5 +140,6 @@ role and the payments, and can stop with `cancel_manager_handover`.
 ## Related Pages
 
 - [XSC-0006: Name Resolution](/smart-contracts/standards/xsc-0006)
+- [Contract functions and design decisions](https://github.com/xian-technology/xian-names/blob/main/contracts/README.md)
 - [Names in xian-js](/tools/xian-js)
 - [Network Parameters](/reference/network-parameters#products-in-genesis)

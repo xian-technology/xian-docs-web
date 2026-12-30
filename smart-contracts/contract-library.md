@@ -14,7 +14,6 @@ hash-pinned `contract-bundle.json`.
 
 | Package | Status | What it does |
 | --- | --- | --- |
-| `nameservice` | curated | the [name registry](/products/nameservice) that genesis deploys |
 | `staking` | curated | [staking pools](/smart-contracts/staking) with a fixed yearly rate and lock |
 | `xsc001` | curated | checks whether a contract has the [XSC-0001](/smart-contracts/standards/xsc-0001) interface |
 | `stream-payments` | candidate | pays a deposit out over time, with claims, early stop and refund |

@@ -222,6 +222,24 @@ that is over before you estimate the next call for that name: an estimate made e
 is too low. `complete` is `false` when the node has no index. The list then holds the
 primary name and those of the names you pass in that belong to the account.
 
+Names can also be sold in [auctions](/products/nameservice). `nameCalls.offer` and
+`nameCalls.auction` start one, `approveBid` and `bid` take part, and `settle` or `cancel`
+end it. `nameAuction` reads the auction of one name.
+
+With a node that has an index (BDS), the events tell more:
+
+```ts
+import { nameAuctions, nameHistory, nameStatistics } from "@xian-tech/client";
+
+const { names, accounts, income, sales, complete } = await nameStatistics(client);
+accounts[0]; // { account, names: ["alice", ...], paid: 1500n }, most names first
+const events = await nameHistory(client, "alice"); // bought, renewed, given, sold ...
+const { auctions } = await nameAuctions(client); // open ones, soonest end first
+```
+
+`paid` and `income` are whole XIAN, or `null` on a network whose registry does not put the
+price into its events. `complete` is `false` if there are too many events to read them all.
+
 ## Exact numeric arguments
 
 The default client uses `xian_vm_v2`. Pass a safe integer or `bigint` for an
