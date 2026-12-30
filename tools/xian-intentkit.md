@@ -58,6 +58,9 @@ exercises the native Xian integration with a local seller and funded test wallet
 ## Creating and backing up a wallet
 
 Set the RPC URL and chain ID for the selected network before creating a wallet.
+For `xian-devnet`, both `XIAN_DEVNET_RPC_URL` and `XIAN_DEVNET_CHAIN_ID` are
+required. Set the chain ID to the value reported by your devnet node.
+
 IntentKit checks the node's chain ID and reads `_accounts.policy`. If either
 check fails, resolve the connection or configuration error before retrying.
 
