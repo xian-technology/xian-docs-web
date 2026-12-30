@@ -231,8 +231,9 @@ With a node that has an index (BDS), the events tell more:
 ```ts
 import { nameAuctions, nameHistory, nameStatistics } from "@xian-tech/client";
 
-const { names, accounts, income, sales, complete } = await nameStatistics(client);
+const { names, accounts, income, purchases, sales, complete } = await nameStatistics(client);
 accounts[0]; // { account, names: ["alice", ...], paid: 1500n }, most names first
+purchases[0]; // { name, account, price: 500n, days: 365, renewal: false, at }, oldest first
 const events = await nameHistory(client, "alice"); // bought, renewed, given, sold ...
 const { auctions } = await nameAuctions(client); // open ones, soonest end first
 ```
