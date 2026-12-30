@@ -1,5 +1,5 @@
 ---
-description: Create a Xian account in the browser wallet, the mobile wallet or the terminal. It is free and can receive XIAN at once.
+description: Create a Xian account on your phone, desktop, browser or terminal. It is free and can receive XIAN at once.
 ---
 
 # Create an Account
@@ -11,7 +11,7 @@ to send something, for the fee of that transaction.
 ## In a wallet
 
 1. Install the [browser wallet](/tools/xian-wallet-browser#install-a-release) or the
-   [mobile wallet](/tools/xian-wallet-mobile#install-or-build).
+   [phone or desktop app](/tools/xian-wallet-mobile#install-or-build).
 2. Choose to create a new wallet and set a password with at least 12 characters.
 3. **Write down the twelve words** and keep them where nobody else finds them.
 4. Choose your network. **Receive** shows your address and its QR code.
@@ -37,7 +37,7 @@ xian-wallet receive primary --qr
 
 ## The twelve words
 
-The same words give the same accounts in all three wallets. To move to another device,
+The same words give the same accounts in all Xian wallets. To move to another device,
 install a wallet there and restore the words.
 
 - Whoever has the words has your XIAN. Nobody from Xian ever asks for them.
@@ -45,7 +45,7 @@ install a wallet there and restore the words.
 - Add as many accounts as you like. The same words bring them back.
 - [Private XIAN](/concepts/private-xian) and an account whose keys were changed also need
   their backup file. The wallet tells you when you save one. A backup file of the whole wallet
-  opens in all three wallets. Only the browser and mobile wallets take private XIAN from it.
+  opens in all Xian wallets. The browser, phone and desktop apps can restore private XIAN from it.
 
 ## If somebody saw your words
 
@@ -57,7 +57,7 @@ new wallet with new words:
 2. Send everything there from each of your accounts. Leave nothing behind that you need:
    tokens, NFTs, names and your stake belong to the old address.
 
-If one account has to keep its address, give it other keys. In the browser and mobile wallet,
+If one account has to keep its address, give it other keys. In the browser, phone or desktop app,
 open **Settings → Change keys** with this account in use. In the terminal, use
 [`account change-keys`](/tools/xian-wallet-cli#approve-offline-and-change-keys).
 
@@ -73,7 +73,7 @@ The account keeps its name, its address and everything it holds. From then on:
   this step of its own.
 - A second wallet with the same words says that the keys were changed. Open the backup file
   there, and it can send again.
-- To change the keys once more, you need the backup file. In the browser and mobile wallet this is
+- To change the keys once more, you need the backup file. In the browser, phone or desktop app this is
   again **Settings → Change keys**.
 
 An account that never sent anything can't get other keys yet, because the network doesn't know
