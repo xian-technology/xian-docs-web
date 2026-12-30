@@ -1,8 +1,8 @@
-# Xian Mobile Wallet
+# Xian Wallet for Phones and Desktops
 
-`xian-wallet-mobile` is an Expo/React Native self-custody wallet for Android
-and iOS. It signs transactions on-device using the authority selected by the
-network and the account. It uses the Xian TypeScript client for node access.
+Xian Wallet runs on Android, iOS, Windows, macOS and Linux. It signs transactions
+on your device. The desktop app uses the same screens as the phone app in a
+compact window. Each device has its own wallet and password.
 
 A new account is free and works at once, on every network:
 [Create an account](/concepts/create-account).
@@ -26,24 +26,30 @@ Android release APKs are published on the
 [GitHub releases page](https://github.com/xian-technology/xian-wallet-mobile/releases).
 Verify the release source before installing and importing a funded account.
 
-From `xian-wallet-mobile`, build the [sibling SDK](/tools/xian-js#packages) first. Choose one launch command for your platform.
+To build from source, install Node.js and check out
+[`xian-wallet-mobile`](https://github.com/xian-technology/xian-wallet-mobile) and
+[`xian-js`](https://github.com/xian-technology/xian-js) in the same parent folder.
+Start in `xian-wallet-mobile` and build the [SDK](/tools/xian-js#packages) first.
 
 ```bash
 cd ../xian-js
-npm install
+npm ci
 npm run build
 
 cd ../xian-wallet-mobile
-npm install
-npm run start     # Expo development server
-# Or build and run a native app
-npm run android   # connected device or emulator
-npm run ios       # macOS with Xcode
+npm ci
 ```
 
-Use Java 17 and an Android SDK for Android builds. The iOS app requires
-iOS 16.4 or later. To build it locally, use macOS with Xcode and an installed
-simulator runtime.
+**Windows, macOS 14 or later, and Linux.** Install stable Rust and the
+[Tauri 2 prerequisites](https://v2.tauri.app/start/prerequisites/) for your
+operating system. Run `npm run desktop` to open the wallet or
+`npm run desktop:build` to package it for the computer you're using.
+The macOS package has an ad hoc signature for local testing. Public macOS
+releases need a Developer ID signature and notarization.
+
+**Android and iOS.** Use `npm run android` with Java 17 and an Android SDK
+for a connected device or emulator. On macOS with Xcode and a simulator runtime,
+use `npm run ios`. The app requires iOS 16.4 or later.
 
 ## First Start
 
@@ -62,6 +68,19 @@ The file of a single account needs a wallet to go into. Choose it at the start a
 wallet. Then the wallet leads you to the page that opens the file. In a wallet you already have,
 use **Settings → Accounts → Open an account from a file**.
 
+### Bring your wallet to a computer
+
+1. On the phone, open **Settings → Encrypted backup**. Choose a backup password,
+   select **Export backup**, then **Save file**.
+2. Transfer the encrypted JSON file to your computer. Keep its password separately.
+3. In the desktop app, choose **I already have a wallet → Backup file**.
+   Open the file, enter its password and choose **Import backup**. This password
+   unlocks the desktop copy. The wallet on your phone stays as it was.
+
+The file includes accounts, networks and assets. Contacts stay on the original
+device. Changes to settings do not sync across devices. Keep a separate copy of
+the backup and the password for any private XIAN wallet.
+
 ## Finding Your Way
 
 The tabs at the bottom are **Home**, **Activity**, **Apps** and **Settings**.
@@ -70,6 +89,10 @@ and **Private** above them. Tap the account name at the top to switch accounts.
 The network name beside it shows whether the node answers; tap it to refresh.
 **Manage** next to Assets adds, hides and reorders tokens.
 
+On desktop, use **⋯** next to an asset to send or hide it. In **Manage**, use
+the arrows to move an asset up or down. Pages that support pull-to-refresh
+have a **Refresh** button on desktop.
+
 While the wallet is open, the node reports transfers to and from your address at
 once: the balance changes by itself, and the wallet says what others sent you.
 It also reads all balances when you return to it and every 30 seconds. In the
@@ -77,10 +100,16 @@ background and while locked it asks for nothing, so there is no notification the
 Tokens you hold without having added them appear under **Found on your address**.
 Anyone can send you a token with any name, so add only those you expect.
 
-**Apps** shows the sites your wallet is connected to, and below them the apps for Xian on
-the network in use, such as SnakX and Xian DAO. Tap one to open it in the browser. An app
-that has no address on this network is not in the list. To connect a site on another
-screen, tap **Scan code**; you can also paste its WalletConnect URI there.
+**Apps** lists your connected sites and the Xian apps on this network, such as
+SnakX and Xian DAO. Select one to open it in your browser.
+
+To pair with a site, choose WalletConnect on the site and open **Apps** in the wallet.
+
+- On a phone, choose **Scan code** and point the camera at the site's QR code.
+- On desktop, choose **Connect**, then paste the WalletConnect URI or use
+  **Choose QR image** to open a PNG or JPEG of the code. Select **Pair**.
+
+Check the site and the permissions it requests before you approve the connection.
 
 Tap **⋯** next to a connected app to see since when it is connected, what it may do and
 which requests it runs without asking. There you take back such a permission or disconnect
@@ -88,13 +117,13 @@ the app. **Disconnect all** is at the end of the page.
 
 If you connect to a site again, for example from another browser, the wallet
 asks whether the new connection replaces the earlier one. Removing the wallet from
-the phone ends all its connections.
+the device ends its connections.
 
 | Settings | What it holds |
 | --- | --- |
 | Wallet | accounts, names, contacts, staking, private XIAN |
 | Backup | recovery phrase, private key, encrypted backup |
-| Security | biometric unlock, auto-lock, change keys |
+| Security | auto-lock, change keys and biometric unlock on supported phones |
 | Network | networks, block explorer |
 | Preferences | light or dark appearance, position of the Home actions, currency |
 
@@ -102,8 +131,10 @@ Each account has its own small pattern, made from its address. It helps you tell
 accounts apart. Always compare the address itself before you send.
 
 The wallet locks itself after five minutes without use. **Settings → Auto-lock**
-changes the time, from one minute to one hour, or switches it off. With **Never**,
-the wallet stays open until you lock it yourself, even after a restart.
+changes the time, from one minute to one hour, or switches it off. On a phone,
+**Never** keeps the wallet open across restarts. On desktop you always need your
+password when you start the app. **Settings → Lock wallet** locks it immediately.
+On desktop you can also press `Ctrl+L` or `⌘L` on macOS.
 
 **Receive** shows your address as a QR code and asks the node whether your wallet's
 keys still control it. If the node cannot be reached, the code is shown with a notice
@@ -187,7 +218,7 @@ wallet. [Stake your XIAN](/concepts/stake-xian) explains each step and the risks
 
 - create or restore a mnemonic-backed wallet
 - import a single private-key account
-- lock and unlock with a password and optional biometrics
+- lock and unlock with a password and optional biometrics on phones
 - derive multiple mnemonic accounts
 - receive and send tokens
 - inspect balances and indexed activity
@@ -197,7 +228,7 @@ wallet. [Stake your XIAN](/concepts/stake-xian) explains each step and the risks
 - connect WalletConnect dapps with explicit per-session scopes
 - export and import encrypted wallet backups
 
-The browser, mobile and terminal wallets make the same accounts from the same phrase. Backups are
+All Xian wallets make the same accounts from the same phrase. Backups are
 encrypted and re-encrypted for local storage on import.
 
 **Activity** can show wallet submissions before they appear in indexed history.
@@ -228,6 +259,7 @@ from the device:
 
 | Environment | Typical node host |
 | --- | --- |
+| desktop app on the node computer | `127.0.0.1` |
 | iOS simulator | `127.0.0.1` |
 | Android emulator | `10.0.2.2` |
 | physical device | development machine's LAN address |
@@ -244,10 +276,11 @@ only on a trusted local/private network; prefer HTTPS elsewhere.
 
 - mnemonics and private keys are encrypted before persistent storage
 - unlocked secret material exists only in process memory
-- the secure-store session record contains wrapped session data, not raw keys
+- on desktop the unlocked session lasts only in memory. Phones keep a device-bound
+  session key in secure storage
 - invalid session records fail closed to the locked state
-- the wallet locks itself five minutes after the last touch
-- a wallet you lock yourself waits for a tap before it asks for your face or
+- by default the wallet locks after five minutes without use
+- a phone wallet you lock yourself waits for a tap before it asks for your face or
   fingerprint
 - the lock screen always offers the password, also when the face or fingerprint
   check does not appear
@@ -289,8 +322,8 @@ seed recovery material.
 
 The phrase restores all accounts made from it, here and in the other Xian wallets. Private
 XIAN and accounts whose keys were changed are not part of it: they come back only from a
-backup file, from **Settings → Encrypted backup**. Private XIAN also needs its own password again. On Android the wallet asks where to save the
-file. On iOS choose **Save to Files** in the share sheet. The file opens in all three wallets. Importing it here replaces
+backup file, from **Settings → Encrypted backup**. Private XIAN also needs its own password again. On Android and desktop the wallet asks where to save the
+file. On iOS choose **Save to Files** in the share sheet. The file opens in all Xian wallets. Importing it here replaces
 the accounts of this wallet, and the password of the file becomes that of the wallet.
 
 ## Validate a Checkout
@@ -311,12 +344,12 @@ Choose **Send → Pay privately** to pay an invoice, or **Receive → Receive pr
 
 1. Select the network and choose **Turn on private XIAN**. The wallet reads the chain, the pool and the first block from the node you selected. That node could hide payments or make them up, so use your own or one you trust.
 2. Choose **Create private wallet**, then **Save encrypted backup**. Keep the file and its password in separate places. The public account that pays the fees has its own backup.
-3. In **Receive private XIAN**, choose **New invoice**. **Share invoice file** opens the share sheet, and **Copy full invoice** copies its text. Give it to one payer and create a new invoice for the next payment.
+3. In **Receive private XIAN**, choose **New invoice**. **Share invoice file** opens the share sheet on a phone or a save dialog on desktop. **Copy full invoice** copies its text. Give it to one payer and create a new invoice for the next payment.
 
 ### Fund, send and withdraw
 
 - **Add XIAN** moves XIAN from your public account to your private balance in two steps. Step 1 permits the pool to take exactly this amount, and step 2 adds it. Each step has its own fee and confirmation. If you stop after step 1, enter the same amount to go on, or choose **Stop and remove the permission**.
-- **Pay privately** pays a one-time invoice. Open the invoice file or paste the text, then check the amount, the receiver and the highest fee. You can compare the invoice fingerprint with the receiver over another channel. The phone builds the payment itself, in a prover without network access.
+- **Pay privately** pays a one-time invoice. Open the invoice file or paste the text, then check the amount, the receiver and the highest fee. You can compare the invoice fingerprint with the receiver over another channel. The wallet builds the payment on the device, in a prover without network access.
 - **Withdraw XIAN** moves XIAN to a public account: your own when you leave the field empty. The amount and the account are public. A payment or withdrawal needs at least 100 notes in the pool.
 - **Prepare for spending** appears when your private XIAN is one single piece. A payment always uses two pieces, so the wallet adds an empty second one. It costs only the network fee. The balance also shows the largest amount one payment can move.
 
@@ -326,7 +359,7 @@ The wallet fills in the usual fee limit of each step and shows it in XIAN before
 
 If the app or the network stops during a payment, open **Private XIAN** again and choose **Check transaction**. The wallet looks up the saved transaction and can send the same signed bytes again. Wait for the result before you make another payment. If your node keeps rejecting the transaction, keep a full wallet backup and the transaction hash for diagnosis.
 
-To restore on a new device, select the same network, turn private XIAN on and choose **Restore encrypted backup**. The backup of one wallet opens in the browser, mobile and terminal wallet. Choose **Show balance** to find the XIAN you received since the backup. While the node is offline, **Use a profile from the node operator** restores with the network profile (JSON) of your node operator. A full wallet backup also contains your private wallets. [Private XIAN payments](/concepts/private-xian)
+To restore on a new device, select the same network, turn private XIAN on and choose **Restore encrypted backup**. The private wallet backup opens in all Xian wallets. Choose **Show balance** to find the XIAN you received since the backup. While the node is offline, **Use a profile from the node operator** restores with the network profile (JSON) of your node operator. A full wallet backup also contains your private wallets. [Private XIAN payments](/concepts/private-xian)
 
 ## Password Protection and Recovery
 
