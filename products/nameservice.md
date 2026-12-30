@@ -104,8 +104,9 @@ name that never ends.
 
 ## Auctions
 
-`con_name_auctions` sells a name to the highest bidder. It is not part of the
-genesis block. The manager of the registry has to allow it once.
+`con_name_auctions` sells a name to the highest bidder. Both
+contracts are part of the genesis block, and the registry allows the auctions there. The
+manager can stop new auctions; running ones still end normally.
 
 | Function | Who | Effect |
 | --- | --- | --- |
