@@ -118,15 +118,12 @@ uv run alembic upgrade head
 uv run python -m contracting_hub.services.showcase ..
 ```
 
-Hub operators can use the supported single-port production server behind an
-HTTPS reverse proxy with WebSocket forwarding:
+One process serves the website and the API. Hub operators run it behind an HTTPS
+reverse proxy:
 
 ```bash
-uv run reflex run --env prod --single-port --frontend-port 8001 --backend-port 8001
+CONTRACTING_HUB_ENV=production uv run uvicorn contracting_hub.app:app --port 8001
 ```
-
-A page route answers with HTTP 200 even when the package or contract does not
-exist; the page then shows a not-found view. Use the API to check existence.
 
 To let accounts confirm their address and reset a password, give the hub a mail account.
 The [hosting guide](https://github.com/xian-technology/xian-hub-web/blob/main/docs/HOSTING.md#mail)
