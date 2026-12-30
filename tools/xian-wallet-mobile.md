@@ -44,6 +44,8 @@ npm ci
 [Tauri 2 prerequisites](https://v2.tauri.app/start/prerequisites/) for your
 operating system. Run `npm run desktop` to open the wallet or
 `npm run desktop:build` to package it for the computer you're using.
+The macOS package has an ad hoc signature for local testing. Public macOS
+releases need a Developer ID signature and notarization.
 
 **Android and iOS.** Use `npm run android` with Java 17 and an Android SDK
 for a connected device or emulator. On macOS with Xcode and a simulator runtime,
