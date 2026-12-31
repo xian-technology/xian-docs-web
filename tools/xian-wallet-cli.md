@@ -271,7 +271,9 @@ A `completed` submission reports a successful finalized transaction.
   `nft transfer` for XSC-0005 ownership and transfers.
 - Use `message sign` and `message verify` with the chain-bound Xian message
   envelope. Accounts with new keys sign transactions, not messages. WalletConnect requires Node.js 22 or later, `walletconnect setup`,
-  and a Reown project ID. If an intent includes `expectedSender`, it must
+  and a Reown project ID. After a CLI upgrade, rerun `walletconnect setup`
+  if pairing reports that the installed transport files are out of date.
+  If an intent includes `expectedSender`, it must
   match the signing account. If the request or session expires during review,
   ask the site for a fresh request.
 - Use `x402 quote`, `x402 approve`, and `x402 submit` for exact GET payments.
