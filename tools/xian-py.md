@@ -197,6 +197,14 @@ floor. Resume at that height against an archival node to preserve continuity.
 connection. Its `list_ints(prefix=...)` filter matches a literal,
 case-sensitive prefix.
 
+When `get_events_for_tx()` falls back to GraphQL, it reads every page.
+The transaction's results share one `max_response_bytes` limit.
+
+When several event sources share one index, `EventProjector` applies events
+in ID order across sources. It may defer later events until the next page.
+Save the cursor with each applied change and call `await projector.sync_once()`
+until it returns zero to catch up.
+
 ## Live event filters
 
 Use `filters` to receive only events addressed to your application. Replace

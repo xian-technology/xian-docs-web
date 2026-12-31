@@ -65,6 +65,8 @@ request, with the same prefix. It encodes the full UTF-8 storage key and works
 for keys containing `/` or `%`. Stop when `next_after_hex` is `null`. For a
 path-safe `next_after` cursor, use the `after` parameter.
 
+See [indexed reads](/api/bds) for pagination with slashes in state keys and event names.
+
 Persisted `set()` and `frozenset()` wrappers use tagged JSON for both top-level
 and nested query values. A top-level wrapper has ABCI `info="dict"`; for example,
 `set([1, 2])` is represented as:

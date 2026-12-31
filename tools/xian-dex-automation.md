@@ -64,7 +64,10 @@ rules:
 `min_price` is the fewest output tokens per source token that a rule accepts,
 after the pool fee and price impact. Below it the rule skips with
 `below_min_price` and stays armed. The limit is also part of the signed minimum
-output, so the swap reverts if the price falls before it runs.
+output, so the swap reverts if the price falls before it runs. The worker
+multiplies the configured input by `min_price` exactly and rounds the product
+up to 30 decimal places. A minimum that exceeds every possible quote leaves
+the rule armed.
 
 The field is optional but recommended. The trigger, the quote and
 `max_slippage_bps` all use the pool's current price, so they cannot stop
@@ -139,6 +142,9 @@ releases the queue for follow-up evaluations. The shared queue can remain paused
 if neither a receipt nor nonce consumption can be verified; a timeout cannot turn
 an unknown execution into a failed one. With `wallet.execute: false`, the unused nonce
 after the deadline settles it.
+
+If the RPC returns a malformed nonce or block height, recovery keeps the
+swap pending until it gets a valid response.
 
 Restore the original RPC and its transaction history when recovery is blocked.
 Do not delete pending records or start with a fresh database to resume trading:

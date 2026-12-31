@@ -59,6 +59,10 @@ def test_transfer(client):
     assert client.get_var("con_token", "balances", arguments=["sys"]) == 900
 ```
 
+`client.lint()` and `client.compile()` use the Python function's name to
+check for self-imports. To check source text against the name you intend to
+deploy, call `client.build_contract_artifacts(source, name="con_token")`.
+
 The default signer is `sys`. Override it for a call when testing another
 account:
 
@@ -100,6 +104,11 @@ effective network runtime and configuration.
 ## Isolation
 
 Use the `tmp_path` fixture to give each test its own database. `flush()` clears the entire selected store and reloads the submission contract.
+
+When sharing a driver, open the first client before staging other writes.
+Installing a missing `submission` contract commits everything pending on the
+driver. Once `submission` exists, opening another client leaves those writes
+for you to commit or roll back.
 
 ## Related Pages
 

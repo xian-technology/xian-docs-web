@@ -55,6 +55,9 @@ High-signal `/bds_status` fields include:
 | `index_height_delta` | committed height minus indexed height, negative if the index is ahead |
 | `alerts` | operator warnings and errors |
 
+If a leftover spool file has malformed block metadata, spool inspection
+reports the file and error. Compaction leaves the damaged file in place.
+
 If the database has missing heights, BDS reports `db_status: "error"` and
 an `index_history_gap` alert. Indexed height and lag are unavailable until
 the index is rebuilt or restored from a contiguous snapshot.
@@ -140,6 +143,12 @@ retain their usual meaning.
 /dex_candles/<market_id>/interval=5m/limit=100
 /developer_rewards/<recipient_key>
 ```
+
+For indexed reads, the prefix in `/state`, the key in `/state_previous` or
+`/state_history`, and the event name in `/events` can contain slashes.
+For paginated reads, append both `/limit=100/offset=0` options when the
+last segment of the key or event name looks like a pagination option.
+Event queries also accept `after_id` in place of `offset`.
 
 Pass `/block_by_hash/<hash>` as an ABCI query path on a node with BDS.
 For a retained block's height, use the native RPC `/block?height=<height>`.

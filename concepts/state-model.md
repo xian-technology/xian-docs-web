@@ -30,8 +30,9 @@ Stored values and event fields must be representable by the node's consensus
 encoder. This includes ordinary scalar values, supported decimal and datetime
 values, bytes, and nested lists, tuples, and dictionaries with string keys.
 Deterministic `set()` and `frozenset()` values use the tagged set codec.
-Event fields must also satisfy their declared schema. Storage keys must be
-valid UTF-8.
+Event fields must also satisfy their declared schema. The complete storage key
+must be valid UTF-8 and occupy 1 to 511 bytes. An individual hash key part
+can be empty.
 
 A temporary dictionary can use an integer key for a contract-local lookup.
 Dictionaries in external arguments, returned values, and state require string

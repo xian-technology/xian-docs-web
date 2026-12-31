@@ -80,6 +80,9 @@ Configure the target network explicitly. Local development defaults are:
 | `XIAN_MCP_DEX_PLAN_TTL_SECONDS` | Process-local DEX plan lifetime, bounded to 30-900 seconds | `300` |
 | `XIAN_MCP_DEX_PLAN_MAX_ENTRIES` | Maximum stored DEX plans before oldest-first eviction, bounded to 1-1000 | `256` |
 
+The SDK uses `XIAN_GRAPHQL` when it falls back to GraphQL for event history.
+Supply state keys and event names exactly as stored, including spaces.
+
 When in doubt, read `result.node_info.network` from the node's `/status`
 response and use that value for `XIAN_CHAIN_ID`.
 

@@ -4,10 +4,16 @@ At startup and before offline pruning, the node checks the application's
 chain ID against the consensus genesis. If the ID is missing or differs,
 verify that both processes use the same release and the same genesis.
 
-After height zero the application’s LMDB must contain its last committed
-block ID. At startup the node checks the height, timestamp, application root
+After height zero the application's LMDB must contain its commit marker,
+including a nonempty application hash and the last committed block ID.
+An initialized store with a missing marker cannot start as a fresh chain. At startup the node checks the height, timestamp, application root
 and block ID against consensus history or a pending commit. On a mismatch, restore
 matching stores or use certified recovery. Never edit the marker by hand.
+
+For offline application snapshots, the `snapshot_max_metadata_bytes` limit
+applies separately to the metadata inside the archive and the manifest beside
+it. The default is 64 KiB for each. Check both when an export or import
+reports oversized metadata.
 
 ## Malachite Replica Bootstrap
 

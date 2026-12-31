@@ -19,7 +19,9 @@ ansible-playbook -i "$INVENTORY" playbooks/stop.yml --limit validator-1
 Check `/health` for RPC responsiveness and `/ready` for agreement between
 the Rust and application checkpoints at a recent height. Verify the chain ID
 and head with `/status`. Restart one validator at a time and confirm readiness
-against trusted peers before proceeding.
+against trusted peers before proceeding. During deployment, Ansible checks
+that `/ready` and the BDS index, when enabled, have reached at least the
+height from the preceding `/status` response.
 
 After a start, a node waits up to three seconds for enough of its configured
 `peers` to connect before it joins consensus. If peers stay unreachable, it
@@ -131,6 +133,8 @@ xian node storage --home "$NODE_HOME" --previous first.json
 ```
 
 The report separates consensus data, application LMDB and the BDS spool.
+If BDS reports malformed block metadata in a spool file, check the file
+before resuming recovery. Compaction leaves it in place.
 Supply `--postgres-dir` for local PostgreSQL or `--spool-dir` for a custom
 spool on both runs. Logical bytes show store growth. `seconds_to_full`
 uses the loss of free space across the entire device, including other

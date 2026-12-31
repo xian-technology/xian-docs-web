@@ -131,6 +131,9 @@ xian-wallet approve proposal.json --account primary --out approval.json --textua
 xian-wallet submit proposal.json --approval approval.json
 ```
 
+Use `--amount max` to send the available balance. For native XIAN the
+wallet reserves room for the fee and suggests up to eight decimal places.
+
 Preparation simulates the transfer. Review the exact amount, sender, recipient,
 network, chi limit, and expiry before signing. Use `--token CONTRACT` with
 `prepare` for a fungible-token transfer, or `prepare-call` for a typed contract

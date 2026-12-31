@@ -234,6 +234,9 @@ wallet. [Stake your XIAN](/concepts/stake-xian) explains each step and the risks
 
 ## Wallet Workflows
 
+When sending native XIAN, **Max** leaves room for the network fee and a
+small margin. It suggests an amount with up to eight decimal places.
+
 - create or restore a mnemonic-backed wallet
 - import a single private-key account
 - lock and unlock with a password and optional biometrics on phones

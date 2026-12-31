@@ -96,7 +96,8 @@ the worker resumes after a restart or database outage. BDS startup and
 database retries run in the background.
 
 `catchup_poll_seconds` controls the periodic height check while idle.
-Setting `catchup_enabled = false` disables that timer. Startup, commit
+Use a positive interval even when `catchup_enabled = false`. That setting
+disables the idle timer, while retries still use the interval. Startup, commit
 notifications, and retries continue to process every missing height.
 Retain committed blocks and execution receipts for the longest expected outage, or
 configure `rpc_url` to use a trusted archive of the same chain.

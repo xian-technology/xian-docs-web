@@ -70,6 +70,11 @@ The CLI looks for `networks/local/manifest.json` in the workspace, then in
 `xian-configs`. Select a specific file with `--network-manifest`. A bundle
 genesis requires a pinned genesis time. For a source genesis the CLI copies
 the exact bytes, checks the chain ID and verifies any supplied SHA-256.
+If the manifest declares an `execution_schedule`, its minimum lead time and
+cancellation cutoff must match the source or rendered genesis. A mismatch
+stops packaging. Inside the bundle, `source_genesis` in
+`operator-bundle.json` points to `./genesis.json` so recipients do not need
+the original path or signed URL.
 
 The archive contains public operator inputs. Confirm the genesis digest
 through an independent channel before [preparing a home](/node/#fresh-malachite-network).
