@@ -196,6 +196,13 @@ has its own `success` field.
 Wallet activity can show local submissions while indexed history catches up.
 Each submission stays with the account and network it used, even if you
 switch accounts or networks while the result is pending.
+
+Set the chain ID on each network preset. Activity keeps submissions separate
+when the same RPC URL serves different configured chains. Without a chain ID,
+the wallet cannot distinguish chains at the same address. Older entries
+marked **Chain unknown** have no explorer link. Check the original network
+before looking up the hash.
+
 For a direct wallet send, the wallet records the submitted hash before it
 waits for execution. If receipt lookup times out, Activity keeps the hash
 and shows the send as pending. The wallet closes the unresolved review

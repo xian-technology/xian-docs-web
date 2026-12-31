@@ -264,6 +264,12 @@ The wallet saves a pending private payment in Activity after signing and
 before broadcast. If you resume it and recover its final receipt, Activity
 updates the original account and network entry.
 
+Set the chain ID on each network preset. Activity keeps submissions separate
+when the same RPC URL serves different configured chains. Without a chain ID,
+the wallet cannot distinguish chains at the same address. Older entries
+marked **Chain unknown** have no explorer link. Check the original network
+before looking up the hash.
+
 Transfer review shows the exact recipient, token, and amount used for the fee
 estimate. For boolean arguments in **Contract call**, enter
 `true` or `false`. Enter dates in UTC, as in `2026-12-31 23:59`, and durations in

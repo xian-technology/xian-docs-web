@@ -80,6 +80,9 @@ Behavior worth knowing before integrating:
   reject a transfer that debits the sender for more than the chosen input.
   A fee deducted from the recipient's credit still reduces the amount
   available for the swap.
+- A swap payout or liquidity withdrawal can debit the pool only up to the
+  amount owed for each token. If a token charges the pool an extra fee, the
+  transaction rolls back. The reserves and LP balances stay unchanged.
 - `addLiquidity(...)` moves a fee-on-transfer token first and takes only as much
   of the other token as matches what arrived. The first deposit into a pool uses
   both amounts in full, so the opening price follows the amount after the fee.

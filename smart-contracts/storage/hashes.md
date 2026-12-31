@@ -79,6 +79,13 @@ updated independently.
 - `key in hash` is intentionally unsupported; read the key and compare against
   your chosen default / sentinel value instead
 
+For direct reads from a local Python client, prefer simple key parts. A
+container used as one part can have different text in Python and the VM.
+For example, the VM renders a list containing the decimal `2.00` as `[2]`.
+Quoted bytes inside a list or set can also differ. Use a contract getter for
+these keys so that reads and writes use the same conversion. A tuple at the
+top level still selects multiple dimensions.
+
 ## When to Use
 
 Use `Hash` for mappings, registries, ledgers, and sparse structured state.
