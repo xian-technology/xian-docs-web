@@ -5,14 +5,14 @@ operations to AI assistants and other tool-calling systems.
 
 ## Without Installing
 
-`https://mcp.xian.technology/mcp` is a public copy of the server. It reads the test
+`https://mcp.xian.technology` is a public copy of the server. It reads the test
 network `xian-devnet-1`: balances, contracts, blocks, events, DEX quotes and Hub packages.
 It has no tool that needs a key, so nobody can sign or send with it.
 
 Add the address as a custom connector in Claude, or in Claude Code:
 
 ```bash
-claude mcp add --transport http xian https://mcp.xian.technology/mcp
+claude mcp add --transport http xian https://mcp.xian.technology
 ```
 
 To create accounts or send transactions, install the server on your own computer.
