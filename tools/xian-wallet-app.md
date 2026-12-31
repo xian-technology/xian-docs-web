@@ -44,6 +44,36 @@ same release. Use `Get-FileHash` in Windows PowerShell, `shasum -a 256` on
 macOS or `sha256sum` on Linux, followed by the path to the downloaded file.
 A match checks the contents of the download. It cannot verify the publisher.
 
+### Start the wallet on Linux
+
+The packages need a system from 2024 or later, such as Ubuntu 24.04, Linux Mint 22 or
+Debian 13. On these systems, install the Debian package. The wallet then appears in your
+application menu:
+
+```bash
+sudo apt install ./xian-wallet-app-*-linux-x64.deb
+```
+
+The AppImage runs without installation, but your system only starts it once you allow
+that. Do this in the file's properties, or in a terminal:
+
+```bash
+chmod +x xian-wallet-app-*-linux-x64.AppImage
+./xian-wallet-app-*-linux-x64.AppImage
+```
+
+If the AppImage reports a problem with FUSE, add `--appimage-extract-and-run` to the
+second command.
+
+Version 0.9.0 does not open on some graphics drivers. In a terminal it reports
+`Could not create GBM EGL display`. Start that version like this:
+
+```bash
+WEBKIT_DISABLE_DMABUF_RENDERER=1 ./xian-wallet-app-0.9.0-linux-x64.AppImage
+```
+
+With the Debian package, the command is `WEBKIT_DISABLE_DMABUF_RENDERER=1 xian-wallet`.
+
 ### Build from source
 
 To build from source, install Node.js and check out
