@@ -35,8 +35,9 @@ extension for it.
 
 Open a contract by name. Its panel lists the exported functions and the stored
 state. **Simulate** shows the result and the chi cost without a signature.
-**Send transaction** simulates first, then asks your wallet to sign. The outcome
-appears under the function. If it says **No answer from the wallet**, the
+**Send transaction** simulates first, adds the SDK's chi margin for that
+contract and function, then asks your wallet to sign. The margin can be
+larger for votes and unbond claims. The outcome appears under the function. If it says **No answer from the wallet**, the
 transaction may have been sent, so look into the wallet's activity before you send
 it again.
 

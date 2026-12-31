@@ -35,6 +35,6 @@ for isolated tests. To interact with a chain, use the URL from
 |------|----------|
 | [AI resources](/tools/ai-resources) | guides and skills for AI assistants and coding agents |
 | [Governance console](/node/governance-web) | read and vote on network proposals |
-| [Telegram bot](https://github.com/xian-technology/xian-tg-bot) | balances, transfers, tips, prices and DEX trades in a chat; you run your own bot |
+| [Telegram bot](https://github.com/xian-technology/xian-tg-bot) | run your own bot for balances, transfers, tips, prices and DEX trades. Specify the token contract when a ticker matches several tokens |
 | [Xian Map](https://xian-technology.github.io/xian-map/) | interactive map of the code: what each repository does and how the parts connect |
 

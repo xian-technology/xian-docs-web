@@ -171,6 +171,10 @@ wallet. [Stake your XIAN](/concepts/stake-xian) explains each step and the risks
 When sending native XIAN, **Max** leaves room for the network fee and a
 small margin. It suggests an amount with up to eight decimal places.
 
+For a contract call, enter a manual chi limit as a positive whole number
+such as `50000`. Exponent notation such as `5e4` is invalid. If you edit a
+transfer or call while the wallet estimates its fee, request a new review.
+
 Check the chain ID saved in your network profile, including when using a
 local proxy. Receive and account operations check that the RPC reports
 the expected chain ID.
