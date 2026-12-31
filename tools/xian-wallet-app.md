@@ -316,6 +316,9 @@ only on a trusted local/private network; prefer HTTPS elsewhere.
 - WalletConnect grants exactly the Xian scopes shown for approval and rechecks
   chain, method, and account on every request. If an intent includes
   `expectedSender`, it must match the signing account.
+- If the app cannot read or save a WalletConnect transaction record, even
+  calls covered by automatic rules require manual review. Check Activity
+  before approving a repeated request after a storage failure or restart.
 - simple sends normalize 64-hex public-key recipients before review; generic
   contract arguments stay exact, and WalletConnect rejects conflicting inner
   and session chain IDs
