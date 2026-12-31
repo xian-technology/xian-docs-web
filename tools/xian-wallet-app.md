@@ -314,7 +314,8 @@ only on a trusted local/private network; prefer HTTPS elsewhere.
 - locking invalidates pending session operations; a delayed session read or
   save cannot restore the unlocked state
 - WalletConnect grants exactly the Xian scopes shown for approval and rechecks
-  chain, method, and account on every request
+  chain, method, and account on every request. If an intent includes
+  `expectedSender`, it must match the signing account.
 - simple sends normalize 64-hex public-key recipients before review; generic
   contract arguments stay exact, and WalletConnect rejects conflicting inner
   and session chain IDs

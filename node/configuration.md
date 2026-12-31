@@ -60,6 +60,7 @@ regenerating the files.
 
 Use fresh epoch-zero records and set the validators contract's
 `genesis_consensus_keys` map to the founding operators' consensus keys.
+Use a distinct ML-DSA-65 public key in lowercase hexadecimal for each operator.
 Validation requires a public record or deployed contract
 for the foundation owner, the nameservice manager and the DEX owner even if they
 hold no XIAN.

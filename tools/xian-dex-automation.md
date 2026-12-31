@@ -146,8 +146,10 @@ if neither a receipt nor nonce consumption can be verified; a timeout cannot tur
 an unknown execution into a failed one. With `wallet.execute: false`, the unused nonce
 after the deadline settles it.
 
-If the RPC returns a malformed nonce or block height, recovery keeps the
-swap pending until it gets a valid response.
+To establish expiry, recovery needs the original chain ID, a positive
+integer height and a timestamp with an explicit time zone in the same
+status response. The unused nonce must be confirmed at that height or
+later. A malformed or inconsistent response keeps the swap pending.
 
 Restore the original RPC and its transaction history when recovery is blocked.
 Do not delete pending records or start with a fresh database to resume trading:

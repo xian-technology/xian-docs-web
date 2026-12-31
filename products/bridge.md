@@ -43,6 +43,10 @@ token on Xian follows [XSC-0004](/smart-contracts/standards/xsc-0004).
 Every transaction is signed and stored before it is sent. A retry sends the same
 bytes again. The bridge signs a new payout only after an operator asks for it and
 the chain has proved that the earlier one failed or can no longer land.
+When a Xian receipt is delayed, the bridge checks block history against
+both the configured chain ID and the signed transaction. After an upgrade,
+it can rescan blocks covered by an older search that found no payout.
+Keep the original chain's history available during recovery.
 
 ## API
 

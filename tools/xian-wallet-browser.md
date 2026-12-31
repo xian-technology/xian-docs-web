@@ -213,6 +213,11 @@ Approval requests are bound to the displayed account, chain ID, network
 preset, and RPC endpoint. If that context changes before approval, the wallet
 rejects the request.
 
+Retries of a pending request share one review. After a restart, the wallet
+reopens only reviews that still have a waiting request. If saving a site
+trust rule fails after submission, the site still receives the transaction
+result. You may need to approve the next call.
+
 Simple token sends normalize a 64-hex public-key recipient to lowercase before
 review. Named contract recipients remain unchanged. The reviewed account,
 network, chain, and RPC remain bound through asynchronous verification and

@@ -196,6 +196,9 @@ If the page fails validation, keep the previous cursor.
 between WebSocket reconnect attempts. Subscription setup waits for the shorter
 of the configured positive read and total timeouts. This deadline does not
 limit how long an acknowledged subscription can stay quiet.
+Choose a finite, positive polling interval for watches and projectors.
+When specifying a batch limit, use a positive integer. The client checks
+these settings before issuing any reads.
 
 `XianAsync.watch_blocks()` raises
 `RpcError` when the next requested height is below the node's retention

@@ -39,6 +39,9 @@ balances.clear()
 balances.clear("alice")
 ```
 
+Use `balances.all()` to read the whole hash. Slice expressions such as
+`balances[:]` are invalid for both reads and writes.
+
 Without arguments, `all()` and `clear()` cover the whole hash. Any argument is a
 key prefix: `all("")` and `clear("")` address only entries whose first
 dimension is the empty string, not the whole hash.
