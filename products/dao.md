@@ -87,6 +87,11 @@ cancel any proposal before it runs, except one that only replaces the guardian.
 | `proposal_votes` | 0 or more with a token, 0 with seats | votes needed to make a proposal |
 | `early_close` | `True` or `False` | end the vote once the missing votes cannot stop the approval; a certain defeat stays open |
 
+When a quorum or approval threshold falls between two voting units, the DAO
+requires the next whole unit. A result just below the threshold cannot pass
+or end voting early. Updating the factory changes newly created DAOs only.
+Existing DAOs keep their deployed code.
+
 Rules, profile and guardian change only through an approved proposal. Open proposals
 keep the rules they started with. If a vote shortly before the end turns the result,
 voting goes on for a quarter of the voting period, at most a day. This time, and the

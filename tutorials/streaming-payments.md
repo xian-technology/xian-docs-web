@@ -125,8 +125,11 @@ the same. If funding fails, the token rolls back the allowance and nonce.
 
 - `change_close_time(...)` supports shortening or immediate close, not arbitrary
   extension in place
-- `close_balance_finalize(...)` settles an already-ended stream through its
-  existing close time
+- Before the start, the sender can call `close_balance_finalize(...)` to
+  cancel the stream and recover the full escrow.
+- After the end, `close_balance_finalize(...)` and the receiver's
+  `forfeit_stream(...)` pay any remaining amount due through the original
+  close time.
 
 ## Related Pages
 

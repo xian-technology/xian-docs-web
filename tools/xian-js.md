@@ -379,7 +379,11 @@ The client rejects RPC simulation for these calls.
 
 RPC calls work without a WebSocket. Both watcher transports use the global
 `WebSocket` or the client's `webSocketFactory` option. Unsubscribing also
-stops callbacks queued for that subscription.
+stops callbacks queued for that subscription. If the first socket cannot be
+created, the watch call throws immediately. If a replacement socket cannot
+be created or sending the subscription fails, the watcher calls `onError`
+and retries after about half a second until it connects or you unsubscribe.
+Reconnecting does not replay events missed during the interruption.
 
 Use `client.watch.stateV2(key, listener)` for exact state keys from execution
 receipts, or pass `{ match: "prefix" }` as the third argument for a literal
@@ -394,6 +398,10 @@ text or object representation and preserve large integers. Malformed or
 non-object columns become `null`; `raw` retains the original row.
 `getRecentEvents()` distinguishes an unavailable index (`available: false`)
 from an available index with no events (`available: true`, empty `items`).
+
+Use a safe integer for `afterId` when resuming an event stream. Every event
+ID in the page must be greater than the cursor and the preceding ID. Keep
+the previous cursor if the client rejects an invalid page.
 
 For chain dates, `maybeDate` from `@xian-tech/web-kit` treats offset-free
 contract timestamps as UTC, honors explicit offsets, and truncates microsecond

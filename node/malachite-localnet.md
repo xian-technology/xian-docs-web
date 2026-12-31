@@ -89,8 +89,10 @@ uv run --project xian-cli xian network localnet status --home ./malachite-dev
 ```
 
 Startup checks each validator's chain and peer ID in `/status`. The validator
-must report a positive integer block height, finish catching up and pass
-`/ready`. If startup times out, check the supervisor and validator logs.
+must report a positive integer block height and finish catching up. Both
+`/status` and `/ready` must respond without an RPC error. The height in
+`/ready` must be at least as high as the one just reported by `/status`.
+If startup times out, check the supervisor and validator logs.
 
 The default RPC ports
 are `37000`, `37003`, `37006`, and `37009`, all bound to `127.0.0.1`. If those

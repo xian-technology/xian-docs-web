@@ -65,6 +65,12 @@ deploy, call `client.build_contract_artifacts(source, name="con_token")`.
 Choose a name matching `[a-z][a-z0-9_]{0,63}`. For signers other than `sys`,
 start the name with `con_`.
 
+To test a deadline, pass `now=Datetime(...)` on a proxy call. This overrides
+the client's default clock for that call only. A `now` value in an explicit
+call environment takes precedence. If the exported function declares a
+`now` parameter, use the environment to set the clock and pass the function
+argument separately.
+
 The default signer is `sys`. Override it for a call when testing another
 account:
 

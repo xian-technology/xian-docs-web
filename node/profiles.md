@@ -27,6 +27,10 @@ The validator service account must be able to run it for the clock check.
 Choose [retention](/node/pruning) separately. Keep full history
 on archives and verify that an indexer has sufficient source history.
 
+Keep `app/xian/lmdb`, its `data.mdb` and `lock.mdb` files, and the private
+indexer credential directory in their expected locations. Avoid symlinks
+on these paths. A container can resolve a link to a different file.
+
 On an indexer, independently approve digest-pinned images for PostgreSQL
 and any GraphQL service. Keep the database on loopback port 55432 and the
 optional GraphQL proxy on loopback port 5000. Back up the private runtime

@@ -188,8 +188,16 @@ For resumable consumers, use indexed event IDs and BDS cursors. Use
 `watch_live_events()` or `.watch_live()` only when low latency matters more
 than replayable delivery.
 
+Use an integer `after_id` for `list_events()`. The client checks that each
+event ID in a resumed page is greater than the cursor and the preceding ID.
+If the page fails validation, keep the previous cursor.
+
 `XianAsync.watch_events()` in auto mode reads from its saved BDS cursor
-between WebSocket reconnect attempts. `XianAsync.watch_blocks()` raises
+between WebSocket reconnect attempts. Subscription setup waits for the shorter
+of the configured positive read and total timeouts. This deadline does not
+limit how long an acknowledged subscription can stay quiet.
+
+`XianAsync.watch_blocks()` raises
 `RpcError` when the next requested height is below the node's retention
 floor. Resume at that height against an archival node to preserve continuity.
 

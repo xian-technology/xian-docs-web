@@ -58,7 +58,12 @@ For partial liquidation, the required repayment rounds up to the nearest
 the vault meets the target collateral ratio.
 
 Recapitalization requires an existing vault type and rejects an unknown ID
-before transferring tokens. Existing inactive types remain recapitalizable.
+before transferring tokens. Governance can also change parameters only for
+existing vault types. Both operations accept inactive types.
+
+Use the auction's `min_next_bid` for the first bid and subsequent bids. The
+contract rounds the reserve and the required increase up to the next multiple
+of `10^-30` when the exact minimum falls between two amounts.
 
 ## Installing The Protocol
 

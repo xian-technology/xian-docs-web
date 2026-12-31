@@ -113,7 +113,7 @@ end normally.
 | --- | --- | --- |
 | `start_auction(name, price, days)` | owner | offer an approved name for 1 to 14 days, from `price` whole XIAN |
 | `bid(name, amount)` | everyone but the seller | bid at least 5 % more than the highest bid |
-| `settle(name)` | everyone, after the end | hand over the name and the money |
+| `settle(name)` | everyone, after the end or lease expiry | complete the sale or refund the highest bid on an expired lease |
 | `cancel(name)` | seller, before the first bid | get the name back |
 | `get_auction(name)` | everyone | highest bid, lowest next bid and end |
 
@@ -121,8 +121,12 @@ The contract holds the name and the highest bid until somebody calls `settle`. W
 is outbid gets the money back at once. A bid in the last ten minutes gives others ten
 minutes to answer. There is no fee and no owner.
 
-An auction empties the page of a name: records and primary name end, also if nobody
-bids. A name bought for a period must be valid for 30 days after the auction.
+Starting an auction clears the name's records and primary name, even if nobody
+bids. At the start, a lease must cover at least 30 days beyond the scheduled
+end. Check the actual expiry before bidding. Late bids can extend the auction.
+If the lease expires before settlement, bidding stops. Anyone can finish the
+auction on the name page to refund the highest bid, even if someone else has
+since registered the name.
 
 ## Offers
 

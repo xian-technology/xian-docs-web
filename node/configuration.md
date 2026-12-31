@@ -14,6 +14,8 @@ and a separate home when creating a fresh network.
 For a Malachite genesis file, `xian network package-operator-bundle` checks
 the chain ID and pins the exact bytes, including whitespace. It resolves
 relative paths beside the manifest first, then in the workspace.
+Use a fresh `--output` directory if an old bundle contains symbolic or hard
+links. The CLI refuses to replace linked files even with `--force`.
 
 `check-config` requires `abci_genesis.hash` to encode 32 bytes as hexadecimal
 text. The application starts at height zero. When present, `abci_genesis.number`
@@ -47,7 +49,14 @@ generated allocations so a previous payout can be recognized.
 For the old-chain snapshot, save the successful block response immediately
 after the export height. Snapshot generation and allocation both check for
 a nonblank chain ID, a positive integer height and a 64-digit hexadecimal
-block hash.
+block hash. If you have the export's SHA-256 digest from a trusted independent
+source, pass `--sha256 "$EXPORT_SHA256"` to `old_chain_snapshot.py`. An
+empty value or a mismatch stops the snapshot.
+
+Wait for the launch tools to finish writing all files before reviewing
+allocations and digests. If an interruption leaves `.xian-launch-write`,
+check for an active writer and preserve any previous copies before
+regenerating the files.
 
 Use fresh epoch-zero records and set the validators contract's
 `genesis_consensus_keys` map to the founding operators' consensus keys.

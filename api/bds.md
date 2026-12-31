@@ -166,6 +166,13 @@ Private XIAN wallets scan the committed native pool ledger.
 For `/token_contracts` and `/token_balances`, `total` counts all matching
 entries before pagination, including when the requested page is empty.
 
+Addresses and recipient keys can contain slashes. For a raw balance query,
+append all three options, as in
+`/token_balances/team/limit=5/limit=100/offset=0/include_zero=false`.
+This queries the address `team/limit=5` without treating its last segment as
+a page size. The Python and JavaScript clients handle this for you.
+`/developer_rewards/` takes the entire remaining path as the recipient key.
+
 `/token_balances` reports the balance each token has stored. Tokens that credit
 rewards later, such as the reflection token, can owe the account more. Call the
 token's `balance_of` for the current amount.
