@@ -248,7 +248,8 @@ the service host while preserving the vault's strict on-chain cap.
 The strategy vault checks the requested input against its limits before
 rounding down to the source token's precision. It approves and charges the
 budget for the rounded amount the router spends. The signed minimum output
-stays unchanged.
+stays unchanged. If a token debits more than the approved input, the trade
+rolls back and the strategy keeps its remaining budget.
 
 The strategy vault supports one pair, one direction, and plain
 single-pair exact-input swaps. It does not support multi-hop or fee-on-transfer

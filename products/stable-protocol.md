@@ -49,6 +49,10 @@ Design highlights:
 - governance changes are explicit and delayed, executed through Xian's
   `validators` and `governance` contracts after handoff
 
+Collateral and PSM reserve deposits check both balances. The depositor
+must spend exactly the requested amount and the protocol must receive it
+in full. A fee on either side rolls back the deposit.
+
 For partial liquidation, the required repayment rounds up to the nearest
 30-decimal unit. A repayment can leave exactly `min_debt` outstanding if
 the vault meets the target collateral ratio.

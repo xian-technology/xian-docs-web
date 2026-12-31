@@ -120,7 +120,13 @@ the name of a deployed contract. It refuses any other recipient before sending,
 since tokens sent to a mistyped name are lost.
 
 Pass `--nonce` to set the transaction nonce explicitly with `client tx transfer`,
-`client tx send`, or `client tx submit-source`.
+`client tx send`, or `client tx submit-source`. Nonces and chi limits must be
+nonnegative. Give each JSON field a single value. Both `--kwargs-json`
+and `--args-json` reject repeated keys, including in nested objects.
+
+Use a positive finite `--timeout-seconds` for transactions and wallet
+upgrades. Transaction polling accepts a finite `--poll-interval-seconds`
+of zero or more.
 
 `xian contract build-artifacts` builds an offline V2 artifact for inspection and CI. It calls the
 Rust compiler core directly, so its artifact is byte-identical to the one the

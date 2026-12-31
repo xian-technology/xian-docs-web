@@ -31,7 +31,8 @@ reward by elapsed time and applies the pool's configured principal penalty.
 
 Funding tokens must expose `balance_of(address)`, `transfer(amount, to)`, and
 `transfer_from(amount, to, main_account)`. Principal, reward deposits, and entry
-fees are credited only after custody increases by the exact requested amount.
+fees are credited only when the payer spends and the contract receives
+exactly the requested amount.
 Fee-on-transfer or no-op incoming transfers revert without creating liabilities.
 
 ## Stake, Anchor, Then Unstake

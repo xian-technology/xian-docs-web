@@ -44,6 +44,11 @@ marked as paid. To revise the roster, start from the original shares and
 repeat the cutover with those shares as `--base`. Preserve the notes in the
 generated allocations so a previous payout can be recognized.
 
+For the old-chain snapshot, save the successful block response immediately
+after the export height. Snapshot generation and allocation both check for
+a nonblank chain ID, a positive integer height and a 64-digit hexadecimal
+block hash.
+
 Use fresh epoch-zero records and set the validators contract's
 `genesis_consensus_keys` map to the founding operators' consensus keys.
 Validation requires a public record or deployed contract

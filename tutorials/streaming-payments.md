@@ -27,9 +27,10 @@ The streamed token contract must expose:
 - `balance_of(address)`
 
 `con_stream_payments` validates that interface before using the token.
-Escrow funding must increase custody by the exact required amount before a
-deposit is credited. Fee-on-transfer and no-op funding revert, including when
-other streams already have escrow in the contract.
+Funding must debit the sender and credit escrow by exactly the required
+amount, including when a relayer uses a permit. A transfer fee on either
+side or a transfer that moves nothing rolls back the deposit, even if the
+contract already holds funds for other streams.
 Claims and refunds also require exact transfers. The escrow must lose the
 settlement amount and the recipient must receive the same amount. If either
 balance does not match, the call rolls back and the amount remains unsettled.

@@ -40,6 +40,9 @@ return nonnegative block heights as integers or decimal digit strings.
 Check the status, block header and result heights before retrying a failed
 checkpoint check.
 
+If a transaction hash appears at a different block or position, BDS rolls
+back the affected block. Verify the source history before retrying.
+
 Keep direct PostGraphile access
 private. Use the [public GraphQL proxy](/api/graphql#availability) to
 enforce readiness. Its `/bds_readiness/<probe>` ABCI check binds a fresh
@@ -311,7 +314,12 @@ xian-bds-reindex --home "$NODE_HOME/app" --rpc-url http://127.0.0.1:26657
 ```
 
 The default range starts after the indexed height and ends at the RPC source's
-latest height. Use `--end-height` to stop earlier. `--start-height` must match
+latest height. If the index is already at that height, reindexing checks the
+stored block and application hashes against the source before reporting
+success. If the index is ahead, check whether the selected RPC is stale
+before considering a reset.
+
+Use `--end-height` to stop earlier. `--start-height` must match
 the next height the index needs. For a database with gaps, restore a verified
 snapshot or use `--reset` to rebuild from the chain's initial height.
 A reset replaces the BDS schema and preserves the local spool.

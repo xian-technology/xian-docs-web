@@ -16,11 +16,16 @@ applies separately to the metadata inside the archive and the manifest beside
 it. The default is 64 KiB for each. Check both when an export or import
 reports oversized metadata. Keep each manifest beside its matching archive.
 An export outside the local catalog leaves the listed snapshot in place.
+If the machine loses power during a forced replacement, verify that the
+manifest matches the archive before importing. If necessary, export a
+fresh pair from the original node.
 
 Before offline import replaces node state, it checks the archive's pool,
 validator key type and account policy against the selected genesis. It also
 checks fee records and the chi rate. A height-zero snapshot must match the
-genesis application hash and timestamp.
+genesis application hash and timestamp. Import and startup verify the V2
+submission contract. If it is missing or damaged in committed state, restore
+from a verified source. Startup will stop without installing a local copy.
 
 Keep matching consensus history for a restart. An offline snapshot preserves
 the committed block ID when the source has one. Older archives without that

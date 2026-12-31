@@ -48,9 +48,11 @@ Choose one of two ways when you create a DAO. It cannot be changed later.
 - **Token.** Members lock a token in `con_dao_power`. One locked token is one vote,
   in every DAO that votes with this token. Unlocking takes the votes away at once
   and pays the tokens out after three days on a standard network. Tokens that charge
-  a fee on transfer cannot be locked. Each deposit must increase the contract
-  balance by the full amount. Tokens sent directly to the contract earn no votes
-  and cannot make up a shortfall.
+  a fee on transfer cannot be locked. Locking and withdrawing must each debit
+  the sender and credit the recipient by exactly the requested amount. If a
+  token adds a fee after you lock it, your withdrawal stays pending. Retry
+  once the token supports exact transfers again. Tokens sent directly to the
+  contract earn no votes and cannot make up a shortfall.
 - **Seats.** Each member on a list has a number of votes. Only an approved proposal
   changes the list.
 

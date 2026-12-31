@@ -293,7 +293,9 @@ inclusion in a committed block. Check `receipt.success` for the execution outcom
 
 Transport retries apply to safe reads. Reconcile ambiguous writes by hash.
 
-The receipt timeout covers RPC lookups, block scans, and delays between polls.
+The receipt timeout covers RPC lookups, block scans and delays between polls.
+Use a positive finite `timeout_seconds` and a finite `poll_interval_seconds`
+of zero or more. Invalid wait settings stop submission before signing.
 
 Catch the SDK's structured exceptions when behavior depends on failure type:
 
@@ -307,6 +309,11 @@ Transaction arguments accept both typed runtime values and existing tagged JSON,
 including mixtures inside nested lists and dictionaries. Large Python integers
 use the `__big_int__` wrapper; booleans remain JSON booleans. Do not convert large
 integers to floating point.
+
+Pass binary values as Python bytes. If you construct a binary tag yourself,
+use hexadecimal text inside it. Use Unicode characters directly in keys and
+values. Raw UTF-16 surrogate code points can cause two keys to merge during
+JSON conversion, so the encoder rejects them.
 
 ```python
 from decimal import Decimal

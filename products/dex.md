@@ -76,7 +76,10 @@ Behavior worth knowing before integrating:
   plain ones. When less arrives than was sent, the router sets
   `con_dex.fee_on_transfer_tokens[token]`, usually in the first deposit. Read
   the flag to know that a reserve quote leaves out the token's fee. A flagged
-  token cannot be the bridge of a multi-hop route.
+  token cannot be the bridge of a multi-hop route. The router and helper
+  reject a transfer that debits the sender for more than the chosen input.
+  A fee deducted from the recipient's credit still reduces the amount
+  available for the swap.
 - `addLiquidity(...)` moves a fee-on-transfer token first and takes only as much
   of the other token as matches what arrived. The first deposit into a pool uses
   both amounts in full, so the opening price follows the amount after the fee.

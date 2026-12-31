@@ -470,6 +470,9 @@ the latest eight heights the node retains and follows new blocks until the
 deadline. For older receipts, use a node with a transaction index covering
 that history. A timeout alone does not establish the transaction's outcome.
 
+Use a positive finite `timeoutMs` and a finite `pollIntervalMs` of zero or
+more. The client checks receipt timing before broadcasting.
+
 ## Response size limits
 
 The client reads every response up to `MAX_RESPONSE_BYTES` (32 MiB; set

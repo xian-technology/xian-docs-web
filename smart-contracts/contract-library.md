@@ -21,7 +21,7 @@ hash-pinned `contract-bundle.json`.
 | `scheduled-actions` | candidate | stores a call that anyone can run once it is due |
 | `profile-registry` | candidate | user names, profile fields and channels |
 | `lottery-entropy` | experimental | two parties commit to and reveal seeds for a fair draw |
-| `lottery` | experimental | free entry, prize paid by the creator |
+| `lottery` | experimental | free entry, with the full prize debited from the creator and credited to escrow |
 | `weighted-lottery` | experimental | paid tickets, more tickets give a better chance |
 | `turn-based-games` | experimental | match, turns and result for two players |
 
@@ -36,8 +36,9 @@ hash-pinned `contract-bundle.json`.
 - **`scheduled-actions`** runs nothing by itself. Somebody has to send the
   transaction, and only contracts on the operator's list can be called.
 - **`lottery`** and **`weighted-lottery`** accept up to 64 participants per round
-  and need `lottery-entropy`. If a seed is not revealed in time, the creator gets
-  the prize back, or the buyers their money.
+  and need `lottery-entropy`. Prize funding and ticket purchases require the
+  payer and escrow balances to change by the exact amount. If a seed is not
+  revealed in time, the creator gets the prize back, or the buyers their money.
 
 ## Use a Package
 
