@@ -49,6 +49,10 @@ Design highlights:
 - governance changes are explicit and delayed, executed through Xian's
   `validators` and `governance` contracts after handoff
 
+For partial liquidation, the required repayment rounds up to the nearest
+30-decimal unit. A repayment can leave exactly `min_debt` outstanding if
+the vault meets the target collateral ratio.
+
 Recapitalization requires an existing vault type and rejects an unknown ID
 before transferring tokens. Existing inactive types remain recapitalizable.
 

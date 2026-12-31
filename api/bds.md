@@ -35,7 +35,12 @@ this before appending block 1 and before resetting an index to replay it.
 Later RPC blocks must name the previous indexed block hash and its finalized
 application hash. A mismatch stops the append and closes indexed ABCI reads
 until verification succeeds.
-Check the RPC source and index before retrying. Keep direct PostGraphile access
+For reindexing, the RPC source and any trusted comparison endpoint must
+return nonnegative block heights as integers or decimal digit strings.
+Check the status, block header and result heights before retrying a failed
+checkpoint check.
+
+Keep direct PostGraphile access
 private. Use the [public GraphQL proxy](/api/graphql#availability) to
 enforce readiness. Its `/bds_readiness/<probe>` ABCI check binds a fresh
 reader session to the verified database and uses an indexed tip lookup.
