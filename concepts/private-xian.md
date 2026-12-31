@@ -25,6 +25,14 @@ A deposit publishes its two amounts. A withdrawal publishes its destination and 
 
 A prepared private payment or withdrawal can be relayed by someone who possesses the complete record. The wallets keep those records local through review. In the terminal wallet, authorizing creation of this record and authorizing the public transaction fee are separate decisions. Keep the resulting file on the owner’s machine. Estimating a public deposit allowance shares the payer, pool and amount with the configured node.
 
+In the wallet app and browser extension, **Activity** shows the transaction
+hash and status without displaying the private payment record, signed envelope
+or node response. A public allowance can still show the pool and amount.
+This applies to both local submissions and indexed receipts. If a submission
+is pending, use the private wallet’s recovery controls before sending again.
+Activity is separate from the recovery data and does not change what the
+chain publishes.
+
 ## What grows with the pool
 
 Each spend references 100 distinct, previously enrolled notes arranged as 50 possible input pairs. Nodes fetch those notes from committed state. A larger pool gives the wallet more pairs to choose from. The payment still carries the same number of references and proof bytes.
