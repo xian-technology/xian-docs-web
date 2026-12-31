@@ -89,9 +89,12 @@ and the vault round the minimum output up to 30 decimal places to enforce
 `max_slippage_bps`. For
 example, a quote of 101 smallest units with a 1% limit requires at least 100.
 
-The worker reads both reserves in one `getReserves` call and uses that pair for price evaluation
-and quoting. After a confirmed swap, it refreshes the reserves before evaluating
-another rule for the same pair.
+The worker reads both reserves in one `getReserves` call and uses that pair
+for price evaluation and quoting. It compares new baselines using the exact
+reserve ratio. A move of exactly 100 basis points meets a 100-point trigger
+even when the displayed price is rounded. Older baselines retain their stored
+decimal value until refreshed. After a confirmed swap, the worker refreshes
+the reserves before evaluating another rule for the same pair.
 
 Rejected transactions and receipts reporting failed execution are recorded as
 failed runs, with the transaction hash retained when available. These failures

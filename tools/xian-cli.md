@@ -76,6 +76,11 @@ stops packaging. Inside the bundle, `source_genesis` in
 `operator-bundle.json` points to `./genesis.json` so recipients do not need
 the original path or signed URL.
 
+If the manifest pins a privacy artifact catalog, give it a separate path
+relative to the manifest. The CLI verifies the pin and checks that the path
+does not collide with `manifest.json` or `genesis.json` before replacing any
+files, including with `--force`.
+
 The archive contains public operator inputs. Confirm the genesis digest
 through an independent channel before [preparing a home](/node/#fresh-malachite-network).
 Generate each node's private keys on the host that will use them.

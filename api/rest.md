@@ -65,6 +65,11 @@ request, with the same prefix. It encodes the full UTF-8 storage key and works
 for keys containing `/` or `%`. Stop when `next_after_hex` is `null`. For a
 path-safe `next_after` cursor, use the `after` parameter.
 
+The prefix in a `/keys` request preserves consecutive and trailing slashes.
+When the prefix itself ends in text such as `/limit=9`, specify both paging
+options to distinguish them from the key. Append `/limit=100/after=` on the
+first request and `/limit=100/after_hex=<cursor>` on subsequent requests.
+
 See [indexed reads](/api/bds) for pagination with slashes in state keys and event names.
 
 Persisted `set()` and `frozenset()` wrappers use tagged JSON for both top-level

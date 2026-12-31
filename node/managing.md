@@ -21,7 +21,9 @@ the Rust and application checkpoints at a recent height. Verify the chain ID
 and head with `/status`. Restart one validator at a time and confirm readiness
 against trusted peers before proceeding. During deployment, Ansible checks
 that `/ready` and the BDS index, when enabled, have reached at least the
-height from the preceding `/status` response.
+height from the preceding `/status` response. A malformed height, unclear
+sync status, RPC error or inconsistent BDS lag stops a rolling operation.
+Check the affected host before resuming the rollout.
 
 After a start, a node waits up to three seconds for enough of its configured
 `peers` to connect before it joins consensus. If peers stay unreachable, it

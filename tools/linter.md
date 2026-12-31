@@ -27,8 +27,9 @@ Use `xian-linter check -` to read standard input.
 Files and standard input must contain valid UTF-8. Invalid source encoding
 produces an error on standard error and exit status 2.
 
-A contract cannot import itself (`xian.lint.E027`). The linter only reports
-that when it knows the name the contract will be deployed under:
+In the default `xian_vm_v2` mode, pass the deployment name to detect a contract
+that imports itself (`xian.lint.E027`). The older `xian_vm_v1` and `python`
+modes skip this check.
 
 ```bash
 xian-linter check con_token.py --contract-name con_token
@@ -122,7 +123,8 @@ The service accepts raw, base64, or gzip request bodies:
 - `POST /lint_gzip`
 
 The source bytes must be valid UTF-8 after base64 decoding or gzip decompression.
-Malformed source encoding returns HTTP 400.
+Invalid UTF-8 or malformed gzip returns HTTP 400. Malformed base64 returns
+HTTP 200 with `success: false` and an `E000` diagnostic.
 
 The gzip endpoint joins the decompressed bytes from every gzip member before
 linting the source.
@@ -150,8 +152,8 @@ All endpoints default to `xian_vm_v2`. A request can also name the profile expli
 POST /lint?mode=xian_vm_v2
 ```
 
-`contract_name` works like `--contract-name` and also reports an import of the
-contract itself. An invalid name returns HTTP 400; an empty value is ignored.
+`contract_name` works like `--contract-name`. An invalid name returns HTTP
+400. An empty value is ignored.
 
 ```text
 POST /lint?contract_name=con_token

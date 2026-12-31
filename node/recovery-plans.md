@@ -6,14 +6,16 @@ verify that both processes use the same release and the same genesis.
 
 After height zero the application's LMDB must contain its commit marker,
 including a nonempty application hash and the last committed block ID.
-An initialized store with a missing marker cannot start as a fresh chain. At startup the node checks the height, timestamp, application root
+An initialized store with a missing marker cannot start as a fresh chain or
+export a height-zero snapshot. At startup the node checks the height, timestamp, application root
 and block ID against consensus history or a pending commit. On a mismatch, restore
 matching stores or use certified recovery. Never edit the marker by hand.
 
 For offline application snapshots, the `snapshot_max_metadata_bytes` limit
 applies separately to the metadata inside the archive and the manifest beside
 it. The default is 64 KiB for each. Check both when an export or import
-reports oversized metadata.
+reports oversized metadata. Keep each manifest beside its matching archive.
+An export outside the local catalog leaves the listed snapshot in place.
 
 ## Malachite Replica Bootstrap
 
@@ -71,6 +73,10 @@ locking, hard links and atomic rename. Serve only listed archives. A
 missing or corrupt prior generation stops rotation. Recover its original
 bytes or preserve that directory and start a fresh catalog. Monitor job
 failures and the latest published height. The job leaves services stopped.
+
+Reserve `$CATALOG/.staging` for the publisher. If an earlier release left
+an unmarked directory there, inspect it and move it aside before retrying.
+The CLI cleans up only staging directories it recognizes as its own.
 
 Authenticate the checkpoint independently of the catalog as described
 above. Use a new prepared replica home with both processes stopped.

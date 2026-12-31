@@ -22,18 +22,25 @@ must be zero.
 `xian-configs` holds one manifest per network under `networks/`.
 Validating the `mainnet` manifest renders genesis and checks each XIAN balance
 and the total supply against `mainnet_allocations.json`. The allocation file
-accepts XIAN only. The manifest requires strict account policy v2, custody records for
-funded public keys and deployed code for funded contract names. Reconcile
+accepts XIAN only. The manifest requires strict account policy v2, custody records
+for funded public keys outside the legacy enrollment list and deployed code for
+funded contract names. Reconcile
 every allocation and test spending under the intended policy. Keep signing
 keys on the signer. Share only public identities and independently verify
 the genesis digest and snapshot trust material.
 
 When preparing a strict contract bundle, include a top-level
-`account_registry` with exactly two fields. Set `policy` to the approved
+`account_registry`. Set `policy` to the approved
 version 2 policy and map account handles to **public** hybrid records in
 `records`. Include validator and reward accounts. The builder rejects
 duplicate JSON keys and conflicting registry inputs. Keep signing keys
 and recovery secrets out of the bundle.
+
+For a cutover with enrollment open, set `enrollment_open` to `true` in
+`policy`. The optional `legacy` field lists the unique old Ed25519 addresses
+that may register new keys once. When repeating the cutover calculation,
+pass the original allocation shares as `--base`. Preserve the notes in the
+generated allocations so a previous payout can be recognized.
 
 Use fresh epoch-zero records and set the validators contract's
 `genesis_consensus_keys` map to the founding operators' consensus keys.

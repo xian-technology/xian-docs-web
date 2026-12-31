@@ -222,7 +222,12 @@ container independently of the Ansible check. [Chrony tracking reference](https:
 
 ## Read Logs and Stop
 
-Validator indices start at zero. Inspect the recent logs for one validator,
+Validator indices start at zero. The CLI reads them from `network.json` in
+the localnet home. If it reports invalid metadata, check that the indices
+match the node order, each peer has an ID, and all three ports per node
+are integers between 1024 and 65535.
+
+Inspect the recent logs for one validator,
 then stop all processes in the localnet.
 
 ```bash
