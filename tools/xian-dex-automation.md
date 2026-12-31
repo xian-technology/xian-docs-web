@@ -245,6 +245,11 @@ settings clamp that margin to retain at least one second after observed chain
 time. This avoids treating a lagging block clock as if it were synchronized to
 the service host while preserving the vault's strict on-chain cap.
 
+The strategy vault checks the requested input against its limits before
+rounding down to the source token's precision. It approves and charges the
+budget for the rounded amount the router spends. The signed minimum output
+stays unchanged.
+
 The strategy vault supports one pair, one direction, and plain
 single-pair exact-input swaps. It does not support multi-hop or fee-on-transfer
 routes, owner rotation, or cumulative-budget increases.

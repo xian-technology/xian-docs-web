@@ -114,7 +114,8 @@ xian client tx submit-source ./contracts/con_counter.s.py \
   --mode commit
 ```
 
-`client tx transfer` accepts an account address (64 lowercase hex characters) or
+`client tx transfer` checks that the amount is positive before signing,
+including when you supply an explicit chi limit. It accepts an account address (64 lowercase hex characters) or
 the name of a deployed contract. It refuses any other recipient before sending,
 since tokens sent to a mistyped name are lost.
 

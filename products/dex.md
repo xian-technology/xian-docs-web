@@ -95,11 +95,14 @@ Behavior worth knowing before integrating:
     of `sell_token` to `con_dex_helper`.
   - `sell(sell_token, buy_token, amount, min_out, deadline)` reverts with
     `SNAKX: INSUFFICIENT_OUTPUT_AMOUNT` when the recipient would receive less
-    than `min_out`. Approve `amount` of `sell_token` to `con_dex_helper`.
-  - Both bounds must be positive; both functions return
-    `(input_spent, output_received)`. The helper forwards only the input it
-    received for the current call. Use a supporting-fee router swap directly
-    to avoid the extra helper transfer when the input token charges a fee.
+    than `min_out`. The helper rounds the input down to the token's precision.
+    For example, selling 2.99 units of a whole-unit token spends 2 and leaves
+    0.99 in your wallet. Approve the rounded amount to `con_dex_helper`.
+    The full `min_out` still applies.
+  - Both bounds must be positive. Both functions return
+    `(input_spent, output_received)`. If a transfer fee leaves the helper
+    with a fraction the router cannot spend, the entire swap reverts.
+    Use a supporting-fee router swap directly to avoid the extra transfer.
 
 ## SnakX Web Frontend
 

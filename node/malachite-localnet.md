@@ -88,7 +88,11 @@ uv run --project xian-cli xian network localnet start --home ./malachite-dev
 uv run --project xian-cli xian network localnet status --home ./malachite-dev
 ```
 
-Startup waits for each validator's `/ready` check. The default RPC ports
+Startup checks each validator's chain and peer ID in `/status`. The validator
+must report a positive integer block height, finish catching up and pass
+`/ready`. If startup times out, check the supervisor and validator logs.
+
+The default RPC ports
 are `37000`, `37003`, `37006`, and `37009`, all bound to `127.0.0.1`. If those
 ports are in use, pass `--port-offset` during `init`. Pass `--nodes 1` for
 a single-validator development chain.

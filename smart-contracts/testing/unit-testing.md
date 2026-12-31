@@ -62,6 +62,8 @@ def test_transfer(client):
 `client.lint()` and `client.compile()` use the Python function's name to
 check for self-imports. To check source text against the name you intend to
 deploy, call `client.build_contract_artifacts(source, name="con_token")`.
+Choose a name matching `[a-z][a-z0-9_]{0,63}`. For signers other than `sys`,
+start the name with `con_`.
 
 The default signer is `sys`. Override it for a call when testing another
 account:

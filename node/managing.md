@@ -23,7 +23,9 @@ against trusted peers before proceeding. During deployment, Ansible checks
 that `/ready` and the BDS index, when enabled, have reached at least the
 height from the preceding `/status` response. A malformed height, unclear
 sync status, RPC error or inconsistent BDS lag stops a rolling operation.
-Check the affected host before resuming the rollout.
+When changing peers, wait for a committed block beyond both pre-restart
+height readings and a new precommit from each active validator being
+restarted. Check the affected host before resuming a stopped rollout.
 
 After a start, a node waits up to three seconds for enough of its configured
 `peers` to connect before it joins consensus. If peers stay unreachable, it

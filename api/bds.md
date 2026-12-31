@@ -194,6 +194,11 @@ During forward replay, process every item successfully before saving
 `items` is empty. This lets a sparse subscription pass long stretches of
 unrelated activity. Keep a separate cursor for each subscription.
 
+The Python and JavaScript clients reject forward pages with repeated or
+out-of-order event IDs, IDs outside the scanned range or a full page that
+fails to advance. On a page error, keep the last successfully processed
+cursor and retry from there.
+
 A fresh index assigns event IDs in committed order. A rolled-back indexing
 attempt consumes no IDs, so replaying the same blocks preserves cursors.
 Identify an event by transaction hash and event index before repeating any

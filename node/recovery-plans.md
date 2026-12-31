@@ -17,6 +17,16 @@ it. The default is 64 KiB for each. Check both when an export or import
 reports oversized metadata. Keep each manifest beside its matching archive.
 An export outside the local catalog leaves the listed snapshot in place.
 
+Before offline import replaces node state, it checks the archive's pool,
+validator key type and account policy against the selected genesis. It also
+checks fee records and the chi rate. A height-zero snapshot must match the
+genesis application hash and timestamp.
+
+Keep matching consensus history for a restart. An offline snapshot preserves
+the committed block ID when the source has one. Older archives without that
+ID can still be read as standalone application state. To restart after
+height zero, use a snapshot with the matching block ID or certified recovery.
+
 ## Malachite Replica Bootstrap
 
 Prepare a [replica home](/node/#fresh-malachite-network) with the agreed

@@ -38,8 +38,10 @@ and recovery secrets out of the bundle.
 
 For a cutover with enrollment open, set `enrollment_open` to `true` in
 `policy`. The optional `legacy` field lists the unique old Ed25519 addresses
-that may register new keys once. When repeating the cutover calculation,
-pass the original allocation shares as `--base`. Preserve the notes in the
+that may register new keys once. Run `launch_people.py` before
+`cutover_allocations.py`. Roster preparation refuses allocations already
+marked as paid. To revise the roster, start from the original shares and
+repeat the cutover with those shares as `--base`. Preserve the notes in the
 generated allocations so a previous payout can be recognized.
 
 Use fresh epoch-zero records and set the validators contract's
