@@ -32,6 +32,10 @@ the [latest GitHub release](https://github.com/xian-technology/xian-wallet-app/r
 | macOS 14 or later, Apple Silicon or Intel | [Universal disk image (.dmg)](https://xian.technology/download/macos-wallet) |
 | Linux x64 | [AppImage](https://xian.technology/download/linux-wallet) or [Debian package (.deb)](https://xian.technology/download/linux-wallet-deb) |
 
+On Android, choose the signed `.apk` file. Its name ends in `-android.apk`
+from version 0.10.0 onward. Older releases also list an Expo export archive
+for developers. Android cannot install that archive.
+
 ::: warning Desktop signing
 The Windows installer and Linux packages are unsigned. The macOS app has an
 ad hoc signature and is not notarized. Windows or macOS may warn you or

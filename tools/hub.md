@@ -110,8 +110,9 @@ explicit service/checkpoint fixture for an offline test. See
 
 For a local sibling workspace, run the following in `xian-hub-web`
 after installing the Hub dependencies. Review the checked-out sources first.
-The second command publishes the local DEX, NFT, Stable Protocol, Nameservice,
-Staking and Reflection Token bundles to the configured catalog database.
+The second command publishes seven local bundles to the configured catalog
+database. They include DEX, NFT, Stable Protocol, Xian Names, Xian DAO,
+Staking and Reflection Token.
 
 ```bash
 uv run alembic upgrade head
