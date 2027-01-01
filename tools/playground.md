@@ -75,11 +75,12 @@ choose.
 
 ### Metering and long-running code
 
-Calls use the chain's VM metering by default; without a chi budget the VM
-ceiling applies, so a runaway loop ends with an out-of-chi failure. With
-metering off, deterministic VM allocation and preparation limits remain.
-Every deployment or call also has a 10-second worker timeout; a timeout or VM
-crash restarts the worker from its saved chain snapshot. The playground does
+Calls use the chain's VM metering by default. An empty chi budget uses the
+VM ceiling. Even with metering off, VM allocation and preparation limits apply.
+The browser also stops a deployment or call after 10 seconds and restores
+the last saved chain snapshot. If that happens before a loop runs out of
+chi, try a smaller **Chi budget** in **Execution environment**. A VM crash
+also restores the saved snapshot. The playground does
 not run consensus, real transaction admission, fee settlement or node keepers.
 
 ### Hosting
