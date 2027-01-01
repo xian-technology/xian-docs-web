@@ -95,6 +95,10 @@ points matter most:
   independent observer nodes.
 - **Xian node.** Use an archival node. The bridge reads committed blocks to prove
   that a payout cannot land, and pruning removes them.
+- **Network fees.** The worker reads the [simulation fee policy](/api/dry-runs#reading-the-fee-policy)
+  or checks committed state before signing. It limits the extra chi to the
+  network cap. On a free network, the worker skips the XIAN network fee
+  top-up. The operator’s bridge fee still applies.
 - **Strict accounts.** A network with strict accounts needs
   [two settings](https://github.com/xian-technology/xian-bridge/blob/main/docs/OPERATIONS.md#strict-xian-network):
   the account policy, and an encrypted backup for the bridge wallet. Every deposit then

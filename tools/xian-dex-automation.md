@@ -305,13 +305,16 @@ config that remains in dry-run mode, and obtain a live quote:
 uv run --extra dev python scripts/bootstrap_strategy_vault.py --execute
 ```
 
-The standard localnet helper uses 100 currency only as a minimum keeper floor.
-It estimates the exact prepared vault call, adds the fixed 10-chi swap margin
-(`swap_chi_to_supply`), reads the state key `chi_cost.S:value`, computes
-`ceil(supplied_chi / chi_cost)`, and raises the funding target when required;
-the swap supplies that chi. `--keeper-gas-funding` is a minimum override.
-The estimate and submission reuse one call plan so quote/deadline kwargs cannot
-drift between preflight and execution.
+The localnet helper sets a minimum keeper balance of 100 XIAN by default.
+Use `--keeper-gas-funding` to change this floor. The helper adds up to 10 chi
+to the estimated swap cost within the network’s transaction limit. It reads
+the limit, mode and rate from the [simulation](/api/dry-runs#reading-the-fee-policy)
+or from committed state on older nodes.
+
+On paid networks it raises the target balance to
+`ceil(supplied_chi / chi_rate)` XIAN when that exceeds the floor. Free
+networks need only the floor. Submission reuses the call plan and budget
+from the estimate, including the quote and deadline.
 
 Add one actual keeper-triggered vault swap for an end-to-end local test:
 
