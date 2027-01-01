@@ -74,8 +74,10 @@ it for one collection or for everything.
 
 Files up to about 70 KB take one transaction, larger ones up to about 700 KB one
 per part. If an upload stops, select the same collection, enter the same token
-ID, and upload the original file again. PixelSnek checks which parts are on the
-chain and sends only the missing ones.
+ID, and upload the original file again. PixelSnek compares every part,
+including the first, with the unfinished mint on the chain. It sends
+only missing or incorrect parts. You cannot replace parts after minting
+finishes.
 
 ```bash
 cd xian-nft/web

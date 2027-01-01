@@ -152,10 +152,11 @@ retain their usual meaning.
 /developer_rewards/<recipient_key>
 ```
 
-For indexed reads, the prefix in `/state`, the key in `/state_previous` or
-`/state_history`, and the event name in `/events` can contain slashes.
-For paginated reads, append both `/limit=100/offset=0` options when the
-last segment of the key or event name looks like a pagination option.
+Indexed queries accept slashes in state keys and prefixes, event names,
+sender addresses and balance recipients. For paginated reads, append
+both `limit` and `offset` when the last segment looks like an option.
+For example, use `/txs_by_sender/team/limit=5/limit=100/offset=0` to
+request up to 100 transactions from the sender `team/limit=5`.
 Event queries also accept `after_id` in place of `offset`.
 
 Pass `/block_by_hash/<hash>` as an ABCI query path on a node with BDS.
@@ -348,6 +349,11 @@ A BDS snapshot provides another starting point:
 ```bash
 xian-bds-snapshot --home "$NODE_HOME/app" export --output-path ./xian-bds-snapshot.tar.gz
 ```
+
+Export builds the compressed archive beside the destination. By default it
+refuses to overwrite a file, even one created during export. To replace a
+snapshot, pass `--force` and allow space for both archives. The old file
+stays available until compression finishes.
 
 Use `xian-bds-snapshot --home <app-home> import --input-path <archive>` in the prepared maintenance
 runtime. Import checks the snapshot checkpoint against the configured local

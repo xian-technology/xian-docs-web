@@ -118,6 +118,13 @@ Installing a missing `submission` contract commits everything pending on the
 driver. Once `submission` exists, opening another client leaves those writes
 for you to commit or roll back.
 
+To preview a local call, use `with driver.discarding_changes():` on the
+client's driver. Inspect the result inside the block. When the block exits,
+the driver restores the pending state it had on entry, even if the call
+raised an exception. Events from the preview stay out of the block receipt.
+You can call another contract during a preview. Keep a single preview
+scope open per driver and commit only after leaving it.
+
 ## Related Pages
 
 - [Your First Smart Contract](/getting-started/first-contract)

@@ -88,6 +88,8 @@ uv run --project xian-cli xian network localnet start --home ./malachite-dev
 uv run --project xian-cli xian network localnet status --home ./malachite-dev
 ```
 
+In `network.json`, each validator needs a unique peer ID. Every RPC, P2P
+and mempool listener needs its own port across the entire localnet.
 Startup checks each validator's chain and peer ID in `/status`. The validator
 must report a positive integer block height and finish catching up. Both
 `/status` and `/ready` must respond without an RPC error. The height in

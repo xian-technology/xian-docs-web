@@ -55,7 +55,9 @@ fractional zeros, and `0` for zero. `str(decimal("1000.50"))` is `"1000.5"`
 and `str(decimal("1e6"))` is `"1000000"`. [XSC-0002 permits](/smart-contracts/standards/xsc-0002)
 use this canonical decimal text when hashing the amount field. Off-chain, `ContractingDecimal` from current
 `xian-runtime-types` prints the same text and accepts the same format specs, for
-example `f"{amount:.4f}"`.
+example `f"{amount:.4f}"`. Convert decimal text before doing arithmetic.
+For example, use `amount + ContractingDecimal("0.25")`. Passing the string
+directly to `+` raises a type error.
 
 ```python
 @export
