@@ -26,9 +26,9 @@ uv sync --frozen
 uv run --frozen xian-mcp-server
 ```
 
-The lockfile pins published Python SDK, accounts and runtime-types packages.
-No sibling checkout is required for the standalone install or the Dockerfile’s
-`pypi` target:
+The lockfile pins the Python SDK, accounts and runtime types. Install Git if
+the lockfile refers to source commits. The standalone install and the
+Dockerfile’s `pypi` target both work without sibling checkouts.
 
 ```bash
 docker build --target pypi -t xian-mcp-server:latest .
