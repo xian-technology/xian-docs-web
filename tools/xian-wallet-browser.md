@@ -48,9 +48,9 @@ It leads you from step to step:
 
 1. Choose a password for this device.
 2. Write down the recovery phrase of a new wallet, or enter what you have saved.
-3. If no network answers, enter the address of a node. The chain ID, a name and a block
-   explorer are optional, under **More settings**. **Later** skips this, and you find it again
-   under **Settings → Networks**.
+3. Enter the node address and the expected chain ID for a custom network.
+   Get the ID from the network operator. If you skip network setup, add the
+   details under **Settings → Networks** before signing.
 4. If a restored account needs something before it can send, that opens by itself: new keys for an
    account from the old network, or the backup file of an account whose keys were changed.
 
@@ -168,8 +168,9 @@ wallet. [Stake your XIAN](/concepts/stake-xian) explains each step and the risks
 
 ## Main Workflows
 
-When sending native XIAN, **Max** leaves room for the network fee and a
-small margin. It suggests an amount with up to eight decimal places.
+For native XIAN, **Max** reserves the entire chi budget on paid networks.
+On free networks it can use the whole balance. If the wallet cannot
+confirm the fee policy, try **Max** again after reconnecting.
 
 For a contract call, enter a manual chi limit as a positive whole number
 such as `50000`. Exponent notation such as `5e4` is invalid. If you edit a
@@ -197,11 +198,20 @@ Wallet activity can show local submissions while indexed history catches up.
 Each submission stays with the account and network it used, even if you
 switch accounts or networks while the result is pending.
 
-Set the chain ID on each network preset. Activity keeps submissions separate
-when the same RPC URL serves different configured chains. Without a chain ID,
-the wallet cannot distinguish chains at the same address. Older entries
-marked **Chain unknown** have no explorer link. Check the original network
+The wallet checks the configured chain ID against the node before signing.
+For older presets without an ID, confirm and save the expected ID first.
+The same RPC URL can serve different chains. Reusing both the URL and ID
+after a network reset cannot be detected by this check alone. Older Activity
+entries marked **Chain unknown** have no explorer link. Check the original network
 before looking up the hash.
+
+The [simulation fee fields](/api/dry-runs#reading-the-fee-policy) show how
+much the call would cost. Even on a free network, the call must fit the
+chi limit. Private payments use a separate fee workflow.
+
+Private payment errors explain recognized issues without displaying raw node
+responses. If the wallet cannot confirm the outcome, check the payment status
+before trying again. A lost reply can follow a successful submission.
 
 For a direct wallet send, the wallet records the submitted hash before it
 waits for execution. If receipt lookup times out, Activity keeps the hash

@@ -198,8 +198,10 @@ the `dex_plan_*` tools are read-only. `buy_on_dex`, `sell_on_dex`, and the
 
 For swap quotes and plans, omit `path` to search up to 500 pools. On larger
 markets, pass a non-empty list of positive integer pair IDs in trade order,
-such as `"path": [4, 17]`. The server reads a reserve snapshot for each
-distinct pair in the path. Exact-input quotes exclude routes where the input
+such as `"path": [4, 17]`. Quotes and plans reject repeated pools before
+reading reserves, even if a later hop reverses direction. For a cycle,
+give an explicit path through distinct pools. The server reads a reserve
+snapshot for each pair. Exact-input quotes exclude routes where the input
 or any hop's output rounds to zero at the token's precision.
 
 For the agent-oriented flow, call a `dex_plan_*` tool and show its complete

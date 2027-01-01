@@ -132,7 +132,14 @@ xian-wallet submit proposal.json --approval approval.json
 ```
 
 Use `--amount max` to send the available balance. For native XIAN the
-wallet reserves room for the fee and suggests up to eight decimal places.
+wallet reserves the full supplied chi budget on paid networks and rounds
+the amount down to eight decimal places. An automatic budget allows one extra
+chi for the length of the final amount, up to the network cap. On a free
+network you can send the exact balance. The chi limit still applies.
+
+**Estimated fee** prices the simulation. **Fee reservation** covers the full
+signed budget. An offline preview shows the saved chi limit and cannot
+confirm the current fee in XIAN.
 
 Preparation simulates the transfer. Review the exact amount, sender, recipient,
 network, chi limit, and expiry before signing. Use `--token CONTRACT` with

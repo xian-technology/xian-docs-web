@@ -84,6 +84,10 @@ and state.
   "status": 1,
   "events": [],
   "chi_used": 339,
+  "tx_fee_mode": "paid_metered",
+  "chi_rate": "500",
+  "max_tx_chi": 200000,
+  "estimated_fee": "0.678",
   "result": "AssertionError('Not enough coins to send.')"
 }
 ```
@@ -94,6 +98,13 @@ Key fields:
 - `chi_used` estimates the supply needed for execution, including the
   [transaction minimums](/concepts/chi#transaction-minimums) for the sender's
   signed envelope. Extra budget added by a wallet can incur an unused-chi charge.
+- `tx_fee_mode` is `paid_metered` or `free_metered`. Both modes measure chi.
+- `chi_rate` is a decimal string giving the number of chi per XIAN.
+- `max_tx_chi` is the network limit on a single transaction.
+- `estimated_fee` is the estimated execution fee in XIAN as a decimal string.
+  At 500 chi per XIAN, 339 chi costs 0.678 XIAN on a paid network. A free
+  network returns `"0"`. Use the mode to distinguish free execution from a
+  paid fee that rounds down to zero.
 - `state`: preview of writes during simulation. Discard the preview on failure
 - `events`: simulated contract events
 - `result` contains the return value or a failure description. The raw ABCI response uses `{"__fixed__":"1.25"}` for a decimal and `{"__big_int__":"9007199254740993"}` for a wide integer, `{"__delta__":[1,0]}` for a timedelta and `{"__bytearray__":"00ff"}` for a bytearray, including inside write previews and nested objects. Tuples become arrays. Persistable sets retain their `__set__` or `__frozenset__` envelope. If a returned dictionary has a non-string key at any nesting depth, V2 reports a failed call and discards its writes and events.
@@ -108,6 +119,22 @@ When the node refuses or aborts a dry run, you get the same envelope with
 - simulation timed out on this node
 - simulation chi budget exceeded during readonly execution (the budget is the
   chain's `max_tx_chi`, lowered by the node's `simulation_max_chi` when set)
+
+## Reading the fee policy
+
+Completed simulations include fee information from the same state as the call,
+even when the contract returns a failure. A refused simulation or an older
+node can omit these fields. Never assume a missing fee means free execution.
+
+Use `fee_policy_from_simulation` from `xian_py.fees` or
+`feePolicyFromSimulation` from `@xian-tech/client`. If no quote is available,
+use `client.get_fee_policy()` or `await client.getFeePolicy()` to read the
+policy and rate at a common height. A partially populated quote is invalid.
+
+For a paid transaction the sender must cover the entire supplied budget before
+execution, including the wallet's margin. Use `fee_reservation` in Python or
+`feeReservation` in JavaScript for that amount. The final receipt shows the
+charge after execution. Keep private payment data out of ordinary simulations.
 
 ## SDK Example
 

@@ -106,9 +106,9 @@ The wallet leads you from step to step:
 
 1. Choose a password for this device.
 2. Write down the recovery phrase of a new wallet, or enter what you have saved.
-3. If no network answers, enter the address of a node. The chain ID, a name and a block
-   explorer are optional, under **More settings**. **Later** skips this, and you find it again
-   under **Settings → Networks**.
+3. Enter the node address and the expected chain ID for a custom network.
+   Get the ID from the network operator. If you skip network setup, add the
+   details under **Settings → Networks** before signing.
 4. If a restored account needs something before it can send, that opens by itself: new keys for an
    account from the old network, or the backup file of an account whose keys were changed.
 
@@ -264,8 +264,9 @@ wallet. [Stake your XIAN](/concepts/stake-xian) explains each step and the risks
 
 ## Wallet Workflows
 
-When sending native XIAN, **Max** leaves room for the network fee and a
-small margin. It suggests an amount with up to eight decimal places.
+For native XIAN, **Max** reserves the entire chi budget on paid networks.
+On free networks it can use the whole balance. If the wallet cannot
+confirm the fee policy, try **Max** again after reconnecting.
 
 - create or restore a mnemonic-backed wallet
 - import a single private-key account
@@ -294,16 +295,25 @@ The wallet saves a pending private payment in Activity after signing and
 before broadcast. If you resume it and recover its final receipt, Activity
 updates the original account and network entry.
 
-Set the chain ID on each network preset. Activity keeps submissions separate
-when the same RPC URL serves different configured chains. Without a chain ID,
-the wallet cannot distinguish chains at the same address. Older entries
-marked **Chain unknown** have no explorer link. Check the original network
+The wallet checks the configured chain ID against the node before signing.
+For older presets without an ID, confirm and save the expected ID first.
+The same RPC URL can serve different chains. Reusing both the URL and ID
+after a network reset cannot be detected by this check alone. Older Activity
+entries marked **Chain unknown** have no explorer link. Check the original network
 before looking up the hash.
 
 Transfer review shows the exact recipient, token, and amount used for the fee
 estimate. For boolean arguments in **Contract call**, enter
 `true` or `false`. Enter dates in UTC, as in `2026-12-31 23:59`, and durations in
 seconds.
+
+The [simulation fee fields](/api/dry-runs#reading-the-fee-policy) show how
+much the call would cost. Even on a free network, the call must fit the
+chi limit. Private payments use a separate fee workflow.
+
+Private payment errors explain recognized issues without displaying raw node
+responses. If the wallet cannot confirm the outcome, check the payment status
+before trying again. A lost reply can follow a successful submission.
 
 ## Connect to a Local Node
 
@@ -346,9 +356,10 @@ only on a trusted local/private network; prefer HTTPS elsewhere.
 - WalletConnect grants exactly the Xian scopes shown for approval and rechecks
   chain, method, and account on every request. If an intent includes
   `expectedSender`, it must match the signing account.
-- If the app cannot read or save a WalletConnect transaction record, even
-  calls covered by automatic rules require manual review. Check Activity
-  before approving a repeated request after a storage failure or restart.
+- If the app cannot read or save WalletConnect transaction records, it
+  blocks both automatic and manually approved WalletConnect sends. Restore
+  access to storage and check Activity before retrying. Ordinary wallet
+  transfers remain available.
 - simple sends normalize 64-hex public-key recipients before review; generic
   contract arguments stay exact, and WalletConnect rejects conflicting inner
   and session chain IDs

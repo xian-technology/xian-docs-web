@@ -114,7 +114,9 @@ Supply current typed pair reserves from your own reader, then submit
 planner deterministically enumerates routes, calculates price impact and the
 minimum output, adds an approval only when allowance is insufficient, selects
 the supporting fee-on-transfer entrypoint for flagged source/destination
-tokens, and rejects flagged intermediate tokens.
+tokens, and rejects flagged intermediate tokens. If you supply a quote,
+use each pair ID at most once. The planner also rejects repeated pairs
+when a later hop reverses direction.
 
 For a standard single-hop swap on `con_dex`, the V2 planner calls
 `swapExactTokenForToken` with `pair`. Multi-hop swaps and custom routers use

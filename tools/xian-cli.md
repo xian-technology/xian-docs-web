@@ -108,7 +108,9 @@ Use `xian client query block --block-hash <hash>` against a BDS-enabled node.
 The height lookup reads from the node's retained block history.
 
 Submit a contract from a file. The CLI derives `con_counter` from the filename
-`con_counter.s.py`. Use `--name` to override it.
+`con_counter.s.py`. Use `--name` to override it. Submission preserves the
+original UTF-8 bytes, including CRLF line endings, from both files and stdin.
+Use the same bytes for offline compilation and submission.
 
 ```bash
 xian client tx submit-source ./contracts/con_counter.s.py \

@@ -65,6 +65,10 @@ View-produced builtin sets must first be converted to a deterministic wrapper;
 callables and interface descriptors cannot be stored through either kind.
 Numeric members must be finite, including when chi metering is disabled.
 
+Python's `ContractingSet` and `ContractingFrozenSet` use V2 equality by
+default. Pass a list such as `[True, 1]` to retain both members. A Python
+built-in set such as `{True, 1}` merges them before the wrapper sees them.
+
 The SDK decodes set query responses into their deterministic wrapper types.
 Raw queries return tagged JSON with `info="dict"`, for example:
 
@@ -89,6 +93,10 @@ zero, with at most 1,048,576 visited values. Dictionary keys and values count
 separately; repeated references count each time. Set members have the separate
 envelope limits above. Cycles and non-finite numbers are rejected. SDK
 transaction kwargs using this serializer receive these checks before signing.
+
+Every V2 string and dictionary key must be valid Unicode, including in
+nested collections. Python strings containing surrogate code points fail
+encoding. Use the actual Unicode character for supplementary text.
 
 The storage encoder checks the expanded wire representation, including
 type tags. Leave room for these wrappers when storing deeply nested values.

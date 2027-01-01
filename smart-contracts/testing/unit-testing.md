@@ -114,10 +114,12 @@ effective network runtime and configuration.
 
 Use the `tmp_path` fixture to give each test its own database. `flush()` clears the entire selected store and reloads the submission contract.
 
-When sharing a driver, open the first client before staging other writes.
-Installing a missing `submission` contract commits everything pending on the
-driver. Once `submission` exists, opening another client leaves those writes
-for you to commit or roll back.
+When you pass an existing driver to `ContractingClient`, a missing
+`submission` contract can only be installed on a clean driver. With pending
+writes the client refuses initialization and leaves the writes untouched.
+Commit or roll them back yourself, or pass `submission_filename=None` to skip
+installation. If `submission` is already installed you can open a client
+without resolving the pending writes first.
 
 To preview a local call, use `with driver.discarding_changes():` on the
 client's driver. Inspect the result inside the block. When the block exits,

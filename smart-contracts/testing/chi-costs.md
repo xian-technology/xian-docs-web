@@ -42,7 +42,9 @@ transaction.
 ## Node Estimate
 
 Use the [SDK simulation example](/api/dry-runs#sdk-example) with a funded
-sender. Check `status` before reading `chi_used`. The local contract client
+sender. Check `status` before using `chi_used`. Compare `estimated_fee` with
+the [reservation for the full budget](/api/dry-runs#reading-the-fee-policy).
+A `free_metered` network still enforces the transaction limit. The local contract client
 and the node SDK have different APIs.
 
 Simulation does not commit state. The SDKs supply the simulated estimate plus a fixed 2-chi margin

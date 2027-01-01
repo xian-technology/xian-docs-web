@@ -16,9 +16,26 @@ applies separately to the metadata inside the archive and the manifest beside
 it. The default is 64 KiB for each. Check both when an export or import
 reports oversized metadata. Keep each manifest beside its matching archive.
 An export outside the local catalog leaves the listed snapshot in place.
-If the machine loses power during a forced replacement, verify that the
-manifest matches the archive before importing. If necessary, export a
-fresh pair from the original node.
+New exports store each archive and manifest together in a hidden version
+directory. After syncing the files and directories, the tool atomically
+switches the requested path to a relative symbolic link. Use a local POSIX
+volume supporting symlinks, directory locking, atomic rename and sync. Allow
+space for older versions. To copy a catalog, preserve hidden directories and
+links. To transfer a single backup, copy the regular files at `version_path`
+and `manifest_path` together under their original names.
+
+Listing checks metadata and size, warns about malformed records and continues.
+To check the contents, run this command with the digest obtained independently.
+
+```bash
+xian-state-snapshot --home /path/to/node/app verify \
+  --input-path ./application.tar.gz --expected-sha256 "$ARCHIVE_SHA256"
+```
+
+Verification and import check the archive and state digests against the
+manifest. Older regular archives remain readable. After an interrupted export,
+verify the active version before retrying. Stop the node and BDS writers
+before importing and retain the matching consensus history.
 
 Before offline import replaces node state, it checks the archive's pool,
 validator key type and account policy against the selected genesis. It also

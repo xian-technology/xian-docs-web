@@ -80,10 +80,10 @@ Behavior worth knowing before integrating:
   reject a transfer that debits the sender for more than the chosen input.
   A fee deducted from the recipient's credit still reduces the amount
   available for the swap.
-- Choose different pairs for consecutive hops. A pair cannot send swap
-  proceeds to itself. Quotes and swaps reject adjacent repeats with
-  `SNAKX: INVALID_PATH`. For reliable reserve quotes, use each pair only
-  once in a route.
+- Use each liquidity pool at most once in a route. Quotes and swaps reject
+  repeated pairs with `SNAKX: INVALID_PATH`, even when another hop separates
+  them or the second swap runs in reverse. A route can return to its starting
+  token through distinct pools.
 - A swap payout or liquidity withdrawal can debit the pool only up to the
   amount owed for each token. If a token charges the pool an extra fee, the
   transaction rolls back. The reserves and LP balances stay unchanged.

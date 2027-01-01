@@ -91,8 +91,11 @@ sender, nonce, state and wire size.
 
 Genesis sets the initial fee policy. A [`chi_cost_change` vote](/node/governance-web#chi-and-validator-limits)
 sets the number of chi per XIAN. A higher rate lowers the price of the same
-work. Read the [current rate and policy](/api/#current-state-queries) before
-quoting a fee. Contracts can require deposits or payments in either mode.
+work. Prefer the [fee fields from a simulation](/api/dry-runs#reading-the-fee-policy)
+for the call you are quoting. If these are unavailable, read the
+[current rate and policy](/api/#current-state-queries) at the same height.
+Chi usage alone cannot tell you whether the network charges a fee.
+Contracts can require deposits or payments in either mode.
 Internal unmetered system work is exempt from transaction minimums.
 
 ## Transaction Minimums
