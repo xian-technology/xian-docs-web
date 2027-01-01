@@ -344,6 +344,70 @@ xian-wallet submit pay.json --approval pay.approval.json
 
 Check the proposal ID from local preparation when approving the fee. You can enforce the match with `approve --expected-proposal-id ID`. To withdraw, use `xian-wallet private withdraw sender.wallet --from primary --amount 1.25 --out withdrawal.json`, then approve and submit it. The XIAN goes to the account of the fee payer, or to the one you name with `--to PUBLIC_ADDRESS`. The withdrawal amount and destination are public.
 
+### Encrypt an invoice and ask a sponsor to pay the fee
+
+Use the `private` subcommands below on the experimental network with test
+funds. An optional sponsor pays the public fee for a private payment.
+The sponsor does not need your wallet, password, invoice, amount or public
+account. A shared sponsor can reduce links to your usual account. Anyone
+watching the chain still sees the fee payer, timing and candidate inputs.
+The sponsor can link your handoff to the payment. Network and messaging
+metadata may identify you.
+
+The recipient runs these commands locally.
+
+```sh
+xian-wallet private exchange-key --out invoice.key
+xian-wallet private receive recipient.wallet --invoice-key-file invoice.key --out invoice.enc
+```
+
+Give the payer the encrypted invoice. Transfer its fresh key over a separate,
+authenticated private channel. Confirm the full SHA-256 fingerprint of the
+**decrypted** invoice independently. Keep key files owner-only (0600).
+For a self-funded payment, use `private send sender.wallet --from primary`
+with `--invoice-key-file invoice.key --to invoice.enc` and the usual amount
+and output options.
+
+For a sponsored payment, agree on the sponsor's public address and use a
+different fresh key. Replace uppercase placeholders with verified values.
+The private owner runs these commands and reviews the amount, recipient,
+pool and sponsor before authorizing the payment.
+
+```sh
+xian-wallet private exchange-key --out sponsor.key
+xian-wallet private request-sponsor sender.wallet --amount 1.25 \
+  --to invoice.enc --invoice-key-file invoice.key --invoice-fingerprint FINGERPRINT \
+  --sponsor SPONSOR_ADDRESS --key-file sponsor.key --delay-seconds 120 --out request.enc
+```
+
+Share only `request.enc` with that sponsor. Transfer its key separately
+and authenticate the printed request ID. Never reuse either key.
+**Sharing the record authorizes the movement.** The sponsor wallet waits
+for the requested delay (0 to 2,700 seconds), then accepts requests for
+15 minutes. Anyone with the decrypted record can submit it immediately
+or after expiry with another fee payer. The chain does not enforce this
+window or the requested sponsor. Check committed balances and receipts
+before creating another payment.
+
+The sponsor uses a separate wallet and a funded public account.
+The local verifier checks the record against authenticated history.
+A successful check creates an unsigned proposal. A competing transaction
+can still cause a fee on failure. Review the fee, record digest, network
+and proposal ID before approving.
+
+```sh
+xian-wallet private sponsor request.enc --from primary --key-file sponsor.key \
+  --request-id REQUEST_ID --max-chi 43800 --out pay.json
+xian-wallet preview pay.json
+xian-wallet approve pay.json --account primary --expected-proposal-id PROPOSAL_ID --out pay.approval.json
+xian-wallet submit pay.json --approval pay.approval.json
+```
+
+The proposal expires within five minutes and at the latest when the
+request expires. Check `receipt TX_HASH` before retrying. Keep the
+proposal on the sponsor's machine. This flow accepts only private
+payments. Deposits and withdrawals retain their public boundaries.
+
 ### Check a receipt or recover
 
 Use `receipt TX_HASH` or `activity --private --refresh` to check a submitted transaction. If submission was interrupted, keep the original proposal and approval files. Check their transaction hash on your validating node. You can retry the same signed bytes while the outcome is unresolved. A fresh balance scan only shows committed activity. Check the recipient’s private balance with `balance --private-wallet recipient.wallet`.

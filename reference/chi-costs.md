@@ -227,8 +227,8 @@ allowance amount with the validating node. The exact allowance and deposit
 are two paid transactions.
 
 The [terminal wallet examples](/tools/xian-wallet-cli#private-xian) supply
-5,600 chi for a deposit and 44,000 for a payment or withdrawal. These
-are example limits. At 500 chi per XIAN they reserve 11.2 and 88 XIAN,
+5,600 chi for a deposit and 43,800 for a payment or withdrawal. These
+are example limits. At 500 chi per XIAN they reserve 11.2 and 87.6 XIAN,
 respectively. A 100,871-byte payment has a 6,305-chi size minimum.
 Execution can cost more. See the [fee calculation](/concepts/chi#accounting)
 and check the [network caps](/concepts/chi#chain-chi-caps) before signing.

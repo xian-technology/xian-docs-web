@@ -24,7 +24,7 @@ includes a [charge for unused chi](#unused-chi-charge).
 | --- | ---: | ---: | ---: | ---: |
 | Small call at the minimum | 250 | 250 | 250 | 0.5 XIAN |
 | Transfer | 483 | 481 | 482 | 0.964 XIAN |
-| Private payment | 44,000 | 43,458 | 43,729 | 87.458 XIAN |
+| Private payment | 43,800 | 43,458 | 43,629 | 87.258 XIAN |
 
 Actual costs vary with state and transaction size. [Simulate ordinary calls](/api/dry-runs) against the
 target state. Choose a [private payment budget](/reference/chi-costs#native-private-payments)

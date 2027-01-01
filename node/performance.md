@@ -73,11 +73,11 @@ not count.
 | --- | ---: | ---: |
 | Transfer | 483 | 6,211 |
 | DEX swap | 4,818 | 622 |
-| Private payment | 44,000 | 68 |
+| Private payment | 43,800 | 68 |
 
 At 100,871 submitted bytes per [private payment](/concepts/private-xian#transaction-size),
 the 8 MiB limit allows 83. The chi cap binds first. A full block of 68
-reserves 2,992,000 chi and carries 6,859,228 transaction bytes. A smaller
+reserves 2,978,400 chi and carries 6,859,228 transaction bytes. A smaller
 genesis byte limit can reduce capacity.
 
 The block target is one second. To check whether validators keep up, compare

@@ -17,13 +17,15 @@ optimized prover awaits [independent review](https://github.com/xian-technology/
 
 For wallet-specific controls and recovery steps, see the [wallet app](/tools/xian-wallet-app#private-xian), [browser wallet](/tools/xian-wallet-browser#private-xian) or [terminal wallet](/tools/xian-wallet-cli#private-xian).
 
-The wallet reads the transaction fee limit from the selected validating node before preparing a payment and again before the fee payer signs. A budget equal to the limit is valid. If the policy cannot be verified or the budget exceeds the current limit, review the payment again once the node is available and the budget fits. This check reads public policy data. The private payment record stays on the device until submission.
+The wallet reads the transaction fee limit from the selected validating node before preparing a payment and again before the fee payer signs. A budget equal to the limit is valid. If the policy cannot be verified or the budget exceeds the current limit, review the payment again once the node is available and the budget fits. This check reads public policy data. For a self-funded payment the wallet keeps the record on the device until submission.
+
+The terminal wallet also supports [encrypted invoices and optional fee sponsorship](/tools/xian-wallet-cli#encrypt-an-invoice-and-ask-a-sponsor-to-pay-the-fee). A willing sponsor can pay the fee without your public account appearing as the payer. They can still link the handoff to your payment and relay the authorized record even after local expiry. Share the invoice only with the intended payer and use a separate key for the sponsor.
 
 ## What other people can see
 
 A deposit publishes its two amounts. A withdrawal publishes its destination and payout. The chain also publishes the fee payer, operation, time, candidate inputs, output commitments and encrypted deliveries. Reusing a fee payer or transacting in a thin pool can link activity. Fifty candidate pairs in a proof do not guarantee fifty plausible people. An invoice or its delivery tag shared with an observer can identify the corresponding receipt.
 
-A prepared private payment or withdrawal can be relayed by someone who possesses the complete record. The wallets keep those records local through review. In the terminal wallet, authorizing creation of this record and authorizing the public transaction fee are separate decisions. Keep the resulting file on the owner’s machine. Estimating a public deposit allowance shares the payer, pool and amount with the configured node.
+A prepared private payment or withdrawal can be relayed by someone who possesses the complete record. The wallets keep those records local through review. In the terminal wallet, authorizing creation of this record and authorizing the public transaction fee are separate decisions. Keep ordinary proposals on the owner’s machine. For sponsorship, share only the encrypted request with the agreed sponsor and send its fresh key separately. Estimating a public deposit allowance shares the payer, pool and amount with the configured node.
 
 In the wallet app and browser extension, **Activity** shows the transaction
 hash and status without displaying the private payment record, signed envelope
