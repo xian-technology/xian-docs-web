@@ -306,8 +306,10 @@ uv run --extra dev python scripts/bootstrap_strategy_vault.py --execute
 ```
 
 The localnet helper sets a minimum keeper balance of 100 XIAN by default.
-Use `--keeper-gas-funding` to change this floor. The helper adds up to 10 chi
-to the estimated swap cost within the network’s transaction limit. It reads
+Use `--keeper-gas-funding` to change this floor. Where the network permits,
+the helper adds the fixed 10-chi swap margin
+to the estimate. If that would exceed the transaction limit, the helper
+uses only the remaining chi up to the limit. It reads
 the limit, mode and rate from the [simulation](/api/dry-runs#reading-the-fee-policy)
 or from committed state on older nodes.
 

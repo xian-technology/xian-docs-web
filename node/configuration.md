@@ -53,10 +53,22 @@ block hash. If you have the export's SHA-256 digest from a trusted independent
 source, pass `--sha256 "$EXPORT_SHA256"` to `old_chain_snapshot.py`. An
 empty value or a mismatch stops the snapshot.
 
-Wait for the launch tools to finish writing all files before reviewing
-allocations and digests. If an interruption leaves `.xian-launch-write`,
-check for an active writer and preserve any previous copies before
-regenerating the files.
+Generate the snapshot and cutover outputs in fresh directories. Keep
+`snapshot.sha256.json` and `cutover.sha256.json` with their respective sets.
+Compare the hashes with an independent run from the approved original inputs.
+Local checksums can detect a mixed set but cannot establish who approved it.
+
+In `xian-configs`, install a complete, reviewed cutover and verify the copy.
+
+```bash
+python scripts/sync-mainnet-allocations.py --cutover-dir "$CUTOVER_DIR"
+python scripts/sync-mainnet-allocations.py --check --cutover-dir "$CUTOVER_DIR"
+python scripts/validate-manifests.py
+```
+
+If `.xian-launch-write` remains, check for an active writer. After an
+interruption, preserve that directory and the previous copies for inspection.
+Regenerate the complete set from the original inputs in a new directory.
 
 For a rehearsal, supply a JSON object keyed by lowercase 64-digit hexadecimal
 account IDs. Include only public account records. Keep backups, signing keys
