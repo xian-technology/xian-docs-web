@@ -187,7 +187,9 @@ validator update that consensus would reject.
 
 The `local` and `mainnet` bundles start in `manual` selection. The `mainnet`
 bundle requires a minimum self bond of 100,000 XIAN and a minimum total bond of
-500,000 XIAN for `add_member`. For a later switch to automatic selection,
+500,000 XIAN for `add_member`. In every selection mode, active validators
+must preserve both minimums when [withdrawing their own stake](/node/staking#policy).
+For a later switch to automatic selection,
 it configures at most 13 active validators, equal power, a 720-block rebalance
 interval, a one-epoch activation delay and a churn limit of one newcomer per
 rebalance. Newcomers add at most 20% of the power per rebalance

@@ -231,16 +231,22 @@ A policy change must accommodate the current roster. Equal power gives
 each validator weight 10. Only `requested` mode permits a power vote.
 Stake-weighted power changes with the live bond.
 
-Until exit, even after announcing departure, a manual member can withdraw
-only self stake above both floors. Delegators remain free to withdraw.
-A withdrawal or penalty that leaves a member short moves it to the
+In all three selection modes, an active validator can withdraw its own stake
+down to the minimums. After the withdrawal, its own stake must still meet
+`min_self_bond` and its own plus delegated stake must meet `min_total_bond`.
+This also applies to the last validator and to validators waiting to leave.
+A rejected withdrawal creates no pending unbond.
+
+Delegators remain free to withdraw. In manual mode, a delegator withdrawal
+or penalty that leaves a member short moves it to the
 approved candidate list. Restore the bond and obtain a new admission vote.
 The last member stays active to preserve governance. If `get_validator`
 reports `meets_min_bonds` as false, top it up or admit a funded replacement
 in one vote, even when the cap is one.
 
-Automatic selection skips underfunded candidates. Its churn limit counts
-newcomers filling empty seats and those replacing incumbents.
+Automatic selection checks the minimums at rebalance. If an epoch or evidence
+rebalance would leave no validators, the current set stays active. The churn
+limit counts newcomers filling empty seats and those replacing incumbents.
 
 The `mainnet` bundle starts in `manual` mode with `min_self_bond = 100000` and
 `min_total_bond = 500000`. Moving to `hybrid` or `auto_top_n` is one
