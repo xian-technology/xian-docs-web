@@ -18,7 +18,7 @@ Current releases implement protocol `1` only.
 | `bytecode_version` | `xvm-2` |
 | `set_codec` | `xian-set-1` |
 | `compiler_admission_revision` | `xian-admission-11` |
-| `tx_admission_revision` | `xian-fastpath-admission-7` |
+| `tx_admission_revision` | `xian-fastpath-admission-8` |
 | `account_authorization_revision` | `xian-account-authorization-4` |
 | `state_root` | `xian-state-root-v4` |
 
@@ -49,6 +49,10 @@ Contracts and state patches cannot change the schedule. Only an approved
 [protocol upgrade](#protocol-upgrades) adds an entry, and only an approved
 cancellation removes one.
 Validators can adjust [fee limits and minimums](/node/protocol-governance#local-bundle).
+Transaction admission revision 8 changes the wire bytes, transaction IDs
+and size charges of strict native deposits and withdrawals. Keep older
+chains on their matching builds. A fresh experimental chain needs the
+matching genesis schedule, VM, node and wallets.
 Use compatible SDKs for [binary private payments](/concepts/private-xian)
 and [account permits](/smart-contracts/standards/xsc-0002). The VM verifies
 permits against the active account keys that the network stores.

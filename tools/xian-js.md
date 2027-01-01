@@ -275,6 +275,13 @@ An invoice file contains one ASCII `xmi1:` invoice, optionally followed by a lin
 
 For `deposit`, `transfer` and `withdraw`, pass an explicit numeric `chi` budget in the wallet intent. For a public pool allowance, `chi: "estimate"` opts into simulation with the configured validator. The `estimatePrivatePaymentChi` helper accepts the public allowance and returns the numeric budget for review. A failed estimate requires a new review. A prepared native payment or withdrawal already carries note-owner authorizations, so keep its record local through approval.
 
+Use `loadMatRiCTCheckpoint(options)` to check the pool without reading its
+rows. For repeated scans, keep one function returned by
+`createMatRiCTHistoryLoader()` and call it with the same options. The first
+call verifies all public rows. Further calls recheck the checkpoint and read
+only new public ranges. Discarding the loader clears this memory cache.
+`loadMatRiCTHistory(options)` performs a full verified read.
+
 `PRIVATE_PAYMENT_CHI` has the usual budget of each operation, and `describePrivatePayment` the text that all Xian wallets show for it. `discoverMatRiCTPool({ rpcUrl })` reads the chain ID, pool ID and first block from the selected node, so the user needs no profile file. It trusts this node. When the wallet host can read the chi rate and the public balance, the review shows the fee in XIAN, and a payment that the public account cannot pay for stops before the proof.
 
 A payment spends two notes. `spendable` in a balance is the largest amount that one payment can move. It is `"0"` for a single note. A deposit of `"0"` without a recipient adds the second note.
@@ -504,7 +511,7 @@ runtime wrappers recursively through nested arrays and objects.
 `prepareTransaction(signedTransaction)` returns immutable `json`, `rpcHex`,
 `rpcBase64`, and `txHash` strings. Decoding `rpcBase64` yields the exact bytes
 the node stores and hashes. The SDK sends those bytes directly for strict
-private payments using [binary broadcast](/api/#binary-broadcast). Other
+pool deposits, payments and withdrawals using [binary broadcast](/api/#binary-broadcast). Other
 transactions use `rpcBase64` in the JSON-RPC `tx` parameter. Use `txHash`
 for lookup regardless of transport.
 

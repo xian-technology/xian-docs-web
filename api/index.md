@@ -182,7 +182,29 @@ Use a Malachite verifier for the native certificate. The projected JSON header a
 
 ## Native XIAN private pool queries
 
-Use the node's JSON-RPC `abci_query` on a trusted, synchronized node. `/matrict/status` returns the enabled flag, suite, chain and pool IDs, committed height and app hash, and note and spent-serial counts. `/matrict/notes/start=0/limit=16` returns an append-only slice of public notes and encrypted delivery records. `/matrict/serials/start=0/limit=128` returns spent serials. For a consistent scan, capture the starting counts and stop at those counts. Wallets confirm the pinned chain and pool identity before processing data. The page responses rely on the trusted RPC. [Private XIAN payments](/concepts/private-xian)
+Use the node's JSON-RPC `abci_query` on a trusted, synchronized node. `/matrict/status` returns the enabled flag, suite, chain and pool IDs, committed height and app hash, and note and spent-serial counts. `/matrict/notes/start=0/limit=16` returns an append-only slice of public notes and encrypted delivery records. `/matrict/serials/start=0/limit=128` returns spent serials. For a consistent scan, capture the starting counts and stop at those counts. Wallets confirm the pinned chain and pool identity before processing data. [Private XIAN payments](/concepts/private-xian)
+
+Append `/proof=1` to any of these paths for an enabled pool, for example
+`/matrict/notes/start=0/limit=32/proof=1`. This is a path option for committed
+state. Leave the generic ABCI `prove` flag unset. The `proofs` array uses
+one canonical padded Base64 string per key. Each string concatenates the
+32-byte sibling hashes from root to leaf, up to 256 siblings.
+
+| Response | Keys in proof order |
+| --- | --- |
+| Status | `__runtime_features.matrict`, `__matrict_pool_id`, then pool `note_count` and `serial_count` |
+| Notes | Pool `notes:i` followed by `deliveries:i` for each public index in order |
+| Serials | Pool `serial_index:i` for each public index in order |
+
+Prefix pool fields with `con_native_shielded_pool.`. Reconstruct the stored
+JSON with no spaces. The delivery value has `output_index` first and
+`packet` second. Use the V4 state tree's leaf and path definitions and
+fold the siblings in reverse order. Verify the starting counts and every
+requested index up to those counts. Check each distinct root against the
+selected node's committed headers. A changed root at H requires the header
+at H+1 naming H as its parent. A quiet tip may already carry the same root.
+Membership proofs depend on authentic headers. The validating RPC remains
+trusted for finality and freshness.
 
 ## Main Surfaces
 

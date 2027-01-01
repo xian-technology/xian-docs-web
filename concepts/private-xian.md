@@ -33,6 +33,21 @@ is pending, use the private wallet’s recovery controls before sending again.
 Activity is separate from the recovery data and does not change what the
 chain publishes.
 
+## Checking the ledger
+
+After verifying the profile, the app and browser extension can issue a
+one-time invoice locally. This does not confirm the pool is live. A profile
+restored offline needs a network check before receiving. Configuration,
+allowance review and pending transaction lookup need no note pages.
+
+A first sync downloads the public history with [inclusion proofs](/api/#native-xian-private-pool-queries).
+Later syncs can reuse verified public rows and request the missing ranges.
+The app and extension cache rows in memory. The CLI keeps public pages and
+proofs in the owner-only wallet database and verifies them again when read.
+A node can observe the connection, ranges and checkpoint heights. The wallet
+checks ownership, prior history and spent serials locally. Use a validating
+node you trust for the committed headers. If proofs are unavailable, sync stops.
+
 ## What grows with the pool
 
 Each spend references 100 distinct, previously enrolled notes arranged as 50 possible input pairs. Nodes fetch those notes from committed state. A larger pool gives the wallet more pairs to choose from. The payment still carries the same number of references and proof bytes.
@@ -45,21 +60,25 @@ A wallet whose whole balance is one note cannot spend it yet. **Prepare for spen
 
 | Operation | Binary record | Signed transaction on the five-validator Malachite localnet |
 | --- | ---: | ---: |
-| Deposit | 20,281 bytes | 30,677–30,678 bytes |
+| Deposit | 20,281 bytes | 23,914–23,915 bytes |
 | Private payment | 97,241 bytes | 100,871 bytes |
-| Withdrawal | 97,742 bytes | 133,959 bytes |
+| Withdrawal | 97,742 bytes | 101,377 bytes |
 
-For `con_native_shielded_pool.pay`, sign the canonical payload with the
+For all three operations, sign the canonical payload with the
 record as padded Base64 in `kwargs.record`. The SDK submits one binary
 record in the following frame.
 
 ```text
-58 49 41 4e 01 | 3,401-byte authorization | 97,241-byte record | JSON header
+58 49 41 4e 01 | 3,401-byte authorization | binary record | JSON header
 ```
 
 The header is the canonical payload with `kwargs` set to `{"record":""}`.
 The node restores the signed payload before checking both signatures.
-Deposits and withdrawals keep the Base64 record in the JSON payload.
+This frame is for an existing account. An opening uses tag `58 49 41 4e 02`
+and carries 3,968 bytes of public keys before the record.
+Admission revision 8 requires the operation's binary encoding. Upgrade the
+node, VM and SDK together on a fresh experimental network. Resolve pending
+payments on their original network before upgrading.
 
 The signed payload must fit 131,072 bytes after reconstruction. The chain ID,
 nonce and budget can change the submitted size. The node uses the exact
