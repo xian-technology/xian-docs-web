@@ -58,6 +58,11 @@ allocations and digests. If an interruption leaves `.xian-launch-write`,
 check for an active writer and preserve any previous copies before
 regenerating the files.
 
+For a rehearsal, supply a JSON object keyed by lowercase 64-digit hexadecimal
+account IDs. Include only public account records. Keep backups, signing keys
+and other private fields out of this file. Keep integer settings as JSON
+integers, since an equal-looking value such as `4096.0` has a different type.
+
 Use fresh epoch-zero records and set the validators contract's
 `genesis_consensus_keys` map to the founding operators' consensus keys.
 Use a distinct ML-DSA-65 public key in lowercase hexadecimal for each operator.

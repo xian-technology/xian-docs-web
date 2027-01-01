@@ -132,7 +132,9 @@ of zero or more.
 
 `xian contract build-artifacts` builds an offline V2 artifact for inspection and CI. It calls the
 Rust compiler core directly, so its artifact is byte-identical to the one the
-IDE's WebAssembly compiler builds. The node does not accept those artifacts as
+IDE's WebAssembly compiler builds. The offline build preserves the UTF-8
+file's original line endings, including CRLF. Keep those bytes unchanged
+when verifying the artifact. The node does not accept those artifacts as
 the executable deployment payload.
 
 Prefer environment variables or protected key files over command-line private

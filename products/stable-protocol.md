@@ -167,8 +167,9 @@ con_vaults.set_treasury_address(address='treasury')
 con_psm.set_treasury_address(address='treasury')
 ```
 
-Without these, fees fall back to the configured governor — valid contract
-behavior, but not the intended production setup.
+An empty treasury string selects the governor as the fallback fee recipient.
+Set the intended treasury explicitly before production use. Whitespace alone
+is invalid for treasury, governor and oracle reporter accounts.
 
 ### Governance Handoff
 

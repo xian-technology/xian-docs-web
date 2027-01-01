@@ -206,7 +206,8 @@ receipts must safely release the affected rules.
 ## Strategy-Vault Custody
 
 Each `con_dex_strategy_vault.py` deployment represents one owner-funded pair
-and trade direction. The keeper can only call `execute_swap`; output remains
+and trade direction. Supply a nonblank keeper account at deployment and
+whenever you change keepers. The keeper can call `execute_swap`. Output remains
 in the vault, only the owner can withdraw or unpause, and either owner or keeper
 can emergency-pause. Limit changes can only tighten and automatically pause the
 vault.

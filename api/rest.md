@@ -58,7 +58,14 @@ GET /api/abci_query/perf_status
 `get_next_nonce` returns the sender's committed nonce plus one, or zero when
 the sender has no committed nonce. Pending submissions leave it unchanged.
 
-For a scalar `/get/<key>` query, inspect `response.info`. A decimal uses `"decimal"` and an integer uses `"int"`. The base64-decoded ABCI `response.value` is canonical numeric text, including for a wide integer. Nested numbers inside a structured value use the V2 wire tags. This scalar query format is separate from the JSON simulation envelope.
+For a scalar `/api/abci_query/get/<key>` query, inspect `response.info`
+alongside `response.value`. The dashboard returns booleans as JSON booleans.
+It preserves decimal values and integers outside JavaScript's safe range as
+strings. An empty string stays `""`, while a missing key returns `null`.
+
+If you call ABCI directly, decode the base64 value first. For `info` equal to
+`"decimal"` or `"int"`, the result is canonical numeric text. Nested numbers
+inside a structured value use the V2 wire tags.
 
 For key scans, send the returned `next_after_hex` as `after_hex` on the next
 request, with the same prefix. It encodes the full UTF-8 storage key and works

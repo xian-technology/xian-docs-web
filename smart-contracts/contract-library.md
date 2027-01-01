@@ -27,7 +27,8 @@ hash-pinned `contract-bundle.json`.
 
 ## Good to Know
 
-- **`stream-payments`** takes the full amount when the stream starts. The sender
+- **`stream-payments`** checks for a nonblank receiver before taking the
+  full deposit. The sender
   can shorten a stream and the receiver can give up the rest. A stream can also
   start from a [permit](/smart-contracts/standards/xsc-0002).
 - **`reflection-token`** charges its fee only when one side is marked as a fee
@@ -36,7 +37,8 @@ hash-pinned `contract-bundle.json`.
 - **`scheduled-actions`** runs nothing by itself. Somebody has to send the
   transaction, and only contracts on the operator's list can be called.
 - **`lottery`** and **`weighted-lottery`** accept up to 64 participants per round
-  and need `lottery-entropy`. Prize funding and ticket purchases require the
+  and need `lottery-entropy`. Enter a nonblank beacon account before
+  funding the prize. Prize funding and ticket purchases require the
   payer and escrow balances to change by the exact amount. If a seed is not
   revealed in time, the creator gets the prize back, or the buyers their money.
 
