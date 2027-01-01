@@ -145,6 +145,21 @@ Execution has priority over signature checks for new transactions, except for
 blocks that contain only XIAN transfers. Profiling runs both one after the other,
 so measure throughput without it and use it only to find a slow stage.
 
+To measure local publication, start the Rust node with
+`RUST_LOG=error,xian_malachite=warn,xian_malachite::chain=trace`. Compare the
+timestamps of consecutive `publish application decision` records on the same
+validator. The `elapsed` field measures only the final database write. The
+earlier `stage application decision` record covers the journal and transaction
+index. The node can admit transactions against the committed parent during
+staging. It pauses admission before the application commit and resumes after
+publishing the block and reconciling the queue.
+
+For a burst, record the time to the last admission response and the time
+to publication of the last transfer separately. Use the latter to compute
+committed transactions per second. Report the first block's delay and the
+transaction count at each height alongside the publication intervals.
+Partially filled blocks at the end can make a short run look faster.
+
 Each application process caches the checks of up to 32,768 signed transactions
 within 128 MiB. Nonce, balance, limits and signing keys are still checked against
 the committed state every time.
