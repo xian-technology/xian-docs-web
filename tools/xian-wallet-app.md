@@ -30,7 +30,7 @@ the [latest GitHub release](https://github.com/xian-technology/xian-wallet-app/r
 | Android | [Signed APK](https://xian.technology/download/android-wallet) |
 | Windows x64 | [Installer (.exe)](https://xian.technology/download/windows-wallet) |
 | macOS 14 or later, Apple Silicon or Intel | [Universal disk image (.dmg)](https://xian.technology/download/macos-wallet) |
-| Linux x64 | [AppImage](https://xian.technology/download/linux-wallet) or [Debian package (.deb)](https://xian.technology/download/linux-wallet-deb) |
+| Linux x64 | [Debian package (.deb)](https://xian.technology/download/linux-wallet-deb) for Debian, Ubuntu and Linux Mint, or [AppImage](https://xian.technology/download/linux-wallet) |
 
 On Android, choose the signed `.apk` file. Its name ends in `-android.apk`
 from version 0.10.0 onward. Older releases also list an Expo export archive
@@ -51,15 +51,15 @@ A match checks the contents of the download. It cannot verify the publisher.
 ### Start the wallet on Linux
 
 The packages need a system from 2024 or later, such as Ubuntu 24.04, Linux Mint 22 or
-Debian 13. On these systems, install the Debian package. The wallet then appears in your
-application menu:
+Debian 13. On these systems, open the Debian package and install it. The wallet then
+appears in your application menu. You can also install it in a terminal:
 
 ```bash
 sudo apt install ./xian-wallet-app-*-linux-x64.deb
 ```
 
-The AppImage runs without installation, but your system only starts it once you allow
-that. Do this in the file's properties, or in a terminal:
+The AppImage is for other systems and runs without installation. Nothing happens when you
+open it until you allow the file to run. Do this in the file's properties, or in a terminal:
 
 ```bash
 chmod +x xian-wallet-app-*-linux-x64.AppImage
