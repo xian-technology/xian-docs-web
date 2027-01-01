@@ -344,6 +344,28 @@ xian-wallet submit pay.json --approval pay.approval.json
 
 Check the proposal ID from local preparation when approving the fee. You can enforce the match with `approve --expected-proposal-id ID`. To withdraw, use `xian-wallet private withdraw sender.wallet --from primary --amount 1.25 --out withdrawal.json`, then approve and submit it. The XIAN goes to the account of the fee payer, or to the one you name with `--to PUBLIC_ADDRESS`. The withdrawal amount and destination are public.
 
+### Pay the fee from private XIAN
+
+Only a fresh experimental network built with `private_fees=True` and the matching local wallet engine supports this command. Use test funds. The existing public fee and optional sponsor workflows remain available.
+
+Preview a private invoice payment on the owner's machine. The review does not sign anything.
+
+```sh
+xian-wallet private spend private.wallet --invoice bob.invoice --amount 200 --review-only
+```
+
+Check the chain, pool, invoice fingerprint, amount, fee and total. If the review shows exactly 180 XIAN in fees, the following command prompts for approval and submits once. Choose a new hash file each time.
+
+```sh
+xian-wallet private spend private.wallet --invoice bob.invoice --amount 200 --fee 180 --receipt payment.hash
+```
+
+For a withdrawal, replace `--invoice bob.invoice` with `--withdraw-to PUBLIC_ADDRESS`. The amount is the net payout. Review its own fee. A changed price stops submission. In JSON mode, submission also requires explicit owner authorization with `--authorize-and-submit`.
+
+A payment needs four spendable notes in two separate pairs and enough cover for two disjoint sets of 100 references. A withdrawal needs one pair and 100 references. A sufficient total balance alone may be unusable. This mode never falls back to a public payer.
+
+The hash file is saved before broadcast. Admission alone does not mean the transaction is final. After an interruption check the saved hash and sync the private wallet before trying again. A submitted frame can still be relayed. Keep invoices, signed records and wallet files private.
+
 ### Encrypt an invoice and ask a sponsor to pay the fee
 
 Use the `private` subcommands below on the experimental network with test

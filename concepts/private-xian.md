@@ -21,9 +21,17 @@ The wallet reads the transaction fee limit from the selected validating node bef
 
 The terminal wallet also supports [encrypted invoices and optional fee sponsorship](/tools/xian-wallet-cli#encrypt-an-invoice-and-ask-a-sponsor-to-pay-the-fee). A willing sponsor can pay the fee without your public account appearing as the payer. They can still link the handoff to your payment and relay the authorized record even after local expiry. Share the invoice only with the intended payer and use a separate key for the sponsor.
 
+## Fees from the pool
+
+On an explicitly enabled experimental network, the [terminal wallet](/tools/xian-wallet-cli#pay-the-fee-from-private-xian) can authorize a payment or withdrawal directly from private notes. Deposits and their allowances still come from a public account. Ordinary payments still use a public fee payer unless the owner explicitly chooses another mode.
+
+A private-fee payment combines the payment and a separate private fee debit in one signed frame. Observers see both candidate lists and can recognize the fee change output. They see the fee, operation and time. No public payer address is included. The payment amount and the recipient's identity remain concealed by the private payment mechanism. Withdrawals disclose the destination, net payout and fee. The node may also observe network metadata. These transactions have a distinctive format. Disjoint candidate lists do not guarantee anonymity against timing, deposit or ownership analysis.
+
+The experimental format uses 194,995 bytes and 90,000 chi for a payment and 97,754 bytes and 45,000 chi for a withdrawal. The corresponding fees at 500 chi per XIAN are 180 and 90 XIAN. Only whole-atom prices are supported.
+
 ## What other people can see
 
-A deposit publishes its two amounts. A withdrawal publishes its destination and payout. The chain also publishes the fee payer, operation, time, candidate inputs, output commitments and encrypted deliveries. Reusing a fee payer or transacting in a thin pool can link activity. Fifty candidate pairs in a proof do not guarantee fifty plausible people. An invoice or its delivery tag shared with an observer can identify the corresponding receipt.
+A deposit publishes its two amounts. A withdrawal publishes its destination and payout. When a public account pays the fee its address is visible. The chain also publishes the operation, time, candidate inputs, output commitments and encrypted deliveries. Reusing a fee payer or transacting in a thin pool can link activity. Fifty candidate pairs in a proof do not guarantee fifty plausible people. An invoice or its delivery tag shared with an observer can identify the corresponding receipt.
 
 A prepared private payment or withdrawal can be relayed by someone who possesses the complete record. The wallets keep those records local through review. In the terminal wallet, authorizing creation of this record and authorizing the public transaction fee are separate decisions. Keep ordinary proposals on the owner’s machine. For sponsorship, share only the encrypted request with the agreed sponsor and send its fresh key separately. Estimating a public deposit allowance shares the payer, pool and amount with the configured node.
 
@@ -52,9 +60,9 @@ node you trust for the committed headers. If proofs are unavailable, sync stops.
 
 ## What grows with the pool
 
-Each spend references 100 distinct, previously enrolled notes arranged as 50 possible input pairs. Nodes fetch those notes from committed state. A larger pool gives the wallet more pairs to choose from. The payment still carries the same number of references and proof bytes.
+Each proof references 100 distinct, previously enrolled notes arranged as 50 possible input pairs. Nodes fetch those notes from committed state. A larger pool gives the wallet more pairs to choose from. The payment still carries the same number of references and proof bytes.
 
-The wallet spends two private notes. For an exact payment it can deliver both outputs to the recipient, who can then spend the received pair.
+Each proof spends two private notes. For an exact payment it can deliver both outputs to the recipient, who can then spend the received pair.
 
 A wallet whose whole balance is one note cannot spend it yet. **Prepare for spending** in the wallets, or `private prepare-spending` in the terminal, makes an empty deposit that adds a second note. It costs only the network fee.
 
@@ -66,7 +74,7 @@ A wallet whose whole balance is one note cannot spend it yet. **Prepare for spen
 | Private payment | 97,241 bytes | 100,871 bytes |
 | Withdrawal | 97,742 bytes | 101,377 bytes |
 
-For all three operations, sign the canonical payload with the
+For ordinary public-fee transactions, sign the canonical payload with the
 record as padded Base64 in `kwargs.record`. The SDK submits one binary
 record in the following frame.
 
