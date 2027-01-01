@@ -52,7 +52,7 @@ def change_metadata(key: str, value: Any):
 @export
 def transfer(amount: decimal, to: str):
     assert amount > 0, "Amount must be positive"
-    assert to != "", "Recipient is required"
+    assert isinstance(to, str) and to.strip(), "Recipient is required"
     assert balances[ctx.caller] >= amount, "Insufficient balance"
     balances[ctx.caller] -= amount
     balances[to] += amount
@@ -61,15 +61,15 @@ def transfer(amount: decimal, to: str):
 @export
 def approve(amount: decimal, to: str):
     assert amount >= 0, "Amount must be non-negative"
-    assert to != "", "Spender is required"
+    assert isinstance(to, str) and to.strip(), "Spender is required"
     approvals[ctx.caller, to] = amount
     ApproveEvent({"from": ctx.caller, "to": to, "amount": amount})
 
 @export
 def transfer_from(amount: decimal, to: str, main_account: str):
     assert amount > 0, "Amount must be positive"
-    assert to != "", "Recipient is required"
-    assert main_account != "", "Owner is required"
+    assert isinstance(to, str) and to.strip(), "Recipient is required"
+    assert isinstance(main_account, str) and main_account.strip(), "Owner is required"
     assert approvals[main_account, ctx.caller] >= amount, "Insufficient allowance"
     assert balances[main_account] >= amount, "Insufficient balance"
     approvals[main_account, ctx.caller] -= amount

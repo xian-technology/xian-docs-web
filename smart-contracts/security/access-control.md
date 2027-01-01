@@ -65,11 +65,14 @@ approvals = Hash(default_value=0)
 
 @export
 def approve(amount: decimal, to: str):
+    assert isinstance(to, str) and to.strip(), "Spender is required"
     assert amount >= 0, "Amount must be non-negative"
     approvals[ctx.caller, to] = amount
 
 @export
 def transfer_from(amount: decimal, to: str, main_account: str):
+    assert isinstance(to, str) and to.strip(), "Recipient is required"
+    assert isinstance(main_account, str) and main_account.strip(), "Owner is required"
     assert amount > 0, "Amount must be positive"
     assert approvals[main_account, ctx.caller] >= amount, "Not approved"
     assert balances[main_account] >= amount, "Insufficient balance"

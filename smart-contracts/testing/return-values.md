@@ -31,6 +31,7 @@ def token_with_events():
 
     @export
     def transfer(amount: decimal, to: str):
+        assert isinstance(to, str) and to.strip(), "Recipient is required"
         assert amount > 0, "Amount must be positive"
         assert balances[ctx.caller] >= amount, "Insufficient balance"
         balances[ctx.caller] -= amount

@@ -65,6 +65,7 @@ This keeps the public API callable through a transaction.
 ```python
 @export
 def transfer(amount: decimal, to: str):
+    assert isinstance(to, str) and to.strip(), "Recipient is required"
     assert amount > 0, "Amount must be positive"
     assert balances[ctx.caller] >= amount, "Insufficient balance"
     balances[ctx.caller] -= amount
@@ -107,6 +108,7 @@ def calculate_fee(amount: decimal) -> decimal:
 
 @export
 def transfer_with_fee(to: str, amount: decimal):
+    assert isinstance(to, str) and to.strip(), "Recipient is required"
     assert amount > 0, "Amount must be positive"
     assert balances[ctx.caller] >= amount, "Insufficient balance"
     fee = calculate_fee(amount)

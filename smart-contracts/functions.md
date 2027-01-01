@@ -13,6 +13,7 @@ Exported functions define the external contract API.
 ```python
 @export
 def transfer(amount: decimal, to: str):
+    assert isinstance(to, str) and to.strip(), "Recipient is required"
     assert amount > 0, "Amount must be positive"
     assert balances[ctx.caller] >= amount, "Insufficient balance"
     balances[ctx.caller] -= amount
@@ -148,6 +149,7 @@ def ensure_nonnegative(amount):
 
 @export
 def approve(amount: decimal, to: str):
+    assert isinstance(to, str) and to.strip(), "Spender is required"
     ensure_nonnegative(amount)
     approvals[ctx.caller, to] = amount
 ```
