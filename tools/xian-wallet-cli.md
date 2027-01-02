@@ -294,7 +294,7 @@ A `completed` submission reports a successful finalized transaction.
 
 Use a trusted node on a [`matrict` network](/node/malachite-localnet#start-with-the-experimental-private-pool).
 The terminal wallet uses the Python SDK for [transaction encoding](/concepts/private-xian#transaction-size)
-and the local `xian-matrict-wallet` executable for private records. Use
+and a pinned local wallet bundle for private records. Use
 compatible builds of both.
 
 For a source-built localnet, place [xian-wallet-cli](https://github.com/xian-technology/xian-wallet-cli)
@@ -307,7 +307,20 @@ uv pip install --python .wallet-env/bin/python ./xian-wallet-cli ./xian-py \
   ./xian-contracting/packages/xian-accounts ./xian-contracting/packages/xian-runtime-types
 .wallet-env/bin/xian-wallet private --help
 sh xian-wallet-cli/scripts/install-matrict-engine.sh "$HOME/xian-matrict-sdk"
-export PATH="$PWD/.wallet-env/bin:$HOME/xian-matrict-sdk/node_modules/.bin:$PATH"
+export PATH="$PWD/.wallet-env/bin:$PATH"
+export XIAN_MATRICT_ENGINE="$HOME/xian-matrict-sdk/wallet-engine.json"
+export XIAN_MATRICT_ENGINE_SHA256="PASTE_THE_INSTALLER_DIGEST"
+```
+
+Use the SHA-256 printed by the trusted installer. Save it separately from the bundle in your protected local configuration. The CLI ignores wallet executables on `PATH`. It checks the owner-only bundle and the absolute Node executable before each launch. Keep Node, its libraries and installation directories under trusted control. After a runtime or SDK change, rebuild from trusted sources in a new location and approve the new digest. Never recalculate the pin from an existing file at launch or accept a pin from an invoice.
+
+For experimental pool-paid fees, build a matching trusted local `xian-js` checkout instead of the published SDK. From the `xian-wallet-cli` directory, choose a new bundle file and save the resulting digest separately.
+
+```sh
+(cd ../xian-js && npm ci --ignore-scripts && npm run build)
+export XIAN_MATRICT_ENGINE="$HOME/xian-local-wallet-engine.json"
+XIAN_MATRICT_ENGINE_SHA256=$(node scripts/pack-matrict-engine.mjs ../xian-js "$XIAN_MATRICT_ENGINE")
+export XIAN_MATRICT_ENGINE_SHA256
 ```
 
 Use the **Private XIAN** tab or the commands below.
@@ -348,7 +361,7 @@ Check the proposal ID from local preparation when approving the fee. You can enf
 
 Only a fresh experimental network built with `private_fees=True` and the matching local wallet engine supports this command. Use test funds. The existing public fee and optional sponsor workflows remain available.
 
-Preview a private invoice payment on the owner's machine. The review does not sign anything.
+Preview a private invoice payment on the owner's machine. The preview verifies the pool checkpoint and reads the encrypted wallet locally without requesting its password or signing. It requests the same capabilities and price in every mode. A remote node can still observe your connection and timing. Submission verifies the complete history.
 
 ```sh
 xian-wallet private spend private.wallet --invoice bob.invoice --amount 200 --review-only
@@ -360,7 +373,9 @@ Check the chain, pool, invoice fingerprint, amount, fee and total. If the review
 xian-wallet private spend private.wallet --invoice bob.invoice --amount 200 --fee 180 --receipt payment.hash
 ```
 
-For a withdrawal, replace `--invoice bob.invoice` with `--withdraw-to PUBLIC_ADDRESS`. The amount is the net payout. Review its own fee. A changed price stops submission. In JSON mode, submission also requires explicit owner authorization with `--authorize-and-submit`.
+For a withdrawal, replace `--invoice bob.invoice` with `--withdraw-to PUBLIC_ADDRESS`. The amount is the net payout. Review its own fee. A changed price stops submission. Interactive submission prompts for confirmation.
+
+For unattended submission, have the owner review the preview from `xian-wallet --json private spend ... --review-only`. Retain its `data.review_id` locally. Pass `--authorize-and-submit --review-id APPROVED_ID` together with the exact `--fee` and a new `--receipt` path. JSON submission requires these options. The ID binds the chain and first block, pool, mode, exact invoice or withdrawal destination, amount, fee and encrypted wallet state. A changed wallet, including a sync that rewrites the backup, requires a fresh review. The ID checks consistency with a prior preview. It cannot authenticate the owner. Never automatically approve a freshly recomputed ID. Keep the password and approval process under owner control.
 
 The original two-proof payment needs four spendable notes in two separate pairs and enough cover for two disjoint sets of 100 references. A withdrawal needs one pair and 100 references. A sufficient total balance alone may be unusable. This mode never falls back to a public payer.
 

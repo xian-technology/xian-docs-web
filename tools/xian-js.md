@@ -20,6 +20,8 @@ The trusted chain policy determines the wire encoding. Retain the exact
 signed transaction for retry and use the RPC hash of its submitted bytes
 to look up its receipt. See [account creation and recovery](/concepts/account-security).
 
+For experimental pool-paid payments, save `privateFrameHash` locally before calling `client.broadcastPrivateFee(privateFrame, privateFrameHash)`. After an uncertain response, use `await client.waitForPrivateFee(privateFrameHash)` and sync the private wallet before deciding whether to retry. A timeout does not establish failure. Private submissions, their receipt lookups and pool reads reject redirects, omit credentials and referrers, and disable HTTP caching. Use the final URL of a trusted validating node. A custom Fetch implementation must honor these options. The node still sees the connection, timing and submitted bytes.
+
 `HybridAccountSigner` also signs off-chain proofs, each in its own signing
 role. `signPermit(terms)` signs an [XSC-0002 permit](/smart-contracts/standards/xsc-0002)
 for the signer's chain and account. `constructPermitMessage(terms)` builds the
