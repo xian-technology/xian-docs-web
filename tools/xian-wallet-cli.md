@@ -314,7 +314,7 @@ export XIAN_MATRICT_ENGINE_SHA256="PASTE_THE_INSTALLER_DIGEST"
 
 Use the SHA-256 printed by the trusted installer. Save it separately from the bundle in your protected local configuration. The CLI ignores wallet executables on `PATH`. It checks the owner-only bundle and the absolute Node executable before each launch. Keep Node, its libraries and installation directories under trusted control. After a runtime or SDK change, rebuild from trusted sources in a new location and approve the new digest. Never recalculate the pin from an existing file at launch or accept a pin from an invoice.
 
-For experimental pool-paid fees, build a matching trusted local `xian-js` checkout instead of the published SDK. From the `xian-wallet-cli` directory, choose a new bundle file and save the resulting digest separately.
+The pinned build supports experimental pool-paid fees on opted-in test networks. For SDK development you can also package a trusted matching local `xian-js` checkout. From the `xian-wallet-cli` directory, choose a new bundle file and save the resulting digest separately.
 
 ```sh
 (cd ../xian-js && npm ci --ignore-scripts && npm run build)
