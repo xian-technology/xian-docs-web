@@ -25,9 +25,13 @@ The terminal wallet also supports [encrypted invoices and optional fee sponsorsh
 
 On an explicitly enabled experimental network, the [terminal wallet](/tools/xian-wallet-cli#pay-the-fee-from-private-xian) can authorize a payment or withdrawal directly from private notes. Deposits and their allowances still come from a public account. Ordinary payments still use a public fee payer unless the owner explicitly chooses another mode.
 
-A private-fee payment combines the payment and a separate private fee debit in one signed frame. Observers see both candidate lists and can recognize the fee change output. They see the fee, operation and time. No public payer address is included. The payment amount and the recipient's identity remain concealed by the private payment mechanism. Withdrawals disclose the destination, net payout and fee. The node may also observe network metadata. These transactions have a distinctive format. Disjoint candidate lists do not guarantee anonymity against timing, deposit or ownership analysis.
+The original private-fee payment (XPF1) combines the payment and a separate private fee debit in one signed frame. Observers see both candidate lists and can recognize the fee change output. They see the fee, operation and time. No public payer address is included. The payment amount and the recipient's identity remain concealed by the private payment mechanism. Withdrawals disclose the destination, net payout and fee. The node may also observe network metadata. These transactions have a distinctive format. Disjoint candidate lists do not guarantee anonymity against timing, deposit or ownership analysis.
 
-The experimental format uses 194,995 bytes and 90,000 chi for a payment and 97,754 bytes and 45,000 chi for a withdrawal. The corresponding fees at 500 chi per XIAN are 180 and 90 XIAN. Only whole-atom prices are supported.
+The XPF1 format uses 194,995 bytes and 90,000 chi for a payment and 97,754 bytes and 45,000 chi for a withdrawal. The corresponding fees at 500 chi per XIAN are 180 and 90 XIAN. Only whole-atom prices are supported.
+
+A separate experimental mode (XPF2) includes the fee in one payment proof. Two private notes must cover both the payment and the fee. One group of 50 candidate pairs supplies the 100 references. The wallet encrypts both outputs and randomizes their order. There is no separate fee change. It uses 97,253 bytes and 45,000 chi. At 500 chi per XIAN, paying someone 200 XIAN costs the sender 290 XIAN. Only the 90 XIAN fee is public.
+
+**Can an observer see who paid?** With either private-fee mode, an observer sees that the fee came from private funds. The transaction contains no public payer address. An explorer may show a `private-fee/` identifier derived from a public spend serial. It does not identify a wallet. A public account paying for its own transaction or sponsoring a payment reveals its address. Pool activity, timing and network metadata can still help identify a user. Single-proof payments require independent security and privacy review. Use test funds only.
 
 ## What other people can see
 
